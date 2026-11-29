@@ -1,0 +1,1318 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-06",
+    "number": 77,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "wrong_default_gateway",
+        "missing_route"
+    ],
+    "concepts": [
+        "default-gateway",
+        "static-route"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Admin",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.9.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.1",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.9.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.15.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.29.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.15.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Branch",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.15.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.29.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Branch",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Portal-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.29.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "No Response from the HQ Portal",
+            "story": "The administrator at headquarters reports that PC-Admin cannot pull up Portal-01 at the branch office. The page simply never loads, and sales staff say the same issue started this morning.",
+            "objective": "Get an HTTP GET from PC-Admin to Portal-01 to succeed.",
+            "hints": [
+                "The request never gets past PC-Admin itself — check what PC-Admin is configured to send its outbound traffic to first.",
+                "Even once PC-Admin sends traffic correctly, Router-Branch has no entry telling it how to reach the 10.0.9.0 network back at headquarters.",
+                "Set PC-Admin's default gateway to 10.0.9.254, and add a static route on Router-Branch for 10.0.9.0/255.255.255.0 via 10.0.15.1 on port 0."
+            ],
+            "explanation": "A client's default gateway must be a router on its own subnet, not a distant server address — otherwise packets can't even leave the LAN. Separately, routers only know paths you explicitly give them: without a return route, replies from headquarters can never find their way back to the branch."
+        },
+        "ja": {
+            "title": "本社ポータルから応答がありません",
+            "story": "本社の管理者から、PC-AdminでPortal-01(支社)にアクセスできないとの報告がありました。ページがまったく表示されず、営業担当者も今朝から同じ問題が起きていると話しています。",
+            "objective": "PC-AdminからPortal-01へのHTTP GETを成功させてください。",
+            "hints": [
+                "リクエストはPC-Admin自体から先に進んでいません。PC-Adminが送信先として最初に送るよう設定されている宛先を確認しましょう。",
+                "PC-Adminが正しく通信を送信できるようになっても、Router-Branchには本社側の10.0.9.0ネットワークへの経路を示す設定がありません。",
+                "PC-Adminのデフォルトゲートウェイを10.0.9.254に設定し、Router-Branchに10.0.9.0/255.255.255.0宛てのスタティックルートを、中継先10.0.15.1、ポート0で追加してください。"
+            ],
+            "explanation": "クライアントのデフォルトゲートウェイは、遠くのサーバーのアドレスではなく、同じサブネット上のルーターである必要があります。そうでないとパケットはLANの外にすら出られません。また、ルーターは明示的に教えられた経路しか知りません。戻りのルートがなければ、本社からの応答は支社まで戻ってくることができません。"
+        },
+        "zh-CN": {
+            "title": "来自总部门户的无响应",
+            "story": "总部管理员报告说 PC-Admin 无法访问分支办公室的 Portal-01。页面根本无法加载，销售人员说这个问题从今天早上开始出现。",
+            "objective": "使 PC-Admin 向 Portal-01 发送的 HTTP GET 请求成功。",
+            "hints": [
+                "请求从未离开 PC-Admin——检查 PC-Admin 被配置为首先将其出站流量发送到的目标。",
+                "即使 PC-Admin 正确发送了流量，Router-Branch 也没有任何条目告诉它如何到达总部的 10.0.9.0 网络。",
+                "将 PC-Admin 的默认网关设置为 10.0.9.254，并在 Router-Branch 上为 10.0.9.0/255.255.255.0 添加一条静态路由，下一跳为 10.0.15.1，端口号为 0。"
+            ],
+            "explanation": "Client 的默认网关必须是其自身子网上的一个 Router，而不是远处的 Server 地址——否则数据包甚至无法离开本地网络。另外，Router 只知道你明确告诉它的路径：如果没有返回路由，来自总部的回复永远无法找到回到分支的路径。"
+        },
+        "zh-TW": {
+            "title": "來自總部入口網站的無回應",
+            "story": "總部管理員報告 PC-Admin 無法存取分支辦公室的 Portal-01。頁面根本無法載入，銷售人員表示這個問題從今天早上開始出現。",
+            "objective": "使 PC-Admin 傳送給 Portal-01 的 HTTP GET 請求成功。",
+            "hints": [
+                "請求從未離開 PC-Admin——檢查 PC-Admin 被設定為首先將其外送流量傳送到的目標。",
+                "即使 PC-Admin 正確傳送了流量，Router-Branch 也沒有任何項目告訴它如何到達總部的 10.0.9.0 網路。",
+                "將 PC-Admin 的預設閘道設定為 10.0.9.254，並在 Router-Branch 上為 10.0.9.0/255.255.255.0 新增一條靜態路由，下一跳為 10.0.15.1，連接埠號為 0。"
+            ],
+            "explanation": "Client 的預設閘道必須是其自身子網上的一個 Router，而非遠處的 Server 位址——否則封包甚至無法離開本機網路。另外，Router 只知道你明確告訴它的路徑：沒有返回路由，來自總部的回覆永遠無法找到回到分支的路徑。"
+        },
+        "ko": {
+            "title": "본사 포털에서 응답 없음",
+            "story": "본사 관리자가 PC-Admin이 지사의 Portal-01에 접속할 수 없다고 보고했습니다. 페이지가 로드되지 않으며, 영업팀도 이 문제가 오늘 아침부터 시작되었다고 말합니다.",
+            "objective": "PC-Admin에서 Portal-01로의 HTTP GET 요청이 성공하도록 하세요.",
+            "hints": [
+                "요청이 PC-Admin을 벗어나지 못합니다——PC-Admin이 아웃바운드 트래픽을 먼저 보내도록 설정된 대상을 확인하세요.",
+                "PC-Admin이 트래픽을 올바르게 보내도 Router-Branch는 본사의 10.0.9.0 네트워크에 도달하는 방법을 알려주는 항목이 없습니다.",
+                "PC-Admin의 기본 게이트웨이를 10.0.9.254로 설정하고, Router-Branch에서 10.0.9.0/255.255.255.0에 대한 정적 라우트를 다음 홉 10.0.15.1, 포트 번호 0으로 추가하세요."
+            ],
+            "explanation": "Client의 기본 게이트웨이는 자신의 서브넷에 있는 Router여야 하며, 먼 Server 주소가 아니어야 합니다——그렇지 않으면 패킷이 LAN을 벗어날 수 없습니다. 또한 Router는 명시적으로 지정한 경로만 알고 있습니다: 반환 경로가 없으면 본사의 회신이 지사로 돌아올 수 없습니다."
+        },
+        "es": {
+            "title": "Sin respuesta del portal de la matriz",
+            "story": "El administrador de la matriz informa que PC-Admin no puede acceder a Portal-01 en la sucursal. La página simplemente no carga, y el personal de ventas dice que este problema comenzó esta mañana.",
+            "objective": "Lograr que una solicitud HTTP GET desde PC-Admin a Portal-01 tenga éxito.",
+            "hints": [
+                "La solicitud nunca sale de PC-Admin——verifica a dónde está configurado PC-Admin para enviar primero su tráfico saliente.",
+                "Aunque PC-Admin envíe tráfico correctamente, Router-Branch no tiene ninguna entrada que le diga cómo llegar a la red 10.0.9.0 en la matriz.",
+                "Establece el Gateway predeterminado de PC-Admin en 10.0.9.254 y añade una ruta estática en Router-Branch para 10.0.9.0/255.255.255.0 con siguiente salto 10.0.15.1 en puerto 0."
+            ],
+            "explanation": "El Gateway predeterminado de un Client debe ser un Router en su propia subred, no una dirección de Server lejano——de lo contrario, los paquetes ni siquiera pueden salir de la LAN. Por separado, los Router solo conocen las rutas que les indicas explícitamente: sin una ruta de retorno, las respuestas de la matriz nunca pueden encontrar el camino de vuelta a la sucursal."
+        },
+        "pt-BR": {
+            "title": "Sem resposta do portal da matriz",
+            "story": "O administrador da matriz relata que PC-Admin não consegue acessar Portal-01 na filial. A página simplesmente não carrega, e a equipe de vendas diz que esse problema começou esta manhã.",
+            "objective": "Fazer com que uma requisição HTTP GET de PC-Admin para Portal-01 seja bem-sucedida.",
+            "hints": [
+                "A requisição nunca sai de PC-Admin——verifique para onde PC-Admin está configurado para enviar seu tráfego de saída primeiro.",
+                "Mesmo que PC-Admin envie tráfego corretamente, Router-Branch não tem nenhuma entrada informando como alcançar a rede 10.0.9.0 na matriz.",
+                "Defina o Gateway padrão de PC-Admin como 10.0.9.254 e adicione uma rota estática em Router-Branch para 10.0.9.0/255.255.255.0 via 10.0.15.1 na porta 0."
+            ],
+            "explanation": "O Gateway padrão de um Client deve ser um Router em sua própria sub-rede, não um endereço de Server distante——caso contrário, os pacotes nem mesmo conseguem sair da LAN. Separadamente, Router só conhece caminhos que você explicitamente define para ele: sem uma rota de retorno, respostas da matriz nunca conseguem encontrar o caminho de volta para a filial."
+        },
+        "de": {
+            "title": "Keine Antwort vom Portal der Zentrale",
+            "story": "Der Administrator in der Zentrale meldet, dass PC-Admin die Seite von Portal-01 in der Filiale nicht abrufen kann. Die Seite wird einfach nicht geladen, und das Vertriebsteam berichtet, dass das Problem heute Morgen begann.",
+            "objective": "Ein HTTP-GET von PC-Admin zu Portal-01 muss erfolgreich sein.",
+            "hints": [
+                "Die Anfrage kommt nicht über PC-Admin hinaus – überprüfe, an welchen Router PC-Admin seinen ausgehenden Datenverkehr zuerst sendet.",
+                "Auch wenn PC-Admin den Datenverkehr korrekt sendet, hat Router-Branch keinen Eintrag, um das Netzwerk 10.0.9.0 in der Zentrale zu erreichen.",
+                "Setze den Standard-Gateway von PC-Admin auf 10.0.9.254, und füge auf Router-Branch eine statische Route für 10.0.9.0/255.255.255.0 via 10.0.15.1 auf Port 0 hinzu."
+            ],
+            "explanation": "Der Standard-Gateway eines Clients muss ein Router im gleichen Subnetz sein, nicht eine entfernte Server-Adresse – sonst können Pakete das LAN nicht verlassen. Ohne eine Rückroute können Antworten aus der Zentrale nie zu der Filiale zurückfinden."
+        },
+        "fr": {
+            "title": "Pas de réponse depuis le portail du siège",
+            "story": "L'administrateur au siège signale que PC-Admin ne peut pas accéder à Portal-01 à la succursale. La page ne se charge tout simplement pas, et l'équipe commerciale dit que le problème a commencé ce matin.",
+            "objective": "Faire réussir une requête HTTP GET de PC-Admin vers Portal-01.",
+            "hints": [
+                "La requête ne dépasse jamais PC-Admin lui-même — vérifiez vers quel routeur PC-Admin envoie d'abord son trafic sortant.",
+                "Même une fois que PC-Admin envoie le trafic correctement, Router-Branch n'a pas d'entrée lui indiquant comment atteindre le réseau 10.0.9.0 au siège.",
+                "Définissez la passerelle par défaut de PC-Admin sur 10.0.9.254, et ajoutez une route statique sur Router-Branch pour 10.0.9.0/255.255.255.0 via 10.0.15.1 sur le port 0."
+            ],
+            "explanation": "La passerelle par défaut d'un client doit être un routeur sur son propre sous-réseau, pas une adresse de serveur éloignée — sinon les paquets ne peuvent même pas quitter le réseau local. Sans une route de retour, les réponses du siège ne pourront jamais revenir à la succursale."
+        },
+        "hi": {
+            "title": "मुख्यालय के पोर्टल से कोई प्रतिक्रिया नहीं",
+            "story": "मुख्यालय के व्यवस्थापक ने बताया कि PC-Admin शाखा कार्यालय पर Portal-01 को नहीं खोल सकता है। पृष्ठ बस लोड ही नहीं होता, और बिक्रय कर्मचारियों का कहना है कि यह समस्या आज सुबह शुरू हुई।",
+            "objective": "PC-Admin से Portal-01 को HTTP GET सफल होना चाहिए।",
+            "hints": [
+                "अनुरोध PC-Admin से आगे नहीं जाता — जांचें कि PC-Admin अपनी आउटबाउंड ट्रैफिक पहले किस राउटर को भेजता है।",
+                "भले ही PC-Admin ट्रैफिक सही तरीके से भेजता है, Router-Branch के पास 10.0.9.0 नेटवर्क तक पहुंचने के लिए कोई प्रविष्टि नहीं है।",
+                "PC-Admin का डिफ़ॉल्ट गेटवे 10.0.9.254 पर सेट करें, और Router-Branch पर 10.0.9.0/255.255.255.0 के लिए पोर्ट 0 पर 10.0.15.1 के माध्यम से एक स्टैटिक रूट जोड़ें।"
+            ],
+            "explanation": "क्लाइंट का डिफ़ॉल्ट गेटवे अपनी सबनेट पर एक राउटर होना चाहिए, न कि दूर के सर्वर का पता — अन्यथा पैकेट LAN से बाहर नहीं जा सकते। वापसी रूट के बिना, मुख्यालय से जवाब कभी शाखा तक नहीं पहुंच सकते।"
+        },
+        "id": {
+            "title": "Tidak Ada Respons dari Portal Kantor Pusat",
+            "story": "Administrator di kantor pusat melaporkan bahwa PC-Admin tidak dapat membuka Portal-01 di kantor cabang. Halaman tidak mau terbuka, dan staf penjualan mengatakan masalah ini dimulai pagi ini.",
+            "objective": "Buat HTTP GET dari PC-Admin ke Portal-01 berhasil.",
+            "hints": [
+                "Permintaan tidak pernah melewati PC-Admin itu sendiri — periksa Router apa yang dikonfigurasi PC-Admin untuk mengirim lalu lintas outbound pertama kali.",
+                "Bahkan setelah PC-Admin mengirim lalu lintas dengan benar, Router-Branch tidak memiliki entri untuk cara menjangkau jaringan 10.0.9.0 kembali ke kantor pusat.",
+                "Atur Gateway Default PC-Admin ke 10.0.9.254, dan tambahkan rute statis pada Router-Branch untuk 10.0.9.0/255.255.255.0 via 10.0.15.1 di port 0."
+            ],
+            "explanation": "Gateway Default klien harus merupakan Router di subnet yang sama, bukan alamat Server yang jauh — jika tidak, paket tidak dapat meninggalkan LAN. Terpisah dari itu, Router hanya mengetahui jalur yang Anda berikan secara eksplisit: tanpa rute kembali, balasan dari kantor pusat tidak akan pernah sampai ke cabang."
+        },
+        "ru": {
+            "title": "Нет ответа от портала штаб-квартиры",
+            "story": "Администратор в штаб-квартире сообщает, что PC-Admin не может загрузить Portal-01 в филиале. Страница просто не загружается, и сотрудники отдела продаж говорят, что эта проблема началась с этого утра.",
+            "objective": "HTTP GET от PC-Admin к Portal-01 должен выполниться успешно.",
+            "hints": [
+                "Запрос не проходит даже через PC-Admin — проверьте, какому маршрутизатору PC-Admin настроен на отправку исходящего трафика в первую очередь.",
+                "Даже если PC-Admin отправляет трафик правильно, Router-Branch не имеет записи о том, как достичь сеть 10.0.9.0 в штаб-квартире.",
+                "Установите шлюз по умолчанию PC-Admin на 10.0.9.254 и добавьте статический маршрут на Router-Branch для 10.0.9.0/255.255.255.0 через 10.0.15.1 на порту 0."
+            ],
+            "explanation": "Шлюз по умолчанию клиента должен быть маршрутизатором в той же подсети, а не адресом удалённого сервера — в противном случае пакеты вообще не смогут покинуть локальную сеть. Кроме того, маршрутизаторы знают только те пути, которые вы им явно задаёте: без обратного маршрута ответы из штаб-квартиры никогда не смогут найти дорогу обратно в филиал."
+        },
+        "it": {
+            "title": "Nessuna risposta dal portale HQ",
+            "story": "L'amministratore della sede centrale segnala che PC-Admin non riesce a raggiungere Portal-01 presso la filiale. La pagina non si carica, e il personale di vendita riferisce che il problema è iniziato questa mattina.",
+            "objective": "Fare in modo che una richiesta HTTP GET da PC-Admin a Portal-01 abbia successo.",
+            "hints": [
+                "La richiesta non va oltre PC-Admin stesso — controlla a cosa PC-Admin è configurato per inviare il traffico in uscita per primo.",
+                "Anche una volta che PC-Admin invia il traffico correttamente, Router-Branch non ha una voce che gli dica come raggiungere la rete 10.0.9.0 della sede centrale.",
+                "Imposta il Gateway predefinito di PC-Admin a 10.0.9.254 e aggiungi una rotta statica su Router-Branch per 10.0.9.0/255.255.255.0 via 10.0.15.1 sulla porta 0."
+            ],
+            "explanation": "Il Gateway predefinito di un Client deve essere un Router sulla stessa subnet, non un indirizzo di Server lontano — altrimenti i pacchetti non riescono nemmeno a lasciare la LAN. Inoltre, i Router conoscono solo i percorsi che gli dai esplicitamente: senza una rotta di ritorno, le risposte dalla sede centrale non potranno mai trovare la strada per tornare alla filiale."
+        },
+        "tr": {
+            "title": "HQ Portal'dan Yanıt Yok",
+            "story": "Merkez ofisteki yönetici, PC-Admin'in şube ofisindeki Portal-01'e ulaşamadığını bildiriyor. Sayfa hiçbir şekilde yüklenmediğinden ve satış personeli aynı sorunun bu sabah başladığını söylüyor.",
+            "objective": "PC-Admin'den Portal-01'e yapılan bir HTTP GET isteğinin başarılı olmasını sağla.",
+            "hints": [
+                "İstek PC-Admin'in kendisini geçemiyor — PC-Admin'in giden trafiğini ilk olarak neye göndermek üzere yapılandırıldığını kontrol et.",
+                "PC-Admin trafiği doğru şekilde gönderdikten sonra bile, Router-Branch'ın merkezdeki 10.0.9.0 ağına nasıl ulaşacağını söyleyen bir girişi yok.",
+                "PC-Admin'in Varsayılan ağ geçidini 10.0.9.254 olarak ayarla ve Router-Branch'a 10.0.9.0/255.255.255.0 için Sonraki sıçrama 10.0.15.1, port 0 üzerinden statik bir rota ekle."
+            ],
+            "explanation": "Bir Client'in Varsayılan ağ geçidi, uzak bir Server adresi değil, kendi alt ağı üzerinde bir Router olmalıdır — aksi takdirde paketler LAN'ı bile terk edemezler. Ayrı olarak, Router'lar sadece siz tarafından açıkça verilen yolları bilirler: dönüş rotası olmadan, merkezdeki yanıtlar şubeye geri dönmek için yollarını asla bulamazlar."
+        },
+        "th": {
+            "title": "ไม่มีการตอบสนองจากพอร์ทัล HQ",
+            "story": "ผู้ดูแลระบบที่สำนักงานใหญ่รายงานว่า PC-Admin ไม่สามารถเข้าถึง Portal-01 ที่สาขานอก หน้าจอเพียงแค่ไม่โหลดเลย และเจ้าหน้าที่ขายกล่าวว่าปัญหาเดียวกันนี้เริ่มตั้งแต่เช้าวันนี้",
+            "objective": "ทำให้คำขอ HTTP GET จาก PC-Admin ไปยัง Portal-01 สำเร็จ",
+            "hints": [
+                "คำขอไม่ผ่านเกิน PC-Admin เอง — ตรวจสอบว่า PC-Admin ได้รับการตั้งค่าให้ส่งออกแบบไปที่เกตเวย์อะไรก่อน",
+                "แม้ว่า PC-Admin ส่งออกแบบได้อย่างถูกต้อง Router-Branch ก็ไม่มีรายการที่บอกว่าจะเข้าถึงเครือข่าย 10.0.9.0 ที่สำนักงานใหญ่ได้อย่างไร",
+                "ตั้ง เกตเวย์เริ่มต้น ของ PC-Admin เป็น 10.0.9.254 และเพิ่ม เส้นทางคงที่ บน Router-Branch สำหรับ 10.0.9.0/255.255.255.0 ผ่าน 10.0.15.1 บน พอร์ต 0"
+            ],
+            "explanation": "เกตเวย์เริ่มต้น ของ Client ต้องเป็น Router บนเครือข่ายย่อยเดียวกัน ไม่ใช่ที่อยู่ Server ไกลออกไป — ไม่เช่นนั้นแพ็กเก็ตจะไม่สามารถออกจาก LAN ได้เลย นอกจากนี้ Router รู้เพียงเส้นทางที่คุณให้ไว้อย่างชัดเจน โดยไม่มีเส้นทางกลับ การตอบสนองจากสำนักงานใหญ่จะไม่สามารถหาทางกลับไปยังสาขาได้"
+        },
+        "vi": {
+            "title": "Không có phản hồi từ Portal HQ",
+            "story": "Quản trị viên tại trụ sở chính báo cáo rằng PC-Admin không thể truy cập Portal-01 tại chi nhánh. Trang web đơn giản là không tải, và nhân viên bán hàng cho biết vấn đề tương tự bắt đầu từ sáng nay.",
+            "objective": "Tạo yêu cầu HTTP GET từ PC-Admin tới Portal-01 thành công.",
+            "hints": [
+                "Yêu cầu không vượt qua được PC-Admin — kiểm tra xem PC-Admin được cấu hình để gửi lưu lượng ra ngoài tới cổng mặc định nào trước tiên.",
+                "Ngay cả sau khi PC-Admin gửi lưu lượng một cách chính xác, Router-Branch cũng không có mục nào cho nó biết cách tiếp cận mạng 10.0.9.0 ở trụ sở chính.",
+                "Đặt Cổng mặc định của PC-Admin thành 10.0.9.254 và thêm Bảng định tuyến tĩnh trên Router-Branch cho 10.0.9.0/255.255.255.0 qua 10.0.15.1 trên cổng 0."
+            ],
+            "explanation": "Cổng mặc định của Client phải là Router trên cùng một mạng con, chứ không phải địa chỉ Server ở xa — nếu không gói tin sẽ không thể rời khỏi LAN. Ngoài ra, Router chỉ biết các tuyến đường bạn cung cấp cho nó một cách rõ ràng: không có tuyến đường quay lại, các phản hồi từ trụ sở chính sẽ không bao giờ tìm được đường quay lại chi nhánh."
+        },
+        "af": {
+            "title": "Geen Antwoord van die HQ Portal",
+            "story": "Die administrateur by die hoofkantoor rapporteer dat PC-Admin nie Portal-01 by die takkantor kan bereik nie. Die bladsy laai nie, en verkoopspersoneel sê dat dieselfde probleem vanmore begin het.",
+            "objective": "Maak seker dat 'n HTTP GET-versoek van PC-Admin na Portal-01 slaag.",
+            "hints": [
+                "Die versoek gaan nie verder as PC-Admin self — kontroleer waarheen PC-Admin gekonfigureer is om sy uitgaande verkeer eers te stuur.",
+                "Selfs nadat PC-Admin verkeer korrek stuur, het Router-Branch geen inskrywing wat dit vertel hoe om die 10.0.9.0-netwerk by die hoofkantoor te bereik nie.",
+                "Stel PC-Admin se Verstek-gateway in op 10.0.9.254 en voeg 'n statiese roete op Router-Branch by vir 10.0.9.0/255.255.255.0 via 10.0.15.1 op poort 0."
+            ],
+            "explanation": "'n Client se Verstek-gateway moet 'n Router op sy eie subnet wees, nie 'n verre Server-adres nie — anders kan pakkette nie eens die LAN verlaat nie. Daarbenewens ken Router net die paaie wat jy dit uitdruklik gee: sonder 'n terugkeerroete kan antwoorde van die hoofkantoor nooit hulle pad terug na die takkantor vind nie."
+        },
+        "am": {
+            "title": "ከHQ Portal ምላሽ የለም",
+            "story": "በአግባብ ቢሮው ያለው አስተናጋጅ PC-Admin Portal-01 ን በቅርንጫፍ ቢሮው ላይ መሳብ ያልቻለ ሲል ሪፖርት ያደርጋል። ገጹ በቀላሉ አያትሳ፣ እና ሽያጮች መናገሩ ይህ ችግር ዛሬ ጀምር ተብሎ ተናገሩ።",
+            "objective": "HTTP GET ከPC-Admin ወደ Portal-01 ቅኝ መሳካት።",
+            "hints": [
+                "ጥያቄው ከPC-Admin ራሱ ያለፈ ደረጃ አላደረገም — PC-Admin ወደ ወደ ወደ ወሪወር ታህቅ ትራፊክ መላክ የተዋቀረበትን ይረዱ።",
+                "PC-Admin ትራፊክ በትክክል ሲላክ እንኳ፣ Router-Branch በ10.0.9.0 ሔድኩውርተርስ ሔድኩውርተርስ አውታረ መረብ ለመጠቀም ምንም ግቤት የለበትም።",
+                "PC-Admin ን ነባሪ ጌትዌይ ወደ 10.0.9.254 ያስቀምጡ፣ እና Router-Branch ላይ ለ10.0.9.0/255.255.255.0 ስታቲክ ሩት በ10.0.15.1 ፖርት 0 ላይ ወደ ያክሉ።"
+            ],
+            "explanation": "የክላይንት ነባሪ ጌትዌይ በራሱ ስብኔት ላይ ያለ ሩተር መሆን አለበት፣ ርቅ ሰርቨር አድራሻ ሳይሆን — አለበለዚያ ፓኬጦች LAN ሊወጡ ስላይችሉ ሳይወጡ። ለየብቻ፣ ሩተሮች አንተ በግልፅ የሰጠባቸውን መንገዶች ብቻ ያውቃሉ፦ ሪተርን ሩት ሳይኖር፣ ከአግባብ ቢሮው ወደ ሚላክ ምላሽ ወደ ቅርንጫፍ ቢሮው ሊመለሳ አይችልም።"
+        },
+        "ar": {
+            "title": "لا توجد استجابة من بوابة المقر الرئيسي",
+            "story": "يبلغ المسؤول بالمقر الرئيسي أن PC-Admin لا يمكنه الوصول إلى Portal-01 في مكتب الفرع. الصفحة ببساطة لن تُحمّل، والموظفون الآخرون يقولون إن المشكلة بدأت هذا الصباح.",
+            "objective": "جعل HTTP GET من PC-Admin إلى Portal-01 ينجح.",
+            "hints": [
+                "الطلب لم يتجاوز PC-Admin نفسه — تحقق من إعدادات PC-Admin لإرسال حركة المرور الصادرة أولاً.",
+                "حتى عندما يرسل PC-Admin حركة المرور بشكل صحيح، Router-Branch ليس لديه إدخال يخبره كيفية الوصول إلى شبكة 10.0.9.0 بالمقر الرئيسي.",
+                "اضبط البوابة الافتراضية لـ PC-Admin على 10.0.9.254، وأضف مسار ثابت على Router-Branch للشبكة 10.0.9.0/255.255.255.0 عبر 10.0.15.1 على المنفذ 0."
+            ],
+            "explanation": "البوابة الافتراضية للعميل يجب أن تكون موجهاً على شبكته الخاصة، وليس عنوان خادم بعيد — وإلا فإن الحزم لن تتمكن حتى من مغادرة الشبكة المحلية. بشكل منفصل، الموجهات تعرف فقط المسارات التي تعطيها لها صراحة: بدون مسار عودة، لن تتمكن الردود من المقر الرئيسي من العودة إلى مكتب الفرع."
+        },
+        "az": {
+            "title": "HQ Portal-dan Cavab Yoxdur",
+            "story": "Baş qərargahın administratoru PC-Admin-in şaxə ofisində Portal-01-ə daxil ola bilmədiyini bildiriyor. Səhifə sadəcə yüklənmir, satış şəxsləri isə əsasən bu sabah başladığını deyir.",
+            "objective": "PC-Admin-dən Portal-01-ə HTTP GET sorğusunun uğurlu olmasını təmin edin.",
+            "hints": [
+                "Sorğu PC-Admin-in özündən kənara çıxmır — PC-Admin-ə hansı cihaza gidən trafikini göndərəcəyini yapılandırdığını yoxlayın.",
+                "PC-Admin doğru trafikini göndərəsə də, Router-Branch-in baş qərargahda 10.0.9.0 şəbəkəsinə necə çatacağını bilən heç bir girişi yoxdur.",
+                "PC-Admin-in Defolt şlüzünü 10.0.9.254-ə ayarlayın və Router-Branch-də 10.0.9.0/255.255.255.0 üçün statik marşrut əlavə edin, NeXt hop 10.0.15.1 və port 0."
+            ],
+            "explanation": "Müştərinin Defolt şlüzü öz şəbəkəsində bir Marşrutlaşdırıcı olmalıdır, uzaq Sərverin ünvanı deyil — əks halda paketlər LAN-ı tərk edə bilməzlər. Ayrıca, Marşrutlaşdırıcılar yalnız siz açıq şəkildə verdiğiniz yolları bilirlər: geri döndürüş marşrutu olmadan, baş qərargahdan gələn cavablar şaxə ofisə heç vaxt tapa bilməzlər."
+        },
+        "be": {
+            "title": "Няма адказу ад бацуля HQ Portal",
+            "story": "Адміністратар па галоўным офісе паведамляе, што PC-Admin не можа адкрыць Portal-01 у філіялі. Старонка проста не загружаецца, і прадавцы кажуць, што гэта пачалося сёння раніцай.",
+            "objective": "Забяспечце ўспешнасць HTTP GET з PC-Admin на Portal-01.",
+            "hints": [
+                "Запіт никога не прайшоў міма самога PC-Admin — праверце, какім маршрутам PC-Admin адпраўляе свой выходны трафік спачатку.",
+                "Нават калі PC-Admin адпраўляе трафік правільна, Router-Branch не мае запісу, як дасцігнуць сетку 10.0.9.0 па галоўным офісе.",
+                "Усталюйце Шлюз па змаўчанні PC-Admin на 10.0.9.254 і дабавьце статычны маршрут на Router-Branch для 10.0.9.0/255.255.255.0 з наступным пераходам 10.0.15.1 на порт 0."
+            ],
+            "explanation": "Шлюз па змаўчанні клієнта павінен быць маршрутызатарам на яго ўласнай сетцы, а не адаленай адрасай сервера — інакше пакеты нават не могуць пакінуць LAN. Асобна, маршрутызатары ведаюць толькі пути, якія вы ім явна даяце: без зваротнага маршруту адказы з галоўнага офіса никога не могуць вярнуцца ў філіял."
+        },
+        "bg": {
+            "title": "Няма отговор от HQ Portal",
+            "story": "Администраторът на главния офис докладва, че PC-Admin не може да достъпи Portal-01 в клона. Страницата просто не се зарежда, и продавачите казват, че проблемът е започнал тази сутрин.",
+            "objective": "Направете HTTP GET от PC-Admin към Portal-01 успешен.",
+            "hints": [
+                "Заявката не преминава дори от PC-Admin — проверете как е конфигуриран PC-Admin да изпраща своя изходящ трафик за начало.",
+                "Дори когато PC-Admin изпраща трафик правилно, Router-Branch няма запис как да достави до мрежата 10.0.9.0 на главния офис.",
+                "Задайте Шлюз по подразбиране на PC-Admin на 10.0.9.254 и добавете статичен маршрут на Router-Branch за 10.0.9.0/255.255.255.0 през 10.0.15.1 на порт 0."
+            ],
+            "explanation": "Шлюзът по подразбиране на клиента трябва да е маршрутизатор в собствената му подмрежа, а не адрес на отдалечен сървър — иначе пакетите вообще не могат да напуснат LAN. Отделно, маршрутизаторите знаят само пътеките, които им дадете изрично: без обратния маршрут, отговорите от главния офис никога не могат да се върнат в клона."
+        },
+        "bn": {
+            "title": "HQ পোর্টালে সাড়া নেই",
+            "story": "সদর দপ্তরের অ্যাডমিনিস্ট্রেটর রিপোর্ট করেছেন যে PC-Admin শাখা অফিসের Portal-01 অ্যাক্সেস করতে পারছে না। পৃষ্ঠাটি কখনও লোড হয় না এবং বিক্রয় কর্মীরা বলেন এই সমস্যা আজ সকাল থেকে শুরু হয়েছে।",
+            "objective": "PC-Admin থেকে Portal-01-এ একটি HTTP GET অনুরোধ সফল করুন।",
+            "hints": [
+                "অনুরোধ PC-Admin-এর বাইরে যায় না — প্রথমে PC-Admin কোথায় আউটবাউন্ড ট্রাফিক পাঠানোর জন্য কনফিগার করা হয়েছে তা চেক করুন।",
+                "PC-Admin সঠিকভাবে ট্রাফিক পাঠানোর পরেও, Router-Branch-এর কাছে 10.0.9.0 নেটওয়ার্কে ফিরে যাওয়ার কোনো এন্ট্রি নেই।",
+                "PC-Admin-এর ডিফল্ট গেটওয়ে 10.0.9.254-এ সেট করুন এবং Router-Branch-এ 10.0.9.0/255.255.255.0 নেটওয়ার্কের জন্য একটি স্ট্যাটিক রুট যোগ করুন (নেক্সট হপ 10.0.15.1, পোর্ট 0)।"
+            ],
+            "explanation": "একটি ক্লায়েন্টের ডিফল্ট গেটওয়ে অবশ্যই তার নিজের সাবনেটে একটি রাউটার হতে হবে, দূরের সার্ভার অ্যাড্রেস নয় — অন্যথায় প্যাকেটগুলি LAN থেকে বেরিয়ে যেতে পারে না। আলাদাভাবে, রাউটাররা শুধুমাত্র তাদের দেওয়া পাথ জানে: রিটার্ন রুট ছাড়া, সদর দপ্তর থেকে উত্তরগুলি শাখায় ফিরে পৌঁছাতে পারে না।"
+        },
+        "ca": {
+            "title": "Sense resposta del portal de la seu",
+            "story": "L'administrador de la seu central informa que PC-Admin no pot accedir a Portal-01 a la sucursal. La pàgina simplement no es carrega, i el personal de vendes diu que el problema va començar aquesta matinada.",
+            "objective": "Aconseguir que una sol·licitud HTTP GET de PC-Admin a Portal-01 tingui èxit.",
+            "hints": [
+                "La sol·licitud no va més enllà de PC-Admin — comprova on està configurat PC-Admin per enviar el seu tràfic sortint primer.",
+                "Encara que PC-Admin enviï correctament el tràfic, Router-Branch no té cap entrada que li digui com arribar a la xarxa 10.0.9.0 a la seu central.",
+                "Estableix la Passarel·la per defecte de PC-Admin a 10.0.9.254, i afegeix una ruta estàtica a Router-Branch per a 10.0.9.0/255.255.255.0 via 10.0.15.1 al port 0."
+            ],
+            "explanation": "La Passarel·la per defecte d'un client ha de ser un Router a la seva pròpia subxarxa, no una adreça de servidor distant — en cas contrari, els paquets no poden ni sortir de la LAN. Per separat, els Routers només coneixen els camins que tu els dones explícitament: sense una ruta de retorn, les respostes de la seu central mai no podran trobar el camí de tornada a la sucursal."
+        },
+        "cs": {
+            "title": "Bez odpovědi z portálu ústředí",
+            "story": "Správce ústředí hlásí, že PC-Admin nemůže otevřít Portal-01 v pobočce. Stránka se prostě nenačte a prodejní personál říká, že stejný problém začal dnes ráno.",
+            "objective": "Zajistit úspěšnost HTTP GET požadavku z PC-Admin na Portal-01.",
+            "hints": [
+                "Požadavek se neprostředí dál než z PC-Admin — zkontroluj, kam je PC-Admin nakonfigurován poslat svůj odchozí provoz na prvním místě.",
+                "I když PC-Admin posílá provoz správně, Router-Branch nemá žádnou položku, která by mu řekla, jak se dostat do sítě 10.0.9.0 zpět v ústředí.",
+                "Nastav Výchozí bránu PC-Admin na 10.0.9.254 a přidej statickou trasu na Router-Branch pro 10.0.9.0/255.255.255.0 přes 10.0.15.1 na portu 0."
+            ],
+            "explanation": "Výchozí brána klienta musí být Router ve své vlastní podsíti, ne vzdálená serverová adresa — jinak pakety nemohou ani opustit síť LAN. Odděleně, Routery znají pouze cesty, které jim explicitně určíš: bez zpáteční trasy se odpovědi z ústředí nikdy nemohou dostat zpět do pobočky."
+        },
+        "da": {
+            "title": "Intet svar fra hovedkontorportalen",
+            "story": "Administratoren på hovedkontoret rapporterer, at PC-Admin ikke kan få adgang til Portal-01 på filialen. Siden bliver simpelthen ikke indlæst, og salgsmedarbejderne siger, at problemet startede i morges.",
+            "objective": "Få en HTTP GET-anmodning fra PC-Admin til Portal-01 til at lykkes.",
+            "hints": [
+                "Anmodningen kommer ikke længere end fra PC-Admin — tjek, hvor PC-Admin er konfigureret til at sende sin udgående trafik hen først.",
+                "Selv når PC-Admin sender trafik korrekt, har Router-Branch ingen post, der fortæller den, hvordan man når netværket 10.0.9.0 tilbage på hovedkontoret.",
+                "Indstil PC-Admin's Standardgateway til 10.0.9.254, og tilføj en statisk rute på Router-Branch for 10.0.9.0/255.255.255.0 via 10.0.15.1 på port 0."
+            ],
+            "explanation": "En klients Standardgateway skal være en Router på dens eget undernet, ikke en fjern serveradresse — ellers kan pakker slet ikke forlade det lokale netværk. Separat kender Routere kun de stier, som du eksplicit giver dem: uden en returvej kan svar fra hovedkontoret aldrig finde tilbage til filialen."
+        },
+        "el": {
+            "title": "Χωρίς απάντηση από την πύλη του κεντρικού γραφείου",
+            "story": "Ο διαχειριστής του κεντρικού γραφείου αναφέρει ότι ο PC-Admin δεν μπορεί να ανοίξει το Portal-01 στο υποκατάστημα. Η σελίδα απλώς δεν φορτώνεται και το προσωπικό πωλήσεων λέει ότι το ίδιο πρόβλημα ξεκίνησε σήμερα το πρωί.",
+            "objective": "Πέτυχε μια HTTP GET αίτηση από PC-Admin σε Portal-01.",
+            "hints": [
+                "Το αίτημα δεν ξεπερνά το PC-Admin — έλεγχος πού έχει ρυθμιστεί το PC-Admin να στέλνει πρώτα την εξερχόμενη κίνησή του.",
+                "Ακόμα και όταν το PC-Admin στέλνει σωστά την κίνηση, ο Router-Branch δεν έχει καμία καταχώρηση που να του λέει πώς να φτάσει στο δίκτυο 10.0.9.0 πίσω στο κεντρικό γραφείο.",
+                "Ορίστε την Προεπιλεγμένη πύλη του PC-Admin σε 10.0.9.254, και προσθέστε στατική διαδρομή στον Router-Branch για 10.0.9.0/255.255.255.0 μέσω 10.0.15.1 στη θύρα 0."
+            ],
+            "explanation": "Η Προεπιλεγμένη πύλη ενός πελάτη πρέπει να είναι ένας Router στο δικό του υποδίκτυο, όχι μια μακρινή διεύθυνση διακομιστή — διαφορετικά τα πακέτα δεν μπορούν καν να φύγουν από το τοπικό δίκτυο. Χωριστά, οι Routers γνωρίζουν μόνο τις διαδρομές που τους δίνεις ρητά: χωρίς επιστροφική διαδρομή, οι απαντήσεις από το κεντρικό γραφείο δεν μπορούν ποτέ να βρουν την πορεία επιστροφής στο υποκατάστημα."
+        },
+        "et": {
+            "title": "Vastus puudub HQ portaalist",
+            "story": "Peakorteri administraator teatab, et PC-Admin ei pääse kätte Portal-01-le filiaalis. Leht ei laadi lihtsalt kunagi ja müügimeeskond ütleb, et see probleem algas täna hommikul.",
+            "objective": "Saada HTTP GET päring PC-Admin-ilt Portal-01-le edukalt.",
+            "hints": [
+                "Päring ei liigu PC-Admin-ist kaugemale — kontrolli, mis on PC-Admin-il seadistatud väljamineva liikluse esmase sihtkoha jaoks.",
+                "Kui PC-Admin saadab liikluse korrektselt, siis Router-Branch-il pole kirjet, mis näitaks, kuidas pääseda 10.0.9.0 võrku peakorteris.",
+                "Sea PC-Admin-i Vaikelüüs väärtuseks 10.0.9.254 ja lisa Router-Branch-ile staatiline marsruut 10.0.9.0/255.255.255.0, järgmine hüpe 10.0.15.1, pordinumber 0."
+            ],
+            "explanation": "Kliendi Vaikelüüs peab olema reuter tema enda alamvõrgus, mitte kaugel asuva serveri aadress — muidu ei saa paketid isegi kohalikust võrgust lahkuda. Eraldi, ruuterid teavad ainult teile selgesõnaliselt antud teid: tagasiteelt puudumisel ei saa peakorterist tulevad vastused kunagi filiaali juurde tagasi saabuda."
+        },
+        "eu": {
+            "title": "Erantzunik ez nagusiaren portalatik",
+            "story": "Nagusiaren bulegoko administratzaileak esaten du PC-Admin-ek ezin duela Portal-01 lortu adarraren bulegoan. Orria ez da inoiz kargatzen, eta salgaien taldeak esan du arazoak goizean hasi zirela.",
+            "objective": "Zihurra HTTP GET bidalketak PC-Admin-etik Portal-01-erat arrakasta dezaten.",
+            "hints": [
+                "Eskaera ez da PC-Admin-etik urrutiago joaten — egiaztatu zer dudan PC-Admin-en konfiguratu outbound trafikoa bidaltzeko lehen.",
+                "Behin PC-Admin-ek trafikoa zuzenean bidalita, Router-Branch-ek ez du sarrera 10.0.9.0 sarea nola lortzeko nagusian.",
+                "Ezarri PC-Admin-ren Atebide lehenetsia 10.0.9.254-era, eta gehitu Router-Branch-en bideratzeko arau bat 10.0.9.0/255.255.255.0-rentzat hurrengo jauzia 10.0.15.1-ean ataka-zenbakia 0-an."
+            ],
+            "explanation": "Kliente baten Atebide lehenetsia bere sarea berean dago diren Switch bat izan behar du, ez urrun dago zerbitzari adresa — bestela paketeak ez dute LAN-etik irten ahal. Bereiziz, bideratzaileak soilik bide esplizitu emanak dakite: itzulera bide gabe, nagusitik erantzunak ezin dute beren bidea adarra itzuli."
+        },
+        "fa": {
+            "title": "بدون پاسخ از درگاه مرکزی",
+            "story": "مدیر در ستاد مرکزی گزارش می‌دهد که PC-Admin نمی‌تواند Portal-01 را در دفتر شاخه دریافت کند. صفحه هرگز بارگذاری نمی‌شود و کارکنان فروش می‌گویند این مسئله امروز صبح شروع شده است.",
+            "objective": "اطمینان حاصل کنید که درخواست HTTP GET از PC-Admin به Portal-01 موفق شود.",
+            "hints": [
+                "درخواست حتی از PC-Admin فراتر نمی‌رود — بررسی کنید PC-Admin برای ارسال ترافیک خروجی اول به کجا پیکربندی شده است.",
+                "وقتی PC-Admin ترافیک را به درستی ارسال کند، Router-Branch هیچ ورودی برای دستیابی به شبکه 10.0.9.0 در مرکز ندارد.",
+                "دروازه پیش‌فرض PC-Admin را به 10.0.9.254 تنظیم کنید، و یک مسیر ایستا برای 10.0.9.0/255.255.255.0 از طریق 10.0.15.1 در شماره پورت 0 روی Router-Branch اضافه کنید."
+            ],
+            "explanation": "دروازه پیش‌فرض یک کلاینت باید رایوتری روی زیرشبکه خود باشد، نه آدرس سرور دور — در غیر این صورت بسته‌ها نمی‌توانند حتی LAN را ترک کنند. جداگانه، رایوترها تنها مسیرهایی را می‌شناسند که به آنها دادید: بدون مسیر بازگشت، پاسخ‌های شاخه هرگز نمی‌توانند به شاخه بازگردند."
+        },
+        "fi": {
+            "title": "Vastaus puuttuu pääkonttorin portaalista",
+            "story": "Pääkonttorin järjestelmänvalvoja raportoi, että PC-Admin ei pääse käsiksi Portal-01-palveluun sivukonttorissa. Sivu ei yksinkertaisesti koskaan lataudu, ja myyntihenkilöstö kertoo samasta ongelmasta alkaneen tänä aamuna.",
+            "objective": "Varmista, että HTTP GET -pyyntö PC-Admin-ista Portal-01-palveluun onnistuu.",
+            "hints": [
+                "Pyyntö ei etene PC-Admin-ia pidemmälle — tarkista, mihin PC-Admin on määritetty lähettämään lähtevän liikenteen ensin.",
+                "Kun PC-Admin lähettää liikenteen oikein, Router-Branch-illa ei ole merkintää, joka kertoo, miten saavuttaa 10.0.9.0-verkko pääkonttorissa.",
+                "Aseta PC-Admin-in Oletusyhdyskäytävä arvoon 10.0.9.254, ja lisää Router-Branch-iin staattinen reitti verkolle 10.0.9.0/255.255.255.0, seuraava hyppy 10.0.15.1, porttinumero 0."
+            ],
+            "explanation": "Asiakkaan Oletusyhdyskäytävän on oltava reititin omassa aliverkossaan, ei etäisen palvelimen osoite — muutoin paketit eivät voi edes poistua lähiverkosta. Erillään reitittimet tuntevat vain sinulle antamasi polut: ilman paluureittiä pääkonttorista saapuvat vastaukset eivät koskaan löydä tietään sivukonttoriin."
+        },
+        "fil": {
+            "title": "Walang Tugon mula sa HQ Portal",
+            "story": "Ang administrator sa headquarters ay nag-ulat na ang PC-Admin ay hindi makakuha ng Portal-01 sa sangay. Ang pahina ay hindi kailanman nag-load, at ang sales staff ay nagsabi na ang parehong isyu ay nagsimula ngayong umaga.",
+            "objective": "Siguraduhin na ang HTTP GET mula sa PC-Admin tungo sa Portal-01 ay matagumpay.",
+            "hints": [
+                "Ang kahilingan ay hindi umabot pa lampas sa PC-Admin — suriin kung saan naka-configure ang PC-Admin upang ipadala ang outbound traffic nito.",
+                "Kahit na ang PC-Admin ay nagpadala ng traffic nang tama, ang Router-Branch ay walang entry na nagsasabing paano maabot ang 10.0.9.0 network pabalik sa headquarters.",
+                "Itakda ang default gateway ng PC-Admin sa 10.0.9.254, at magdagdag ng static route sa Router-Branch para sa 10.0.9.0/255.255.255.0 via 10.0.15.1 sa port 0."
+            ],
+            "explanation": "Ang default gateway ng isang client ay dapat na isang router sa sariling subnet nito, hindi isang malayong server address — kung hindi, ang mga packet ay hindi na makakaalis sa LAN. Hiwalay, ang mga router ay alam lamang ang mga path na malinaw mong ibinigay sa kanila: walang balik na route, ang mga tugon mula sa headquarters ay hindi na makakakita ng daan pabalik sa sangay."
+        },
+        "gl": {
+            "title": "Sen resposta do Portal da Sede",
+            "story": "O administrador da sede informa que PC-Admin non pode conectar co Portal-01 na oficina da rama. A páxina simplemente nunca carga, e o persoal de vendas di que o mesmo problema comezou esta mañá.",
+            "objective": "Conseguir que un HTTP GET desde PC-Admin cara a Portal-01 teña éxito.",
+            "hints": [
+                "A solicitude nunca vai máis alá do propio PC-Admin — comproba a qué está configurado PC-Admin para enviar primeiro o seu tráfico saínte.",
+                "Aínda que PC-Admin envíe tráfico correctamente, Router-Branch non ten entrada que lle diga como chegar á rede 10.0.9.0 de volta na sede.",
+                "Establece a Pasarela predeterminada de PC-Admin en 10.0.9.254, e engade unha ruta estática en Router-Branch para 10.0.9.0/255.255.255.0 vía 10.0.15.1 no porto 0."
+            ],
+            "explanation": "A Pasarela predeterminada dun cliente debe ser un Router na súa propia subrede, non un enderezo de servidor distante — doutro xeito os paquetes nin sequera pódense saír da LAN. Por separado, os routers só coñecen os camiños que lle das explícitamente: sen unha ruta de retorno, as respostas da sede nunca poderán atopar o seu camiño de volta á rama."
+        },
+        "gu": {
+            "title": "HQ પોર્ટલમાંથી કોઈ પ્રતિક્રિયા નથી",
+            "story": "હેડક્વાર્ટર્સમાં પ્રશાસક જાણ કરે છે કે PC-Admin શાખા કાર્યાલયમાં Portal-01 સાથે જોડાઈ શકતો નથી. પૃષ્ઠ ખાલી જ લોડ થતું નથી, અને વિક્રય કર્મીઓ કહે છે કે આ જ સમસ્યા આજ સવારથી શરૂ થઈ.",
+            "objective": "PC-Admin થી Portal-01 સુધીની HTTP GET સફળ કરો.",
+            "hints": [
+                "વિનંતી PC-Admin પોતેથી આગળ જતી નથી — PC-Admin તેના આઉટબાઉન્ડ ટ્રાફિક પહેલા ક્યાં મોકલવા માટે કનફિગ કરાયું છે તે તપાસો.",
+                "એક વખત PC-Admin યોગ્યતાથી ટ્રાફિક મોકલે તો પણ, Router-Branch પાસે 10.0.9.0 નેટવર્ક પર હેડક્વાર્ટર્સ કેવી રીતે પહોંચવું તે કહેતી એન્ટ્રી નથી.",
+                "PC-Admin ના ડિફૉલ્ટ ગેટવે ને 10.0.9.254 પર સેટ કરો, અને Router-Branch પર 10.0.9.0/255.255.255.0 માટે 10.0.15.1 પર પોર્ટ 0 તરીકે સ્થિર માર્ગ ઉમેરો."
+            ],
+            "explanation": "ક્લાયન્ટનું ડિફૉલ્ટ ગેટવે તેના પોતાના સબનેટ પર એક Router હોવું જોઈએ, દૂરના સર્વર સરનામું નહીં — અન્યથા પેકેટ્સ LAN સેવી શકી ન સકે. અલગથી, Router ફક્ત તે રસ્તાઓ જानતા છે જે તમે તેમને સ્પષ્ટપણે આપો છો: પરત કર્યા વિના કોઈ માર્ગ, હેડક્વાર્ટર્સ પરથી જવાબો કદી શાખા પર પાછા આવી શકતા નથી."
+        },
+        "he": {
+            "title": "אין תגובה מפורטל הנמל הראשי",
+            "story": "מנהל במטה מדווח שPC-Admin לא יכול להתחבר לPortal-01 בסניף. הדף פשוט לא נטען, וצוות המכירות אומר שאותה בעיה התחילה הבוקר.",
+            "objective": "הצליח בבקשת HTTP GET מPC-Admin לPortal-01.",
+            "hints": [
+                "הבקשה אף פעם לא עוברת את PC-Admin עצמו — בדוק לאן PC-Admin מוגדר לשלוח תחילה את התעבורה היוצאת שלו.",
+                "אפילו אם PC-Admin שולח תעבורה כראוי, ל-Router-Branch אין ערך שאומר לו כיצד להגיע לרשת 10.0.9.0 בחזרה במטה.",
+                "קבע את שער ברירת המחדל של PC-Admin ל-10.0.9.254, והוסף מסלול סטטי בRouter-Branch עבור 10.0.9.0/255.255.255.0 דרך 10.0.15.1 ביציאה 0."
+            ],
+            "explanation": "שער ברירת המחדל של לקוח חייב להיות Router ברשת שלו, לא כתובת שרת רחוקה — אחרת חבילות אפילו לא יכולות לעזוב את ה-LAN. בנפרד, Router יודעים רק על נתיבים שאתה נותן להם במפורש: ללא מסלול חזרה, תגובות מהמטה לעולם לא יוכלו למצוא את דרכן חזרה לסניף."
+        },
+        "hr": {
+            "title": "Nema odgovora iz portala sjedišta",
+            "story": "Administrator u sjedištu javljaChapter PC-Admin ne može se spojiti na Portal-01 u grani. Stranica jednostavno ne učitava se, a prodajni osoblje kaže da je isti problem počeo ove jutros.",
+            "objective": "Uspješno izvršiti HTTP GET zahtjev od PC-Admin prema Portal-01.",
+            "hints": [
+                "Zahtjev nikada ne ide dalje od samog PC-Admin — provjeri na što je PC-Admin konfiguriran da prvo pošalje svoju izlaznu mrežnu prometu.",
+                "Čak i kad PC-Admin ispravno pošalje prometu, Router-Branch nema stavku koja mu kaže kako doći do mreže 10.0.9.0 natrag u sjedištu.",
+                "Postavite Zadani pristupnik PC-Admin na 10.0.9.254, te dodajte statičku rutu na Router-Branch za 10.0.9.0/255.255.255.0 preko 10.0.15.1 na priključak 0."
+            ],
+            "explanation": "Zadani pristupnik klijenta mora biti Router na njegovoj vlastitoj podmreži, ne adresa udaljenog poslužitelja — inače paketi ne mogu čak ni napustiti LAN. Zasebno, usmjerivači znaju samo putanje koje im eksplicitno date: bez povratne rute, odgovori iz sjedišta nikada ne mogu pronaći put natrag u granu."
+        },
+        "hu": {
+            "title": "Nincs válasz a központi portálról",
+            "story": "A központban dolgozó adminisztrátor azt jelenti, hogy a PC-Admin nem tud csatlakozni a Portal-01 szerverhez a fióktelepen. Az oldal egyszerűen nem töltődik be, és az értékesítési csapat azt mondja, hogy ugyanez a probléma ma reggel kezdődött.",
+            "objective": "Sikeres HTTP GET kérést küldeni PC-Admin-ből a Portal-01-hez.",
+            "hints": [
+                "A kérés soha nem jut túl a PC-Admin-en — ellenőrizd, hogy a PC-Admin-t hova konfigurálták az első kimenő forgalmának küldésére.",
+                "Még ha a PC-Admin helyesen küld is forgalmat, a Router-Branch-nek nincs olyan bejegyzése, amely megmondaná, hogyan lehet elérni a központban lévő 10.0.9.0 hálózatot.",
+                "Állítsd a PC-Admin Alapértelmezett átjáróját 10.0.9.254-re, és adj hozzá egy statikus útvonalat a Router-Branch-en a 10.0.9.0/255.255.255.0 hálózathoz a 10.0.15.1-en keresztül a 0-s porton."
+            ],
+            "explanation": "Az ügyfél Alapértelmezett átjárójának egy Router kell lennie a saját alhálózatán, nem egy távoli szerver címe — ellenkező esetben a csomagok még a LAN-ot sem hagyhatják el. Külön: az útválasztók csak azokat az útvonalakat ismerik, amelyeket kifejezetten megadsz — visszaútvonal nélkül a központból érkező válaszok soha nem találják meg az utat vissza a fióktelepre."
+        },
+        "hy": {
+            "title": "Պատասխան չ՝ ստացվել HQ Portal-ից",
+            "story": "Հայտնաբերում մրցակցության ադմինիստրատորը հաղորդում է, որ PC-Admin չի կարողանում բացել Portal-01-ը մասնաճյուղի գրասենյակում: Էջը պարզապես երբեք չի բեռնվում, և վաճախորդ ասում են, որ միևնույն խնդիրը սկսվել է այսօր առավոտյան:",
+            "objective": "PC-Admin-ից HTTP GET-ն Portal-01-ի համար հաջողված դարձեցե:",
+            "hints": [
+                "Հարցումը չի անցնում PC-Admin-ի միջով — ստուգեք, թե ինչի համար է PC-Admin կազմաձևված իր ելքային տրաֆիկն առաջին անգամ ուղարկել:",
+                "Երբ PC-Admin-ն ճիշտ ուղարկում է տրաֆիկ, Router-Branch-ը չունի մուտք, որը ասում է, թե ինչպես հասնել 10.0.9.0 ցանցին վերադառնալ շ总본부:",
+                "Սահմանեք PC-Admin-ի Լռելյայն դարպասը 10.0.9.254-ի վրա, և ավելացրեք ստատիկ ծանուցում Router-Branch-ի վրա 10.0.9.0/255.255.255.0 համար` հաջորդ հանգույց 10.0.15.1-ի միջոցով 0 պորտում:"
+            ],
+            "explanation": "Հաճախորդի Լռելյայն դարպասը պետք է լինի իր սեփական ցանցում գտնվող երթուղավորիչ, ոչ թե հեռավոր սերվեր հասցե — այլապես փաթեթները չեն կարողանում հեռանալ տեղական ցանցից: Առանձին, երթուղավորիչներն իմանում են միայն այն ուղիները, որոնք դուք հստակ տալիս եք. առանց վերադարձի ուղիի, շ总本部-ից պատասխանները երբեք չեն կարողանում գտնել իրենց ճանապարհը մասնաճյուղի վրա:"
+        },
+        "is": {
+            "title": "Engin svörun frá HQ Portal",
+            "story": "Stjórnandinn á höfuðstöðvum tilkynnir að PC-Admin geti ekki opnað Portal-01 á útibúinu. Síðan hladdar einfaldlega aldrei og sölumenn segja að sami vandinn hafi stofnað þessa morgun.",
+            "objective": "HTTP GET-beiðni frá PC-Admin til Portal-01 skal ná til fullan árangurs.",
+            "hints": [
+                "Beiðnin fer aldrei fram úr PC-Admin sjálfu — athugaðu hvaða Sjálfgefin gátt PC-Admin er stillt til að senda útfara gagnaflokka til fyrst.",
+                "Jafnvel þegar PC-Admin sendir gagnaflokka rétt, Router-Branch hefur ekkert inntak sem segir því hvernig á að ná til 10.0.9.0 netkerfisins aftur á höfuðstöðvum.",
+                "Stilltu Sjálfgefin gátt PC-Admin á 10.0.9.254, og bættu kyrrstöðu leiðinni á Router-Branch fyrir 10.0.9.0/255.255.255.0 um 10.0.15.1 á portnúmeri 0."
+            ],
+            "explanation": "Sjálfgefin gátt biðlara verður að vera Router á eigin neti hans, ekki fjarlæg netþjóna heimilisfang — annars geta pakkar ekki einu sinni yfirgefið LAN-ið. Sérstaklega, Router vita bara um leiðir sem þú gefur þeim með skýrum hætti: án endurkomu leiðar geta svör frá höfuðstöðvum aldrei fundið leið sína til baka á útibúið."
+        },
+        "ka": {
+            "title": "პასუხი HQ Portal-დან მიუღებელია",
+            "story": "შტაბ-ბინაზე ადმინისტრატორი აცნობებს, რომ PC-Admin ვერ აქვს Portal-01 ფილიალის ოფისში. გვერდი უბრალოდ არასოდეს იტვირთება, და გაყიდვების ხელმძღვანელი ამბობენ, რომ იგივე პრობლემა დღეს დილით დაიწყო.",
+            "objective": "HTTP GET მოთხოვნა PC-Admin-ის შედეგად Portal-01-მდე უნდა იყოს წარმატებული.",
+            "hints": [
+                "მოთხოვნა არასოდეს გილოდოს PC-Admin-იდან თავად — შეამოწმე, თუ რას კონფიგურირებული აქვს PC-Admin აუცილებელი გაგზავნის სამუშაოების ტრაფიკის პირველი რიგის გამოსაგზავნად.",
+                "ჯერ კიდევ PC-Admin-ი სწორად აგზავნის ტრაფიკს, Router-Branch-ის არ აქვს ჩანაწერი, რომელი უთხრის მას როგორ მიაღწიოს 10.0.9.0 ქსელს უკან შტაბ-ბინაზე.",
+                "დააყენე PC-Admin-ის ნაგულისხმევი შლუზი 10.0.9.254-მდე, და დაამატე სტატიკური მარშრუტი Router-Branch-ზე 10.0.9.0/255.255.255.0 ნაკრების გამოყენებით 10.0.15.1 შემდეგი ჰოპი პორტი 0-ზე."
+            ],
+            "explanation": "კლიენტის ნაგულისხმევი შლუზი უნდა იყოს Router თავის ქსელზე, არა შორეული სერვერის მისამართი — სხვა შემთხვევაში პაკეტები ვერ გადის LAN-დან. ცალკე, Router-ებმა იცოდნენ მხოლოდ ის ბილიკი რაც თქვენ აშკარად მისცეთ: დაბრუნების მარშრუტის გარეშე, უპასუხი ნიშნები შტაბ-ბინადან ვერ იპოვნება თავიანთი გზა ფილიალის სტაციაზე."
+        },
+        "kk": {
+            "title": "HQ Portal-дан жауап жоқ",
+            "story": "Басты офистің администраторы PC-Admin Portal-01-ді филиалдың офисінде ашй алмайтынын хабарлайды. Бет қарапайым түрде ешқашан жүктеміс, ал сатылым ақшамы бүгін таңы болатын бірдей мәселе басталды деп айтады.",
+            "objective": "PC-Admin-ден Portal-01-ге HTTP GET-ті сәтті болғысы келеді.",
+            "hints": [
+                "Сұрау PC-Admin-ердің өзінен өтпейді — PC-Admin-ы барлық шығыс трафигін алдымен қайда жіберуге жасалғанын тексеріңіз.",
+                "PC-Admin трафигін дұрыс жібергендіктен кейін, Router-Branch-та 10.0.9.0 желісіне басты кеңсеге қайта қалай жетуге түсіндіретін жазба болмайды.",
+                "PC-Admin-ың Әдепкі шлюзін 10.0.9.254-ке орнатыңыз және Router-Branch-та 10.0.9.0/255.255.255.0 үшін статикалық маршрут қосыңыз 10.0.15.1 Келесі хоп арқылы 0 портында."
+            ],
+            "explanation": "Клиенттің Әдепкі шлюзі өз желісіндегі Router болуы тиіс, ал қашықтағы серверінің мекенжайы емес — әйтпесе пакеттер LAN-дан шықпайды. Бөлек, маршруттарлағыштар сіз оларға анық бергеніңіз жолдарын ғана біледі: қайтыс маршруты болмай, басты кеңседен жауап-түрлері филиалға қайта оралмайды."
+        },
+        "lo": {
+            "title": "ບໍ່ມີຄໍາຕອບຈາກ HQ Portal",
+            "story": "ຜູ້ບໍລິຫານທີ່ສໍານັກງານໃຫຍ່ລາຍງານວ່າ PC-Admin ບໍ່ສາມາດດຶງ Portal-01 ຂຶ້ນມາໄດ້ ຫາກ່ຽວກັບສາຂາ. ໜ້າກໍ່ບໍ່ໂຫລດເລີຍ, ແລະຄົນຂາຍ ກ່າວວ່າບັນຫາດຽວກັນທີ່ເລີ່ມຕົ້ນໃນເຊົ້າມື້ນີ້.",
+            "objective": "ຮັບ HTTP GET ຈາກ PC-Admin ໄປຫາ Portal-01 ສະເພາະກຸ່ມ.",
+            "hints": [
+                "ການຮ້ອງຂໍບໍ່ໄດ້ເກີນ PC-Admin ເອງ — ກວດເບິ່ງວ່າ PC-Admin ຖືກຕັ້ງຄ່າເພື່ອສົ່ງ ວ່າອັນໃດ ກັບຕໍ່ໄປນີ້ໃນ ທໍາອິດ.",
+                "ເມື່ອ PC-Admin ສົ່ງ ແກ້ໄຂຫຼາຍ, Router-Branch ມີບໍ່ມີລາຍການບອກວ່າວິທີກໍາມະ 10.0.9.0 ກັບອັນເຊີນທີ່.",
+                "ກໍານົດ PC-Admin ຈາກ Default gateway ເປັນ 10.0.9.254, ແລະເພີ່ມ ເສັ້ນທາງຄົງທີ່ກ່ຽວກັບ Router-Branch ສໍາລັບ 10.0.9.0/255.255.255.0 ກັບ ນໍາຫນ້າ ກໍາຍາວ 10.0.15.1, ພອດ 0."
+            ],
+            "explanation": "ຄົນໄກ່ຂອງໃຜຄົນເສັ້ນທາງທີ່ເລີ່ມຕົ້ນສະຫມາຍнеобхidео ເປັນ ຣາວເຕີ ກັບຕົວເອງ subnet, ບໍ່ ເທົ່າທີ່ server address ໄກ — ຖ້າບໍ່ດັ່ງນັ້ນ packets ບໍ່ສາມາດອອກຈາກ LAN. ທີ່ ຕໍ່າງຫາກ, routers ເທົ່ານັ້ນ ບອກວ່າທາງ ໃຫ້ຕົວ: ບາງອັນ ຖົ້າ ບໍ່ ກັບຂ້າງໃຫຍ່, ຄໍາຕອບຈາກ ຫົວໄລ່ບໍ່ ເພາະທີ່ ໄດ້ ກັບ ສາຂາ."
+        },
+        "lt": {
+            "title": "Nėra atsakymo iš HQ Portal",
+            "story": "Vadybininkas iš pagrindinės būstinės praneša, kad PC-Admin negali atsidaryti Portal-01 filiale. Puslapis paprasčiausiai niekada neužsikrauna, o pardavimo personalas sako, kad ta pati problema prasidėjo širyčiau.",
+            "objective": "Padarykite, kad HTTP GET iš PC-Admin į Portal-01 pavyktų.",
+            "hints": [
+                "Užklausa niekada negrįžta per patį PC-Admin — patikrinkite, kam PC-Admin sukonfigūruota siųsti savo išeinamąjį srautą iš pirmo.",
+                "Nors PC-Admin ir siunčia srautą teisingai, Router-Branch neturi įrašo, kuris pasakytų, kaip pasiekti 10.0.9.0 tinklą grįžtant į štabą.",
+                "Nustatykite PC-Admin numatytąjį šliuzą į 10.0.9.254 ir pridėkite statinį maršrutą Router-Branch 10.0.9.0/255.255.255.0 per 10.0.15.1 portu 0."
+            ],
+            "explanation": "Kliento numatytasis šliuzas turi būti maršrutizatorius jo paties posistemėje, o ne tolimas serverio adresas — kitaip paketai negali net išeiti iš LAN. Atskirai, maršrutizatoriai žino tik kelius, kuriuos jūs aiškiai nurodote: be grįžtamojo kelio, atsakymai iš būstinės niekada negali sugrįžti į filialą."
+        },
+        "lv": {
+            "title": "Nav atbildes no HQ Portal",
+            "story": "Galvenā biroja administrators paziņo, ka PC-Admin nevar atvērt Portal-01 filiālē. Lapa vienkārši niekad neielādejas, un pārdošanas darbinieki saka, ka tā pati problēma sākās šorīt.",
+            "objective": "Nodrošiniet, lai HTTP GET no PC-Admin uz Portal-01 tiktu izpildīts.",
+            "hints": [
+                "Pieprasījums niekad nepārsniedz pašu PC-Admin — pārbaudiet, kam PC-Admin ir konfigurēts sūtīt savu izejošo trafiku vispirms.",
+                "Lai arī PC-Admin pareizi sūta trafiku, Router-Branch nav ieraksta, kas norādītu, kā sasniegt 10.0.9.0 tīklu atpakaļ galvenajā birojā.",
+                "Iestatiet PC-Admin noklusējuma vārteja uz 10.0.9.254 un pievienojiet statisko maršrutu Router-Branch galamērķa tīklam 10.0.9.0/255.255.255.0 nākamais lēciens 10.0.15.1, porta 0."
+            ],
+            "explanation": "Klienta noklusējuma vārteja jābūt maršrutētājam savā apakštīklā, nevis attālam servera adresam — pretējā gadījumā paketes nevienreiz nespēs izkļūt no LAN. Atsevišķi, maršrutētāji zina tikai ceļus, kurus jūs skaidri norādāt: bez atpakaļ ceļa, atbildes no galvenā biroja niekad nevēlēsies uz filiāli."
+        },
+        "mk": {
+            "title": "Нема одговор од HQ Portal",
+            "story": "Администраторот во седиштето пријавува дека PC-Admin не може да го отвори Portal-01 на филијалата. Страницата едноставно не се вчитува, а даночната служба вели дека истата проблема почна денес утрото.",
+            "objective": "Направи HTTP GET од PC-Admin до Portal-01 да успее.",
+            "hints": [
+                "Барањето никогаш не минува низ PC-Admin само — проверете што е конфигурирано PC-Admin да го испраћа своето надворешно движење прво.",
+                "Дури и кога PC-Admin го испраќа движењето правилно, Router-Branch нема внес кој му вели како да стигне до 10.0.9.0 мрежата назад на главното место.",
+                "Постави Default gateway на PC-Admin на 10.0.9.254, и додај статичен руте на Router-Branch за 10.0.9.0/255.255.255.0 преку 10.0.15.1 на порт 0."
+            ],
+            "explanation": "Default gateway на клиентот мора да биде рутер на сопстванаат подмрежа, не далека адреса на серверот — инаку пакетите не можат ни да ја напуштат LAN-от. Одделно, рутерите знаат само патеки што вие експлицитно им ги дадете: без повратна рута, одговорите од главното место никогаш не можат да се вратат на филијалата."
+        },
+        "ml": {
+            "title": "HQ Portal ൽ നിന്ന് പ്രതികരണം ഇല്ല",
+            "story": "ആസ്ഥാനത്തെ അഡ്മിനിസ്ട്രേറ്റർ റിപോർട്ട് ചെയ്യുന്നത് PC-Admin പ്രശാഖ ഓഫീസിലെ Portal-01 ഓപ്പൻ ചെയ്യാൻ കഴിയാത്തതാണ്. പേജ് ലോഡ് ആകുന്നില്ല, കൂടാതെ വിൽപ്പന ജീവനക്കാർ പറയുന്നത് ഇന്നത്തെ പ്രഭാതത്തിൽ ഈ പ്രശ്നം ആരംഭിച്ചതാണ്.",
+            "objective": "PC-Admin ൽ നിന്ന് Portal-01 ലേക്കുള്ള HTTP GET വിജയിക്കുന്നതാക്കുക.",
+            "hints": [
+                "അപേക്ഷ കൃത്യമായി PC-Admin സ്വയം കടന്നുപോകുന്നില്ല — PC-Admin അതിന്റെ ബാഹ്യ ട്രാഫിക് ആദ്യം എതിലേക്ക് അയയ്ക്കാൻ കോൺഫിഗർ ചെയ്തിരിക്കുന്നു എന്ന് പരിശോധിക്കുക.",
+                "PC-Admin ട്രാഫിക് ശരിയായി അയച്ചിട്ടും, Router-Branch ൽ 10.0.9.0 നെറ്റ്‌വർക്കിലേക്ക് എങ്ങനെ എത്തിച്ചേരണ്ടെന്ന് പറയുന്ന പ്രവേശന പോയ്‌ന്റ് ഇല്ല.",
+                "PC-Admin ന്റെ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ 10.0.9.254 ആയി സജ്ജമാക്കുക, ഒപ്പം Router-Branch ൽ 10.0.9.0/255.255.255.0 നേക്കുള്ള സ്ഥിര മാർഗ്ഗം 10.0.15.1 വഴി പോർട്ട് 0 ൽ ചേർക്കുക."
+            ],
+            "explanation": "ക്ലയന്റിന്റെ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ അതിന്റെ സ്വന്തം സബ്‌നെറ്റിലെ ഒരു Router ആയിരിക്കണം, ഒരു ദൂരത്തിലെ സെർവർ വിലാസം അല്ല — അല്ലെങ്കിൽ പാക്കറ്റുകൾ LAN ത്തി പോലും വിടാൻ കഴിയാത്തതാണ്. പ്രത്യേകമായി, Router കൾ നിങ്ങൾ വ്യക്തമായി അവരെ നൽകുന്ന പാതകൾ മാത്രം അറിയുന്നു: പിന്നോട്ടുള്ള മാർഗ്ഗം ഇല്ലാതെ, സദ്ഭാവനയിൽ നിന്നുള്ള പ്രതികരണങ്ങൾ ശാഖകളിലേക്ക് തിരിച്ചെത്താൻ കഴിയാത്തതാണ്."
+        },
+        "mr": {
+            "title": "HQ Portal पासून कोणतीही प्रतिक्रिया नाही",
+            "story": "मुख्यालयातील प्रशासक अहवाल देते की PC-Admin शाखा कार्यालयातील Portal-01 उघडू शकत नाही. पृष्ठ लोड होत नाही, आणि विक्रय कर्मचारी म्हणतात की ही समस्या आज सकाळी सुरू झाली.",
+            "objective": "PC-Admin ते Portal-01 पर्यंत HTTP GET यशस्वी करा.",
+            "hints": [
+                "विनंती कधीही PC-Admin स्वतःला पार करत नाही — PC-Admin त्याच्या बाहेरील ट्रॅफिक प्रथम कोथे पाठवण्यासाठी कॉन्फिगर केले आहे ते तपासा.",
+                "PC-Admin ट्रॅफिक योग्यरित्या पाठवल्यानंतरही, Router-Branch कडे 10.0.9.0 नेटवर्कपर्यंत कसे पोहोचायचे हे सांगणारा कोणताही प्रविष्टी नाही.",
+                "PC-Admin चे डिफॉल्ट गेटवे 10.0.9.254 वर सेट करा, आणि Router-Branch वर 10.0.9.0/255.255.255.0 साठी स्थिर मार्ग 10.0.15.1 द्वारा पोर्ट 0 वर जोडा."
+            ],
+            "explanation": "क्लायंटचा डिफॉल्ट गेटवे त्याच्या स्वतःच्या सबनेटवरील राउटर असला पाहिजे, दूरचा सर्व्हर पता नाही — अन्यथा पॅकेट LAN सोडू शकत नाहीत. स्वतंत्रपणे, राउटर फक्त आपण स्पष्टपणे दिलेले मार्ग जाणतात: परत येण्याचा मार्ग न असल्यास, मुख्यालयातील उत्तरे कधीही शाखेकडे परत येऊ शकत नाहीत."
+        },
+        "ms": {
+            "title": "Tiada Respons dari Portal HQ",
+            "story": "Pentadbir di ibu pejabat melaporkan bahawa PC-Admin tidak dapat membuka Portal-01 di pejabat cawangan. Halaman tidak memuatkan langsung, dan kakitangan jualan mengatakan masalah yang sama bermula pagi ini.",
+            "objective": "Dapatkan HTTP GET dari PC-Admin ke Portal-01 berjaya.",
+            "hints": [
+                "Permintaan tidak pernah melepasi PC-Admin itu sendiri — periksa apa yang dikonfigurasi PC-Admin untuk menghantar trafik keluar ke tempat pertama.",
+                "Walaupun PC-Admin menghantar trafik dengan betul, Router-Branch tidak mempunyai entri yang memberitahu cara mencapai rangkaian 10.0.9.0 kembali di ibu pejabat.",
+                "Tetapkan Get Laluan Lalai PC-Admin kepada 10.0.9.254, dan tambahkan Jadual Penghalaan statik pada Router-Branch untuk 10.0.9.0/255.255.255.0 melalui 10.0.15.1 pada port 0."
+            ],
+            "explanation": "Get Laluan Lalai klien mestilah Router di subnetnya sendiri, bukan alamat pelayan yang jauh — sebaliknya paket tidak boleh meninggalkan LAN. Secara berasingan, Router hanya mengetahui laluan yang anda berikan secara jelas: tanpa laluan pulang, balasan dari ibu pejabat tidak pernah dapat kembali ke cawangan."
+        },
+        "my": {
+            "title": "HQ Portal မှ အခြန်ဒ မရှိ",
+            "story": "ဒီရေခိုင်းမှ အုပ်ချုပ်ရှင်ကသည် PC-Admin သည် Portal-01 ကို ခွဲခြင်းရုံး၌ ရယူ၍မရောင်း ကြောင်း အစီရင်ခံပြီးသည်။ စာမျက်နှာသည် အဆင်မပြေဘဲ ရုံးပိုင်းမှ ကုန်သည်များက ယနေ့နံနက်ပိုင်းတွင် ဆင်တူသည့်ပြဿနာ စတင်ခဲ့ကြောင်း ပြောကြသည်။",
+            "objective": "PC-Admin မှ Portal-01 သို့ HTTP GET တစ်ခု အောင်မြင်ကြောင်း ရယူပါ။",
+            "hints": [
+                "အဆုံးအဖြတ်သည် PC-Admin ကိုယ်တိုင်အပြင်ပိုင်းသို့ မည်သည့်အရာကို ပေးပို့ရမည်ကို သည်း ချဲ့ကြည့်ပါ။",
+                "PC-Admin သည် ယုံကြည်ရသည့်ကွန်ရက်သို့ ကုန်သည်များ ပေးပို့ပြီးသည့်ခါ၊ Router-Branch သည် ကင်္ကြီးရုံးတွင် 10.0.9.0 ကွန်ရက်သို့ ရောက်ရှိရန် နည်းလမ်းများကို ပြောထားသည့်အရာ မရှိ။",
+                "PC-Admin ၏ ကုန်တင်ပုံမှန်ဒါးကို 10.0.9.254 သို့ သတ်မှတ်ပါ။ ထို့အပြင် Router-Branch တွင် 10.0.9.0/255.255.255.0 အတွက် ကွန်ပ်ပျူတာမှ 10.0.15.1 အသုံးပြု port 0 တွင် ပုံမှန်လမ်းကြောင်း ပြင်ဆင်ပါ။"
+            ],
+            "explanation": "Client ၏ မူလ gateway သည် သည်း၏ကွန်ရက်ပေါ်တွင် ရှိသည့် router ဖြစ်ရမည်ဖြစ်ပြီး၊먼 Server လိပ်စာမဟုတ်သည့်အတွက် packets များသည် LAN မှ ထွက်မည်မဟုတ်ပါ။ ထို့အပြင်၊ routers သည် သင်ပေးသည့်လမ်းကြောင်းများအပြင် အခြား လမ်းကြောင်းများကို မသိသည့်အတွက် ကင်္ကြီးရုံးမှ ပြန်လည်ရောက်ရှိမှုများသည် အခြားခွဲခြင်းရုံးသို့ ကျေးဇူးပြု၍မရောက်ရှိမည်ဖြစ်သည်။"
+        },
+        "ne": {
+            "title": "HQ पोर्टलबाट कुनै प्रतिक्रिया नछैन",
+            "story": "मुख्यालयका प्रशासकले रिपोर्ट गरे कि PC-Admin ले शाखा कार्यालयमा Portal-01 लोड गर्न सक्दैन। पृष्ठ कहिले पनि लोड हुँदैन र बिक्रय कर्मचारीहरूले भन्छन् कि यो समस्या आज बिहान सुरु भएको हो।",
+            "objective": "PC-Admin बाट Portal-01 मा HTTP GET सफल गराउनुहोस्।",
+            "hints": [
+                "अनुरोध PC-Admin कै लाग अगाडि आउँदैन — PC-Admin कसलाई आफ्नो बाहिरी ट्राफिक पहिले पठाउन कनफिगर गरिएको छ भनी जाँच गर्नुहोस्।",
+                "PC-Admin ले सही तरिकाले ट्राफिक पठाएपछि पनि, Router-Branch सँग 10.0.9.0 नेटवर्कमा फर्किने कुनै प्रविष्टि छैन।",
+                "PC-Admin को डिफल्ट गेटवे लाई 10.0.9.254 मा सेट गर्नुहोस्, र Router-Branch मा 10.0.9.0/255.255.255.0 को लागि नेक्स्ट हप 10.0.15.1 र port 0 मा स्ट्याटिक रुट थप्नुहोस्।"
+            ],
+            "explanation": "क्लायन्टको डिफल्ट गेटवे आफ्नै सबनेटमा कुनै router हुनु पर्छ, टाढाको सर्भर ठेगानामा होइन — नत्र प्याकेटहरू LAN बाहिर निस्कन सक्दैनन्। अलग गरी, राउटरहरूले तपाईंले स्पष्ट रूपमा दिएका पथहरू मात्र चिन्छन्: वापसी मार्ग बिना, मुख्यालयबाट जवाफहरू शाखामा कहिले पनि फर्किन सक्दैनन्।"
+        },
+        "nl": {
+            "title": "Geen Respons van HQ-portaal",
+            "story": "De beheerder op het hoofdkantoor meldt dat PC-Admin Portal-01 op het filiaal niet kan openen. De pagina laadt gewoon niet, en verkoopmedewerkers zeggen dat hetzelfde probleem vanmorgen is begonnen.",
+            "objective": "Zorg ervoor dat een HTTP GET van PC-Admin naar Portal-01 succesvol is.",
+            "hints": [
+                "Het verzoek komt niet verder dan PC-Admin zelf — controleer waarnaar PC-Admin is geconfigureerd om eerst verkeer naartoe te sturen.",
+                "Zelfs wanneer PC-Admin verkeer correct verstuurt, heeft Router-Branch geen vermelding van hoe het het 10.0.9.0-netwerk op het hoofdkantoor moet bereiken.",
+                "Stel de Standaardgateway van PC-Admin in op 10.0.9.254, en voeg op Router-Branch een statische route toe voor 10.0.9.0/255.255.255.0 via 10.0.15.1 op poort 0."
+            ],
+            "explanation": "De Standaardgateway van een Client moet een Router op zijn eigen subnet zijn, niet het adres van een verre Server — anders kunnen pakketten het LAN helemaal niet verlaten. Bovendien kennen routers alleen de paden die je ze expliciet geeft: zonder een retourroute kunnen antwoorden van het hoofdkantoor nooit terug naar het filiaal bereiken."
+        },
+        "no": {
+            "title": "Ingen Svar fra HQ-portalen",
+            "story": "Administratoren på hovedkontoret rapporterer at PC-Admin ikke kan åpne Portal-01 på filialkontoret. Siden laster ganske enkelt ikke, og salgspersonalet sier at det samme problemet startet denne morgenen.",
+            "objective": "Få en HTTP GET fra PC-Admin til Portal-01 til å lykkes.",
+            "hints": [
+                "Forespørselen kommer ikke lenger enn PC-Admin selv — sjekk hva PC-Admin er konfigurert til å sende utgående trafikk til først.",
+                "Selv når PC-Admin sender trafikk riktig, har Router-Branch ingen oppføring som forteller hvordan den skal nå 10.0.9.0-nettverket tilbake på hovedkontoret.",
+                "Sett standard gateway for PC-Admin til 10.0.9.254, og legg til en statisk rute på Router-Branch for 10.0.9.0/255.255.255.0 via 10.0.15.1 på port 0."
+            ],
+            "explanation": "En Clients standard gateway må være en Router på sitt eget subnet, ikke en adresse til en fjern Server — ellers kan pakker ikke forlate LAN-et i det hele tatt. For det andre kjenner routers bare rutene du gir dem eksplisitt: uten en returveledi kan svar fra hovedkontoret aldri finne tilbake til filialen."
+        },
+        "or": {
+            "title": "HQ ପୋର୍ଟାଲରୁ କୌଣସି ପ୍ରତିକ୍ରିୟା ନାହିଁ",
+            "story": "ମୁଖ୍ୟାଳୟ ଆଡମିନିଷ୍ଟ୍ରେଟର ରିପୋର୍ଟ କଲେ ଯେ PC-Admin ଶାଖା ଅଫିସରେ Portal-01 ଖୋଲିପାରିବ ନାହିଁ। ପୃଷ୍ଠଟି କେବେ ଲୋଡ ହୁଏ ନାହିଁ ଏବଂ ବିକ୍ରୟ କର୍ମଚାରୀମାନେ କହଆହାଁନ୍ତି ଯେ ଏହି ସମସ୍ୟା ଆଜି ସକାଳ ଆରମ୍ଭ ହୋଇଥିଲା।",
+            "objective": "PC-Admin ରୁ Portal-01 କୁ HTTP GET ସଫଳ ହୋଇଯାଉ।",
+            "hints": [
+                "ଅନୁରୋଧ PC-Admin ନିଜେ ଅତିକ୍ରମ କରେ ନାହିଁ — ଯାଞ୍ଚ କରନ୍ତୁ ଯେ PC-Admin ତାହାର ଆଉଟବାଉଣ୍ଡ ଟ୍ରାଫିକ ପ୍ରଥମେ କାହାକୁ ପଠାଇବାକୁ ସଂରଚିତ ଅଛି।",
+                "Router-Branch PC-Admin ଠିକ୍ ଭାବରେ ଟ୍ରାଫିକ ପଠାଇଲେ ମଧ୍ୟ 10.0.9.0 ନେଟୱର୍କକୁ ଫେରିବାର କୌଣସି ପ୍ରବିଷ୍ଟି ନାହିଁ।",
+                "PC-Admin ର ଡିଫଲ୍ଟ ଗେଟୱେ ଲାଇ 10.0.9.254 ରେ ସେଟ୍ କରନ୍ତୁ, ଏବଂ Router-Branch ରେ 10.0.9.0/255.255.255.0 ର ନେକ୍ସଟ ହପ୍ 10.0.15.1 ଏବଂ ପୋର୍ଟ 0 ରେ ଏକ ସ୍ଟାଟିକ୍ ରୁଟ୍ ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ Client ର ଡିଫଲ୍ଟ ଗେଟୱେ ତାହାର ନିଜ ସବନେଟ୍ରେ ଏକ Router ହେବା ଆବଶ୍ୟକ, ଦୂରସ୍ଥ Server ଠିକଣା ନୁହେଁ — ନଚେତ୍ ପ୍ୟାକେଟ୍ ଗୁଡିକ LAN ଛାଡିବା ଅସମ୍ଭବ। ଅଲଗା ଭାବେ, Router ଗୁଡିକ ଶୁଧୁମାତ୍ର ସେହି ମାର୍ଗ ଜାଣି ଯାହାକୁ ଆପଣ ସ୍ପଷ୍ଟ ଭାବେ ଦେନ୍ତି: ରିଟର୍ନ ମାର୍ଗ ବିନା, ମୁଖ୍ୟାଳୟରୁ ଉତ୍ତରଗୁଡିକ କେବେବି ଶାଖାକୁ ଫେରିବା ଅସମ୍ଭବ।"
+        },
+        "pl": {
+            "title": "Brak odpowiedzi z portalu głównej siedziby",
+            "story": "Administrator siedziby głównej zgłasza, że PC-Admin nie może załadować Portal-01 w biurze oddział. Strona się w ogóle nie wczytuje, a pracownicy sprzedaży mówią, że problem pojawił się tego ranka.",
+            "objective": "Żądanie HTTP GET z PC-Admin do Portal-01 musi się powieść.",
+            "hints": [
+                "Żądanie nigdy nie przechodzi poza samą PC-Admin — sprawdź, gdzie PC-Admin jest skonfigurowany do wysłania swojego ruchu wychodzącego.",
+                "Nawet gdy PC-Admin wysyła ruch poprawnie, Router-Branch nie ma wpisu mówiącego mu, jak dostać się do sieci 10.0.9.0 w siedzibie głównej.",
+                "Ustaw bramę domyślną PC-Admin na 10.0.9.254 i dodaj trasę statyczną na Router-Branch dla 10.0.9.0/255.255.255.0 przez 10.0.15.1 na porcie 0."
+            ],
+            "explanation": "Brama domyślna klienta musi być routerem w jego własnej podsieci, a nie odległym adresem serwera — w przeciwnym razie pakiety nie mogą nawet opuścić sieci LAN. Z drugiej strony routery znają tylko ścieżki, które im wyraźnie podasz: bez trasy zwrotnej odpowiedzi z siedziby głównej nigdy nie mogą dotrzeć do oddziału."
+        },
+        "pt-PT": {
+            "title": "Sem resposta do portal da sede",
+            "story": "O administrador da sede relata que PC-Admin não consegue abrir Portal-01 no escritório da filial. A página simplesmente não carrega e os vendedores dizem que este problema começou esta manhã.",
+            "objective": "Uma solicitação HTTP GET de PC-Admin para Portal-01 deve ter sucesso.",
+            "hints": [
+                "A solicitação nunca passa por PC-Admin — verifique para onde PC-Admin está configurado para enviar seu tráfego de saída primeiro.",
+                "Mesmo quando PC-Admin envia tráfego corretamente, Router-Branch não tem entrada dizendo-lhe como alcançar a rede 10.0.9.0 na sede.",
+                "Defina o gateway predefinido de PC-Admin como 10.0.9.254 e adicione uma rota estática em Router-Branch para 10.0.9.0/255.255.255.0 via 10.0.15.1 na porta 0."
+            ],
+            "explanation": "O gateway predefinido de um cliente deve ser um router na sua própria sub-rede, não um endereço de servidor distante — caso contrário, os pacotes não conseguem nem sair da LAN. Separadamente, os routers só conhecem os caminhos que lhes dá explicitamente: sem uma rota de retorno, as respostas da sede nunca podem chegar à filial."
+        },
+        "rm": {
+            "title": "Nessuna risposta dal portal da la sede",
+            "story": "L'administratur da la sede principala rapporta che PC-Admin na pò avrir Portal-01 a l'uffizi dal branscha. La pagina na cargera nunquai, e ils vendidurs divan che il problem ha cumenzà quest mattin.",
+            "objective": "Ina dumonda HTTP GET da PC-Admin vers Portal-01 sto reussir.",
+            "hints": [
+                "La dumonda na va mai puspei PC-Admin — controllescha nua chi PC-Admin esa configurà per trametter sin il trafic outbound.",
+                "Enavant che PC-Admin trametta il trafic correct, Router-Branch n'ha negina entrada che li duescha saver cun cumenzar la rait 10.0.9.0 puspei a la sede.",
+                "Definir il default gateway da PC-Admin a 10.0.9.254, e agiuntir ina ruta statica sin Router-Branch per 10.0.9.0/255.255.255.0 via 10.0.15.1 sin la port 0."
+            ],
+            "explanation": "Il default gateway d'ina client sto esser ina router sin la sua propria subnet, buc betg ina adressa da server liuntan — altramentga na puedan las pacholas betg nussas la LAN. Separadamain, las routerss na savain be las vias che ti lis das explicitmain: senza ina ruta da return, las rispuestass da la sede na puedan mai arrivair al branscha."
+        },
+        "ro": {
+            "title": "Niciun răspuns de la portalul sediului principal",
+            "story": "Administratorul sediului principal raportează că PC-Admin nu poate deschide Portal-01 la biroul sucursalei. Pagina pur și simplu nu se încarcă, iar personalul de vânzări spune că această problemă a început în această dimineață.",
+            "objective": "O cerere HTTP GET de la PC-Admin la Portal-01 trebuie să reușească.",
+            "hints": [
+                "Cererea nu depășește niciodată PC-Admin — verificați unde este configurată PC-Admin să trimită traficul de ieșire.",
+                "Chiar dacă PC-Admin trimite trafic corect, Router-Branch nu are o intrare care să-i spună cum să ajungă la rețeaua 10.0.9.0 de la sediul principal.",
+                "Setați gateway-ul implicit al PC-Admin la 10.0.9.254 și adăugați o rută statică pe Router-Branch pentru 10.0.9.0/255.255.255.0 prin 10.0.15.1 pe portul 0."
+            ],
+            "explanation": "Gateway-ul implicit al unui client trebuie să fie un router pe propria subretea, nu o adresă de server îndepărtată — în caz contrar, pachetele nu pot nici măcar să plece de pe LAN. În mod separat, ruterele cunosc doar căile pe care le dai explicit: fără o rută de întoarcere, răspunsurile de la sediul principal nu pot ajunge niciodată la sucursală."
+        },
+        "si": {
+            "title": "HQ Portal වලින් ප්‍රතිඩිය නැත",
+            "story": "ගිණුම් කර්මාන්ත සාධක දෙපාර්තමේන්තුවේ පරිපාලක PC-Admin විසින් Portal-01 ශාඛා කාර්යාලයේ ලබා ගත නොහැකි බව වාර්තා කරයි। පිටුව සරලවම පූරණය නොවන අතර, විකුණුම් කර්මාන්තজන අද උදෑසන සිට එම ගැටළුවම ඉතින් ඇතැයි කියයි।",
+            "objective": "PC-Admin වලින් Portal-01 වෙත HTTP GET එකක සාර්ථකව ලබා ගැනීම.",
+            "hints": [
+                "ඉල්ලීම PC-Admin නම් ස්‍රී විසින්ම ඉදිරිපත් නොවේ — PC-Admin එහි පිටතට යන ගතිලාภය සමහර ස්‍රී වලට හවුල්ව කිසේ සිටින්නේ ඇයි බිම සිටින්න.",
+                "PC-Admin ගතිලාභය නිවැරදිව ඉදිරිපත් කර ගිය වුවද, Router-Branch සමහරවිට ඉපිලා සිටින්නේ 10.0.9.0 ජාලයට ගිය ගිණුම් කර්මාන්තයට ගිය මිතුරු ගිණුම් විමසීම සඳහා.",
+                "PC-Admin එකේ පෙරනිමි ගේට්වේ 10.0.9.254 වෙත සිටුවන්න, සහ Router-Branch සඳහා 10.0.9.0/255.255.255.0 සඳහා ස්ථිතික මාර්ගය ඉල්ලිම 10.0.15.1 දිගින්, පෝට් 0 වෙත එක් කරන්න."
+            ],
+            "explanation": "ගිණුම් කර්මාන්තසිටුවීම්කරනු ලබන ගේට්වේ එක එක රෝටරයක් එක පිටුවම සිතින්නට නොවිය යුතු නම්, දුරස්ථ සර්වරයක ඒවා නොවිය යුතුය — එසේ නොමිතින් පැකේට නිදස්ස LAN වලින්ම නොබැහැර විය හැකිය. වෙනස්ව, රෝටර් විසින්ම දෙතල විසින්ම ඔබ ඉතිරි ගිණුම්සඳහා කිසිවක් අවබෝධ නොවේ — ආපසු දිගින්, ගිණුම් කර්මාන්තයට පිතුරුවීම් තබා ගිය විසිතුරු වලින් තවතුරුව තබා ගිය විවිධ සඳහා නොතිබිය හැක."
+        },
+        "sk": {
+            "title": "Bez odpovede z HQ portálu",
+            "story": "Správca na ústredí hlási, že PC-Admin nemôže načítať Portal-01 v pobočke. Stránka sa jednoducho nenačíta a personál predaja hovorí, že sa problém začal dnes ráno.",
+            "objective": "Dosiahnuť úspešný HTTP GET z PC-Admin na Portal-01.",
+            "hints": [
+                "Požiadavka sa nikdy neposunie ďalej ako samotný PC-Admin — skontrolujte, na čo je PC-Admin nakonfigurovaný, aby najprv poslal svoj odchádzajúci prenos.",
+                "Aj keď PC-Admin správne posiela prenos, Smerovacia tabuľka Router-Branch nemá záznam, ktorý by mu povedal, ako dosiahnuť sieť 10.0.9.0 späť v ústredí.",
+                "Nastavte Predvolená brána PC-Admin na 10.0.9.254 a pridajte statickú cestu na Router-Branch pre 10.0.9.0/255.255.255.0 cez 10.0.15.1 na porte 0."
+            ],
+            "explanation": "Predvolená brána klienta musí byť smerovač v jeho vlastnej sieti, nie vzdialená adresa servera — inak sa pakety nedajú ani opustiť LAN. Okrem toho smerovaču poznajú len cesty, ktoré im explicitne poskytnete: bez spätnej trasy odpovede z ústredí sa nikdy nemôžu vrátiť do pobočky."
+        },
+        "sl": {
+            "title": "Brez odziva iz HQ portala",
+            "story": "Skrbnik v pisarni razglašuje, da PC-Admin ne more naložiti Portal-01 v podružnici. Stran se preprosto ne naloži, in prodajni osebje pravi, da se je težava pojavila danes zjutraj.",
+            "objective": "Zagotoviti, da je HTTP GET iz PC-Admin na Portal-01 uspešen.",
+            "hints": [
+                "Zahteva nikoli ne gre naprej od samega PC-Admin — preverite, na kaj je PC-Admin konfiguriran, da najprej pošlje svoj odhajajoči promet.",
+                "Čeprav PC-Admin pravilno pošlje promet, Usmerjevalna tabela Router-Branch nima vnosa, ki bi mu povedala, kako dosegti omrežje 10.0.9.0 nazaj v pisarni.",
+                "Nastavite Privzeti prehod PC-Admin na 10.0.9.254 in dodajte statično pot na Router-Branch za 10.0.9.0/255.255.255.0 prek 10.0.15.1 na vratih 0."
+            ],
+            "explanation": "Privzeti prehod odjemalca mora biti usmerjevalnik v lastni mreži, ne oddaljeni naslov strežnika — sicer se paketi ne morejo niti zapustiti LAN. Poleg tega usmerjevalniki poznajo le poti, ki jih eksplicitno posredujete: brez povratne poti odgovori iz pisarne nikoli ne morejo najti poti nazaj v podružnico."
+        },
+        "sq": {
+            "title": "Nuk ka Përgjigje nga Portali i HQ",
+            "story": "Administratori në seli raporton se PC-Admin nuk mund të hape Portal-01 në degën e zyrës. Faqja thjesht nuk ngarkohet, dhe personi i shitjeve thotë se problemi i njëjtë filloi këtë mëngjes.",
+            "objective": "Siguroni që një HTTP GET nga PC-Admin në Portal-01 të jetë i suksesshëm.",
+            "hints": [
+                "Kërkesa nuk kalon më larg se vetë PC-Admin — kontrolloni se çfarë është PC-Admin i konfiguruar t'i dërgojë trafikut të tij të daljes para sesa gjëra të tjera.",
+                "Edhe pse PC-Admin dërgon saktësisht trafikun, Tabela e rrugëzimit Router-Branch nuk ka hyrje që i tregon atij se si të arrijë rrjetin 10.0.9.0 përsëri në seli.",
+                "Vendosni Porta e paracaktuar e PC-Admin në 10.0.9.254, dhe shtoni një rrugë statike në Router-Branch për 10.0.9.0/255.255.255.0 nëpërmjet 10.0.15.1 në portin 0."
+            ],
+            "explanation": "Porta e paracaktuar e një klienti duhet të jetë një smeruesi në rrjetin e tij, jo një adresë serveri larg — përndryshe paketat nuk mund të largohen nga LAN. Përveç kësaj, smyruesit dinë vetëm rrugën që ju atyre i jepni në mënyrë eksplicite: pa një rrugë kthyese, përgjigjet nga selia nuk mund të kthehen kurrë në degë."
+        },
+        "sr": {
+            "title": "Нема Одговора од HQ Портала",
+            "story": "Администратор у седишту извештава да PC-Admin не може отворити Portal-01 у филијали. Страна се једноставно не учитава, а особље у продаји каже да је исти проблем почео данас ујутру.",
+            "objective": "Обезбедити да је HTTP GET из PC-Admin на Portal-01 успешан.",
+            "hints": [
+                "Захтев никада не прелази даље од самог PC-Admin — проверите на шта је PC-Admin конфигуриран да прво пошаље свој одлазни саобраћај.",
+                "Чак и када PC-Admin исправно пошаље саобраћај, Табела рутирања Router-Branch нема уноса која му говори како да достигне мрежу 10.0.9.0 назад у седишту.",
+                "Поставите Подразумевани мрежни пролаз PC-Admin на 10.0.9.254 и додајте статичку руту на Router-Branch за 10.0.9.0/255.255.255.0 преко 10.0.15.1 на порту 0."
+            ],
+            "explanation": "Подразумевани мрежни пролаз клијента мора бити рутер на његовој властитој мрежи, не удаљена адреса сервера — иначе пакети чак не могу напустити LAN. Одвојено, рутери познају само путање које им eksплицitно дате: без повратне руте, одговори из седишта никада се не могу вратити у филијалу."
+        },
+        "sv": {
+            "title": "Inget svar från HQ-portalen",
+            "story": "Administratören på huvudkontoret rapporterar att PC-Admin inte kan nå Portal-01 på filialkontoret. Sidan läses aldrig in, och försäljningspersonalen säger att samma problem startade denna morgon.",
+            "objective": "Få en HTTP GET från PC-Admin till Portal-01 att lyckas.",
+            "hints": [
+                "Förfrågan kommer aldrig längre än PC-Admin själv — kontrollera vad PC-Admin är konfigurerad att skicka sin utgående trafik till först.",
+                "Även när PC-Admin skickar trafik korrekt, har Router-Branch ingen post som säger det hur man når nätverk 10.0.9.0 tillbaka på huvudkontoret.",
+                "Ställ in PC-Admin:s Standardgateway på 10.0.9.254, och lägg till en statisk väg på Router-Branch för 10.0.9.0/255.255.255.0 via 10.0.15.1 på port 0."
+            ],
+            "explanation": "En klients Standardgateway måste vara en router på sitt eget nät, inte en långtbort serveradress — annars kan paket inte ens lämna LAN:et. Separat vet routrar bara vägar som du explicit anger: utan en returväg kan svar från huvudkontoret aldrig hitta vägen tillbaka till filialkontoret."
+        },
+        "sw": {
+            "title": "Hakuna Jibu kutoka HQ Portal",
+            "story": "Msimamizi katika ofisi kuu anaripoti kwamba PC-Admin haiwezi kufikia Portal-01 katika ofisi ya tawi. Ukurasa haupiki kamwe, na wafanya biashara wanasema tatizo sawa lilianza asubuhi hii.",
+            "objective": "Fanya HTTP GET kutoka PC-Admin kwenda Portal-01 iwe na mafanikio.",
+            "hints": [
+                "Ombi halijapita zaidi ya PC-Admin yenyewe — angalia kile PC-Admin kilichosanidiwa kutuma trafiki yake inayoondoka kwanza.",
+                "Hata wakati PC-Admin inatuma trafiki kwa usahihi, Router-Branch haina ingizo linaloeleza jinsi ya kufikia mtandao wa 10.0.9.0 katika ofisi kuu.",
+                "Weka Lango chaguo-msingi la PC-Admin kuwa 10.0.9.254, na ongeza njia tuli kwenye Router-Branch kwa 10.0.9.0/255.255.255.0 kupitia 10.0.15.1 kwenye port 0."
+            ],
+            "explanation": "Lango chaguo-msingi la mteja lazima liwe ruta yenye mwenyeji wake ndani ya mtandao wake, si anwani ya seva yenye mbali — kama sivyo pakiti haiwezi kuondoka LAN hata. Kando, ruta zinajua tu njia unazowapa wazi: bila njia ya kurudi, majibu kutoka ofisi kuu haiwezi kufika nyuma kwa tawi."
+        },
+        "uk": {
+            "title": "Немає відповіді від HQ портала",
+            "story": "Адміністратор у головному офісі повідомляє, що PC-Admin не може отримати доступ до Portal-01 в отділенні. Сторінка просто ніколи не завантажується, і персонал продажів каже, що та ж проблема почалася цього ранку.",
+            "objective": "HTTP GET від PC-Admin до Portal-01 повинен мати успіх.",
+            "hints": [
+                "Запит не проходить далі самого PC-Admin — перевірте, куди PC-Admin налаштований відправляти вихідний трафік насамперед.",
+                "Навіть коли PC-Admin відправляє трафік правильно, Router-Branch немає запису, який розповідав би, як досягти мережі 10.0.9.0 у головному офісі.",
+                "Встановіть Шлюз за замовчуванням PC-Admin на 10.0.9.254 і додайте статичний маршрут на Router-Branch для 10.0.9.0/255.255.255.0 через 10.0.15.1 на порту 0."
+            ],
+            "explanation": "Шлюз за замовчуванням клієнта повинен бути маршрутизатором у своїй власній підмережі, а не адресою далекого сервера — інакше пакети не можуть навіть залишити LAN. Окремо, маршрутизатори знають тільки шляхи, які ви їм явно даєте: без зворотного маршруту, відповіді з головного офісу ніколи не зможуть повернутися до відділення."
+        },
+        "ur": {
+            "title": "HQ پورٹل سے کوئی جواب نہیں",
+            "story": "ہیڈ کوارٹرز میں منتظم نے اطلاع دی ہے کہ PC-Admin Portal-01 کو شاخہ دفتر میں کھول نہیں سکتا۔ یہ صفحہ سرے سے لوڈ ہی نہیں ہوتا، اور سیلز اسٹاف کہتے ہیں کہ یہ مسئلہ آج صبح سے شروع ہوگیا۔",
+            "objective": "PC-Admin سے Portal-01 تک HTTP GET کامیاب بنائیں۔",
+            "hints": [
+                "درخواست PC-Admin سے آگے نہیں بڑھتی — چیک کریں کہ PC-Admin اپنی آؤٹ باؤنڈ ٹریفک کو پہلے کہاں بھیجنے کے لیے ترتیب دیا گیا ہے۔",
+                "ایک بار جب PC-Admin ٹریفک صحیح طریقے سے بھیجے، Router-Branch کے پاس 10.0.9.0 نیٹ ورک تک رسائی کے بارے میں کوئی داخلہ نہیں ہے۔",
+                "PC-Admin کا ڈیفالٹ گیٹ وے 10.0.9.254 پر سیٹ کریں، اور Router-Branch پر 10.0.9.0/255.255.255.0 کے لیے ایک static route شامل کریں جو 10.0.15.1 کے ذریعے port 0 پر جائے۔"
+            ],
+            "explanation": "ایک Client کا ڈیفالٹ گیٹ وے اس کے اپنے سب نیٹ پر ایک Router ہونا چاہیے، نہ کہ کسی دور سرور کا پتہ — ورنہ packets LAN سے نکل ہی نہیں سکتے۔ الگ سے، Routers صرف وہی راستے جانتے ہیں جو آپ نے انہیں واضح طور پر بتائے ہوں: واپسی route کے بغیر، ہیڈ کوارٹرز سے جوابات شاخہ تک واپس نہیں آ سکتے۔"
+        },
+        "zu": {
+            "title": "Ayikho Impendulo Evela ku-Portal ye-HQ",
+            "story": "Umphakamishi ku-Headquarters ubikela ukuthi u-PC-Admin akakwazi ukuvula i-Portal-01 ebranch office. Ipheji ayilayingi kahle, futhi abaqhaza besales bathi le nkinga yasiqala nangakithi.",
+            "objective": "Yenza ukuthi i-HTTP GET evela ku-PC-Admin iye ku-Portal-01 iyabe ngempumelelo.",
+            "hints": [
+                "Isicelo asiyabandluli-PC-Admin — hlola ukuthi i-PC-Admin iqanjiswe ukuthi ithumele ukungenisa kwayo kophi kuqala.",
+                "Lapho i-PC-Admin ithumele ukungenisa nendlela efanele, i-Router-Branch ayinayo ingeniso ethula indlela yokuthintana nenenethiwekhi ye-10.0.9.0 ebulungiseleleni.",
+                "Setha i-default gateway ye-PC-Admin ibe 10.0.9.254, futhi engeza i-static route ku-Router-Branch ye-10.0.9.0/255.255.255.0 nge-10.0.15.1 ku-port 0."
+            ],
+            "explanation": "I-default gateway ye-Client kufanele ibe i-Router kusubnethi layo, hhayi ikheli lesServer ekhatshana — ngaphandle kwalokho amapakedi akakwazi ukuphuma ku-LAN. Ngakolunye uhlangothi, ama-Routers azazi kuphela izindlela ozuze azibhalile: ngaphandle kokunye kokomba, izikhalo ezivela ku-Headquarters azikwazi ukubuya ebunche."
+        },
+        "km": {
+            "title": "មិនមានឆ្លើយឯកសារពីប្រវត្តិបញ្ជូនសារ HQ",
+            "story": "អ្នកគ្រប់គ្រងមន្ទីរកណ្តាលរាយការណ៍ថា PC-Admin មិនអាចបង្ហាញ Portal-01 នៅសាខាបានទេ។ ទំព័រមិនផ្ទុកឡើយ ហើយបុគ្គលលក់ដឹងថាបញ្ហាដូចគ្នាបានចាប់ផ្តើមកាលពីព្រឹក។",
+            "objective": "ធានាថា HTTP GET ពី PC-Admin ឈានដល់ Portal-01 សម្រេច។",
+            "hints": [
+                "ការស្នើសុំមិនឆ្លងលើ PC-Admin ឯងទេ — ពិនិត្យមើលថា PC-Admin ត្រូវបានកំណត់ដើម្បីផ្ញើចរាចរណ៍ចេញចូលក្រោយក្រោយ។",
+                "ទោះបីជា PC-Admin ផ្ញើចរាចរណ៍បានត្រឹមត្រូវក៏ដោយ Router-Branch មិនមានធាតុប្រប័ន្ធប្រាប់វិធីឈានដល់បណ្ដាញ 10.0.9.0 នៅយ៉ាងងាយ។",
+                "កំណត់ gateway ដែលលំនាំដើម PC-Admin ទៅ 10.0.9.254 ហើយបន្ថែមផ្លូវឋិតិស្ថាននៅ Router-Branch សម្រាប់ 10.0.9.0/255.255.255.0 ជាមួយ 10.0.15.1 លើលេខច្រក 0។"
+            ],
+            "explanation": "ឧបករណ៍ router ដែលលើកឡើង gateway របស់ client ត្រូវតែលើ subnet ដូចគ្នា មិនមែនលម្អិតម៉ាស៊ីនម៉ាករយៃពេលឡើយ — បើមិនដូច្នេះទេ ប៉ាកេតមិនអាចចាកចេញពី LAN បាន។ ដូច្នេះដែរ routers គ្រាន់តែស្គាល់ផ្លូវដែលអ្នកផ្តល់ឱ្យពួកវាយ៉ាងច្បាស់លាស់ — បើគ្មានផ្លូវត្រឡប់មកវិញទេ ការឆ្លើយតបពីប្រវត្តិបញ្ជូនសារក្មាងហាក៏មិនដែលអាចស្វាគមន៍ទៅសាខាបានឡើយ។"
+        },
+        "kn": {
+            "title": "HQ 포르탈에서 응답 없음",
+            "story": "본사의 관리자가 PC-Admin이 지사의 Portal-01에 접속할 수 없다고 보고했습니다. 페이지가 로드되지 않고 영업팀도 오늘 아침부터 같은 문제가 시작되었다고 말합니다.",
+            "objective": "PC-Admin에서 Portal-01로의 HTTP GET이 성공하도록 합니다.",
+            "hints": [
+                "요청이 PC-Admin 자체를 벗어나지 못합니다 — PC-Admin이 아웃바운드 트래픽을 먼저 전송하도록 구성된 것을 확인하세요.",
+                "PC-Admin이 트래픽을 올바르게 전송하더라도 Router-Branch에는 본사의 10.0.9.0 네트워크에 도달하는 방법을 알려주는 항목이 없습니다.",
+                "PC-Admin의 ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ를 10.0.9.254로 설정하고 Router-Branch에 10.0.9.0/255.255.255.0용 정적 경로를 10.0.15.1 on port 0으로 추가합니다."
+            ],
+            "explanation": "클라이언트의 ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ는 같은 서브넷의 라우터여야 하고, 먼 서버 주소가 아니어야 합니다 — 그렇지 않으면 패킷이 LAN을 벗어날 수 없습니다. 별도로, 라우터는 명시적으로 제공한 경로만 알고 있습니다 — 반환 경로가 없으면 본사의 응답이 지사로 돌아올 수 없습니다."
+        },
+        "ky": {
+            "title": "HQ Portal'дан жооп жок",
+            "story": "Башкы офистин администратору PC-Admin'ин сакалык офисындагы Portal-01 ачалбай жатканын билдирди. Барлык беттер жүкпөйт жана сатуу персоналы ошол эле маселе бүгүн таңында башталды деп айтат.",
+            "objective": "PC-Admin'дин Portal-01'ге жөнөтүүчү HTTP GET-и ийгиликтүү болсун.",
+            "hints": [
+                "Суроо PC-Admin'дин өзүнөн чыккан эмес — PC-Admin'дин чыгуучу трафикти биринчи жөнөтүүчү нерсесин текшерүү.",
+                "PC-Admin трафикти туура жөнөтсө дагы, Router-Branch'та штаб-квартирадагы 10.0.9.0 тармагына жетүүнүн жолун өкпүчүлөөчү тактасы жок.",
+                "PC-Admin'нын Демейки шлюз'ун 10.0.9.254'кө коюңуз жана Router-Branch'та 10.0.9.0/255.255.255.0 үчүн статикалык маршруту 10.0.15.1 порт 0'де кошуңуз."
+            ],
+            "explanation": "Клиенттин Демейки шлюз'у өз подсетиндеги маршруттер болушу керек, алыс сервердин дареги эмес — болбосо пакеттер LAN'дан чыка алышпайт. Өзүнчө, маршруттер сизге берген жолдорду гана билет: кайтуучу маршрут болбосо, штаб-квартирадан жооптор салага буга эч качан кай алышпайт."
+        },
+        "mn": {
+            "title": "HQ Portal'аас хариу байхгүй",
+            "story": "Төв офистаас администратор PC-Admin'нь салаа оффис дахь Portal-01 руу нэвтрэх боломжгүй байна гэж мэдээлэв. Хуудас ачаагүй байгаа бөгөөд борлуулалтын ажилтнууд энэ асуудал өнөө өглөө эхэлсэн гэж хэлэв.",
+            "objective": "PC-Admin'аас Portal-01 руу явуулах HTTP GET амжилттай болно.",
+            "hints": [
+                "Хүсэлт PC-Admin өөрөөс гарч чадахгүй байна — PC-Admin'нь гадаад урсгалыг эхлээд хаашаа илгээхээ тохируулаагүй байгаа эсэхийг шалгаа.",
+                "PC-Admin трафикыг зөв илгээсэн ч гэсэн Router-Branch'д төв офистын 10.0.9.0 сүлжээ хүрэх аргыг хэлэх оруулга байхгүй.",
+                "PC-Admin'ий Default gateway'г 10.0.9.254 руу тохируулж, Router-Branch'д 10.0.9.0/255.255.255.0'ын хувьд 10.0.15.1 порт 0'өөр статик маршрут нэмнэ."
+            ],
+            "explanation": "Клиентийн Default gateway'г өөрийн дэд сүлжээнд байгаа маршруттер байх ёстой, алсын сервер хаяг биш байна — эс тэгэхээр пакетууд LAN'ээс гарч чадахгүй. Тусгаарлан авч үзвэл маршруттерууд та илэрхий өгсөн замыг л мэддэг — буцаж ирэх маршрут байхгүй бол төв офистын хариу салаа руу хэзээ ч буцаж ирэх аргагүй байна."
+        },
+        "pa": {
+            "title": "HQ Portal ਤੋਂ ਕੋਈ ਜਵਾਬ ਨਹੀਂ",
+            "story": "ਮੁਖਯਾਲਿਆਂ ਦਾ ਪ্ਰਬੰਧਕ ਦੱਸਦਾ ਹੈ ਕਿ PC-Admin ਖਾਕਾ ਦਫ਼ਤਰ ਦੀ Portal-01 ਨੂੰ ਖੋਲ ਨਹੀਂ ਸਕਦਾ। ਸਫ਼ਾ ਲੋਡ ਹੀ ਨਹੀਂ ਹੁੰਦਾ ਅਤੇ ਵਿਕਰੀ ਟੀਮ ਕਹਿੰਦੀ ਹੈ ਕਿ ਇਹ ਮਸਲਾ ਅੱਜ ਸਵੇਰ ਸ਼ੁਰੂ ਹੋਇਆ।",
+            "objective": "PC-Admin ਤੋਂ Portal-01 ਤੱਕ HTTP GET ਸਫ਼ਲ ਹੋਵੇ।",
+            "hints": [
+                "ਬੇਨਤੀ PC-Admin ਆਪਣੇ ਆਪ ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ — ਜਾਂਚ ਕਰੋ ਕਿ PC-Admin ਨੂੰ ਬਾਹਰੀ ਟ੍ਰੈਫਿਕ ਕਿਸ ਜਗ੍ਹਾ ਭੇਜਣ ਲਈ ਸੈੱਟ ਕੀਤਾ ਗਿਆ ਹੈ।",
+                "ਭਾਵੇਂ PC-Admin ਟ੍ਰੈਫਿਕ ਠੀਕ ਭੇਜੇ ਫਿਰ ਵੀ Router-Branch ਕੋਲ ਮੁਖਯਾਲਿਆਂ ਦੇ 10.0.9.0 ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚਣ ਦਾ ਤਰੀਕਾ ਦੱਸਣ ਵਾਲੀ ਕੋਈ ਪ੍ਰਵਿਸ਼ਟੀ ਨਹੀਂ ਹੈ।",
+                "PC-Admin ਦੀ ਡਿਫਾਲਟ ਗੇਟਵੇ 10.0.9.254 ਨੂੰ ਸੈੱਟ ਕਰੋ ਅਤੇ Router-Branch ਉੱਤੇ 10.0.9.0/255.255.255.0 ਲਈ ਸਥਿਰ ਮਾਰਗ 10.0.15.1 ਦੀ ਪੋਰਟ 0 ਉੱਤੇ ਸ਼ਾਮਲ ਕਰੋ।"
+            ],
+            "explanation": "ਕਲਾਇੰਟ ਦੀ ਡਿਫਾਲਟ ਗੇਟਵੇ ਸਾਫ਼ ਸਬਨੈੱਟ ਉੱਤੇ ਇੱਕ Router ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ, ਦੂਰ ਸਰਵਰ ਪਤੇ ਨਹੀਂ — ਨਹੀਂ ਤਾਂ ਪੈਕੇਟਾਂ LAN ਤੋਂ ਕੱਢ ਹੀ ਨਹੀਂ ਸਕਦੀਆਂ। ਵੱਖਰੇ ਤੌਰ ਤੇ, Routers ਸਿਰਫ਼ ਮਾਰਗ ਜਾਣਦੇ ਹਨ ਜੋ ਤੁਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਸਪੱਸ਼ਟ ਤੌਰ ਤੇ ਦਿਵਾਉ — ਵਾਪਸੀ ਮਾਰਗ ਦੇ ਬਿਨਾਂ ਮੁਖਯਾਲਿਆਂ ਦੀਆਂ ਪ੍ਰਤੀਕਿਰਿਆਵਾਂ ਖਾਕਾ ਤੱਕ ਕਦੇ ਵਾਪਿਸ ਨਹੀਂ ਆ ਸਕਦੀਆਂ।"
+        },
+        "ta": {
+            "title": "HQ Portal இல் இருந்து பதிலு இல்லை",
+            "story": "தலைமையகத்தில் உள்ள நிர்வாகி PC-Admin Portal-01 ஐ கிளையை அலுவலகத்தில் இருந்து பெற முடியவில்லை என்று அறிக்கை செய்கிறார். பக்கம் வெறுமனே ஒருபோதும் உயரவில்லை, மேலும் விற்பனை ஊழியர்கள் இன்று காலை இந்த சிக்கல் தொடங்கியதாக கூறுகிறார்கள்.",
+            "objective": "PC-Admin இல் இருந்து Portal-01 க்கு HTTP GET வெற்றிகரமாக செயல்பட வேண்டும்.",
+            "hints": [
+                "கோரிக்கை PC-Admin ஐ கடந்து செல்லவே இல்லை — PC-Admin அதன் வெளிச்செல்லலான ட்ராபிக்கை முதலில் அனுப்ப வேண்டுமென்று கட்டமைக்கப்பட்டுள்ளதை சரிபார்க்கவும்.",
+                "PC-Admin ட்ராபிக்கை சரியாக அனுப்பினாலும், Router-Branch ல் 10.0.9.0 நெட்வொர்க்குக்கு தலைமையகத்திற்கு எப்படி திரும்பிச் செல்ல வேண்டுமென்பது கூறும் நுழைவு எதுவும் இல்லை.",
+                "PC-Admin இயல்புநிலை கேட்வே ஐ 10.0.9.254 க்கு அமைக்கவும், மற்றும் Router-Branch இல் 10.0.9.0/255.255.255.0 சேருமிட நெட்வொர்க்குக்கு அடுத்த ஹாப் 10.0.15.1, போர்ட் 0 உடன் ஒரு நிலையான ரூட்டை சேர்க்கவும்."
+            ],
+            "explanation": "ஒரு Client இன் இயல்புநிலை கேட்வே அதன் சொந்த சாபநெட்டில் உள்ள ரூட்டராக இருக்க வேண்டுமே தவிர, தூரவாய்ந்த சர்வர் முகவரியாக கூடாது — இல்லாவிடில் பாக்கெட்டுகள் LAN ஐ கூட விடுவதே இல்லை. தனித்தனியாக, ரூட்டர்கள் நீங்கள் வெளிப்படையாக வழங்கும் பாதைகளை மட்டுமே அறிந்திருக்கும்: திரும்பிய ரூட் இல்லாவிடில், தலைமையகத்திலிருந்து பதிலுகள் கிளையை திரும்பிய வர முடியாது."
+        },
+        "te": {
+            "title": "HQ Portal నుండి ప్రతిస్పందన లేదు",
+            "story": "ప్రధాన కార్యాలయంలో నిర్వాహకుడు PC-Admin Portal-01 ను శాఖ కార్యాలయం నుండి ప్రదర్శించలేకపోయారని నివేదించారు. పేజీ ఎప్పుడూ లోడ్ కాలేదు, మరియు విక్రయ సిబ్బంది ఈ సమస్య ఈ ఉదయం ప్రారంభమైందని చెప్పారు.",
+            "objective": "PC-Admin నుండి Portal-01 కు HTTP GET విజయవంతమైన విధంగా పని చేయాలి.",
+            "hints": [
+                "అభ్యర్థన PC-Admin నుండి కూడా ఎటువంటి విధంగా ఆगిపోయింది — PC-Admin సరిగ్గా దాని బాహ్య ట్రాఫిక్‌ను ముందుగా ఎక్కడకు పంపాలో చెక్ చేయండి.",
+                "PC-Admin ట్రాఫిక్‌ను సరిగ్గా పంపిన విషయానికీ, Router-Branch కు 10.0.9.0 నెట్‌వర్క్‌కు ప్రధాన కార్యాలయానికి ఎలా చేరుకోవాలో చెప్పే ఎంట్రీ లేదు.",
+                "PC-Admin యొక్క డిఫాల్ట్ గేట్‌వే ను 10.0.9.254 కు సెట్ చేయండి, మరియు Router-Branch పై గమ్య నెట్‌వర్క్ 10.0.9.0/255.255.255.0 కు నెక్స్ట్ హాప్ 10.0.15.1, పోర్ట్ 0 ఉపయోగించి స్థిర ఎంపిక సేవను జోడించండి."
+            ],
+            "explanation": "Client యొక్క డిఫాల్ట్ గేట్‌వే తన స్వంత సబ్‌నెట్‌లో రూటర్ ఉండాలి, దూరవర్తిత సర్వర్ చిరునామ కాదు — లేనిచేత ప్যాకెట్‌లు LAN నుండి బయటకు రాలేవు. అలాగే, రూటర్‌లు మీరు స్పష్టంగా ఇచ్చిన మార్గాలను మాత్రమే తెలుసుకుంటాయి: తిరిగిరాబోయే మార్గం లేనిచేత, ప్రధాన కార్యాలయం నుండి ప్రతిస్పందనలు శాఖకు తిరిగి రాలేవు."
+        }
+    }
+}
