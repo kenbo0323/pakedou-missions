@@ -1,0 +1,1283 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-09",
+    "number": 80,
+    "difficulty": 3,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": true,
+    "archetype": "dns_office",
+    "faultIds": [
+        "dns_record_missing"
+    ],
+    "concepts": [
+        "dns",
+        "a-record"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Lab",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.21.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.21.254",
+                    "dnsServer": "10.0.30.53",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-1F",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.21.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.30.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Server",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-dns1": {
+                "id": "dev-dns1",
+                "type": "DNS_SERVER",
+                "name": "DNS-Internal",
+                "x": 80.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-dns1-p0",
+                        "index": 0,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.30.53",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p1",
+                        "index": 1,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p2",
+                        "index": 2,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p3",
+                        "index": 3,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.30.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Web-Server",
+                "x": 320.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.30.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.30.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-dns1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-dns1",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p2",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "domain_http",
+                "method": "GET",
+                "path": "/",
+                "body": "",
+                "domain": "wiki.example.com"
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "The Wiki That Vanished",
+            "story": "Staff on PC-Lab say the intranet wiki at wiki.example.com stopped loading this morning. Typing the address just hangs with no page showing.",
+            "objective": "Make PC-Lab load wiki.example.com successfully over HTTP.",
+            "hints": [
+                "The request from PC-Lab never gets past the name lookup step handled by DNS-Internal — it dies right there before any page request is sent.",
+                "DNS-Internal has no entry mapping wiki.example.com to an address, so it cannot tell PC-Lab where the site lives.",
+                "On DNS-Internal, add an A record for wiki.example.com pointing to 10.0.30.1."
+            ],
+            "explanation": "Before a browser can fetch a page by name, the PC must resolve that name to an IP address via DNS. If the DNS server has no A record for the domain, resolution fails and the request never leaves the client. Adding the correct A record restores name resolution and lets the HTTP request reach the web server."
+        },
+        "ja": {
+            "title": "消えたウィキ",
+            "story": "PC-Labのスタッフによると、今朝からイントラネットのウィキ wiki.example.com が読み込めなくなったとのことです。アドレスを入力してもページが表示されず、固まったままになります。",
+            "objective": "PC-Labから wiki.example.com がHTTPで正常に表示されるようにします。",
+            "hints": [
+                "PC-Labからのリクエストは、DNS-Internalが処理する名前解決の段階を通過できていません。ページのリクエストが送られる前に、そこで止まってしまっています。",
+                "DNS-Internalには wiki.example.com をアドレスに対応付けるレコードがないため、サイトの場所をPC-Labに伝えることができません。",
+                "DNS-Internalで、wiki.example.com に対するAレコードを追加し、10.0.30.1 を指すように設定してください。"
+            ],
+            "explanation": "ブラウザが名前でページを取得する前に、PCはDNSを通じてその名前をIPアドレスに解決する必要があります。DNSサーバーに該当ドメインのAレコードがない場合、名前解決に失敗し、リクエストはクライアントから先に進みません。正しいAレコードを追加することで名前解決が復旧し、HTTPリクエストがウェブサーバーに届くようになります。"
+        },
+        "zh-CN": {
+            "title": "消失的 Wiki",
+            "story": "PC-Lab 上的员工反映公司内网 wiki.example.com 今早停止加载。输入该地址后页面就卡住了，什么都显示不出来。",
+            "objective": "使 PC-Lab 能够成功通过 HTTP 加载 wiki.example.com。",
+            "hints": [
+                "来自 PC-Lab 的请求在 DNS-Internal 处理的名称查询步骤中被阻止——还没有发送任何页面请求就已经失败了。",
+                "DNS-Internal 没有将 wiki.example.com 映射到任何地址的条目，所以它无法告诉 PC-Lab 该网站的位置。",
+                "在 DNS-Internal 上添加一条 A 记录，将 wiki.example.com 指向 10.0.30.1。"
+            ],
+            "explanation": "浏览器要通过名称获取页面，PC 必须先通过 DNS 将该名称解析为 IP 地址。如果 DNS 服务器没有该域名的 A 记录，解析就会失败，请求也无法离开客户端。添加正确的 A 记录可以恢复名称解析，让 HTTP 请求能够到达网页服务器。"
+        },
+        "zh-TW": {
+            "title": "消失的 Wiki",
+            "story": "PC-Lab 上的員工表示公司內網 wiki.example.com 今早停止加載。輸入該位址後頁面就卡住了，什麼都顯示不出來。",
+            "objective": "使 PC-Lab 能夠成功透過 HTTP 加載 wiki.example.com。",
+            "hints": [
+                "來自 PC-Lab 的請求在 DNS-Internal 處理的名稱查詢步驟中被阻止——還沒有發送任何頁面請求就已經失敗了。",
+                "DNS-Internal 沒有將 wiki.example.com 對應到任何位址的項目，所以它無法告訴 PC-Lab 該網站的位置。",
+                "在 DNS-Internal 上新增一筆 A 記錄，將 wiki.example.com 指向 10.0.30.1。"
+            ],
+            "explanation": "瀏覽器要透過名稱取得頁面，PC 必須先透過 DNS 將該名稱解析為 IP 位址。如果 DNS 伺服器沒有該網域名稱的 A 記錄，解析就會失敗，請求也無法離開客戶端。新增正確的 A 記錄可以恢復名稱解析，讓 HTTP 請求能夠到達網頁伺服器。"
+        },
+        "ko": {
+            "title": "사라진 위키",
+            "story": "PC-Lab 사용자들이 회사 내부 wiki.example.com이 오늘 아침부터 로드되지 않는다고 보고했습니다. 주소를 입력해도 페이지가 나타나지 않고 계속 멈춰 있습니다.",
+            "objective": "PC-Lab에서 HTTP를 통해 wiki.example.com을 성공적으로 로드하도록 만들기.",
+            "hints": [
+                "PC-Lab에서 보낸 요청이 DNS-Internal이 처리하는 이름 조회 단계에서 차단됩니다 — 페이지 요청이 전송되기도 전에 실패합니다.",
+                "DNS-Internal에는 wiki.example.com을 주소로 매핑하는 항목이 없어서 PC-Lab에 사이트 위치를 알려줄 수 없습니다.",
+                "DNS-Internal에 wiki.example.com을 10.0.30.1로 가리키는 A 레코드를 추가하세요."
+            ],
+            "explanation": "브라우저가 이름으로 페이지를 가져오려면 PC가 먼저 DNS를 통해 그 이름을 IP 주소로 해석해야 합니다. DNS 서버에 해당 도메인명의 A 레코드가 없으면 해석이 실패하고 요청이 클라이언트를 벗어날 수 없습니다. 올바른 A 레코드를 추가하면 이름 해석이 복구되고 HTTP 요청이 웹 서버에 도달할 수 있습니다."
+        },
+        "es": {
+            "title": "El Wiki Desaparecido",
+            "story": "El personal en PC-Lab reporta que el wiki de la intranet en wiki.example.com dejó de cargarse esta mañana. Al escribir la dirección, la página se queda colgada sin mostrar nada.",
+            "objective": "Hacer que PC-Lab cargue wiki.example.com con éxito a través de HTTP.",
+            "hints": [
+                "La solicitud de PC-Lab nunca pasa la consulta de nombres manejada por DNS-Internal — falla ahí mismo antes de enviar cualquier solicitud de página.",
+                "DNS-Internal no tiene una entrada que mapee wiki.example.com a ninguna dirección, así que no puede indicarle a PC-Lab dónde vive el sitio.",
+                "En DNS-Internal, agregue un registro A para wiki.example.com apuntando a 10.0.30.1."
+            ],
+            "explanation": "Antes de que un navegador pueda obtener una página por nombre, la PC debe resolver ese nombre a una dirección IP a través de DNS. Si el Servidor DNS no tiene un registro A para el dominio, la resolución falla y la solicitud nunca sale del cliente. Agregar el registro A correcto restaura la resolución de nombres y permite que la solicitud HTTP llegue al servidor web."
+        },
+        "pt-BR": {
+            "title": "O Wiki que Desapareceu",
+            "story": "Funcionários em PC-Lab relatam que o wiki da intranet em wiki.example.com parou de carregar esta manhã. Ao digitar o endereço, a página fica pendurada sem exibir nada.",
+            "objective": "Fazer com que PC-Lab carregue wiki.example.com com sucesso por HTTP.",
+            "hints": [
+                "A requisição de PC-Lab nunca passa pela etapa de busca de nome tratada por DNS-Internal — falha ali mesmo antes de qualquer requisição de página ser enviada.",
+                "DNS-Internal não possui uma entrada mapeando wiki.example.com para um endereço, então não pode dizer a PC-Lab onde o site está localizado.",
+                "Em DNS-Internal, adicione um registro A para wiki.example.com apontando para 10.0.30.1."
+            ],
+            "explanation": "Antes de um navegador conseguir buscar uma página pelo nome, o PC deve resolver esse nome para um endereço IP através de DNS. Se o Servidor DNS não tiver um registro A para o domínio, a resolução falha e a requisição nunca deixa o cliente. Adicionar o registro A correto restaura a resolução de nomes e permite que a requisição HTTP chegue ao servidor web."
+        },
+        "de": {
+            "title": "Das verschwundene Wiki",
+            "story": "Mitarbeiter auf PC-Lab berichten, dass das Intranet-Wiki unter wiki.example.com heute Morgen nicht mehr lädt. Die Adresse einzugeben führt nur zu einem Hängbleiben ohne Seitenanzeige.",
+            "objective": "Machen Sie PC-Lab in der Lage, wiki.example.com erfolgreich über HTTP zu laden.",
+            "hints": [
+                "Die Anfrage von PC-Lab kommt nie über den Namensauflösungsschritt hinaus, der von DNS-Internal durchgeführt wird — sie endet dort, bevor eine Seitenanfrage gesendet wird.",
+                "DNS-Internal hat keinen Eintrag, der wiki.example.com einer Adresse zuordnet, daher kann es PC-Lab nicht sagen, wo die Website sich befindet.",
+                "Fügen Sie auf DNS-Internal einen A-Record für wiki.example.com hinzu, der auf 10.0.30.1 verweist."
+            ],
+            "explanation": "Bevor ein Browser eine Seite anhand eines Namens abrufen kann, muss der PC diesen Namen über DNS in eine IP-Adresse auflösen. Wenn der DNS-Server keinen A-Record für die Domain hat, schlägt die Auflösung fehl und die Anfrage verlässt den Client nie. Das Hinzufügen des korrekten A-Records stellt die Namensauflösung wieder her und ermöglicht es, dass die HTTP-Anfrage den Webserver erreicht."
+        },
+        "fr": {
+            "title": "Le Wiki qui a disparu",
+            "story": "Le personnel de PC-Lab signale que l'intranet wiki à wiki.example.com a cessé de charger ce matin. Taper l'adresse ne fait que se bloquer sans afficher aucune page.",
+            "objective": "Permettre à PC-Lab de charger wiki.example.com avec succès via HTTP.",
+            "hints": [
+                "La requête de PC-Lab n'arrive jamais au-delà de l'étape de résolution de nom gérée par DNS-Internal — elle s'arrête là avant qu'aucune requête de page ne soit envoyée.",
+                "DNS-Internal n'a aucune entrée mappant wiki.example.com à une adresse, donc il ne peut pas dire à PC-Lab où se trouve le site.",
+                "Sur DNS-Internal, ajoutez un enregistrement A pour wiki.example.com pointant vers 10.0.30.1."
+            ],
+            "explanation": "Avant qu'un navigateur ne puisse récupérer une page par son nom, le PC doit résoudre ce nom en adresse IP via DNS. Si le Serveur DNS n'a pas d'enregistrement A pour le domaine, la résolution échoue et la requête ne quitte jamais le client. L'ajout de l'enregistrement A correct restaure la résolution de nom et permet à la requête HTTP d'atteindre le serveur web."
+        },
+        "it": {
+            "title": "Il Wiki Scomparso",
+            "story": "Lo staff di PC-Lab segnala che il wiki intranet su wiki.example.com ha smesso di caricarsi questa mattina. Digitare l'indirizzo si blocca senza mostrare alcuna pagina.",
+            "objective": "Fare in modo che PC-Lab carichi wiki.example.com con successo via HTTP.",
+            "hints": [
+                "La richiesta da PC-Lab non riesce a superare la fase di ricerca dei nomi gestita da DNS-Internal — muore proprio lì prima che venga inviata alcuna richiesta di pagina.",
+                "DNS-Internal non ha alcuna voce che mappa wiki.example.com a un indirizzo, quindi non può dire a PC-Lab dove vive il sito.",
+                "Su DNS-Internal, aggiungi un record A per wiki.example.com puntando a 10.0.30.1."
+            ],
+            "explanation": "Prima che un browser possa recuperare una pagina per nome, il PC deve risolvere quel nome a un indirizzo IP tramite DNS. Se il Server DNS non ha un record A per il dominio, la risoluzione fallisce e la richiesta non esce mai dal client. Aggiungere il record A corretto ripristina la risoluzione dei nomi e permette alla richiesta HTTP di raggiungere il web server."
+        },
+        "tr": {
+            "title": "Ortadan Kaybolan Wiki",
+            "story": "PC-Lab'daki personel, wiki.example.com adresindeki intranet wikisinin bu sabah yüklenmemeye başladığını bildirmektedir. Adresi yazmanız sadece hiçbir sayfa göstermeden takılı kalır.",
+            "objective": "PC-Lab'ın wiki.example.com'u HTTP üzerinden başarıyla yüklemesini sağlayın.",
+            "hints": [
+                "PC-Lab'dan gelen istek, DNS Sunucusu DNS-Internal tarafından yönetilen ad araştırması adımını geçemez — herhangi bir sayfa isteği gönderilmeden orada ölür.",
+                "DNS-Internal'de wiki.example.com'u bir adresle eşleyen bir giriş yoktur, bu nedenle PC-Lab'a sitenin nerede bulunduğunu söyleyemez.",
+                "DNS-Internal üzerinde, wiki.example.com için 10.0.30.1 adresine işaret eden bir A kaydı ekleyin."
+            ],
+            "explanation": "Bir tarayıcı adını kullanan bir sayfayı getirebilmesi için, PC adı DNS aracılığıyla bir IP adresine çözmesi gerekir. DNS Sunucusu'nda etki alanı için bir A kaydı yoksa, çözümleme başarısız olur ve istek asla istemciden çıkmaz. Doğru A kaydını eklemek ad çözümlemesini geri getirir ve HTTP isteğinin web sunucusuna ulaşmasını sağlar."
+        },
+        "th": {
+            "title": "วิกิที่หายไป",
+            "story": "เจ้าหน้าที่ที่ PC-Lab รายงานว่าวิกิอินทราเน็ตที่ wiki.example.com หยุดโหลดเมื่อเช้านี้ การพิมพ์ที่อยู่นั้นค้างโดยไม่มีหน้าใดแสดงขึ้น",
+            "objective": "ทำให้ PC-Lab โหลด wiki.example.com ได้สำเร็จผ่าน HTTP",
+            "hints": [
+                "คำขอจาก PC-Lab ไม่สามารถเลยขั้นตอนการค้นหาชื่อที่จัดการโดยเซิร์ฟเวอร์ DNS DNS-Internal — มันหายไปตรงนั้นก่อนส่งคำขอหน้าใดๆ",
+                "เซิร์ฟเวอร์ DNS DNS-Internal ไม่มีรายการที่แมป wiki.example.com กับที่อยู่ จึงไม่สามารถบอก PC-Lab ว่าไซต์อยู่ที่ไหน",
+                "บน DNS-Internal ให้เพิ่มระเบียน A สำหรับ wiki.example.com ชี้ไปที่ 10.0.30.1"
+            ],
+            "explanation": "ก่อนที่เบราว์เซอร์จะนำหน้ามาได้ตามชื่อ PC ต้องแก้ไขชื่อนั้นเป็นที่อยู่ IP ผ่านทาง DNS หากเซิร์ฟเวอร์ DNS ไม่มีระเบียน A สำหรับโดเมนการแก้ไขจะล้มเหลวและคำขอจะไม่ออกจากไคลเอนต์ การเพิ่มระเบียน A ที่ถูกต้องจะฟื้นการแก้ไขชื่อและให้คำขอ HTTP ถึงเว็บเซิร์ฟเวอร์"
+        },
+        "vi": {
+            "title": "Wiki Biến Mất",
+            "story": "Nhân viên tại PC-Lab báo cáo rằng wiki nội bộ tại wiki.example.com đã ngừng tải sáng nay. Nhập địa chỉ chỉ làm cho nó treo mà không hiển thị trang nào.",
+            "objective": "Làm cho PC-Lab tải wiki.example.com thành công qua HTTP.",
+            "hints": [
+                "Yêu cầu từ PC-Lab không bao giờ vượt qua bước tra cứu tên được xử lý bởi Máy chủ DNS DNS-Internal — nó chết ngay tại đó trước khi bất kỳ yêu cầu trang nào được gửi.",
+                "Máy chủ DNS DNS-Internal không có mục nhập ánh xạ wiki.example.com tới một địa chỉ, do đó nó không thể cho PC-Lab biết trang web nằm ở đâu.",
+                "Trên DNS-Internal, hãy thêm bản ghi A cho wiki.example.com chỉ tới 10.0.30.1."
+            ],
+            "explanation": "Trước khi trình duyệt có thể tải một trang theo tên, PC phải phân giải tên đó thành địa chỉ IP thông qua DNS. Nếu Máy chủ DNS không có bản ghi A cho tên miền, phân giải sẽ thất bại và yêu cầu không bao giờ rời khỏi máy khách. Thêm bản ghi A chính xác sẽ khôi phục phân giải tên và cho phép yêu cầu HTTP đạt tới máy chủ web."
+        },
+        "af": {
+            "title": "Die Wiki Wat Verdwyn Het",
+            "story": "Personeel by PC-Lab rapporteer dat die intranettwiki by wiki.example.com vanoggend ophou laai. Die adres tik staak net sonder enige bladsy toon.",
+            "objective": "Maak PC-Lab die wiki.example.com oor HTTP suksesvol laai.",
+            "hints": [
+                "Die versoek van PC-Lab kom nooit verby die naamspeurtrap wat deur DNS-Internal hanteer word — dit sterf dáár voor enige bladsy-versoek gestuur word.",
+                "DNS-Internal het geen inskrywing wat wiki.example.com aan 'n adres koppel nie, dus kan dit PC-Lab nie sê waar die webwerf woon nie.",
+                "Op DNS-Internal, voeg 'n A-rekord vir wiki.example.com by wat na 10.0.30.1 wys."
+            ],
+            "explanation": "Voordat 'n blaaier 'n bladsy op naam kan haal, moet die rekenaar daardie naam na 'n IP-adres via DNS oplos. As die DNS-bediener geen A-rekord vir die domeinnaam het nie, misluk die oplossing en die versoek verlaat nooit die kliënt. Die korrekte A-rekord byvoeg herstel naamoplossing en laat die HTTP-versoek die webdienerbereik."
+        },
+        "am": {
+            "title": "ወደ ጠፋ ዊኪ",
+            "story": "በ PC-Lab ላይ ያሉ ሠራተኞች ዛሬ ጠዋት በ wiki.example.com ያለው ኢንትራኔት ዊኪ መጠጣት ቆመ ብለው ይናገራሉ። አድራሻውን ማስገባት ምንም ገጽ ሳያሳይ ብቻ ይሰቃያል።",
+            "objective": "PC-Lab በ HTTP ላይ wiki.example.com በተሳካ ሁኔታ ማሰልጠን።",
+            "hints": [
+                "PC-Lab ​​からの ሪክest በ DNS-Internal የሚስተናገደው ስም ሩጫ ደረጃ ወደ ሌላ ቦታ አያልፍም — ማንኛውም ገጽ ሪክest ከተላከ በፊት ወዲያ ይሞታል።",
+                "DNS-Internal wiki.example.com ን ወደ ተመሳሳይ አድራሻ የሚያሳየው ምንም ግቤት የለበትም፣ ስለዚህ PC-Lab ን ይህ ጣቢያ የት እንደሚኖር ሊነግርበት አይችልም።",
+                "DNS-Internal ላይ፣ wiki.example.com ወደ 10.0.30.1 የሚያመለክት ኤ መዝገብ ጨምር።"
+            ],
+            "explanation": "ብ라ウზር ስም ያለ ገጽ ከመደወሩ በፊት፣ ኮምፒተር ያ ስም ወደ ነ አድራሻ በ DNS ማስመሰል አለበት። DNS ሰርভር ለዚህ ጎራ ምንም ኤ መዝገብ ከሌለው፣ ሩጫ ፈሽሟል እና ሪክest ከ ተረፈው ወላጅ አይወጣም። ትክክለኛ ኤ መዝገብ ማከል ስም ሩጫ ወደ ኋላ ያመጣል እና HTTP ሪክest ወደ ድር ሰርvre መድረስ ይፈቅዳል።"
+        },
+        "ar": {
+            "title": "الويكي التي اختفت",
+            "story": "يقول الموظفون على PC-Lab أن ويكي الإنترانت في wiki.example.com توقفت عن التحميل هذا الصباح. كتابة العنوان فقط يتسبب في التعليق بدون ظهور أي صفحة.",
+            "objective": "جعل PC-Lab تحمل wiki.example.com بنجاح عبر HTTP.",
+            "hints": [
+                "الطلب من PC-Lab لا يتجاوز أبداً خطوة البحث عن الاسم التي يتعامل معها DNS-Internal — فهو يموت هناك مباشرة قبل إرسال أي طلب صفحة.",
+                "DNS-Internal ليس لديه إدخال يربط wiki.example.com بعنوان، لذلك لا يمكنه إخبار PC-Lab بمكان وجود الموقع.",
+                "على DNS-Internal، أضف سجل A لـ wiki.example.com يشير إلى 10.0.30.1."
+            ],
+            "explanation": "قبل أن يتمكن المتصفح من جلب صفحة بالاسم، يجب على الكمبيوتر حل هذا الاسم إلى عنوان IP عبر DNS. إذا لم يكن لدى خادم DNS سجل A للنطاق، فسيفشل الحل ولن يترك الطلب العميل. إضافة سجل A الصحيح يستعيد حل الاسم ويسمح للطلب HTTP بالوصول إلى خادم الويب."
+        },
+        "az": {
+            "title": "Yoğun Olan Viki",
+            "story": "PC-Lab-da işçilər bu səhər wiki.example.com-da intranet viki yükləməyi dayandırdığını deyirlər. Ünvanı yazmaq heç bir səhifə göstərmədən sadəcə asılıb qalır.",
+            "objective": "PC-Lab-ın wiki.example.com-u HTTP üzərindən uğurla yükləməsini təmin etmək.",
+            "hints": [
+                "PC-Lab-dan olan sorğu DNS-Internal tərəfindən idarə olunan ad axtarışı mərhələsindən heç vaxt keçmir — o, hər hansı səhifə sorğusu göndərilməzdən əvvəl orada ölür.",
+                "DNS-Internal-də wiki.example.com-u bir ünvana əlaqələndirən heç bir girişi yoxdur, buna görə də PC-Lab-a saytın harada olduğunu deyə bilməz.",
+                "DNS-Internal-də wiki.example.com üçün 10.0.30.1-ə işarə edən A qeydi əlavə edin."
+            ],
+            "explanation": "Brauzer ad ilə səhifə əldə edə biləcəyi əvvəl kompüter bu adı DNS vasitəsilə IP ünvanına həll etməlidir. DNS serveri domeni üçün A qeydi yoxdursa, həll imkansız olur və sorğu klient tərəfindən çıxmır. Düzgün A qeydi əlavə etmək ad həllini bərpa edir və HTTP sorğusunun veb serverə çatmasına imkan verir."
+        },
+        "be": {
+            "title": "Вікі, якая зніклась",
+            "story": "Работнікі на PC-Lab кажуць, што інтранет-вікі на wiki.example.com цяпер раніцай перастала загружацца. Уведзенне адраса проста завешвае без паказу якіхся старонак.",
+            "objective": "Убачыць PC-Lab загружае wiki.example.com паспяхова па HTTP.",
+            "hints": [
+                "Запыт з PC-Lab ніколі не прыходзіць далей за крок пошуку назвы, якім занімаецца DNS-Internal — ён гібне прямо там, яшчэ да адправкі якога-небудзь запыту старонкі.",
+                "DNS-Internal не мае запісу, які пав'язвае wiki.example.com з адрасам, таму не можа сказаць PC-Lab дзе жыве сайт.",
+                "На DNS-Internal дадайце A-запіс для wiki.example.com, які паказвае на 10.0.30.1."
+            ],
+            "explanation": "Прежде чым браўзер можа атрымаць старонку па назве, компьютар павінен разрэшыць гэту назву ў IP-адрас праз DNS. Калі DNS-сервер не мае A-запісу для домена, разрэшэнне не ўдаецца і запыт не пакідае кліента. Дадаванне правільнага A-запісу адноўляе разрэшэнне назвы і дазволяе HTTP-запыту дасягнуць веб-сервера."
+        },
+        "bg": {
+            "title": "Уикито, което изчезна",
+            "story": "Служителите на PC-Lab казват, че интранет уикито на wiki.example.com престана да се зарежда тази сутрин. Въвеждането на адреса просто зависва без показване на страница.",
+            "objective": "Направете PC-Lab да заредилика wiki.example.com успешно по HTTP.",
+            "hints": [
+                "Заявката от PC-Lab никога не преминава мимо стъпката на търсене на име, която се обработва от DNS-Internal — тя умира там, преди да бъде изпратена каквато и да е заявка за страница.",
+                "DNS-Internal няма запис, който картографира wiki.example.com на адрес, поради което не може да каже на PC-Lab къде се намира сайтът.",
+                "На DNS-Internal добавете A запис за wiki.example.com, който сочи към 10.0.30.1."
+            ],
+            "explanation": "Преди браузърът да може да отнеме страница по име, компютърът трябва да разреши това име на IP адрес чрез DNS. Ако DNS сървърът няма A запис за домейна, разрешаването не успява и заявката никога не напуска клиента. Добавянето на правилния A запис възстановява разрешаването на имената и позволява на HTTP заявката да достигне уеб сървъра."
+        },
+        "bn": {
+            "title": "যে Wiki গায়েব হয়েছে",
+            "story": "PC-Lab এর কর্মীরা বলছেন যে ইনট্রানেট wiki.example.com সকালে লোড হওয়া বন্ধ করেছে। ঠিকানা টাইপ করলে কোনো পৃষ্ঠা ছাড়াই হ্যাং হয়ে যায়।",
+            "objective": "PC-Lab কে wiki.example.com সফলভাবে HTTP এর মাধ্যমে লোড করাতে হবে।",
+            "hints": [
+                "PC-Lab এর রিকোয়েস্ট DNS-Internal দ্বারা পরিচালিত নাম লুকআপ ধাপ অতিক্রম করে না — কোনো পৃষ্ঠা রিকোয়েস্ট পাঠানোর আগেই সেখানেই থেমে যায়।",
+                "DNS-Internal এর কাছে wiki.example.com কে কোনো ঠিকানায় ম্যাপ করার কোনো এন্ট্রি নেই, তাই এটি PC-Lab কে সাইটটি কোথায় আছে তা বলতে পারে না।",
+                "DNS-Internal এ, wiki.example.com এর জন্য একটি A রেকর্ড যোগ করুন যা 10.0.30.1 এর দিকে নির্দেশ করে।"
+            ],
+            "explanation": "ব্রাউজার নাম দ্বারা পৃষ্ঠা ফেচ করার আগে, পিসিকে সেই নামটি DNS এর মাধ্যমে একটি IP ঠিকানায় সমাধান করতে হবে। যদি DNS সার্ভারের কাছে ডোমেইনের জন্য কোনো A রেকর্ড না থাকে, তবে সমাধান ব্যর্থ হয় এবং রিকোয়েস্টটি ক্লায়েন্ট থেকে কখনো বের হয় না। সঠিক A রেকর্ড যোগ করা নাম সমাধান পুনরুদ্ধার করে এবং HTTP রিকোয়েস্টকে ওয়েব সার্ভারে পৌঁছাতে দেয়।"
+        },
+        "ca": {
+            "title": "La Wiki que va desaparèixer",
+            "story": "El personal a PC-Lab diu que la wiki d'intranet a wiki.example.com va deixar de carregar aquesta matinada. Escriure l'adreça simplement es queda bloquejat sense que es mostri cap pàgina.",
+            "objective": "Fer que PC-Lab carregui wiki.example.com correctament per HTTP.",
+            "hints": [
+                "La sol·licitud de PC-Lab mai no supera l'etapa de búsqueda de noms gestionada per DNS-Internal — es detén allà mateix abans que es pugui enviar cap sol·licitud de pàgina.",
+                "DNS-Internal no té cap entrada que mapegi wiki.example.com amb una adreça, de manera que no pot dir a PC-Lab on viu el lloc.",
+                "A DNS-Internal, afegiu un registre A per a wiki.example.com que apunti a 10.0.30.1."
+            ],
+            "explanation": "Abans que un navegador pugui obtenir una pàgina per nom, el PC ha de resoldre aquest nom a una adreça IP mitjançant DNS. Si el servidor DNS no té cap registre A per al domini, la resolució falla i la sol·licitud mai abandona el client. Afegir el registre A correcte restaura la resolució de noms i permet que la sol·licitud HTTP arribi al servidor web."
+        },
+        "cs": {
+            "title": "Wiki, která zmizela",
+            "story": "Personál na PC-Lab říká, že intranetová wiki na wiki.example.com přestala fungovat dnes ráno. Zadání adresy prostě systém zamrzne a neukazuje žádnou stránku.",
+            "objective": "Zprovoznit načítání wiki.example.com na PC-Lab přes HTTP.",
+            "hints": [
+                "Žádost od PC-Lab se nikdy nedostane přes krok vyhledávání názvů, který zpracovává DNS-Internal — zastaví se tam, ještě než se odešle nějaká žádost o stránku.",
+                "DNS-Internal nemá žádnou položku, která by mapovala wiki.example.com na adresu, takže nemůže PC-Lab sdělit, kde se lokalita nachází.",
+                "Na DNS-Internal přidejte A záznam pro wiki.example.com ukazující na 10.0.30.1."
+            ],
+            "explanation": "Než si prohlížeč může stáhnout stránku podle názvu, musí počítač převést ten název na IP adresu přes DNS. Pokud DNS server nemá pro doménu žádný A záznam, překlad selže a požadavek nikdy neopustí klienta. Přidání správného A záznamu obnoví překlad názvů a umožní, aby HTTP žádost dosáhla webového serveru."
+        },
+        "da": {
+            "title": "Wikien, der forsvandt",
+            "story": "Personalet på PC-Lab siger, at intranet-wikien på wiki.example.com holdt op med at indlæse i morges. At skrive adressen hænger bare op uden at vise nogen side.",
+            "objective": "Få PC-Lab til at indlæse wiki.example.com korrekt over HTTP.",
+            "hints": [
+                "Forespørgslen fra PC-Lab kommer aldrig forbi trinnet med navneopslag, som håndteres af DNS-Internal — den stopper lige der, før nogen sideanmodning sendes.",
+                "DNS-Internal har ingen post, der mapper wiki.example.com til en adresse, så den kan ikke fortælle PC-Lab, hvor webstedet ligger.",
+                "Tilføj en A-post for wiki.example.com på DNS-Internal, der peger på 10.0.30.1."
+            ],
+            "explanation": "Før en browser kan hente en side efter navn, skal PC'en løse det navn til en IP-adresse via DNS. Hvis DNS-serveren ikke har nogen A-post for domænet, mislykkes opløsningen, og forespørgslen forlader aldrig klienten. Tilføjelse af den korrekte A-post gendanner navneopløsningen og gør det muligt for HTTP-forespørgslen at nå webserveren."
+        },
+        "el": {
+            "title": "Το Wiki που εξαφανίστηκε",
+            "story": "Το προσωπικό στο PC-Lab λέει ότι το ενδοδίκτυο wiki στο wiki.example.com σταμάτησε να φορτώνει σήμερα το πρωί. Η πληκτρολόγηση της διεύθυνσης κάνει απλώς αναμονή χωρίς να εμφανιστεί καμία σελίδα.",
+            "objective": "Κάντε το PC-Lab να φορτώνει το wiki.example.com με επιτυχία μέσω HTTP.",
+            "hints": [
+                "Το αίτημα από το PC-Lab δεν ξεπερνά ποτέ το βήμα αναζήτησης ονόματος που διαχειρίζεται το DNS-Internal — σταματά ακριβώς εκεί πριν σταλεί κάποιο αίτημα σελίδας.",
+                "Το DNS-Internal δεν έχει καμία καταχώρηση που να αντιστοιχεί το wiki.example.com σε διεύθυνση, επομένως δεν μπορεί να πει στο PC-Lab πού βρίσκεται ο ιστότοπος.",
+                "Στο DNS-Internal, προσθέστε ένα A record για το wiki.example.com που δείχνει στο 10.0.30.1."
+            ],
+            "explanation": "Πριν ένα πρόγραμμα περιήγησης ανακτήσει μια σελίδα κατά όνομα, ο υπολογιστής πρέπει να επιλύσει αυτό το όνομα σε μια διεύθυνση IP μέσω DNS. Εάν ο διακομιστής DNS δεν έχει A record για το τομέα, η επίλυση αποτυγχάνει και το αίτημα δεν φεύγει ποτέ από τον πελάτη. Η προσθήκη του σωστού A record επαναφέρει την επίλυση ονόματος και επιτρέπει στο αίτημα HTTP να φτάσει στον διακομιστή ιστού."
+        },
+        "et": {
+            "title": "Kadunud wiki",
+            "story": "PC-Lab kasutajad teatavad, et sisemise võrgu wiki aadressil wiki.example.com lakkas täna hommikul laadimast. Aadressi sisestamine rippub ilma leheta.",
+            "objective": "Muuta, et PC-Lab laadiks wiki.example.com edukalt üle HTTP-protokolli.",
+            "hints": [
+                "Päring PC-Lab-ilt ei jõua kunagi nemenime lahendamise tasemest edasi, mida haldab DNS-Internal — see lõpeb seal enne, kui lehepäring saadetakse.",
+                "DNS-Internal-l puudub wiki.example.com-i aadressi kaardistava kirje, nii et see ei saa öelda PC-Lab-ile, kus sait asub.",
+                "DNS-Internal-l lisage A-kirje wiki.example.com jaoks, mis osutab 10.0.30.1-le."
+            ],
+            "explanation": "Enne kui brauser saab nime järgi lehte tuua, peab PC nime IP-aadressile lahendama DNS kaudu. Kui DNS-serveril puudub domeeni A-kirje, siis lahendamine ebaõnnestub ja päring ei lahku kliendilt. Õige A-kirje lisamine taastab nimelahutsuse ja võimaldab HTTP-päringu jõuda veebiserverini."
+        },
+        "eu": {
+            "title": "Ezabatutako wiki",
+            "story": "PC-Lab-eko langileek diotenez, wiki barnea wiki.example.com helbidean gaur goizean kargatzea gelditu da. Helbidea idazteak ez du erantzunik ematen.",
+            "objective": "Egin PC-Lab-ek wiki.example.com behar bezala kargatzea HTTP bidez.",
+            "hints": [
+                "PC-Lab-etik datorren eskaera inoiz ez dago nomenklatura ebazpenaren pausotik aurrera, DNS-Internal-ek kudeatzen dena — bertan gelditzen da orri-eskaera bidali aurretik.",
+                "DNS-Internal-ek ez du wiki.example.com-en helbidea mapa-duten sarrerarik, beraz ezin dio esan PC-Lab-eri non dagoen gunea.",
+                "DNS-Internal-ean, gehitu A erregistro bat wiki.example.com-arentzat, 10.0.30.1-era seinalatzen duena."
+            ],
+            "explanation": "Nabigatzaile batek izenaren bidez orria jaso ahal izateko, ordenagailuak izena IP-helbidean ebatzi behar du DNS bidez. DNS zerbitzariak domeinu baten A erregistrorik ez badute, ebazpena huts egiten du eta eskaera ez da klientetik irteten. A erregistro zuzena gehitzeak izenaren ebazpena berreskuratzen du eta HTTP eskaera web-zerbitzarira ailegatzen uzten du."
+        },
+        "fa": {
+            "title": "ویکی ناپدید شده",
+            "story": "کارمندان PC-Lab می‌گویند ویکی اینترنتی در wiki.example.com صبح امروز بارگذاری نشد. تایپ کردن آدرس بدون نتیجه معلق می‌ماند.",
+            "objective": "PC-Lab باید wiki.example.com را با موفقیت از طریق HTTP بارگذاری کند.",
+            "hints": [
+                "درخواست از PC-Lab هرگز از مرحله جستجوی نام که توسط DNS-Internal انجام می‌شود فراتر نمی‌رود — درست آنجا قطع می‌شود قبل از ارسال درخواست صفحه.",
+                "DNS-Internal هیچ رکورد مرتبطی برای wiki.example.com ندارد تا به PC-Lab بگوید سایت کجا است.",
+                "در DNS-Internal، یک رکورد A برای wiki.example.com اضافه کنید که به 10.0.30.1 اشاره کند."
+            ],
+            "explanation": "قبل از اینکه مرورگر بتواند صفحه را با نام بازیابی کند، رایانه باید آن نام را از طریق DNS به یک آدرس IP تبدیل کند. اگر سرور DNS رکورد A برای دامنه نداشته باشد، تبدیل شکست می‌خورد و درخواست از کلاینت خارج نمی‌شود. اضافه کردن رکورد A صحیح جستجوی نام را بازیابی می‌کند و به درخواست HTTP اجازه می‌دهد تا به سرور وب برسد."
+        },
+        "fi": {
+            "title": "Kadonnut wiki",
+            "story": "PC-Lab-käyttäjät raportoivat, että sisäisen verkon wiki-sivusto osoitteessa wiki.example.com lakkasi latautumasta tänä aamuna. Osoitteen kirjoittaminen jää odottamaan ilman sivua.",
+            "objective": "Tee PC-Lab-ista wiki.example.com latautuminen onnistuneesti HTTP:n yli.",
+            "hints": [
+                "Pyyntö PC-Lab-ista ei koskaan pääse nimen ratkaisun vaiheen yli, jota DNS-Internal hallinnoi — se pysähtyy siihen ennen kuin sivupyynnöstä lähetetään.",
+                "DNS-Internal-issa ei ole wiki.example.com-tietuetta, joten se ei voi kertoa PC-Lab-ille, missä sivusto sijaitsee.",
+                "Lisää DNS-Internal-iin A-tietue verkkotunnukselle wiki.example.com, joka osoittaa 10.0.30.1-osoitteeseen."
+            ],
+            "explanation": "Ennen kuin selain voi hakea sivua nimellä, tietokoneen on selvitettävä tämä nimi IP-osoitteeksi DNS:n kautta. Jos DNS-palvelimella ei ole domeenin A-tietuetta, nimen selvitys epäonnistuu ja pyyntö ei koskaan lähde asiakkaalta. Oikean A-tietueen lisääminen palauttaa nimen ratkaisun ja sallii HTTP-pyynnön saavuttaa web-palvelimen."
+        },
+        "fil": {
+            "title": "Nawala na wiki",
+            "story": "Ang mga empleyado sa PC-Lab ay nagsasabi na ang intranet wiki sa wiki.example.com ay huminto sa pag-load ngayong umaga. Ang pag-type ng address ay tumatagilid na walang pahina.",
+            "objective": "Gawing matagumpay ang pag-load ng PC-Lab sa wiki.example.com sa pamamagitan ng HTTP.",
+            "hints": [
+                "Ang request mula sa PC-Lab ay hindi kailanman lampas sa hakbang ng paghahanap ng pangalan na pinamahalaan ng DNS-Internal — tumigil doon bago ipadala ang pahina request.",
+                "Walang entry ang DNS-Internal na nag-map ng wiki.example.com sa address, kaya hindi nito masasabi sa PC-Lab kung nasaan ang site.",
+                "Sa DNS-Internal, magdagdag ng A record para sa wiki.example.com na tumuturo sa 10.0.30.1."
+            ],
+            "explanation": "Bago ang isang browser ay maaaring makuha ang isang pahina ayon sa pangalan, ang PC ay dapat malutas ang pangalang iyon sa isang IP address sa pamamagitan ng DNS. Kung walang A record ang DNS server para sa domain, ang resolution ay nabigo at ang request ay hindi kailanman umaalis sa client. Ang pagdagdag ng tamang A record ay nagbabalik ng name resolution at nagbibigay-daan sa HTTP request na maabot ang web server."
+        },
+        "gl": {
+            "title": "O Wiki que desapareceu",
+            "story": "O persoal de PC-Lab di que o wiki intranet en wiki.example.com deixou de cargarse esta mañá. Escribir o enderezo simplemente se queda pendurado sen mostrar ningunha páxina.",
+            "objective": "Fai que PC-Lab cargue wiki.example.com correctamente sobre HTTP.",
+            "hints": [
+                "A solicitude de PC-Lab nunca vai máis alá do paso de busca de nomes xestionado por DNS-Internal — morre ali mesmo antes de que se envíe ningunha solicitude de páxina.",
+                "DNS-Internal non ten ningunha entrada que asigne wiki.example.com a un enderezo, polo que non pode dicirlle a PC-Lab dónde vive o sitio.",
+                "En DNS-Internal, engade un rexistro A para wiki.example.com que apunte a 10.0.30.1."
+            ],
+            "explanation": "Antes de que un navegador poida buscar unha páxina polo nome, o PC debe resolver ese nome a un enderezo IP a través do DNS. Se o Servidor DNS non ten un rexistro A para o dominio, a resolución falla e a solicitude nunca abandona o cliente. Engadir o rexistro A correcto restaura a resolución de nomes e permite que a solicitude HTTP chegue ao servidor web."
+        },
+        "gu": {
+            "title": "લુપ્ત થયેલ વિકિ",
+            "story": "PC-Lab પર કર્મચારીઓ કહે છે કે wiki.example.com પર ઇન્ટ્રાનેટ વિકિ આજ સવાર બંધ થઈ ગયો. સરનામું ટાઈપ કરવાથી માત્ર હ્યાંગ થાય છે અને કોઈ પૃષ્ઠ દેખાતું નથી.",
+            "objective": "PC-Lab એ wiki.example.com HTTP પર સફળતાપૂર્વક લોડ કરો.",
+            "hints": [
+                "PC-Lab નું વિનંતી ક્યારેય DNS-Internal દ્વારા સંચાલિત નામ લુકઅપ પગલા કરતાં આગળ જતું નથી — તે ત્યાં જ મૃત્યુ પામે છે કોઈ પણ પૃષ્ઠ વિનંતી મોકલવામાં આવે તે પહેલાં.",
+                "DNS-Internal પાસે wiki.example.com ને સરનામે સાથે મેપ કરનો કોઈ પ્રવેશ નથી, તેથી તે PC-Lab ને સાઇટ ક્યાં છે તે કહી શકતું નથી.",
+                "DNS-Internal પર, wiki.example.com માટે A રેકોર્ડ ઉમેરો જે 10.0.30.1 તરફ નિર્દેશ કરે છે."
+            ],
+            "explanation": "ગ્રાહક તેના નામ દ્વારા પૃષ્ઠ લાવવા પહેલાં, PC એ તે નામને DNS માધ્યમે IP સરનામે માં ઉકેલવું આવશ્યક છે. જો DNS સર્વર પાસે ડોમેન માટે A રેકોર્ડ ન હોય તો, ઉકેલ નિષ્ફળ થાય છે અને વિનંતી ક્યારેય ક્લાયન્ટ ને છોડતું નથી. યોગ્ય A રેકોર્ડ ઉમેરવાથી નામ ઉકેલ પુનઃસ્થાપિત થાય છે અને HTTP વિનંતી વેબ સર્વર સુધી પહોંચવાની મંજૂરી આપે છે."
+        },
+        "he": {
+            "title": "הוויקי שנעלם",
+            "story": "הצוות ב-PC-Lab אומר שהוויקי באינטראנט ב-wiki.example.com הפסיק להיטען הבוקר. הקלדת הכתובת פשוט תקועה ללא הצגת עמוד.",
+            "objective": "הפוך את PC-Lab לטעון את wiki.example.com בהצלחה על HTTP.",
+            "hints": [
+                "הבקשה מ-PC-Lab לעולם לא עוברת את שלב חיפוש השם שמטפל בו DNS-Internal — היא מתה שם לפני שתשלח בקשת עמוד.",
+                "ל-DNS-Internal אין רשומה הממפה את wiki.example.com לכתובת, ולכן הוא לא יכול לומר ל-PC-Lab איפה האתר נמצא.",
+                "ב-DNS-Internal, הוסף רשומת A עבור wiki.example.com המצביעה על 10.0.30.1."
+            ],
+            "explanation": "לפני שדפדפן יכול להביא עמוד לפי שם, המחשב חייב לפתור את השם לכתובת IP דרך DNS. אם לשרת DNS אין רשומת A לתחום, ההחלטה נכשלת והבקשה לעולם לא עוזבת את הלקוח. הוספת רשומת A נכונה משחזרת את פתרון השם ומאפשרת לבקשת HTTP להגיע לשרת האינטרנט."
+        },
+        "hr": {
+            "title": "Wiki koji je nestao",
+            "story": "Osobljem na PC-Lab kažu kako je intranetni wiki na wiki.example.com prestao učitavati se ovog jutra. Pisanje adrese jednostavno visi bez prikaza stranice.",
+            "objective": "Natjerajte PC-Lab da uspješno učita wiki.example.com preko HTTP-a.",
+            "hints": [
+                "Zahtjev s PC-Lab nikada ne ide dalje od koraka pretraživanja imena koji radi DNS-Internal — umire tu prije nego što se pošalje bilo koji zahtjev stranice.",
+                "DNS-Internal nema stavke koja mapira wiki.example.com na adresu, pa ne može reći PC-Lab gdje web stranica postoji.",
+                "Na DNS-Internal dodajte A zapis za wiki.example.com koji pokazuje na 10.0.30.1."
+            ],
+            "explanation": "Prije nego što preglednik može dohvatiti stranicu po imenu, računalo mora razriješiti to ime na IP adresu kroz DNS. Ako DNS Server nema A zapisa za domenu, razrješavanje ne uspijeva i zahtjev nikada ne napušta klijenta. Dodavanje ispravljenog A zapisa obnavalja razrješavanje imena i omogućava da HTTP zahtjev dosegne web Server."
+        },
+        "hu": {
+            "title": "Az eltűnt Wiki",
+            "story": "A PC-Lab munkatársai azt mondják, hogy a wiki.example.com-on lévő intranet wiki ma reggel nem töltödött be. A cím begépelése csak lefagy, semmilyen oldal nem jelenik meg.",
+            "objective": "Tedd lehetővé, hogy a PC-Lab sikeresen betöltse a wiki.example.com oldalt HTTP-n keresztül.",
+            "hints": [
+                "A PC-Lab kérése soha nem jut túl a DNS-Internal által kezelt névkeresési lépésen — ott meghal, mielőtt bármilyen oldalkérés elküldődne.",
+                "A DNS-Internal nem rendelkezik a wiki.example.com címet egy címhez leképező bejegyzéssel, így nem tudja megmondani a PC-Lab-nak, hogy hol található az oldal.",
+                "A DNS-Internal-on adj hozzá egy A rekordot a wiki.example.com-hoz, amely a 10.0.30.1 címre mutat."
+            ],
+            "explanation": "Mielőtt egy böngésző név alapján oldalát lekérhetne, a számítógépnek azt a nevet IP-címre kell feloldania a DNS-en keresztül. Ha a DNS Server-nek nincs A rekordja a tartományhoz, a feloldás sikertelen lesz, és a kérés sosem hagyja el az klienst. A helyes A rekord hozzáadása helyreállítja a névefeloldást, és lehetővé teszi, hogy a HTTP kérés elérje a web szerver-t."
+        },
+        "hy": {
+            "title": "Անհետացած Վիկի",
+            "story": "PC-Lab-ում աշխատողները ասում են, որ intranet վիկին wiki.example.com-ում այս առավոտ դադարել է բեռնվել։ Հասցեն մուտքագրելը միայն կախվում է առանց էջի ցուցադրման։",
+            "objective": "Հարմար կերպով բեռնել PC-Lab-ից wiki.example.com-ը HTTP-ի միջով։",
+            "hints": [
+                "PC-Lab-ից ստացված հարցումն երբեք չի անցնում DNS-Internal-ից վարված անունների որոնման քայլից — այն ձախողվում է այնտեղ, մինչև որեւէ էջի հարցում ուղարկվի։",
+                "DNS-Internal-ն առնչություն չունի wiki.example.com-ը հասցեին կապելու այդ մուտքի հետ, ուստի չի կարող PC-Lab-ին ասել, թե որտեղ է գտնվում այդ կայքը։",
+                "DNS-Internal-ում ավելացրեք A մուտք wiki.example.com-ի համար, որը ցույց է տալիս 10.0.30.1-ին։"
+            ],
+            "explanation": "Մինչ որ զննարկիչը անունով էջ ստանա, համակարգիչը պետք է այդ անունը IP-հասցեի վերածի DNS-ի միջով։ Եթե DNS սերվերն A մուտք չունի տիրույթի համար, ապա resolution-ը ձախողվում է և հարցումն երբեք չի փախչում հաճախորդից։ Ճիշտ A մուտքի ավելացումը վերականգնում է անունների resolution-ը և թույլ տալիս HTTP հարցմանը հասնել վեբ սերվերին։"
+        },
+        "is": {
+            "title": "Vikisetið sem hvarf",
+            "story": "Starfsmenn á PC-Lab segja að intranet wiki á wiki.example.com hafi stöðvað að hlaðast í morgun. Að slá inn heimilisfangið hangir bara án þess að engin síða birtist.",
+            "objective": "Fá PC-Lab til að hlaða wiki.example.com með góðum árangri yfir HTTP.",
+            "hints": [
+                "Beiðnin frá PC-Lab kemst aldrei framhjá nafnupplausningu sem DNS-Internal sér um — hún deyja þar rétt fyrir því að engin síðubeiðni sé send.",
+                "DNS-Internal hefur engan færslu sem varpar wiki.example.com yfir á heimilisfang, svo það getur ekki sagt PC-Lab hvar síðan er.",
+                "Á DNS-Internal skaltu bæta við A-færslu fyrir wiki.example.com sem bendir á 10.0.30.1."
+            ],
+            "explanation": "Áður en vafri getur sótt síðu eftir nafni, þarf tölvan að leysa það nafn yfir í IP-heimilisfang með DNS. Ef DNS-þjónninn hefur enga A-færslu fyrir svæðið, mistakast upplausn og beiðnin fer aldrei frá biðlaranum. Með því að bæta réttri A-færslu er endurheimtir nafnupplausn og gerir HTTP-beiðni kleift að komast til vefþjónsins."
+        },
+        "ka": {
+            "title": "გაქრობილი ვიკი",
+            "story": "PC-Lab-ის თანამშრომლებმა თქვეს, რომ intranet ვიკი wiki.example.com-ზე დილის დროს დატვირთვა შეწყვიტა. მისამართის დაწერა მხოლოდ ჩამოკიდებულია გვერდი არ ნაჩვენებს.",
+            "objective": "გააკეთეთ, რომ PC-Lab წარმატებით ჩატვირთოს wiki.example.com HTTP-ის მეშვეობით.",
+            "hints": [
+                "PC-Lab-ից მოწოდებული მოთხოვნა არ გადის DNS-Internal-ის მხრიდან დამუშავებული სახელის დადგენის ნაბიჯს — იგი იქ იღუნება გვერდის მოთხოვნის გაგზავნამდე.",
+                "DNS-Internal-ს არ აქვს entry, რომელიც wiki.example.com-ს მისამართზე აკავშირებს, ამიტომ არ შეუძლია PC-Lab-ს უთხრას სად დევს ეს საიტი.",
+                "DNS-Internal-ზე დაამატეთ A record wiki.example.com-ისთვის, რომელიც უთითებს 10.0.30.1-ზე."
+            ],
+            "explanation": "სანამ ბრაუზერი სახელის მიხედვით გვერდის წამოღებას შეძლებს, კომპიუტერმა ეს სახელი DNS-ის საშუალებით IP-მისამართად უნდა გადაიტანოს. თუ DNS სერვერს არ აქვს A record დომენისთვის, გადაქცევა ვერ ხერხდება და მოთხოვნა ніколи არ ტოვებს კლიენტს. სწორი A record-ის დამატება აღადგენს სახელის დადგენას და HTTP მოთხოვნასთან ვებ სერვერამდე ჩამოდის."
+        },
+        "kk": {
+            "title": "Жоғалған Вики",
+            "story": "PC-Lab-дағы қызметкерлер инtranet-тің wiki.example.com сайты бүгін таңертең жүктелуі тоқтағанын айтты. Мекен-жайды теру тек ілінді, бетінің орын алмауы.",
+            "objective": "PC-Lab-дан wiki.example.com-ді HTTP арқылы сәтті түрде жүктеңіз.",
+            "hints": [
+                "PC-Lab-дан келген сұраным DNS-Internal-деғі атау ажыратуы ғана емес, ол осында ғана қайта қалады, кез-келген бет сұранымы жіберіліс.",
+                "DNS-Internal-де wiki.example.com-ді мекен-жайға сәйкес келтіретін жазба жоқ, сондықтан PC-Lab-қа сайттың орны туралы айта алмайды.",
+                "DNS-Internal-де wiki.example.com үшін 10.0.30.1-ге сілтейтін A жазба қосыңыз."
+            ],
+            "explanation": "Браузер атау бойынша бетті өлшей алатындай істес, компьютер ол атауды DNS арқылы IP мекен-жайына шешуі керек. Егер DNS сервері домен үшін A жазба болмаса, шешу сәтсіз болады және сұраным клиенттен қашпайды. Дұрыс A жазба қосу атау шешуін қалпына келтіреді және HTTP сұранымының веб-серверге жетуіне мүмкіндік береді."
+        },
+        "km": {
+            "title": "វិគីដែលបាត់ទៅ",
+            "story": "និយោជិតដែលនៅលើ PC-Lab និយាយថាវិគីក្នុងក្រុង intranet នៅលើ wiki.example.com មានការឈប់ផ្ទុកលើកព្រឹក។ ការវាយលេខសម្គាល់ត្រូវតែឈប់ដោយលេខទំព័រដែលមិនបង្ហាញ។",
+            "objective": "ឲ្យ PC-Lab ផ្ទុក wiki.example.com ដោយជោគជ័យលើ HTTP។",
+            "hints": [
+                "សំណើដែលមកពី PC-Lab មិនដែលឆ្លងកាត់ដំណាក់កាលស្វែងរក សំរាប់ DNS-Internal សោះ — វាស្លាប់នៅទីនោះរហូតទាល់តែឈប់ស្នើសុំលេខទំព័រ។",
+                "DNS-Internal មិនមាន entry ដែលផ្គូផ្គងលេខសម្គាល់ wiki.example.com ទៅលេខរៀង ដូច្នេះវាមិនអាចប្រាប់ PC-Lab ថាតម្លាភូមិស្ថាននៃក្រុមហ៊ុនបាន។",
+                "នៅលើ DNS-Internal បង្ថែម A record សម្រាប់ wiki.example.com ដែលចង្អុលទៅ 10.0.30.1។"
+            ],
+            "explanation": "មុនពេលក្រុម​គាត់អាចយក​ទំព័រដោយ​ឈ្មោះ កុំព្យូទ័រ​ត្រូវតែ​សម្រាប់​ឈ្មោះ​ដែល​នោះ​ទៅលេខរៀង IP តាមរយៈ DNS ។ ប្រសិនបើម៉ាស៊ីនកម្មវិធី DNS មិនមាន A record សម្រាប់ដែន សម្រាប់ដែលមិនបង្កើត ហើយឈប់ស្នើសុំដែលលេចចេញពីម៉ាស៊ីនកម្មវិធី។ ការបង្ថែម A record ត្រឹមត្រូវ ស្ដារលេខសម្គាល់បង្កើត ហើយឲ្យស្នើសុំ HTTP ឈានទៅម៉ាស៊ីនកម្មវិធី។"
+        },
+        "kn": {
+            "title": "ಕಾಣೆಯಾದ ವಿಕಿ",
+            "story": "PC-Lab ನಲ್ಲಿರುವ ಸಿಬ್ಬಂದಿ ಹೇಳುತ್ತಾರೆ ಇಂಟ್ರಾನೆಟ್ ವಿಕಿ wiki.example.com ಇಂದು ಬೆಳಿಗ್ಗೆ ಲೋಡ್ ಆಗುವುದನ್ನು ಬಿಟ್ಟುಕೊಟ್ಟಿತು. ವಿಳಾಸ ಟೈಪ್ ಮಾಡುವುದು ಕೇವಲ ಹ್ಯಾಂಗ್ ಆಗುತ್ತದೆ ಮತ್ತು ಯಾವುದೇ ಪುಟ ತೋರುತ್ತಿಲ್ಲ.",
+            "objective": "PC-Lab ರಿಂದ wiki.example.com ಅನ್ನು HTTP ಮೂಲಕ ಯಶಸ್ವಿಯಾಗಿ ಲೋಡ್ ಮಾಡಿ.",
+            "hints": [
+                "PC-Lab ರಿಂದ ಬರುವ ವಿನಂತಿ DNS-Internal ನಿಂದ ನಿರ್ವಹಿಸಲ್ಪಡುವ ಹೆಸರು ಲುಕಪ್ ಹಂತವನ್ನು ಎಂದೂ ಮೀರುವುದಿಲ್ಲ — ಯಾವುದೇ ಪುಟ ವಿನಂತಿ ಮೊದಲೇ ಅಲ್ಲಿ ಸಾಯುತ್ತದೆ.",
+                "DNS-Internal ಕ್ಕೆ wiki.example.com ಅನ್ನು ವಿಳಾಸಕ್ಕೆ ನಕ್ಷೆ ಮಾಡುವ ಯಾವುದೇ ನಮೂದು ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದು PC-Lab ಗೆ ಸೈಟ್ ಎಲ್ಲಿ ವಾಸ ಮಾಡುತ್ತದೆ ಎಂಬುದನ್ನು ಹೇಳಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ.",
+                "DNS-Internal ನಲ್ಲಿ, wiki.example.com ಗಾಗಿ A ರೆಕಾರ್ಡ್ ಸೇರಿಸಿ ಮತ್ತು ಅದನ್ನು 10.0.30.1 ಗೆ ಸೂಚಿಸಿ."
+            ],
+            "explanation": "ಬ್ರೌಜರ್ ಹೆಸರಿನಿಂದ ಪುಟವನ್ನು ಪಡೆಯುವ ಮೊದಲು, PC ಆ ಹೆಸರನ್ನು DNS ಮೂಲಕ IP ವಿಳಾಸಗೆ ನಿರ್ಧರಿಸಬೇಕು. ಯಾವುದೇ DNS ಸರ್ವರ್ ಡೊಮೇನ್‌ನ A ರೆಕಾರ್ಡ್ ಹೊಂದಿಲ್ಲದಿದ್ದರೆ, ನಿರ್ಧರಣ ವಿಫಲವಾಗುತ್ತದೆ ಮತ್ತು ವಿನಂತಿ ಕ್ಲೈಂಟ್ ಅನ್ನು ತೊರೆಯುವುದಿಲ್ಲ. ಸರಿಯಾದ A ರೆಕಾರ್ಡ್ ಸೇರಿಸುವುದರಿಂದ ಹೆಸರು ನಿರ್ಧರಣ ಪುನಃಸ್ಥಾಪಿತವಾಗುತ್ತದೆ ಮತ್ತು HTTP ವಿನಂತಿ ವೆಬ್ ಸರ್ವರ್‌ಗೆ ತಲುಪಲು ಅನುಮತಿ ನೀಡುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "Жоголгон вики",
+            "story": "PC-Lab тегинен иштеген адамдар интранет вики wiki.example.com бүгүн эртең менен жүктөлүүнү токтотканын айтышат. Даректи издеп жазуу системасы блокалоон болуп калат жана бети көрүнбөйт.",
+            "objective": "PC-Lab сайтынан wiki.example.com адресин HTTP аркылуу ийгиликтүү жүктөөнү обеспечить.",
+            "hints": [
+                "PC-Lab дан келген соромдо DNS-Internal чыгарган ат издөө этапын эч качан өтпөйт — каалайын барда өтөт, аткычы жүктөлүүдөн мурун.",
+                "DNS-Internal де wiki.example.com адресин картага сала турган жазуу жок, ошондуктан PC-Lab ге сайт кайда жашаганын айта албайт.",
+                "DNS-Internal да, wiki.example.com үчүн A жазуусун кошуп, аны 10.0.30.1 ге көрсөткүлө."
+            ],
+            "explanation": "Браузер ат боюнча битти жүктөөдөн мурун, компьютер ошол атты DNS аркылуу IP адресине айтып бермеси керек. Эгерде DNS сервери домен үчүн A жазуусу жок болсо, аталган электрондик дип издөө ишке ашпайт жана сороом клиенттен чыккын албайт. Туура A жазуусу кошсоңуз, атты айтып берүү ишке салынат жана HTTP сороомду веб серверине жөнөтөт."
+        },
+        "lo": {
+            "title": "ວິກິທີ່ຫາຍໄປ",
+            "story": "ເຈົ້າໜ້າທີ່ຢູ່ PC-Lab ກ່າວວ່າ intranet wiki ຢູ່ที່ wiki.example.com ໄດ້ຫຼຸດຈາກການໂຫລດເມື່ອເຊົ້າວານີ້. ການພິມທີ່ຢູ່ແບບນີ້ຫຼາຍເທົ່າກັບການຫຸ້ງທີ່ບໍ່ມີຫນ້າເວບໃດເພື່ອສະແດງ.",
+            "objective": "ເຮັດໃຫ້ PC-Lab ສາມາດໂຫລດ wiki.example.com ໄດ້ສຳເລັດຜ່ານ HTTP.",
+            "hints": [
+                "ຄໍາຂໍເຈິ່ງຈາກ PC-Lab ບໍ່ເຄີຍຜ່ານໄປກວ່າຂະບວນການຊອກຫາຊື່ທີ່ຈັດການໂດຍ DNS-Internal — ມັນຕາຍໃນທີ່ນັ້ນກ່ອນໃຫ້ຂໍຄໍາຂໍເວບໃດໆສົ່ງອອກໄປ.",
+                "DNS-Internal ບໍ່ມີບົດບັນທຶກໃດທີ່ສະແດງ wiki.example.com ໃຫ້ເປັນທີ່ຢູ່, ສະນັ້ນມັນບໍ່ສາມາດບອກ PC-Lab ວ່າເວບໄຊທ໌ມີຢູ່ທີ່ໃດ.",
+                "ຢູ່ DNS-Internal, ເພີ່ມບົດບັນທຶກ A ສໍາລັບ wiki.example.com ໂດຊີ້ໄປທີ່ 10.0.30.1."
+            ],
+            "explanation": "ກ່ອນທີ່ເບາະຕົວທີ່ຈະໂຫລດໜ້າດ້ວຍຊື່, ຄອມພິວເຕີຕ້ອງແກ້ໄຂຊື່ນັ້ນເປັນທີ່ຢູ່ IP ຜ່ານ DNS. ຖ້າເຊີບເວີ DNS ບໍ່ມີບົດບັນທຶກ A ສໍາລັບໂດເມນ, ການແກ້ໄຂຫຼະລາຍແລ້ວແລະຄໍາຂໍນັ້ນບໍ່ເຄີຍອອກຈາກຂ້າງຄົນລາ. ການເພີ່ມບົດບັນທຶກ A ທີ່ຖືກຕ້ອງຈະກູ້ຄືນວ່າງາຊື່ແລະໃຫ້ຄໍາຂໍ HTTP ເຖິງເວບເຊີບເວີ."
+        },
+        "lt": {
+            "title": "Dingusi viki",
+            "story": "PC-Lab darbuotojai praneša, kad intranet viki wiki.example.com šiandien atsisekrečianti negali užsiregistruoti. Įvėlus adresą tiesiog užstringa ir joks puslapis nerodomas.",
+            "objective": "Leiskite PC-Lab sėkmingai įkelti wiki.example.com per HTTP.",
+            "hints": [
+                "Prašymas iš PC-Lab niekada neperima DNS-Internal kuriamo vardo paieškos stadijos — jis ten pat miršta, dar prieš išsiunčiant jokį puslapio prašymą.",
+                "DNS-Internal neturi jokios įrašo, kuri susietų wiki.example.com su adresu, todėl negali pasakyti PC-Lab, kur yra svetainė.",
+                "DNS-Internal pridėkite A įrašą wiki.example.com nurodant 10.0.30.1."
+            ],
+            "explanation": "Prieš naršyklei galinčiai pasiekti puslapį pagal pavadinimą, kompiuteris turi paversti tą pavadinimą IP adresu per DNS. Jei DNS serveris neturi A įrašo domeno, skyrimas nepavyksta ir prašymas niekada nepalieka kliento. Pridėjus teisingą A įrašą, pavadinimo skyrymas atkuriamas ir HTTP prašymas pasiekia žiniatinklio serverį."
+        },
+        "lv": {
+            "title": "Pazudusī viki",
+            "story": "Personāls PC-Lab paziņo, ka intranet viki wiki.example.com šorīt beidza ielādēties. Adresas pie ievadīšanas vienkārši viesas piekarst, bet lapa nerādās.",
+            "objective": "Panāciet, lai PC-Lab veiksmīgi ielādē wiki.example.com pāri HTTP.",
+            "hints": [
+                "Pieprasījums no PC-Lab nekad nepāriet vārdnumura meklēšanas posmu, kuru pārvalda DNS-Internal — tas tur vienkārši nomirst, pirms vēl kāds lapas pieprasījums tiek izsūtīts.",
+                "DNS-Internal nav ieraksta, kas saistītu wiki.example.com ar adresi, tāpēc tā nevar pasakāt PC-Lab, kur atrodas vietne.",
+                "DNS-Internal pievienojiet A ierakstu wiki.example.com, kura norāda uz 10.0.30.1."
+            ],
+            "explanation": "Pirms pārlūkprogramma var iegūt lapu pēc vārda, datorsistēmai ir jāatrisina šis vārds uz IP adresi, izmantojot DNS. Ja DNS serverim nav A ieraksta domēnam, izšķirtspēja neizdodas un pieprasījums nekad neatstāj klientu. Pievienojot pareizo A ierakstu, vārdnumura atrisināšana tiek atjaunota un HTTP pieprasījums sasniedz tīmekļa serveri."
+        },
+        "mk": {
+            "title": "Вики-јата што исчезна",
+            "story": "Персоналот на PC-Lab кажува дека интранет вики на wiki.example.com престана да се вчитува овој поток. Куцање на адресата само висне без да се прикаже страната.",
+            "objective": "Направи PC-Lab успешно да вчита wiki.example.com преку HTTP.",
+            "hints": [
+                "Барањето од PC-Lab никогаш не минува низ чекорот за пребарување на имен што го обработува DNS-Internal — умира токму таму пред да се прати bilo какво барање за страна.",
+                "DNS-Internal нема запис што го пресликува wiki.example.com на адреса, па не може да му каже на PC-Lab каде живее страната.",
+                "На DNS-Internal, додај A запис за wiki.example.com што покажува на 10.0.30.1."
+            ],
+            "explanation": "Пред браузерот да може да преземе страна по име, компјутерот мора да го реши тоа име на IP адреса преку DNS. Ако DNS серверот нема A запис за доменот, резолвирањето неуспева и барањето никогаш не го напушта клиентот. Додавањето на вистинскиот A запис ја враћа резолвирањето на имиња и дозволува HTTP барањето да стигне на веб серверот."
+        },
+        "mn": {
+            "title": "Алга болсон вики",
+            "story": "PC-Lab-ын ажилтнууд wiki.example.com дээрх интранет вики өнөө өглөө ачаалахаа болилоо гэж хэлэв. Хаягийг оруулах нь хуудас харуулахгүйгээр зүгээр л зогслодог.",
+            "objective": "PC-Lab wiki.example.com-г HTTP-ээр амжилттайгаар ачаалуулахыг эргүүлэх.",
+            "hints": [
+                "PC-Lab-ээс ирсэн хүсэлт DNS-Internal-ээр зохицуулсан нэрний хайлтын үе шатыг хэзээ ч давж чадахгүй — аливаа хуудасны хүсэлт илгээхээс өмнө яг тэндээ үхдэг.",
+                "DNS-Internal wiki.example.com-г хаягаар буулгасан оруулалт байхгүй байдаг тул PC-Lab-д сайт хаана байгааг хэлж чадахгүй байна.",
+                "DNS-Internal дээр wiki.example.com-ийн A бичлэг нэмж 10.0.30.1-г заагулаарай."
+            ],
+            "explanation": "Браузер нэрээр хуудас авахаас өмнө компьютер тухайн нэрийг DNS-ээр IP хаяг руу оруулна. DNS сервер домэйн нэрийн A бичлэг байхгүй бол нэрний хайлт амжилтгүй болж хүсэлт клиентээс хойш явахгүй. Зөв A бичлэг нэмэхэд нэрний хайлт сэргэж HTTP хүсэлт вэб серверт хүрэх болно."
+        },
+        "mr": {
+            "title": "गायब झालेला विकी",
+            "story": "PC-Lab वरील कर्मचारी म्हणतात की wiki.example.com वरील इंट्रानेट विकी आज सकाळी लोड होणे थांबले. पत्ता टाइप करणे फक्त कोणताही पृष्ठ दर्शविल्याशिवाय अटकते.",
+            "objective": "PC-Lab हे wiki.example.com HTTP वर यशस्वीरित्या लोड करायला सक्षम करा.",
+            "hints": [
+                "PC-Lab कडून आलेली विनंती DNS-Internal ने हाताळलेल्या नाव लुकअप चरणाच्या पलीकडे कधीच जात नाही — कोणतीही पृष्ठ विनंती पाठवण्यापूर्वी तेथे मरते.",
+                "DNS-Internal कडे wiki.example.com ला पत्त्यामध्ये मॅप करणारी कोणतीही प्रविष्टी नाही, म्हणून तो PC-Lab ला साइट कुठे आहे हे सांगू शकत नाही.",
+                "DNS-Internal वर wiki.example.com साठी A रेकॉर्ड जोडा जो 10.0.30.1 ला निर्देश करतो."
+            ],
+            "explanation": "ब्राउজर नावाने पृष्ठ मिळविण्यापूर्वी, संगणकाने DNS द्वारे त्या नावाचे IP पत्त्यामध्ये रूपांतर करणे आवश्यक आहे. जर DNS सर्व्हरकडे डोमेन नावासाठी A रेकॉर्ड नसेल, तर रूपांतर अयशस्वी होईल आणि विनंती क्लायंट सोडून कधीच पुढे जाणार नाही. योग्य A रेकॉर्ड जोडल्याने नाव रूपांतर पुनः स्थापित होते आणि HTTP विनंती वेब सर्व्हरपर्यंत पोहोचू शकते."
+        },
+        "ms": {
+            "title": "Wiki Yang Hilang",
+            "story": "Kakitangan di PC-Lab mengatakan wiki intranet di wiki.example.com berhenti memuatkan pagi ini. Menaip alamat hanya tergantung tanpa sebarang halaman ditunjukkan.",
+            "objective": "Buat PC-Lab memuatkan wiki.example.com dengan berjaya melalui HTTP.",
+            "hints": [
+                "Permintaan dari PC-Lab tidak pernah melepasi langkah pencarian nama yang dikendalikan oleh DNS-Internal — ia mati tepat di sana sebelum sebarang permintaan halaman dihantar.",
+                "DNS-Internal tidak mempunyai entri memetakan wiki.example.com ke alamat, jadi ia tidak boleh memberitahu PC-Lab di mana laman web itu berada.",
+                "Pada DNS-Internal, tambahkan rekod A untuk wiki.example.com yang menunjuk ke 10.0.30.1."
+            ],
+            "explanation": "Sebelum penyemak imbas dapat mengambil halaman mengikut nama, PC mesti menyelesaikan nama itu ke alamat IP melalui DNS. Jika pelayan DNS tidak mempunyai rekod A untuk domain, penyelesaian gagal dan permintaan tidak pernah meninggalkan klien. Menambahkan rekod A yang betul memulihkan penyelesaian nama dan membenarkan permintaan HTTP mencapai pelayan web."
+        },
+        "ne": {
+            "title": "हराउँ विकि",
+            "story": "PC-Lab मा कर्मचारीहरू भन्छन् कि आज बिहान wiki.example.com मा इन्ट्रानेट विकि लोड हुन बन्द भएको छ। ठेगाना टाइप गर्दा कुनै पनि पृष्ठ दिखाइएन र यो हलिन्छ।",
+            "objective": "PC-Lab लाई wiki.example.com लोड गर्न HTTP मार्फत सफलतापूर्वक बनाउनुहोस्।",
+            "hints": [
+                "PC-Lab बाट अनुरोध DNS-Internal द्वारा सम्भालिएको नाम लुकअप चरणलाई कहिले पनि पास गर्दैन — यो कुनै पनि पृष्ठ अनुरोध पठाउनु अगि यहाँ मर्छ।",
+                "DNS-Internal सँग wiki.example.com लाई ठेगानामा म्यापिंग गर्ने कुनै प्रविष्टि छैन, यसले PC-Lab लाई साइट कहाँ रहेको छ भनन सक्दैन।",
+                "DNS-Internal मा, wiki.example.com को लागि A रेकर्ड थप्नुहोस् जसले 10.0.30.1 मा संकेत गर्छ।"
+            ],
+            "explanation": "ब्राउजर नामद्वारा पृष्ठ लिन सक्नु अगि, PC ले DNS मार्फत त्यो नामलाई IP ठेगानामा समाधान गर्नुपर्छ। यदि DNS सर्भरको डोमेनको लागि कुनै A रेकर्ड छैन भने, समाधान असफल हुन्छ र अनुरोध ग्राहकलाई छोड़्दैन। सही A रेकर्ड थप्दा नाम समाधान पुनः स्थापित हुन्छ र HTTP अनुरोधलाई वेब सर्भरमा पुग्न दिन्छ।"
+        },
+        "nl": {
+            "title": "De wiki die verdween",
+            "story": "Personeel op PC-Lab zegt dat de intranet wiki op wiki.example.com vanmorgen niet meer laadt. Als je het adres intypen, hangt het zonder dat er een pagina wordt weergegeven.",
+            "objective": "Zorg ervoor dat PC-Lab wiki.example.com succesvol via HTTP laadt.",
+            "hints": [
+                "Het verzoek van PC-Lab komt nooit voorbij de naamopzoekstap van DNS-Internal — het sterft daar af voordat er een paginaverzoek wordt verzonden.",
+                "DNS-Internal heeft geen vermelding die wiki.example.com aan een adres koppelt, dus het kan PC-Lab niet vertellen waar de site zich bevindt.",
+                "Voeg op DNS-Internal een A-record voor wiki.example.com toe dat naar 10.0.30.1 wijst."
+            ],
+            "explanation": "Voordat een browser een pagina op naam kan ophalen, moet de PC die naam via DNS naar een IP-adres omzetten. Als de DNS-server geen A-record voor het domein heeft, mislukt de omzetting en verlaat het verzoek nooit de client. Het toevoegen van de juiste A-record herstelt de naamomzetting en stelt de HTTP-aanvraag in staat de webserver te bereiken."
+        },
+        "no": {
+            "title": "Wikien som forsvant",
+            "story": "Personalet på PC-Lab sier at intranett-wikien på wiki.example.com sluttet å laste denne morgenen. Å skrive inn adressen henger bare opp uten at noen side vises.",
+            "objective": "Få PC-Lab til å laste wiki.example.com vellykket via HTTP.",
+            "hints": [
+                "Forespørselen fra PC-Lab kommer aldri forbi navneoppslag-trinnet som håndteres av DNS-Internal — det dør helt der før noen sideanmodning sendes.",
+                "DNS-Internal har ingen oppføring som mapper wiki.example.com til en adresse, så det kan ikke fortelle PC-Lab hvor nettstedet befinner seg.",
+                "Legg til en A-post for wiki.example.com på DNS-Internal som peker til 10.0.30.1."
+            ],
+            "explanation": "Før en nettleser kan hente en side efter navn, må PC-en løse det navnet til en IP-adresse via DNS. Hvis DNS-serveren ikke har noen A-post for domenet, mislykkes oppløsningen og forespørselen forlater aldri klienten. Å legge til den riktige A-posten gjenoppretter navneoppløsningen og gjør det mulig for HTTP-forespørselen å nå webserveren."
+        },
+        "or": {
+            "title": "ଲୁପ୍ତ ହୋଇଥିବା ଉଇକି",
+            "story": "PC-Lab ରେ କର୍ମଚାରୀମାନେ କହୁଛନ୍ତି ଯେ ଆଜ ସକାଳରେ wiki.example.com ରେ ଇନ୍ଟ୍ରାନେଟ୍ ଉଇକି ଲୋଡ ହେବ ବନ୍ଦ ହୋଇଯାଇଛି। ଠିକଣା ଟାଇପ କରିବା ମାତ୍ର କୌଣସି ପୃଷ୍ଠା ଦେଖାଦେଇ ହ୍ୟାଙ୍ଗ ହୋଇଯାଇଛି।",
+            "objective": "PC-Lab କୁ wiki.example.com ସଫଳତାର ସହ HTTP ଉପରେ ଲୋଡ କରନ୍ତୁ।",
+            "hints": [
+                "PC-Lab ରୁ ଅନୁରୋଧ DNS-Internal ଦ୍ୱାରା ପରିଚାଳିତ ନାମ ଲୁକଅପ୍ ପର୍ଯ୍ୟାୟକୁ କଦାପି ଅତିକ୍ରମ କରିନଥାଏ — ଏଟି ଯେକୌଣସି ପୃଷ୍ଠା ଅନୁରୋଧ ପଠାଯିବା ପୂର୍ବରୁ ଏଠାରେ ମରିଯାଏ।",
+                "DNS-Internal ର wiki.example.com କୁ ଏକ ଠିକଣାକୁ ମ୍ୟାପିଂ କରିବାର କୌଣସି ପ୍ରବିଷ୍ଟି ନାହିଁ, ତେଣୁ ଏଟି PC-Lab କୁ ସାଇଟ କେଉଁଠାରେ ଅଛି ତାହା କହିପାରିନଥାଏ।",
+                "DNS-Internal ରେ, wiki.example.com ପାଇଁ ଏକ A ରେକର୍ଡ ଯୋଗ କରନ୍ତୁ ଯାହା 10.0.30.1 ରୁ ନୁଆ।"
+            ],
+            "explanation": "ଏକ ବ୍ରାଉଜର ନାମ ଦ୍ୱାରା ଏକ ପୃଷ୍ଠା ଫେଚ୍ କରିବାରୁ ପୂର୍ବରୁ, PC ତାହାକୁ DNS ମାଧ୍ୟମରେ ଏକ IP ଠିକଣାକୁ ସମାଧାନ କରିବା ଆବଶ୍ୟକ। ଯଦି DNS ସର୍ଭର ର ଡୋମେନ ପାଇଁ କୌଣସି A ରେକର୍ଡ ନାହିଁ, ତେବେ ସମାଧାନ ବିଫଳ ହୁଏ ଏବଂ ଅନୁରୋଧ ଗ୍ରାହକ ଛାଡ଼ିନଥାଏ। ସଠିକ A ରେକର୍ଡ ଯୋଗ କରିବା ନାମ ସମାଧାନକୁ ପୁନରୁଦ୍ଧାର କରେ ଏବଂ HTTP ଅନୁରୋଧକୁ ୱେବ ସର୍ଭରେ ପହଂଚିବାକୁ ଦେଏ।"
+        },
+        "pa": {
+            "title": "ਜੋ ਵਿਕੀ ਗਾਇਬ ਹੋ ਗਈ",
+            "story": "PC-Lab 'ਤੇ ਸਟਾਫ ਕਹਿ ਰਿਹਾ ਹੈ ਕਿ wiki.example.com 'ਤੇ ਇੰਟਰਨੈੱਟ ਵਿਕੀ ਅੱਜ ਸਵੇਰੇ ਲੋਡ ਹੋਣਾ ਬੰਦ ਹੋ ਗਈ। ਐਡਰੈਸ ਲਿਖਣ ਨਾਲ ਕੋਈ ਪੰਨਾ ਦਿਖਾਈ ਦਿਖੇ ਬਿਨਾਂ ਹੀ ਮੁਲਤਵੀ ਹੋ ਜਾਂਦਾ ਹੈ।",
+            "objective": "PC-Lab ਨੂੰ wiki.example.com ਨੂੰ HTTP ਦੁਆਰਾ ਸਫਲਤਾ ਨਾਲ ਲੋਡ ਕਰਨਾ ਹੈ।",
+            "hints": [
+                "PC-Lab ਤੋਂ ਬਿਨੈਤੀ DNS-Internal ਦੁਆਰਾ ਹੰਡਲ ਕੀਤੇ ਗਏ ਨਾਮ ਲੁੱਕ-ਅੱਪ ਪੜਾਅ ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ — ਇਹ ਕੋਈ ਪੰਨੇ ਦੀ ਬਿਨੈਤੀ ਭੇਜਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਮਰ ਜਾਂਦੀ ਹੈ।",
+                "DNS-Internal ਕੋਲ wiki.example.com ਨੂੰ ਇੱਕ ਐਡਰੈਸ ਨਾਲ ਮੈਪ ਕਰਨ ਵਾਲਾ ਕੋਈ ਪ੍ਰਵਿਸ਼ਟੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ PC-Lab ਨੂੰ ਨਹੀਂ ਦੱਸ ਸਕਦਾ ਕਿ ਸਾਈਟ ਕਿੱਥੇ ਹੈ।",
+                "DNS-Internal 'ਤੇ, wiki.example.com ਲਈ A ਰਿਕਾਰਡ ਜੋੜੋ ਜੋ 10.0.30.1 ਵੱਲ ਇਸ਼ਾਰਾ ਕਰੇ।"
+            ],
+            "explanation": "ਇਸ ਤੋਂ ਪਹਿਲਾਂ ਕਿ ਬ੍ਰਾਊਜ਼ਰ ਨਾਮ ਦੁਆਰਾ ਪੰਨਾ ਲੋਡ ਕਰ ਸਕੇ, ਪੀਸੀ ਨੂੰ ਉਸ ਨਾਮ ਨੂੰ DNS ਦੁਆਰਾ IP ਐਡਰੈਸ ਵਿੱਚ ਹੱਲ ਕਰਨਾ ਲਾਜ਼ਮੀ ਹੈ। ਜੇਕਰ DNS ਸਰਵਰ ਕੋਲ ਡੋਮੇਨ ਲਈ A ਰਿਕਾਰਡ ਨਹੀਂ ਹੈ, ਤਾਂ ਰੈਜ਼ੋਲੂਸ਼ਨ ਫੇਲ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ ਬਿਨੈਤੀ ਕਲਾਇੰਟ ਤੋਂ ਕਦੇ ਨਹੀਂ ਜਾਂਦੀ। ਸਹੀ A ਰਿਕਾਰਡ ਜੋੜਨ ਨਾਲ ਨਾਮ ਰੈਜ਼ੋਲੂਸ਼ਨ ਠੀਕ ਹੋ ਜਾਂਦਾ ਹੈ ਅਤੇ HTTP ਬਿਨੈਤੀ ਵੈੱਬ ਸਰਵਰ ਤੱਕ ਪਹੁੰਚ ਜਾਂਦੀ ਹੈ।"
+        },
+        "pl": {
+            "title": "Wiki, Która Znikła",
+            "story": "Pracownicy na PC-Lab mówią, że wiki intranetowe na wiki.example.com przestało się ładować tego ranka. Wpisanie adresu zawieszają się bez wyświetlenia strony.",
+            "objective": "Sprawić, że PC-Lab załaduje wiki.example.com poprawnie przez HTTP.",
+            "hints": [
+                "Żądanie z PC-Lab nigdy nie przechodzi poza etap wyszukiwania nazw obsługiwanego przez DNS-Internal — umiera tam, zanim zostanie wysłane jakiekolwiek żądanie strony.",
+                "DNS-Internal nie ma wpisu mapującego wiki.example.com na adres, więc nie może powiedzieć PC-Lab, gdzie находится strona.",
+                "Na DNS-Internal dodaj rekord A dla wiki.example.com wskazujący na 10.0.30.1."
+            ],
+            "explanation": "Zanim przeglądarka będzie mogła pobrać stronę po nazwie, komputer musi rozwiązać tę nazwę na adres IP za pośrednictwem DNS. Jeśli serwer DNS nie ma rekordu A dla domeny, rozwiązywanie się nie powiedzie i żądanie nigdy nie opuści klienta. Dodanie prawidłowego rekordu A przywraca rozwiązywanie nazw i pozwala żądaniu HTTP dotrzeć do serwera internetowego."
+        },
+        "pt-PT": {
+            "title": "O Wiki Que Desapareceu",
+            "story": "A equipa no PC-Lab diz que a wiki intranet em wiki.example.com deixou de carregar esta manhã. Digitar o endereço apenas fica pendurado sem página apresentada.",
+            "objective": "Fazer com que PC-Lab carregue wiki.example.com com sucesso através de HTTP.",
+            "hints": [
+                "O pedido do PC-Lab nunca passa pela etapa de pesquisa de nomes tratada pelo DNS-Internal — morre ali mesmo antes de qualquer pedido de página ser enviado.",
+                "DNS-Internal não tem nenhuma entrada mapeando wiki.example.com para um endereço, por isso não consegue dizer ao PC-Lab onde o site está.",
+                "No DNS-Internal, adicione um registo A para wiki.example.com apontando para 10.0.30.1."
+            ],
+            "explanation": "Antes de um navegador conseguir obter uma página pelo nome, o PC deve resolver esse nome para um endereço IP através de DNS. Se o servidor DNS não tiver um registo A para o domínio, a resolução falha e o pedido nunca sai do cliente. Adicionar o registo A correto restaura a resolução de nomes e permite que o pedido HTTP chegue ao servidor web."
+        },
+        "rm": {
+            "title": "La Wiki Che Ha Sparitu",
+            "story": "Il persunal sin PC-Lab di che la wiki intranet sin wiki.example.com ha stupass da chargia questa matina. Tippar l'adressa cumbina mo che nagin pagina vegn mussada.",
+            "objective": "Fai che PC-Lab chargiai wiki.example.com cun success via HTTP.",
+            "hints": [
+                "La dumonda da PC-Lab na survegn mai gia dals Pass da tschertga dal numen tractà da DNS-Internal — ella mussa dirittamain là ensi che ina dumonda da pagina vegn mandada.",
+                "DNS-Internal n'ha nagina antrada che muntegia wiki.example.com ad ina adressa, per quai na po ella i na dir a PC-Lab nua che la website staja.",
+                "Sin DNS-Internal, agiuntscha ina antrada A per wiki.example.com che pointegia a 10.0.30.1."
+            ],
+            "explanation": "Ensi che ina navigatora possa chargia ina pagina cun numen, sto il PC tscherchar il numen vid ina adressa IP via DNS. Sch'il Server DNS n'ha nagina antrada A per il domena, fa la tschertga fallada e la dumonda na survegn mai dal client. Cun agiuntar l'antrada A giusta vegn la tschertga dal numen restaurada e la dumonda HTTP pò arrivair al server web."
+        },
+        "ro": {
+            "title": "Wiki-ul Care A Dispărut",
+            "story": "Personalul de pe PC-Lab spune că wiki-ul intranet de la wiki.example.com a încetat să se încarce diseară. Tastarea adresei doar se suspendă fără a afișa o pagină.",
+            "objective": "Faceți ca PC-Lab să încarce wiki.example.com cu succes prin HTTP.",
+            "hints": [
+                "Cererea de la PC-Lab nu depășește niciodată etapa de căutare a numelor tratată de DNS-Internal — moare chiar acolo, înainte ca vreun cerere de pagină să fie trimis.",
+                "DNS-Internal nu are nicio intrare care mapează wiki.example.com la o adresă, deci nu poate spune PC-Lab unde se află situl.",
+                "Pe DNS-Internal, adăugați o înregistrare A pentru wiki.example.com care indică 10.0.30.1."
+            ],
+            "explanation": "Înainte ca un browser să poată extrage o pagină după nume, calculatorul trebuie să rezolve acel nume la o adresă IP prin DNS. Dacă serverul DNS nu are o înregistrare A pentru domeniu, rezolvarea eșuează și cererea nu pleacă niciodată de la client. Adăugarea înregistrării A corecte restabilește rezolvarea numelor și permite ca cererea HTTP să ajungă la serverul web."
+        },
+        "si": {
+            "title": "අතුරු දූරගම්‍ය විකි",
+            "story": "PC-Lab හි කর්මचාරීවරු කිව්වා අන්තර්ජාල විකි wiki.example.com අද උදෑසරේ පූරණය වීම නතර විය. ලිපිනය යතුරුවරණ කිරීම සිතින් එසවුන්න පිටුවක් පෙන්වා නොදෙයි.",
+            "objective": "PC-Lab විසින් HTTP හරහා wiki.example.com සාර්ථකව පූරණය කරන්න.",
+            "hints": [
+                "PC-Lab සිට ඉල්ලීම DNS-Internal විසින් හසුරුවන නාම සෙවුම් පියවරෙන් කිසිවිට ඉදිරියට යන්නේ නැති අතර, පිටු ඉල්ලීම යැවීමට පෙර එතැනින්ම අවසන් වේ.",
+                "DNS-Internal සතුව wiki.example.com ලිපිනයට සිතියම්කරණ ඇතුළුවතක් නොමැති අතර, එම නිසා එය PC-Lab ට භූමිකා ගෙවතරේ පිහිටීම කිව්වා දිය නොහැකි ය.",
+                "DNS-Internal මත, wiki.example.com සඳහා A වාර්තාවක් 10.0.30.1 ට යොමු කර එක්කර ගන්න."
+            ],
+            "explanation": "පිරිස බ්‍රවුසරයකින් නාම ගිණුම් කර පිටුවක් ගැනීමට හෙතෙUID, පරිගණකය එම නාමය DNS හරහා IP ලිපිනයට හරවා ගැනීම ඉතා වැදගත් ය. DNS සේවාදායකයාට වසම් නාමය සඳහා A වාර්තාවක් නොමැති නම්, නාම හරවා ගැනීම අසාර්ථක වන අතර ඉල්ලීම දැමුම්කරුගෙන් ඉදිරියට යන්නේ නැත. නිවැරදි A වාර්තාව එක්කර ගැනීමෙන් නාම හරවා ගැනීම සworkout නොවන අතර HTTP ඉල්ලීම ජාල සේවාදායකයා වෙත ළඟා වේ."
+        },
+        "sk": {
+            "title": "Wiki, ktorá zmizla",
+            "story": "Personál na PC-Lab hovorí, že intranetová wiki na wiki.example.com prestala dnes ráno načítavať. Zadaním adresy sa aplikácia zamrzne bez zobrazenia stránky.",
+            "objective": "Nechajte PC-Lab úspešne načítať wiki.example.com cez HTTP.",
+            "hints": [
+                "Požiadavka z PC-Lab nikdy neprejde krok vyhľadávania mena spracúvaný DNS-Internal — zemrie hneď tam skôr, ako sa pošle nejaký požiadavka na stránku.",
+                "DNS-Internal nemá záznam mapujúci wiki.example.com na adresu, takže nemôže povedať PC-Lab, kde sa lokalita nachádza.",
+                "Na DNS-Internal pridajte A záznam pre wiki.example.com smerujúci na 10.0.30.1."
+            ],
+            "explanation": "Skôr ako môže prehliadač načítať stránku podľa názvu, musí počítač vyriešiť tento názov na IP adresu prostredníctvom DNS. Ak DNS Server nemá A záznam pre doménu, rozlíšenie domény zlyhá a požiadavka nikdy neopustí klienta. Pridaním správneho A záznamu sa obnoví rozlíšenie mena a umožní HTTP požiadavke dosiahnuť webový Server."
+        },
+        "sl": {
+            "title": "Wiki, ki je izginila",
+            "story": "Osebje na PC-Lab pravi, da se intranetna wiki na wiki.example.com danes zjutraj ni več nalagala. Vnos naslova se zgodi brez prikaza strani.",
+            "objective": "Naredite, da PC-Lab uspešno naloži wiki.example.com preko HTTP.",
+            "hints": [
+                "Zahteva z PC-Lab nikoli ne gre mimo koraka iskanja imen, ki ga upravlja DNS-Internal — umre prav tam, preden se pošlje kakršen koli zahtevek za stran.",
+                "DNS-Internal nima vnosa, ki bi mapiral wiki.example.com na naslov, zato ne more reči PC-Lab, kje se spletni kraj nahaja.",
+                "Na DNS-Internal dodajte A zapis za wiki.example.com, ki kaže na 10.0.30.1."
+            ],
+            "explanation": "Preden lahko brskalnik naloži stran po imenu, mora računalnik to ime razrešiti na IP naslov prek DNS. Če Strežnik DNS nima A zapisa za domeno, razrešitev ne uspe in zahtevek nikoli ne zapusti Client. Dodajanje pravilnega A zapisa obnovini razrešitev imen in omogoči zahtevku HTTP, da doseže spletni Server."
+        },
+        "sq": {
+            "title": "Wiki-ja që Zhdukur",
+            "story": "Personeli në PC-Lab thotë se intranet wiki në wiki.example.com ndaloi të ngarkohej këtë mëngjes. Shkruarja e adresës thjesht ngecet pa shfaqur faqe.",
+            "objective": "Bëni që PC-Lab të ngarkojë wiki.example.com me sukses përmes HTTP.",
+            "hints": [
+                "Kërkesa nga PC-Lab nuk kalon kurrë hapin e kërkimit të emrit të trajtuar nga DNS-Internal — vdes pikërisht atje para se çdo kërkesë për faqe të dërgohet.",
+                "DNS-Internal nuk ka hyrje që të hartojë wiki.example.com në një adresë, kështu që nuk mund t'i thotë PC-Lab se ku ndodhet sajti.",
+                "Në DNS-Internal, shtoni një zapis A për wiki.example.com që tregon në 10.0.30.1."
+            ],
+            "explanation": "Para se një shfletues të mundë të marrë një faqe sipas emrit, kompjuteri duhet të zgjidhë atë emër në një Numri i portit përmes DNS. Nëse Serveri DNS nuk ka një zapis A për domenën, rezolucioni dështon dhe kërkesa nuk e lë kurrë Client. Shtimi i zapis A të saktë e rikthon zgjidhjen e emrit dhe lejon kërkesën HTTP të arrijë Serverin web."
+        },
+        "sr": {
+            "title": "Wiki који је нестао",
+            "story": "Особље на PC-Lab каже да је интранет wiki на wiki.example.com престало да се учитава овог јутра. Куцање адресе само висит без приказа странице.",
+            "objective": "Нацини да PC-Lab успешно учита wiki.example.com преко HTTP.",
+            "hints": [
+                "Захтев са PC-Lab никад не пређе корак резолвовања имена који обрађује DNS-Internal — умре баш тамо пре него што се пошаље било који захтев странице.",
+                "DNS-Internal нема записа који мапира wiki.example.com на адресу, тако да не може рећи PC-Lab где се сајт nalazi.",
+                "На DNS-Internal додајте A запис за wiki.example.com који показује на 10.0.30.1."
+            ],
+            "explanation": "Пре него што браузер може учитати страницу по имену, рачунар мора резолвовати то име на IP адресу преко DNS. Ако DNS сервер нема A запис за домену, резолвовање не успева и захтев никад не напушта Client. Додавањем исправног A записа враћа се резолвовање имена и омогућава захтеву HTTP да достигне web Server."
+        },
+        "sv": {
+            "title": "Wikin som försvann",
+            "story": "Personal på PC-Lab säger att intranetwikien på wiki.example.com slutade ladda denna morgon. Att skriva in adressen hänger bara utan att visa någon sida.",
+            "objective": "Få PC-Lab att ladda wiki.example.com framgångsrikt över HTTP.",
+            "hints": [
+                "Förfrågan från PC-Lab kommer aldrig förbi namnuppslagningssteget som hanteras av DNS-Internal — den dör där innan någon sidbegäran skickas.",
+                "DNS-Internal har ingen post som mappar wiki.example.com till en adress, så den kan inte tala om för PC-Lab var webbplatsen finns.",
+                "Lägg till en A-post för wiki.example.com på DNS-Internal som pekar till 10.0.30.1."
+            ],
+            "explanation": "Innan en webbläsare kan hämta en sida efter namn måste datorn lösa det namnet till en IP-adress via DNS. Om DNS-servern inte har någon A-post för domänen misslyckas upplösningen och begäran lämnar aldrig klienten. Genom att lägga till rätt A-post återställs namnupplösningen och HTTP-begäran kan nå webbservern."
+        },
+        "sw": {
+            "title": "Wiki Iliyopotea",
+            "story": "Wafanyikazi kwenye PC-Lab wanasema wiki ya intraneti kwenye wiki.example.com ilisimama kuingiza asubuhi hii. Kuandika anwani hiyo inabaki bila kuonyesha ukurasa yoyote.",
+            "objective": "Fanya PC-Lab ipakie wiki.example.com kwa mafanikio juu ya HTTP.",
+            "hints": [
+                "Ombi kutoka kwa PC-Lab haliendi zaidi ya hatua ya utaftaji wa jina inayosimamiwa na DNS-Internal — inaanguka hapo kabla ombi lolote la ukurasa kutumwa.",
+                "DNS-Internal haina ingizo linalolingana na wiki.example.com kwa anwani, kwa hivyo haiwezi kumwambia PC-Lab mahali ambapo tovuti inaishi.",
+                "Kwenye DNS-Internal, ongeza rekodi ya A kwa wiki.example.com inayoelekeza kwenye 10.0.30.1."
+            ],
+            "explanation": "Kabla kwa krowser kuweza kuficha ukurasa kwa jina, kompyuta lazima kutatua jina hilo kwa anwani ya IP kupitia DNS. Ikiwa seva ya DNS haina rekodi ya A kwa kikoa, tatizo linaishia na ombi haliachi mteja. Kuongeza rekodi ya A sahihi hurudisha tatizo la jina na kuruhusu ombi la HTTP kufikia seva ya wavuti."
+        },
+        "ta": {
+            "title": "மறைந்து போன விக்கி",
+            "story": "PC-Lab இல் பணிபுரியும் நபர்கள் wiki.example.com இல் உள்ள இன்ட்ரანெட் விக்கி இன்று காலை লोड ஆவதை நிறுத்திவிட்டதாக கூறுகிறார்கள். முகவரியை உள்ளிட்டால் பக்கமே காட்டாமல் நிறைந்து போகிறது.",
+            "objective": "PC-Lab க்கு wiki.example.com ஐ HTTP மூலம் வெற்றிகரமாக लोड செய்யவும்.",
+            "hints": [
+                "PC-Lab இலிருந்து வரும் கோரிக்கை DNS-Internal ஆல் கையாளப்படும் பெயர் தேடல் படியை கடக்கவே பெறுவதில்லை — பக்க கோரிக்கை அனுப்படுவதற்கு முன்னே அங்கே வெளியேறிவிடுகிறது.",
+                "DNS-Internal ல் wiki.example.com ஐ முகவரிக்கு மேப் செய்யும் நுழைவேடை இல்லை, எனவே PC-Lab க்கு தளம் எங்கே உள்ளது என்று சொல்ல முடிவதில்லை.",
+                "DNS-Internal ல் wiki.example.com க்கான A रेकॉर्ड் சேர்க்கவும் அதுவும் 10.0.30.1க்கு சுட்டிக்காட்ட."
+            ],
+            "explanation": "ब्राउज़र பெயரால் பக்கத்தை பெற்றுக்கொள்வதற்கு முன்னர், கணினி அந்த பெயரை DNS வழிய IP முகவரிக்கு பிரித்து அறிய வேண்டும். DNS சர்வர் க்கு அந்த டொமைன்க்கு A रेकॉर்ड் இல்லையென்றால், பிரிந்து அறிதல் தோல்வி அடைய வேண்டும் மற்றும் கோரிக்கை கிளையிண்ட்டை விட்டு மேலே செல்வதில்லை. சரியான A रेकॉर்ड் சேர்ப்பதால் பெயர் பிரிந்து அறிதல் மறுபடியும் நிறுவப்பட்டு HTTP கோரிக்கை வலை சேவையக்கு சென்றடைய முடியும்."
+        },
+        "te": {
+            "title": "అదృశ్యమైన విక్కీ",
+            "story": "PC-Lab పై సిబ్బంది wiki.example.com వద్ద ఉన్న ఇంట్రానెట్ విక్కీ ఈ ఉదయం లోడ్ చేయడం ఆపిపోయిందని చెప్పారు. చిరునామాను టైప్ చేస్తే ఎటువంటి పేజీ చూపించకుండా చుట్టుకుంటుంది.",
+            "objective": "PC-Lab కు wiki.example.com హెచ్‌టిటిపి వేటిదిగా విజయవంతంగా లోడ్ చేయించండి.",
+            "hints": [
+                "PC-Lab నుండి వచ్చిన అభ్యర్థన DNS-Internal ద్వారా నిర్వహించిన పేరు లుకప్ దశను దాటకుండానే ఆపివేయబడుతుంది — ఏ పేజీ అభ్యర్థన పంపించడానికి ముందే అక్కడ చేరుకుంటుంది.",
+                "DNS-Internal కు wiki.example.com ను చిరునామాకు మ్యాప్ చేసే ఎంట్రీ లేదు, కాబట్టి PC-Lab కు సైట్ ఎక్కడ ఉందో చెప్పలేనుంది.",
+                "DNS-Internal పై wiki.example.com కు A రికార్డ్ జోడించండి ఇది 10.0.30.1 ను సూచిస్తుంది."
+            ],
+            "explanation": "బ్రౌజర్ పేరు ద్వారా పేజీని పొందటానికి ముందు, పిసి ఆ పేరును DNS ద్వారా IP చిరునామాకు పరిష్కరించాలి. DNS సర్వర్ డొమైన్ కోసం A రికార్డ్ లేకపోతే, పరిష్కారం విఫలమవుతుంది మరియు అభ్యర్థన క్లయింట్‌ను విడిచిపెట్టలేదు. సరైన A రికార్డ్ జోడించడం పేరు పరిష్కారాన్ని పునరుద్ధరిస్తుంది మరియు HTTP అభ్యర్థన వెబ్ సర్వర్‌కు చేరేందుకు అనుమతిస్తుంది."
+        },
+        "uk": {
+            "title": "Вики, яка зникла",
+            "story": "Персонал на PC-Lab повідомляє, що інтернет-вікі на wiki.example.com перестала завантажуватися цього ранку. Введення адреси просто зависає, не показуючи жодної сторінки.",
+            "objective": "Змусити PC-Lab успішно завантажити wiki.example.com через HTTP.",
+            "hints": [
+                "Запит з PC-Lab ніколи не проходить крізь кроку пошуку імені, яку обробляє DNS-Internal — він зупиняється саме там, перш ніж буде надіслано будь-який запит сторінки.",
+                "DNS-Internal не має запису, що映射 wiki.example.com на адресу, тому не може сказати PC-Lab, де розташована сайт.",
+                "На DNS-Internal додайте A запис для wiki.example.com, що вказує на 10.0.30.1."
+            ],
+            "explanation": "Перш ніж браузер зможе отримати сторінку за іменем, комп'ютер мусить розв'язати це ім'я на IP-адресу через DNS. Якщо DNS сервер не має A запису для домену, розв'язання не вдається, і запит ніколи не залишає клієнта. Додавання коректного A запису відновлює розв'язання імені та дозволяє HTTP запиту досягти веб-сервера."
+        },
+        "ur": {
+            "title": "ختم ہونے والا ویکی",
+            "story": "PC-Lab پر کارمند کہتے ہیں کہ انٹرانیٹ ویکی wiki.example.com آج صبح لوڈ ہونا بند ہو گیا۔ پتہ درج کرنے سے صرف ہینگ ہو جاتا ہے اور کوئی صفحہ نظر نہیں آتا۔",
+            "objective": "PC-Lab کو HTTP کے ذریعے wiki.example.com کامیابی سے لوڈ کریں۔",
+            "hints": [
+                "PC-Lab کی طلب DNS-Internal کے ذریعے سنبھالے جانے والے نام لکھ کرنے کے قدم سے آگے نہیں جاتی — یہ وہیں ختم ہو جاتی ہے کسی صفحے کی درخواست بھیجنے سے پہلے۔",
+                "DNS-Internal کے پاس wiki.example.com کو کسی پتے سے متصل کرنے والا ریکارڈ نہیں ہے، اس لیے یہ PC-Lab کو سائٹ کہاں ہے بتا نہیں سکتا۔",
+                "DNS-Internal پر، wiki.example.com کے لیے ایک A ریکارڈ شامل کریں جو 10.0.30.1 کی طرف اشارہ کرے۔"
+            ],
+            "explanation": "اس سے پہلے کہ براؤزر کسی نام سے صفحہ حاصل کر سکے، کمپیوٹر کو DNS کے ذریعے اس نام کو IP پتے میں حل کرنا ہوگا۔ اگر DNS سرور کے پاس ڈومین کے لیے کوئی A ریکارڈ نہیں ہے، تو حل ناکام ہو جاتا ہے اور درخواست کبھی کلائنٹ سے نہیں نکلتی۔ صحیح A ریکارڈ شامل کرنے سے نام کا حل دوبارہ شروع ہوتا ہے اور HTTP درخواست ویب سرور تک پہنچتی ہے۔"
+        },
+        "zu": {
+            "title": "I-Wiki Eyalahlekile",
+            "story": "Abasebenzi ku-PC-Lab bethi i-intranet wiki ku-wiki.example.com yayeka ukungenisa ngakusasa. Ukuthayipela ikheli kungenamthi kunala pheji eboniswa.",
+            "objective": "Yenza ukuthi PC-Lab ilode i-wiki.example.com ngokuphumelela ngo-HTTP.",
+            "hints": [
+                "Isicelo esisuka ku-PC-Lab akufiki kahle kwedingi lokubheka igama elilenganiselwa i-DNS-Internal — yashona khona ngaphambi kokuthumela isicelo sapheji.",
+                "I-DNS-Internal ayinarekhodi emiringaniselweni e-wiki.example.com ku-akheli, ngakho ayikwazi ukunikezela u-PC-Lab wendawo esindawo sikhona.",
+                "Ku-DNS-Internal, engeza irekhodi le-A ye-wiki.example.com ebhekela ku-10.0.30.1."
+            ],
+            "explanation": "Ngaphambi kokuba isikhwele singakwazi ukunikezela ipheji ngegama, ikhompyutha kufanele iluluze igama lelo iye ku-akheli ye-IP nge-DNS. Uma iseva ye-DNS ayinarekhodi le-A yesizinda, iluluzo lishayela futhi isicelo asikaze sikhiphe ku-client. Ukwengeza irekhodi le-A elungile kubuya iluluzo legama futhi kuvumela isicelo se-HTTP ukufika ku-server yewebhu."
+        },
+        "hi": {
+            "title": "वह विकी जो गायब हो गई",
+            "story": "PC-Lab पर कर्मचारी कहते हैं कि wiki.example.com पर इंट्रानेट विकी इस सुबह लोड होना बंद हो गई। पता टाइप करने से कोई पेज नहीं दिख रहा, बस यह लटक जाता है।",
+            "objective": "PC-Lab को wiki.example.com को HTTP पर सफलतापूर्वक लोड करना चाहिए।",
+            "hints": [
+                "PC-Lab से आने वाली रिक्वेस्ट DNS-Internal द्वारा संभाली जाने वाली नाम लुकअप स्टेप से आगे नहीं जाती — कोई पेज रिक्वेस्ट भेजे जाने से पहले ही वहीं विफल हो जाती है।",
+                "DNS-Internal के पास wiki.example.com को किसी पते से मैप करने के लिए कोई एंट्री नहीं है, इसलिए यह PC-Lab को साइट का पता नहीं बता सकता।",
+                "DNS-Internal पर wiki.example.com के लिए एक A रिकॉर्ड जोड़ें जो 10.0.30.1 को इंगित करता है।"
+            ],
+            "explanation": "ब्राउज़र किसी नाम द्वारा पेज प्राप्त करने से पहले, PC को उस नाम को DNS के माध्यम से IP पते में बदलना चाहिए। अगर DNS सर्वर के पास डोमेन के लिए कोई A रिकॉर्ड नहीं है, तो रिजॉल्यूशन विफल हो जाता है और रिक्वेस्ट कभी क्लाइंट से आगे नहीं जाती। सही A रिकॉर्ड जोड़ने से नाम रिजॉल्यूशन बहाल होता है और HTTP रिक्वेस्ट वेब सर्वर तक पहुंचती है।"
+        },
+        "id": {
+            "title": "Wiki yang Hilang Misterius",
+            "story": "Staf di PC-Lab melaporkan bahwa wiki intranet di wiki.example.com berhenti dimuat pagi ini. Mengetik alamat hanya membuat sistem hang tanpa menampilkan halaman apa pun.",
+            "objective": "Buat PC-Lab memuat wiki.example.com dengan sukses melalui HTTP.",
+            "hints": [
+                "Permintaan dari PC-Lab tidak pernah melewati tahap pencarian nama yang ditangani oleh DNS-Internal — gagal tepat di sana sebelum permintaan halaman apa pun dikirim.",
+                "DNS-Internal tidak memiliki entri yang memetakan wiki.example.com ke alamat, jadi tidak dapat memberitahu PC-Lab di mana situs tersebut berada.",
+                "Di DNS-Internal, tambahkan catatan A untuk wiki.example.com yang menunjuk ke 10.0.30.1."
+            ],
+            "explanation": "Sebelum browser dapat mengambil halaman berdasarkan nama, PC harus menyelesaikan nama tersebut menjadi alamat IP melalui DNS. Jika Server DNS tidak memiliki catatan A untuk domain, resolusi gagal dan permintaan tidak pernah meninggalkan klien. Menambahkan catatan A yang benar mengembalikan resolusi nama dan memungkinkan permintaan HTTP mencapai Server web."
+        },
+        "ru": {
+            "title": "Вики, которая исчезла",
+            "story": "Сотрудники на PC-Lab сообщают, что внутренняя вики на wiki.example.com перестала загружаться этим утром. При вводе адреса система зависает и никакая страница не отображается.",
+            "objective": "Сделать так, чтобы PC-Lab загружал wiki.example.com успешно по протоколу HTTP.",
+            "hints": [
+                "Запрос с PC-Lab никогда не проходит дальше этапа поиска имён, обработанного DNS-Internal — он останавливается там же, до отправки какого-либо запроса страницы.",
+                "На DNS-Internal отсутствует запись, которая сопоставляет wiki.example.com с адресом, поэтому он не может сообщить PC-Lab, где находится сайт.",
+                "На DNS-Internal добавьте A-запись для wiki.example.com, указывающую на 10.0.30.1."
+            ],
+            "explanation": "Прежде чем браузер сможет загрузить страницу по имени, компьютер должен преобразовать это имя в IP-адрес через DNS. Если DNS-сервер не имеет A-записи для домена, преобразование не удаётся и запрос никогда не покидает клиент. Добавление правильной A-записи восстанавливает преобразование имён и позволяет HTTP-запросу достичь веб-сервера."
+        },
+        "ml": {
+            "title": "അപ്രത്യക്ഷ കരുതലായ വിക്കി",
+            "story": "PC-Lab-ലെ ജീവനക്കാർ wiki.example.com-ലെ ഇൻട്രാനെറ്റ് വിക്കി ഇന്ന് രാവിലെ ലോഡ് ചെയ്യുന്നത് നിർത്തിയെന്ന് പറയുന്നു। വിലാസം ടൈപ്പ് ചെയ്യുമ്പോൾ ഒരു പേജും കാണിക്കാതെ സിസ്റ്റം തൂക്കിലാകുന്നു.",
+            "objective": "PC-Lab-ന് wiki.example.com HTTP-ന് മേലെ വിജയകരമായി ലോഡ് ചെയ്യാൻ കഴിയണം.",
+            "hints": [
+                "PC-Lab-ൽ നിന്നുള്ള അഭ്യർത്ഥന DNS-Internal നിയന്ത്രിച്ച നാമ തിരയൽ ഘട്ടത്തിനപ്പുറം ഒരിക്കലും പോകുന്നില്ല — ഏതെങ്കിലും പേജ് അഭ്യർത്ഥന അയയ്‌ക്കുന്നതിന് മുമ്പ് അവിടെ തന്നെ പരാജയപ്പെടുന്നു.",
+                "DNS-Internal-ന് wiki.example.com-നെ പഠിപ്പിക്കുന്നതിലെ ഐപി വിലാസത്തിലേക്കുള്ള പ്രവേശന പോയിന്റ് ഇല്ല, അതിനാൽ PC-Lab-നെ സൈറ്റ് എവിടെ ഉണ്ടെന്ന് അറിയിക്കാൻ കഴിയില്ല.",
+                "DNS-Internal-ൽ wiki.example.com-ന് 10.0.30.1-ലേക്ക് ചൂണ്ടിക്കാണിക്കുന്ന A റെക്കോർഡ് ചേർക്കുക."
+            ],
+            "explanation": "ബ്രൗസർ നാമം അനുസരിച്ച് പേജ് ലഭിക്കുന്നതിന് മുമ്പ്, പിസി ആ നാമം DNS വഴി ഐപി വിലാസത്തിലേക്ക് പരിഹരിക്കേണ്ടതുണ്ട്. DNS സെർവർ-ന് ഡൊമെയ്നിനുള്ള A റെക്കോർഡ് ഇല്ലെങ്കിൽ, പരിഹാരം പരാജയപ്പെടുന്നു കൂടാതെ അഭ്യർത്ഥന ക്ലയന്റിൽ നിന്ന് ഒരിക്കലും പോകുന്നില്ല. ശരിയായ A റെക്കോർഡ് ചേർക്കുന്നത് നാമ പരിഹാരം പുനരുദ്ധരിക്കുന്നു കൂടാതെ HTTP അഭ്യർത്ഥന വെബ് സെർവർ-നെ എത്തിക്കാൻ അനുവദിക്കുന്നു."
+        },
+        "my": {
+            "title": "အပ်ကွယ်သွားသော Wiki",
+            "story": "PC-Lab ရှိ कর্মഘ ⁇ ⁇ wiki.example.com ရှိ intranet wiki ဒီ​မနက်တွင် အရည်အသွေးမြင့် မ​ရ​ပ​တ​ရ​တ​ည​သ​ည်​ဆ​ို​သ​ည်။ လိပ်စာ​ရိုက်​သ​ည့်​အ​ခါ စာမျက်နှာ​မ​ပ​ြ​ သ​ည့်​အ​ခါ​တွ​င်​သ​ည့်​ရ​ပ်​ဆ​ိ​အ​ရည်အသွေးမြင့်သည်။",
+            "objective": "PC-Lab သည် wiki.example.com ကို HTTP အပြင်ထွက်အရည်အသွေးမြင့်ရုံ့ရုံ့များ။",
+            "hints": [
+                "PC-Lab မှ​ကျ​ွ​ေ​း​ြ​ပ့​ငြ DNS-Internal မှ​သ​ည့်​နာ​မ​တ​ည်​ရ​ွ​တ်​ည​အ​ကြ​ည​ည​့​ခ​ြ​တ​တ​ည​အ​ကြ​ည​ည​့​ခ​ြ​တ​ည သည။",
+                "DNS-Internal ပါ wiki.example.com ကို လိပ်စာသို့ ကြက်သည့်​မှတ်ပုံတင်ချက်မရှိသည့်အတွက် PC-Lab သည်​အ​ည့​ည​ည်​အ​မ​သိမည်မဟုတ်ပါ။",
+                "DNS-Internal ပါ wiki.example.com အတွက် 10.0.30.1 သို့ ညွှန်ပြသော A အမှတ်တစ်ခု ထည့်သွင်းပါ။"
+            ],
+            "explanation": "ဘ​ရ​ောင်ဆ​ာ​ကန​ည​့​မ​ည​ည​ည​ရ​ည​ည​့​ရ​ည​ည​ရ​ည​နာ​မ​မူ​မှ့သည့်ကန​ည​ည​ရ​ည​ည​ရ​ည​နာ​မ​မူ​မှ့သည့်​အ​ခါ PC ကန​ည​ည​ရ​ည​ည​ရ​ည​နာ​မ​မူ​မှ​့​ငြ DNS အမူအဆောင်မှ IP လိပ်စာသို့ ကြ​ိ​ုး​ပ်​စ​ည​ည​့​ရ​ည​န​သ​ည။ DNS Server မှ ဒို​မ​ည​န​သည့်​အ​တွက် A အမှတ်တစ်ခု မရှိလျှင် ကြ​ိ​ုး​ပ်​စ​ည​ည​့​ရ​ည​န​ပ​ျ​က်​ပ​ြ​ီ​း​ အ​ခ​ြ​ါ​မ​ည​ည့​ည​ည​့​အ​ခ​ြ​ါ​မ​ည​ည​့​ည​ည​့​ကန​ည​့​ရ​ည့​ည​့​အ​ခ​ြ​ါ​မ​ည​ည​့​ည​ည​့​သ​ည။"
+        }
+    }
+}
