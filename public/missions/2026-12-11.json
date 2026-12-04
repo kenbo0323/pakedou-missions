@@ -1,0 +1,1324 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-11",
+    "number": 82,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "wrong_subnet"
+    ],
+    "concepts": [
+        "subnet"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Finance",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.9.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.9.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-East",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-East",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.9.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.16.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.8.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.16.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-West",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.16.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.8.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.9.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.16.1",
+                            "portIndex": 0
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-West",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "File-Server",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.21.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.8.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-router1",
+            "dev-router2"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Files Unreachable After Weekend Change",
+            "story": "Since the weekend network change, staff at PC-Finance report they cannot open files from File-Server at headquarters. The connection attempt simply never completes.",
+            "objective": "Restore HTTP access from PC-Finance to File-Server.",
+            "hints": [
+                "Trace the request from PC-Finance: it reaches Router-East, but the packet is dropped there before it can head toward File-Server.",
+                "Router-East has no routing entry for File-Server's current address because File-Server is sitting outside the 10.0.8.0/24 subnet it should belong to.",
+                "On File-Server, change port 0's address to 10.0.8.1 with mask 255.255.255.0 so it matches the subnet behind Router-West."
+            ],
+            "explanation": "A device's IP address must match the subnet of the network segment it's connected to. File-Server was configured with an address outside its local subnet, so routers upstream had no matching route and dropped every packet meant for it."
+        },
+        "ja": {
+            "title": "週末の変更後にファイルへ接続できない",
+            "story": "週末のネットワーク変更以降、PC-Financeのスタッフが本社のFile-Serverからファイルを開けないと報告しています。接続は一向に完了しません。",
+            "objective": "PC-FinanceからFile-ServerへのHTTPアクセスを復旧させます。",
+            "hints": [
+                "PC-Financeからのリクエストをたどると、Router-Eastまでは到達しますが、そこから先File-Serverへ向かう前にパケットが破棄されています。",
+                "File-ServerはRouter-Eastが本来含まれるべき10.0.8.0/24のサブネットの外に置かれているため、Router-EastにはFile-Serverの現在のアドレス宛のルーティングエントリがありません。",
+                "File-Serverのポート0のアドレスを10.0.8.1、マスクを255.255.255.0に変更し、Router-Westの背後にあるサブネットと一致させてください。"
+            ],
+            "explanation": "デバイスのIPアドレスは、接続されているネットワークセグメントのサブネットと一致している必要があります。File-Serverはローカルサブネットの外のアドレスに設定されていたため、上流のルーターには一致するルートがなく、File-Server宛のすべてのパケットが破棄されていました。"
+        },
+        "zh-CN": {
+            "title": "周末变更后文件无法访问",
+            "story": "自周末网络变更以来，PC-Finance 的员工报告无法从总部的 File-Server 打开文件。连接尝试根本无法完成。",
+            "objective": "恢复从 PC-Finance 到 File-Server 的 HTTP 访问。",
+            "hints": [
+                "追踪从 PC-Finance 发出的请求：数据包到达 Router-East，但在该处被丢弃，无法继续前往 File-Server。",
+                "Router-East 没有 File-Server 当前地址的路由条目，因为 File-Server 位于它应属的 10.0.8.0/24 子网之外。",
+                "在 File-Server 上，将端口 0 的地址更改为 10.0.8.1，掩码为 255.255.255.0，使其与 Router-West 后面的子网相匹配。"
+            ],
+            "explanation": "设备的 IP 地址必须与其所连接的网络段的子网相匹配。File-Server 被配置为使用不在其本地子网内的地址，因此上游的路由器没有匹配的路由条目，导致所有发往它的数据包都被丢弃。"
+        },
+        "zh-TW": {
+            "title": "週末變更後檔案無法存取",
+            "story": "自週末網路變更以來，PC-Finance 的員工報告無法從總部的 File-Server 開啟檔案。連線嘗試根本無法完成。",
+            "objective": "恢復從 PC-Finance 到 File-Server 的 HTTP 存取。",
+            "hints": [
+                "追蹤從 PC-Finance 發出的要求：數據包到達 Router-East，但在該處被捨棄，無法繼續前往 File-Server。",
+                "Router-East 沒有 File-Server 當前位址的路由項目，因為 File-Server 位於它應屬的 10.0.8.0/24 子網之外。",
+                "在 File-Server 上，將連接埠 0 的位址變更為 10.0.8.1，遮罩為 255.255.255.0，使其與 Router-West 後面的子網相符。"
+            ],
+            "explanation": "裝置的 IP 位址必須與其所連接的網路區段的子網相符。File-Server 被設定為使用不在其本機子網內的位址，因此上游的路由器沒有相符的路由項目，導致所有發往它的數據包都被捨棄。"
+        },
+        "ko": {
+            "title": "주말 변경 후 파일에 접근할 수 없음",
+            "story": "주말 네트워크 변경 이후 PC-Finance의 직원들이 본사의 File-Server에서 파일을 열 수 없다고 보고했습니다. 연결 시도가 완료되지 않습니다.",
+            "objective": "PC-Finance에서 File-Server로의 HTTP 접근을 복원합니다.",
+            "hints": [
+                "PC-Finance에서 보낸 요청을 추적하면, 패킷이 Router-East에 도달하지만 그곳에서 드롭되어 File-Server로 나아갈 수 없습니다.",
+                "Router-East에는 File-Server의 현재 주소에 대한 라우팅 항목이 없습니다. File-Server가 속해야 할 10.0.8.0/24 서브넷 외부에 위치하기 때문입니다.",
+                "File-Server에서 포트 0의 주소를 10.0.8.1로, 마스크를 255.255.255.0으로 변경하여 Router-West 뒤의 서브넷과 일치하도록 합니다."
+            ],
+            "explanation": "장치의 IP 주소는 연결된 네트워크 구간의 서브넷과 일치해야 합니다. File-Server가 로컬 서브넷 외부의 주소로 구성되었으므로 업스트림 라우터에 일치하는 경로가 없어 그 주소로 향하는 모든 패킷이 드롭되었습니다."
+        },
+        "es": {
+            "title": "Archivos inaccesibles después del cambio del fin de semana",
+            "story": "Desde el cambio de red del fin de semana, el personal de PC-Finance reporta que no puede abrir archivos del File-Server en la sede. El intento de conexión simplemente nunca se completa.",
+            "objective": "Restaurar el acceso HTTP desde PC-Finance a File-Server.",
+            "hints": [
+                "Rastrear la solicitud desde PC-Finance: llega a Router-East, pero el paquete se descarta allí antes de poder dirigirse hacia File-Server.",
+                "Router-East no tiene entrada de ruta para la dirección actual de File-Server porque File-Server está fuera de la subred 10.0.8.0/24 a la que debería pertenecer.",
+                "En File-Server, cambiar el puerto 0 a la dirección 10.0.8.1 con máscara 255.255.255.0 para que coincida con la subred detrás de Router-West."
+            ],
+            "explanation": "La dirección IP de un dispositivo debe coincidir con la subred del segmento de red al que está conectado. File-Server fue configurado con una dirección fuera de su subred local, por lo que los enrutadores ascendentes no tenían una ruta coincidente y descartaron todos los paquetes destinados a él."
+        },
+        "pt-BR": {
+            "title": "Arquivos inacessíveis após mudança no fim de semana",
+            "story": "Desde a mudança de rede do fim de semana, a equipe em PC-Finance relata que não consegue abrir arquivos do File-Server na matriz. A tentativa de conexão simplesmente nunca é concluída.",
+            "objective": "Restaurar o acesso HTTP de PC-Finance para File-Server.",
+            "hints": [
+                "Rastreie a solicitação de PC-Finance: ela chega a Router-East, mas o pacote é descartado lá antes de poder prosseguir para File-Server.",
+                "Router-East não possui entrada de rota para o endereço atual de File-Server porque File-Server está fora da sub-rede 10.0.8.0/24 à qual deveria pertencer.",
+                "Em File-Server, altere o endereço da porta 0 para 10.0.8.1 com máscara 255.255.255.0 para que corresponda à sub-rede atrás de Router-West."
+            ],
+            "explanation": "O endereço IP de um dispositivo deve corresponder à sub-rede do segmento de rede ao qual está conectado. File-Server foi configurado com um endereço fora de sua sub-rede local, portanto os roteadores upstream não tinham nenhuma rota correspondente e descartaram todos os pacotes destinados a ele."
+        },
+        "de": {
+            "title": "Dateien nach Wochenend-Änderung nicht erreichbar",
+            "story": "Seit der Netzwerkänderung am Wochenende berichten Mitarbeiter bei PC-Finance, dass sie Dateien von File-Server in der Zentrale nicht öffnen können. Der Verbindungsversuch wird einfach nicht abgeschlossen.",
+            "objective": "HTTP-Zugriff von PC-Finance auf File-Server wiederherstellen.",
+            "hints": [
+                "Verfolgen Sie die Anfrage von PC-Finance: Sie erreicht Router-East, aber das Paket wird dort verworfen, bevor es zu File-Server geleitet werden kann.",
+                "Router-East hat keinen Routing-Eintrag für die aktuelle Adresse von File-Server, da File-Server sich außerhalb des Subnetzes 10.0.8.0/24 befindet, zu dem es gehören sollte.",
+                "Ändern Sie auf File-Server die Adresse von Port 0 auf 10.0.8.1 mit Maske 255.255.255.0, damit sie dem Subnetz hinter Router-West entspricht."
+            ],
+            "explanation": "Die IP-Adresse eines Geräts muss dem Subnetz des Netzwerksegments entsprechen, mit dem es verbunden ist. File-Server war mit einer Adresse außerhalb seines lokalen Subnetzes konfiguriert, daher hatten die Upstream-Router keinen passenden Routing-Eintrag und verworfen jedes für es bestimmte Paket."
+        },
+        "fr": {
+            "title": "Fichiers inaccessibles après modification du week-end",
+            "story": "Depuis la modification du réseau du week-end, le personnel de PC-Finance signale qu'il ne peut pas ouvrir les fichiers du File-Server au siège social. La tentative de connexion ne s'achève tout simplement jamais.",
+            "objective": "Restaurer l'accès HTTP de PC-Finance à File-Server.",
+            "hints": [
+                "Tracez la requête de PC-Finance : elle atteint Router-East, mais le paquet est rejeté là avant de pouvoir se diriger vers File-Server.",
+                "Router-East n'a pas d'entrée de routage pour l'adresse actuelle de File-Server, car File-Server se trouve en dehors du réseau 10.0.8.0/24 auquel il devrait appartenir.",
+                "Sur File-Server, modifiez l'adresse du port 0 en 10.0.8.1 avec le masque 255.255.255.0 pour qu'elle corresponde au réseau derrière Router-West."
+            ],
+            "explanation": "L'adresse IP d'un appareil doit correspondre au réseau du segment auquel il est connecté. File-Server était configuré avec une adresse en dehors de son réseau local, les routeurs en amont n'avaient donc aucune route correspondante et rejetaient chaque paquet destiné à cet appareil."
+        },
+        "hi": {
+            "title": "सप्ताहांत परिवर्तन के बाद फाइलें अप्राप्य",
+            "story": "सप्ताहांत नेटवर्क परिवर्तन के बाद से, PC-Finance पर कर्मचारी रिपोर्ट करते हैं कि वे मुख्यालय में File-Server से फाइलें नहीं खोल सकते। कनेक्शन प्रयास कभी पूरा नहीं होता।",
+            "objective": "PC-Finance से File-Server तक HTTP अभिगम को पुनः स्थापित करें।",
+            "hints": [
+                "PC-Finance से अनुरोध को ट्रेस करें: यह Router-East तक पहुंचता है, लेकिन पैकेट वहां File-Server की ओर जाने से पहले ड्रॉप कर दिया जाता है।",
+                "Router-East के पास File-Server के वर्तमान पते के लिए कोई रूटिंग टेबल प्रविष्टि नहीं है क्योंकि File-Server सबनेट 10.0.8.0/24 के बाहर बैठा है जिससे यह संबंधित होना चाहिए।",
+                "File-Server पर, पोर्ट 0 के पते को 10.0.8.1 में मास्क 255.255.255.0 के साथ बदलें ताकि यह Router-West के पीछे की सबनेट से मेल खाए।"
+            ],
+            "explanation": "डिवाइस का IP पता उस नेटवर्क सेगमेंट के सबनेट से मेल खाना चाहिए जिससे यह जुड़ा है। File-Server को अपने स्थानीय सबनेट के बाहर एक पते के साथ कॉन्फ़िगर किया गया था, इसलिए अपस्ट्रीम राउटर्स के पास कोई मेल खाने वाला रूट नहीं था और इसके लिए अभिप्रेत हर पैकेट को ड्रॉप कर देते हैं।"
+        },
+        "id": {
+            "title": "File Tidak Dapat Diakses Setelah Perubahan Akhir Pekan",
+            "story": "Sejak perubahan jaringan akhir pekan, staf di PC-Finance melaporkan mereka tidak dapat membuka file dari File-Server di kantor pusat. Upaya koneksi tidak pernah selesai.",
+            "objective": "Pulihkan akses HTTP dari PC-Finance ke File-Server.",
+            "hints": [
+                "Lacak permintaan dari PC-Finance: mencapai Router-East, tetapi paket dijatuhkan di sana sebelum dapat diarahkan ke File-Server.",
+                "Router-East tidak memiliki entri routing untuk alamat File-Server saat ini karena File-Server berada di luar jaringan 10.0.8.0/24 tempat seharusnya berada.",
+                "Di File-Server, ubah alamat port 0 menjadi 10.0.8.1 dengan Masker 255.255.255.0 sehingga sesuai dengan jaringan di belakang Router-West."
+            ],
+            "explanation": "Alamat IP perangkat harus sesuai dengan jaringan segmen tempat perangkat tersebut terhubung. File-Server dikonfigurasi dengan alamat di luar jaringan lokal, sehingga router upstream tidak memiliki rute yang cocok dan menjatuhkan setiap paket yang ditujukan untuk itu."
+        },
+        "ru": {
+            "title": "Файлы недоступны после выходных изменений",
+            "story": "После изменения сети на выходных сотрудники PC-Finance сообщают, что не могут открывать файлы File-Server в штаб-квартире. Попытка подключения просто никогда не завершается.",
+            "objective": "Восстановить доступ HTTP от PC-Finance к File-Server.",
+            "hints": [
+                "Отследите запрос от PC-Finance: он доходит до Router-East, но пакет отбрасывается там, прежде чем может быть отправлен на File-Server.",
+                "Router-East не имеет записи маршрутизации для текущего адреса File-Server, так как File-Server находится вне сети 10.0.8.0/24, к которой должен принадлежать.",
+                "На File-Server измените адрес порта 0 на 10.0.8.1 с маской 255.255.255.0, чтобы он соответствовал сети позади Router-West."
+            ],
+            "explanation": "IP-адрес устройства должен соответствовать сети сегмента, к которому оно подключено. File-Server был настроен с адресом вне его локальной сети, поэтому восходящие маршрутизаторы не имели соответствующего маршрута и отбрасывали каждый пакет, предназначенный для него."
+        },
+        "it": {
+            "title": "File non raggiungibili dopo la modifica nel fine settimana",
+            "story": "Dopo la modifica della rete del fine settimana, il personale presso PC-Finance segnala di non riuscire ad aprire i file dal File-Server presso la sede centrale. Il tentativo di connessione semplicemente non si completa mai.",
+            "objective": "Ripristinare l'accesso HTTP da PC-Finance a File-Server.",
+            "hints": [
+                "Traccia la richiesta da PC-Finance: raggiunge Router-East, ma il pacchetto viene scartato lì prima di poter procedere verso File-Server.",
+                "Router-East non ha una voce di routing per l'indirizzo attuale di File-Server perché File-Server si trova al di fuori della subnet 10.0.8.0/24 cui dovrebbe appartenere.",
+                "Su File-Server, modificare l'indirizzo della porta 0 a 10.0.8.1 con Maschera 255.255.255.0 in modo che corrisponda alla subnet dietro Router-West."
+            ],
+            "explanation": "L'indirizzo IP di un dispositivo deve corrispondere alla subnet del segmento di rete a cui è collegato. File-Server è stato configurato con un indirizzo al di fuori della sua subnet locale, quindi i router a monte non avevano alcuna rotta corrispondente e hanno scartato ogni pacchetto destinato ad esso."
+        },
+        "tr": {
+            "title": "Hafta Sonu Değişikliğinden Sonra Dosyalar Ulaşılamıyor",
+            "story": "Hafta sonu ağ değişikliğinden bu yana, PC-Finance'deki personel File-Server'dan dosya açamadıklarını bildiriyor. Bağlantı denemesi hiçbir zaman tamamlanmıyor.",
+            "objective": "PC-Finance'ten File-Server'a HTTP erişimini geri yükle.",
+            "hints": [
+                "PC-Finance'ten isteği takip et: Router-East'e ulaşıyor, ancak paket File-Server'a doğru gitmeden önce orada düşürülüyor.",
+                "Router-East, File-Server'ın mevcut adresi için yönlendirme girişine sahip değildir, çünkü File-Server 10.0.8.0/24 alt ağının dışında bulunmaktadır.",
+                "File-Server üzerinde, bağlantı noktası 0'ın adresini 10.0.8.1 olarak Maske 255.255.255.0 ile değiştir, böylece Router-West arkasındaki alt ağla eşleşir."
+            ],
+            "explanation": "Bir cihazın IP adresi, bağlı olduğu ağ segmentinin alt ağıyla eşleşmelidir. File-Server yerel alt ağının dışında bir adresle yapılandırıldığı için, yukarı akış yönlendiricilerin eşleşen bir rotası olmadı ve buna yönelik her paketi düşürdü."
+        },
+        "th": {
+            "title": "ไฟล์ไม่สามารถเข้าถึงได้หลังการเปลี่ยนแปลงสุดสัปดาห์",
+            "story": "นับตั้งแต่มีการเปลี่ยนแปลงเครือข่ายในสุดสัปดาห์ บุคลากรที่ PC-Finance รายงานว่าไม่สามารถเปิดไฟล์จาก File-Server ที่สำนักงานใหญ่ได้ ความพยายามในการเชื่อมต่อไม่เคยเสร็จสิ้น",
+            "objective": "คืนการเข้าถึง HTTP จาก PC-Finance ไปยัง File-Server",
+            "hints": [
+                "ติดตามคำขอจาก PC-Finance: มันไปถึง Router-East แต่แพ็กเก็ตถูกยกเลิกที่นั่นก่อนที่จะสามารถไปที่ File-Server ได้",
+                "Router-East ไม่มีรายการเส้นทางสำหรับที่อยู่ปัจจุบันของ File-Server เพราะ File-Server อยู่นอกเครือข่ายย่อย 10.0.8.0/24 ที่ควรจะอยู่",
+                "บน File-Server ให้เปลี่ยนที่อยู่พอร์ต 0 เป็น 10.0.8.1 ด้วยมาสก์ 255.255.255.0 เพื่อให้ตรงกับเครือข่ายย่อยอยู่เบื้องหลัง Router-West"
+            ],
+            "explanation": "ที่อยู่ IP ของอุปกรณ์ต้องตรงกับเครือข่ายย่อยของส่วนเครือข่ายที่เชื่อมต่ออยู่ File-Server ถูกกำหนดค่าด้วยที่อยู่นอกเครือข่ายย่อยของท้องถิ่น ดังนั้นเราเตอร์ต้นน้ำจึงไม่มีเส้นทางที่ตรงกันและยกเลิกแพ็กเก็ตทั้งหมดที่มีไปยังเซิร์ฟเวอร์นั้น"
+        },
+        "vi": {
+            "title": "Không Thể Truy Cập Tệp Sau Thay Đổi Cuối Tuần",
+            "story": "Kể từ khi thay đổi mạng cuối tuần, nhân viên tại PC-Finance báo cáo rằng họ không thể mở tệp từ File-Server tại trụ sở. Nỗ lực kết nối đơn giản là không bao giờ hoàn tất.",
+            "objective": "Khôi phục quyền truy cập HTTP từ PC-Finance đến File-Server.",
+            "hints": [
+                "Theo dõi yêu cầu từ PC-Finance: nó đến Router-East, nhưng gói tin bị hủy ở đó trước khi có thể hướng tới File-Server.",
+                "Router-East không có mục nhập định tuyến cho địa chỉ hiện tại của File-Server vì File-Server nằm bên ngoài mạng con 10.0.8.0/24 mà nó có thể thuộc về.",
+                "Trên File-Server, hãy thay đổi địa chỉ của cổng 0 thành 10.0.8.1 với Mạng đích 255.255.255.0 để nó khớp với mạng con phía sau Router-West."
+            ],
+            "explanation": "Địa chỉ IP của một thiết bị phải phù hợp với mạng con của đoạn mạng mà nó được kết nối. File-Server được cấu hình với một địa chỉ nằm ngoài mạng con cục bộ của nó, do đó các bộ định tuyến thượng nguồn không có tuyến phù hợp nào và đã loại bỏ mọi gói tin dành cho nó."
+        },
+        "af": {
+            "title": "Lêers Onbereikbaar Na Naweekinse Verandering",
+            "story": "Sedert die naweekse netwerkverandering rapporteer personeel by PC-Finance dat hulle lêers van File-Server by die hoofkwartier nie kan oopmaak nie. Die verbindingspoging word nooit voltooi nie.",
+            "objective": "Herstel HTTP-toegang van PC-Finance na File-Server.",
+            "hints": [
+                "Volg die versoek van PC-Finance: dit bereik Router-East, maar die pakket word daar vervang voordat dit na File-Server kan gaan.",
+                "Router-East het geen roeteringsingang vir File-Server se huidige adres nie, want File-Server sit buite die 10.0.8.0/24 bestemmingsnetwerk waaraan dit moet behoort.",
+                "Verander op File-Server die adres van poort 0 na 10.0.8.1 met Masker 255.255.255.0 sodat dit ooreenstem met die bestemmingsnetwerk agter Router-West."
+            ],
+            "explanation": "Die IP-adres van 'n toestel moet ooreenstem met die bestemmingsnetwerk van die netwerkgedeelte waaraan dit gekoppel is. File-Server is met 'n adres buite sy plaaslike bestemmingsnetwerk gekonfigureer, dus upstream-roeteringstabelle het geen ooreenstemmende roete gehad en het elke pakket daarvoor laat val."
+        },
+        "am": {
+            "title": "በሳምንቱ መጨረሻ ለውጥ በኋላ ፋይሎች ወደ መድረሻቸው ያልደረሱ",
+            "story": "ከሳምንቱ መጨረሻ ስለ አውታረ መረብ ለውጥ ወዲህ፣ በ PC-Finance ያሉ ሰራተኞች File-Server ከፍተኛ ቢሮ ውስጥ ፋይሎችን መክፈት አይችሉም። ግንኙነቱ ሞክር በጣም ምንም ጊዜ አይጠናቀቅም።",
+            "objective": "ከ PC-Finance ወደ File-Server ያለውን HTTP ደረሳ ወደ ሩጫ ይመልሱ።",
+            "hints": [
+                "ጥያቄውን ከ PC-Finance ይከታተሉ፡ ወደ Router-East ደርሷል፣ ነገር ግን ወደ File-Server ወደ መራመድ ቅድሚያ ፓኬት እዚያ ይጣላል።",
+                "Router-East ስለ File-Server አሁን ያለው አድራሻ የማዘዋወሪያ መግቢያ የለውም ምክንያቱም File-Server ከ 10.0.8.0/24 ስብስቡ ውጪ ተቀምጧል።",
+                "በ File-Server ላይ፣ የ 포ート 0 አድራሻ ወደ 10.0.8.1 ከ ማስክ 255.255.255.0 ሐውልት ይለውጡት ስለዚህ ከ Router-West ተስተካክል።"
+            ],
+            "explanation": "የመሣሪያ IP አድራሻ ወደ አውታረ መረብ ክፍል ስብስብ ጋር ዶ፣ ሱሰ ሐብለት ወጣች። File-Server ከሚያገባ ሳቤ ብስተሚ ተቀምጮ ስለ ተዋወቀ የገጣምታሪያ ሰንጠረዥ ምዝገባ ዳ።"
+        },
+        "ar": {
+            "title": "الملفات غير قابلة للوصول بعد تغيير نهاية الأسبوع",
+            "story": "منذ تغيير الشبكة في نهاية الأسبوع، يرفع موظفو PC-Finance أنهم لا يستطيعون فتح الملفات من File-Server في المقر الرئيسي. محاولة الاتصال ببساطة لا تكتمل أبداً.",
+            "objective": "استعادة وصول HTTP من PC-Finance إلى File-Server.",
+            "hints": [
+                "تتبع الطلب من PC-Finance: وصل إلى Router-East، لكن الحزمة يتم إسقاطها هناك قبل أن تتجه نحو File-Server.",
+                "Router-East ليس لديه إدخال توجيه لعنوان File-Server الحالي لأن File-Server موجود خارج الشبكة 10.0.8.0/24 التي يجب أن ينتمي إليها.",
+                "في File-Server، غير عنوان port 0 إلى 10.0.8.1 مع القناع 255.255.255.0 بحيث يتطابق مع الشبكة خلف Router-West."
+            ],
+            "explanation": "يجب أن يتطابق عنوان IP للجهاز مع الشبكة الفرعية لقطاع الشبكة الذي يتصل به. تم تكوين File-Server بعنوان خارج الشبكة الفرعية المحلية، لذا لم يكن لدى الموجهات في المنبع مسار مطابق وأسقطت كل حزمة مخصصة لها."
+        },
+        "az": {
+            "title": "Həftə sonu dəyişiklikdən sonra fayllar əlçatmaz",
+            "story": "Həftə sonunun şəbəkə dəyişikliyindən bəri PC-Finance-də işçilər File-Server-dən mərkəzi ofisdə olan faylları aça bilmirlər. Bağlantı cəhdi heç vaxt tamamlanmır.",
+            "objective": "PC-Finance-dən File-Server-ə HTTP girişini bərpa edin.",
+            "hints": [
+                "Sorğuyu PC-Finance-dən izləyin: Router-East-ə çatır, lakin paket File-Server tərəfində hərəkət etməzdən əvvəl orada atılır.",
+                "Router-East-in File-Server-ın cari ünvanı üçün marşrutlaşdırma girişi yoxdur, çünki File-Server 10.0.8.0/24 şəbəkəsinin xaricində yerləşir.",
+                "File-Server-də port 0-ın ünvanını 10.0.8.1-ə və masku 255.255.255.0 ilə dəyişin ki, Router-West-in arxasındakı şəbəkə ilə uyğunlaşsın."
+            ],
+            "explanation": "Cihazın IP ünvanı bağlı olduğu şəbəka seqmentinin təyinat şəbəkəsi ilə uyğun gəlməlidir. File-Server lokal şəbəka xaricində bir ünvanla konfiqurasiya edilmişdir, buna görə də yuxarıdakı marşrutlaşdırıcılar uyğun marşrutlanmış olmadıq və hər bir paket atıldı."
+        },
+        "be": {
+            "title": "Файлы недаступныя пасля змены ў канцы тыдня",
+            "story": "З часу змены сеткі ў канцы тыдня персанал PC-Finance паведамляе, што не можа адкрыць файлы з File-Server у штаб-квартыры. Спроба падключэння никога не завяршаецца.",
+            "objective": "Аднавіць доступ HTTP з PC-Finance на File-Server.",
+            "hints": [
+                "Асцяціце запыт з PC-Finance: ён дойшоў да Router-East, але пакет там адхаляецца да рушэння да File-Server.",
+                "Router-East не мае запісу маршрутызацыі для цяперашняга адраса File-Server, таму што File-Server знаходзіцца пра межамі сеткі 10.0.8.0/24, да якой яна павінна адносіцца.",
+                "На File-Server змяніце адрас port 0 на 10.0.8.1 з маскай 255.255.255.0, каб ён адпавядаў сетцы за Router-West."
+            ],
+            "explanation": "IP-адрас прыстасавання павінен адпавядаць сабсеткі сегмента сеткі, да якога ён падлучаны. File-Server быў сканфігураваны з адрасам пра межамі мясцовай сеткі, таму марштаўцы вышэйшага ўзроўня не мелі адпаведнага маршруту і адхаліліся ўсе пакеты, прызначаныя для яго."
+        },
+        "bg": {
+            "title": "Файлове недостъпни след промяна в края на седмицата",
+            "story": "От промяната на мрежата в края на седмицата персоналът в PC-Finance съобщава, че не може да отвори файлове от File-Server в централния офис. Опитът за връзка просто не се завършва никога.",
+            "objective": "Възстановете HTTP достъп от PC-Finance до File-Server.",
+            "hints": [
+                "Проследете заявката от PC-Finance: тя достига Router-East, но пакетът се отпада там преди да може да се насочи към File-Server.",
+                "Router-East няма маршрутизационен запис за текущия адрес на File-Server, защото File-Server се намира извън мрежата 10.0.8.0/24, към която би трябвало да принадлежи.",
+                "На File-Server променете адреса на port 0 на 10.0.8.1 с маска 255.255.255.0, така че да се съответства на мрежата зад Router-West."
+            ],
+            "explanation": "IP адресът на устройството трябва да съответства на подмрежата на мрежовия сегмент, към който е свързано. File-Server беше конфигуриран с адрес извън местната си подмрежа, така че маршрутизаторите нагоре по течението нямаха съответстващ маршрут и отпадаха всеки пакет, предназначен за него."
+        },
+        "bn": {
+            "title": "উইকএন্ড পরিবর্তনের পরে ফাইল অ্যাক্সেসযোগ্য নয়",
+            "story": "উইকএন্ডের নেটওয়ার্ক পরিবর্তনের পর থেকে PC-Finance এ কর্মীরা হেডকোয়ার্টারের File-Server থেকে ফাইল খুলতে পারছেন না। সংযোগের প্রচেষ্টা কখনও সম্পন্ন হয় না।",
+            "objective": "PC-Finance থেকে File-Server এ HTTP অ্যাক্সেস পুনরুদ্ধার করুন।",
+            "hints": [
+                "PC-Finance থেকে অনুরোধ ট্রেস করুন: এটি Router-East এ পৌঁছায়, কিন্তু প্যাকেটটি File-Server এর দিকে যাওয়ার আগেই সেখানে ড্রপ করা হয়।",
+                "Router-East এর কাছে File-Server এর বর্তমান ঠিকানার জন্য কোনও রাউটিং এন্ট্রি নেই কারণ File-Server যে সাবনেট 10.0.8.0/24 এ থাকা উচিত তার বাইরে আছে।",
+                "File-Server এ, পোর্ট 0 এর ঠিকানা 10.0.8.1 এবং মাস্ক 255.255.255.0 এ পরিবর্তন করুন যাতে এটি Router-West এর পিছনের সাবনেটের সাথে মেলে।"
+            ],
+            "explanation": "একটি ডিভাইসের IP ঠিকানা অবশ্যই যে নেটওয়ার্ক সেগমেন্টে সংযুক্ত তার সাবনেটের সাথে মেলে। File-Server এর ঠিকানা তার স্থানীয় সাবনেটের বাইরে কনফিগার করা হয়েছিল, তাই আপস্ট্রিম রাউটারদের কাছে কোনও সামঞ্জস্যপূর্ণ রুট ছিল না এবং এর জন্য প্রতিটি প্যাকেট ড্রপ করেছিল।"
+        },
+        "ca": {
+            "title": "Fitxers inaccesibles després del canvi de cap de setmana",
+            "story": "Des del canvi de xarxa del cap de setmana, el personal de PC-Finance informa que no pot obrir fitxers de File-Server a la seu central. L'intent de connexió simplement mai no es completa.",
+            "objective": "Restaurar l'accés HTTP de PC-Finance a File-Server.",
+            "hints": [
+                "Rastrejar la sol·licitud de PC-Finance: arriba a Router-East, però el paquet es descarta allà abans de poder dirigir-se cap a File-Server.",
+                "Router-East no té cap entrada d'encaminament per a l'adreça actual de File-Server perquè File-Server es troba fora de la subxarxa 10.0.8.0/24 a la qual hauria de pertànyer.",
+                "A File-Server, canviar l'adreça del port 0 a 10.0.8.1 amb màscara 255.255.255.0 perquè coincideixi amb la subxarxa darrere de Router-West."
+            ],
+            "explanation": "L'adreça IP d'un dispositiu ha de coincidir amb la subxarxa del segment de xarxa al qual està connectat. File-Server va ser configurada amb una adreça fora de la seva subxarxa local, de manera que els enrutadors aigües amunt no tenien cap ruta coincident i van descartar tots els paquets destinats a ella."
+        },
+        "cs": {
+            "title": "Soubory nedostupné po víkendové změně",
+            "story": "Od změny v síti přes víkend hlašují zaměstnanci z PC-Finance, že nemohou otevírat soubory ze serveru File-Server v sídle. Pokus o připojení se jednoduše nikdy nedokončí.",
+            "objective": "Obnovit HTTP přístup z PC-Finance na File-Server.",
+            "hints": [
+                "Trasujte požadavek z PC-Finance: dosáhne Router-East, ale paket je tam zahozen předtím, než se může vydat směrem k File-Server.",
+                "Router-East nemá žádnou položku směrovací tabulky pro aktuální adresu File-Server, protože File-Server se nachází mimo podsíť 10.0.8.0/24, které by měl patřit.",
+                "Na File-Server změňte adresu portu 0 na 10.0.8.1 s maskou 255.255.255.0, aby se shodovala s podsítí za Router-West."
+            ],
+            "explanation": "IP adresa zařízení se musí shodovat s podsítí síťového segmentu, ke kterému je připojeno. File-Server byla nakonfigurována s adresou mimo svou místní podsíť, takže směrovače upstream neměly odpovídající trasu a zlikvidovaly všechny pakety určené pro ni."
+        },
+        "da": {
+            "title": "Filer utilgængelige efter weekendændring",
+            "story": "Siden weekendens netværksændring rapporterer personalet på PC-Finance, at de ikke kan åbne filer fra File-Server på hovedkontoret. Forbindelsesforsøget bliver aldrig fuldført.",
+            "objective": "Gendan HTTP-adgang fra PC-Finance til File-Server.",
+            "hints": [
+                "Spor anmodningen fra PC-Finance: den når Router-East, men pakken bliver droppet der, før den kan gå mod File-Server.",
+                "Router-East har ingen routingindgang for File-Servers aktuelle adresse, fordi File-Server ligger uden for det undernet 10.0.8.0/24, som den burde tilhøre.",
+                "På File-Server skal du ændre portnummeret 0's adresse til 10.0.8.1 med maske 255.255.255.0, så det matcher undernettet bag Router-West."
+            ],
+            "explanation": "En enheds IP-adresse skal svare til undernettet for det netværkssegment, som den er tilsluttet. File-Server blev konfigureret med en adresse uden for dens lokale undernet, så upstreamroutere havde ingen matchende rute og droppede hver pakke beregnet til den."
+        },
+        "el": {
+            "title": "Αρχεία που δεν είναι προσβάσιμα μετά την αλλαγή του Σαββατοκύριακου",
+            "story": "Από την αλλαγή του δικτύου το Σαββατοκύριακο, το προσωπικό στο PC-Finance αναφέρει ότι δεν μπορεί να ανοίξει αρχεία από τον File-Server στο κεντρικό κτήριο. Η προσπάθεια σύνδεσης απλώς δεν ολοκληρώνεται ποτέ.",
+            "objective": "Επαναφορά πρόσβασης HTTP από PC-Finance σε File-Server.",
+            "hints": [
+                "Ανιχνεύστε το αίτημα από PC-Finance: φτάνει στο Router-East, αλλά το πακέτο απορρίπτεται εκεί πριν μπορέσει να κατευθυνθεί προς το File-Server.",
+                "Το Router-East δεν έχει καμία καταχώρηση δρομολόγησης για την τρέχουσα διεύθυνση του File-Server επειδή το File-Server βρίσκεται έξω από το δίκτυο προορισμού 10.0.8.0/24 στο οποίο θα έπρεπε να ανήκει.",
+                "Στο File-Server, αλλάξτε τη διεύθυνση της θύρας 0 σε 10.0.8.1 με μάσκα 255.255.255.0 ώστε να ταιριάζει με το δίκτυο πίσω από το Router-West."
+            ],
+            "explanation": "Η διεύθυνση IP ενός συσκευής πρέπει να ταιριάζει με το δίκτυο προορισμού του τμήματος δικτύου στο οποίο είναι συνδεδεμένη. Το File-Server έχει ρυθμιστεί με διεύθυνση έξω από το τοπικό δικτυό του, οπότε τα upstream δρομολογητές δεν είχαν αντιστοιχη διαδρομή και απέρριψαν κάθε πακέτο που προορίζεται για αυτό."
+        },
+        "et": {
+            "title": "Failid ei ole pärast nädalavahetuse muudatust kättesaadavad",
+            "story": "Pärast nädalavahetuse võrgumuudatust teatavad PC-Finance töötajad, et nad ei saa failide avamist File-Server'ist peakontorist. Ühendamise katse lihtsalt ei lõpe kunagi.",
+            "objective": "Taastage HTTP-juurdepääs PC-Finance'ist File-Server'isse.",
+            "hints": [
+                "Jälgige taotlust PC-Finance'ist: see jõuab Router-East'i, kuid pakett langeb selles ära, enne kui see saab File-Server'i suunas liikuda.",
+                "Router-East'il puudub marsruutimistabel-kirje File-Server'i praeguse aadressi jaoks, sest File-Server asub väljaspool 10.0.8.0/24 alamvõrku, kuhu see peaks kuuluma.",
+                "File-Server'is muutke pordi 0 aadressi väärtuseks 10.0.8.1 maskiga 255.255.255.0, et see vastaks Router-West'i taha jääva alamvõrgule."
+            ],
+            "explanation": "Seadme IP-aadress peab vastama võrgusegmendi alamvõrgule, millega see on ühendatud. File-Server oli konfigureeritud aadressi sisse, mis jäi väljaspool selle kohalikku alamvõrku, nii et ülesvoolu asuvatel marsruuterite käes polnud vastet olevat marsruuti ja nad kõrvalisid iga sellele mõeldud paketi."
+        },
+        "eu": {
+            "title": "Fitxategiak ez daude erdialdean ariketa bihurrena",
+            "story": "Asteburuaren sare-aldaketaren ondoren, PC-Finance-ko langileak adierazi dute ezin dutela fitxategiak ireki File-Server-etik enpresaren egoitzatik. Konexioaren saiakera ez da besterik gabe amaituko.",
+            "objective": "Berrezarri HTTP sarrera PC-Finance-tik File-Server-era.",
+            "hints": [
+                "Jälgitu eskaera PC-Finance-tik: Router-East-era iristen da, baina paketea bertan erortzen da File-Server-era joan aurretik.",
+                "Router-East-ek ez du bideratze-taularen sarrerarik File-Server-aren uneko helbiderentzat, zeren File-Server 10.0.8.0/24 helmuga-sarea kanpoan dago, bertan egon beharko bailuke.",
+                "File-Server-ean, aldatu 0 atakaren helbidea 10.0.8.1-ean maskara 255.255.255.0-rekin, Router-West-aren atzean dagoen helmuga-sareari bat etortzeko."
+            ],
+            "explanation": "Sarearen IP-helbidea konektatu den sare-segmentuaren helmuga-sareari dagokio. File-Server bere tokiko helmuga-sarea kanpoan zegoen helbidearekin konfiguratu zen, beraz igotako bideratzen ez zuten bidea bat eta paketea bota zuten berari destinia zegoena."
+        },
+        "fa": {
+            "title": "فایلها پس از تغییر آخر هفته قابل دسترسی نیستند",
+            "story": "پس از تغییر شبکه آخر هفته، کارمندان PC-Finance گزارش می‌دهند که نمی‌توانند فایل‌ها را از File-Server در دفتر مرکزی باز کنند. تلاش برای اتصال هرگز تکمیل نمی‌شود.",
+            "objective": "دسترسی HTTP را از PC-Finance به File-Server بازیابی کنید.",
+            "hints": [
+                "درخواست را از PC-Finance دنبال کنید: به Router-East می‌رسد، اما بسته در آنجا قطع می‌شود قبل از اینکه بتواند به سمت File-Server برود.",
+                "Router-East هیچ ورودی جدول مسیریابی برای آدرس فعلی File-Server ندارد زیرا File-Server خارج از زیرشبکه 10.0.8.0/24 قرار دارد که باید متعلق باشد.",
+                "روی File-Server، آدرس پورت 0 را به 10.0.8.1 با ماسک 255.255.255.0 تغییر دهید تا با زیرشبکه پشت Router-West مطابقت داشته باشد."
+            ],
+            "explanation": "آدرس IP یک دستگاه باید با زیرشبکه قسمت شبکه‌ای که به آن متصل است مطابقت داشته باشد. File-Server با آدرسی پیکربندی شده بود که خارج از زیرشبکه محلی آن بود، بنابراین روترهای بالادست هیچ مسیر منطبقی نداشتند و هر بسته‌ای را برای آن حذف کردند."
+        },
+        "fi": {
+            "title": "Tiedostot eivät ole saatavilla viikonlopun muutoksen jälkeen",
+            "story": "Viikonlopun verkon muutoksen jälkeen PC-Finance-henkilöstö ilmoittaa, että he eivät voi avata tiedostoja File-Server'iltä pääkonttorista. Yhteyden muodostamisyritys ei koskaan saatu päätökseen.",
+            "objective": "Palauta HTTP-pääsy PC-Finance'ista File-Server'ille.",
+            "hints": [
+                "Jäljitä pyyntö PC-Finance'ista: se saavuttaa Router-East'in, mutta paketti pudotetaan siellä ennen kuin se voi mennä File-Server'in suuntaan.",
+                "Router-East'issa ei ole reititystaulu-merkintää File-Server'in nykyiselle osoitteelle, koska File-Server on 10.0.8.0/24 kohdeverkkon ulkopuolella, johon sen pitäisi kuulua.",
+                "File-Server'issa muuta portin 0 osoite osoitteeksi 10.0.8.1 maskilla 255.255.255.0, jotta se vastaa Router-West'in takana olevaa aliverkkonsa."
+            ],
+            "explanation": "Laitteen IP-osoitteen on vastattava siihen verkkoosaan kuuluvan aliverkon osoitetta. File-Server oli konfiguroitu osoitteella, joka oli sen paikallisen aliverkon ulkopuolella, joten ylävirtaan olevilla reitittimillä ei ollut vastaavaa reittiä ja ne pudottivat jokaisen sille tarkoitetun paketin."
+        },
+        "fil": {
+            "title": "Mga File ay Hindi Maaabot Matapos ang Pagbabago ng Weekend",
+            "story": "Mula sa pagbabago ng network noong weekend, ang mga empleyado sa PC-Finance ay nag-ulat na hindi nila mabuksan ang mga file mula sa File-Server sa headquarters. Ang pagsubok na kumonekta ay hindi kailanman kumpleto.",
+            "objective": "Ibalik ang HTTP access mula sa PC-Finance tungo sa File-Server.",
+            "hints": [
+                "Subaybayan ang kahilingan mula sa PC-Finance: umaabot ito sa Router-East, ngunit ang paket ay tinatanggal doon bago ito makarating sa File-Server.",
+                "Ang Router-East ay walang routing entry para sa kasalukuyang address ng File-Server dahil ang File-Server ay nasa labas ng 10.0.8.0/24 subnet kung saan dapat ito naroroon.",
+                "Sa File-Server, baguhin ang address ng port 0 sa 10.0.8.1 na may mask 255.255.255.0 upang tumugma sa subnet sa likod ng Router-West."
+            ],
+            "explanation": "Ang IP address ng isang device ay dapat tumugma sa subnet ng segment ng network na ito ay konektado. Ang File-Server ay na-configure gamit ang isang address na labas ng local subnet nito, kaya ang mga routers na nasa upstream ay walang sumasalamin na route at itinanggi ang bawat paket na para sa ito."
+        },
+        "gl": {
+            "title": "Ficheiros Inaccesibles Despois do Cambio de Fin de Semana",
+            "story": "Desde o cambio de rede do fin de semana, o persoal en PC-Finance informa que non pode abrir ficheiros desde File-Server na sede. O intento de conexión simplemente nunca se completa.",
+            "objective": "Restaurar o acceso HTTP desde PC-Finance a File-Server.",
+            "hints": [
+                "Rastrexe a solicitude desde PC-Finance: chega a Router-East, pero o paquete é eliminado alí antes de poder dirixirse hacia File-Server.",
+                "Router-East non ten entrada de enrutamento para o enderezo actual de File-Server porque File-Server está situado fora da subrede 10.0.8.0/24 á que debería pertencer.",
+                "En File-Server, cambie o enderezo do porto 0 a 10.0.8.1 coa máscara 255.255.255.0 para que coincida coa subrede detrás de Router-West."
+            ],
+            "explanation": "O enderezo IP dun dispositivo debe coincidir coa subrede do segmento de rede ao que está conectado. File-Server foi configurado con un enderezo fora da súa subrede local, polo que os enrutadores agás non tiñan ningunha ruta coincidente e eliminaban cada paquete destinado a el."
+        },
+        "gu": {
+            "title": "ફાઇલો ફરી દિવસે બદલ્યા પછી અપ્રાપ્ય છે",
+            "story": "સપ્તાહના અંતે નેટવર્ક ફેરફારથી, PC-Finance માં કર્મચારીઓ નિવેદન કરે છે કે તેઓ મુખ્યાલયમાં File-Server માંથી ફાઇલો ખોલી શકતા નથી. જોડાણ પ્રયાસ કોઈ પણ રીતે પૂર્ણ થતો નથી.",
+            "objective": "PC-Finance થી File-Server સુધી HTTP એક્સેસ પુનઃસ્થાપિત કરો.",
+            "hints": [
+                "PC-Finance થી વિનંતીને ટ્રેસ કરો: તે Router-East સુધી પહોંચે છે, પરંતુ પણ File-Server તરફ જવા પહેલાં તે પણ ત્યાં મૂકવામાં આવે છે.",
+                "Router-East પાસે File-Server ના વર્તમાન સરનામાં માટે રાઉટિંગ એન્ટ્રી નથી કારણ કે File-Server 10.0.8.0/24 સબનેટથી બહાર આવેલું છે તે રજૂ કરવું જોઈએ.",
+                "File-Server પર, પોર્ટ 0 ના સરનામાને 10.0.8.1 તકમાસ્ક 255.255.255.0 માટે બદલો જેથી તે Router-West ની પાછળ હોય તે સબનેટ સાથે મેળ ખાય."
+            ],
+            "explanation": "ડિવાઇસનો IP સરનામો તે જોડાયેલું છે તે નેટવર્ક સેગમેન્ટનો સબનેટ સાથે મેળ ખાતો હોવો જોઈએ. File-Server તેના સ્થાનિક સબનેટથી બહાર સરનામાથી રૂપરેખાંકિત હતું, તેથી અપસ્ટ્રીમ રાઉટર્સ પાસે કોઈ મેળ રાઉટ નહોતું અને તે દરેક પણ દ્વારા મોકલવામાં આવતું હતું તે દ્વારા પણ હતું."
+        },
+        "he": {
+            "title": "קבצים בלתי נגישים לאחר שינוי סוף השבוע",
+            "story": "מאז שינוי הרשת בסוף השבוע, צוות ב-PC-Finance מדווח שהם לא יכולים לפתוח קבצים מ-File-Server במטה. ניסיון החיבור פשוט לא מסתיים.",
+            "objective": "שחזר גישת HTTP מ-PC-Finance ל-File-Server.",
+            "hints": [
+                "עקוב אחר הבקשה מ-PC-Finance: היא מגיעה ל-Router-East, אך החבילה מושלכת שם לפני שהיא יכולה להיות מכוונת אל File-Server.",
+                "Router-East אין לו כניסת ניתוב לכתובת הנוכחית של File-Server מכיוון ש-File-Server נמצא מחוץ לתת-הרשת 10.0.8.0/24 שהוא צריך להיות חלק ממנה.",
+                "ב-File-Server, שנה את כתובת היציאה 0 ל-10.0.8.1 עם מסכה 255.255.255.0 כדי שתעמוד בהתאמה לתת-הרשת מאחורי Router-West."
+            ],
+            "explanation": "כתובת ה-IP של מכשיר חייבת להתאים לתת-הרשת של קטע הרשת שהוא מחובר אליו. File-Server הוקצה כתובת מחוץ לתת-הרשת המקומית שלו, כך שלנתבים במעלה הזרם אין מסלול תואם והם הטילו כל חבילה שנועדה עבורה."
+        },
+        "hr": {
+            "title": "Datoteke Nedostižne Poslije Promjene Tijekom Vikenda",
+            "story": "Otkad je došlo do promjene mreže tijekom vikenda, osoblje na PC-Finance izvještava da ne može otvoriti datoteke iz File-Server-a u sjedištu. Pokušaj povezivanja jednostavno nikada ne završi.",
+            "objective": "Vrati HTTP pristup s PC-Finance-a na File-Server.",
+            "hints": [
+                "Pratite zahtjev s PC-Finance-a: dostiže Router-East, ali paket se tamo odbacuje prije nego što može biti usmjeren prema File-Server-u.",
+                "Router-East nema unosa usmjeravanja za trenutnu adresu File-Server-a jer se File-Server nalazi izvan podmreže 10.0.8.0/24 kojoj bi trebao pripadati.",
+                "Na File-Server-u, promijenite adresu porta 0 na 10.0.8.1 s maskom 255.255.255.0 kako bi se poklapala s podmrežom iza Router-West-a."
+            ],
+            "explanation": "IP adresa uređaja mora se poklapati s podmrežom mrežnog segmenta s kojim je povezana. File-Server je bio konfiguriran s adresom izvan njegove lokalne podmreže, zato su usmjerivači u smislu toka nemali nijedan podudarajući put i odbacili su svaki paket namijenjen za njega."
+        },
+        "hu": {
+            "title": "Fájlok Elérhetetlenek a Hétvégi Módosítás Után",
+            "story": "A hétvégi hálózatváltozás óta a PC-Finance személyzete azt jelenti, hogy nem tudja megnyitni a fájlokat a File-Server-ből a központban. A kapcsolódási kísérlet egyszerűen soha nem fejeződik be.",
+            "objective": "Állítsd vissza a HTTP-hozzáférést a PC-Finance-ből a File-Server-be.",
+            "hints": [
+                "Nyomozz a PC-Finance-ből érkező kérelem után: elérkezik a Router-East-hez, de a csomag ott eldobódik, mielőtt a File-Server felé irányulhatna.",
+                "A Router-East-nek nincs útválasztási bejegyzése a File-Server jelenlegi címéhez, mivel a File-Server a 10.0.8.0/24 alhálózaton kívül helyezkedik el, amelyhez tartoznia kellene.",
+                "A File-Server-en módosítsd a 0-s port címét 10.0.8.1-re a 255.255.255.0-es maszkkal, hogy egyezzen a Router-West mögötti alhálózattal."
+            ],
+            "explanation": "Az eszköz IP-címének meg kell egyeznie annak a hálózati szegmensnek az alhálózatával, amelyhez csatlakoztatva van. A File-Server az alhálózatán kívüli címmel lett konfigurálva, ezért az upstream útválasztók nem találtak megfelelő útvonalat, és eldobtak minden rá szánt csomagot."
+        },
+        "hy": {
+            "title": "Ֆայլերը մատչելի չեն շաբաթային փոփոխությունից հետո",
+            "story": "Շաբաթային ցանցային փոփոխությունից ի վեր PC-Finance-ի անձնակազմը հաղորդում է, որ չեն կարողանում բացել ֆայլեր File-Server-ից։ Միացման փորձն ընդամենը երբեք ավարտվում չէ:",
+            "objective": "Վերականգնել HTTP հասանելիությունը PC-Finance-ից File-Server:",
+            "hints": [
+                "Հետևեք PC-Finance-ից բխող հարցմանը՝ այն հասնում է Router-East, բայց փաթեթն այստեղ ընկնում է, նախքան File-Server-ի ուղղությամբ ընթանալը:",
+                "Router-East-ն չունի File-Server-ի ընթացիկ հասցեի համար երթուղավորման մուտք, քանի որ File-Server-ն գտնվում է 10.0.8.0/24 ենթացանցից դուրս, որտեղ պետք է գտնվեր:",
+                "File-Server-ում փոխեք պորտ 0-ի հասցեն 10.0.8.1-ի` 255.255.255.0 դիմակով, որպեսզի այն համապատասխանի Router-West-ի հետևում գտնվող ենթացանցին:"
+            ],
+            "explanation": "Устройством IP հասցեն պետք է համապատասխանել այն ցանցային հատվածի ենթացանցին, որին միացված է։ File-Server-ը կազմավորվել էր իր տեղական ենթացանցից դուրս գտնվող հասցեով, այնպես որ վերևի ուղղությամբ ուղղորդիչներն ունեցել չեն համապատասխան ճանապարհ և ընկել են այն փաթեթներից յուրաքանչյուրը, որոնք նախատեսված էին դրա համար:"
+        },
+        "is": {
+            "title": "Skrár Óaðgengilegar Eftir Helgarbreytingu",
+            "story": "Frá helgarbreytingu netkerfisins hafa starfsmenn í PC-Finance tilkynnt að þeir geti ekki opnað skrár frá File-Server á höfuðstöðvum. Tengitilrauninni endalaust ekki lokið.",
+            "objective": "Endurkoma HTTP-aðgangur frá PC-Finance til File-Server.",
+            "hints": [
+                "Raktu beiðnina frá PC-Finance: hún nær til Router-East, en pakkinn er felldur þar áður en hann getur farið í átt að File-Server.",
+                "Router-East hefur ekkert beinitöflu fyrir núverandi heimilisfang File-Server vegna þess að File-Server situr utan 10.0.8.0/24 Net áfangastaðar sem það ætti að tilheyra.",
+                "Á File-Server skal breyta heimilisfangi tengja 0 í 10.0.8.1 með Maska 255.255.255.0 svo það passi við Net áfangastaðar á bak við Router-West."
+            ],
+            "explanation": "Heimilisfang IP tækis verður að samhæfast Net áfangastaðar hluta netsins sem því er tengið. File-Server var stillt með heimilisfangi utan staðbundins Net áfangastaðar, svo leið-stjórnun ofar höfðu enga samsvarandi leið og fella alla pakka sem ætlaðir voru fyrir hann."
+        },
+        "ka": {
+            "title": "ფайლები მიუწვდომელი სამ სპილოს შემდეგ",
+            "story": "გამგებელი მხარის სამ წელს შეცვლის შემდეგ PC-Finance-ის თანამშრომლებმა აცნობეს, რომ ვერ იხსნიან ფაილებს File-Server-დან. კავშირის მცდელობა უბრალოდ არასოდეს სრულდება.",
+            "objective": "HTTP წვდომის აღდგენა PC-Finance-დან File-Server-ში.",
+            "hints": [
+                "დაიკვეხეთ მოთხოვნა PC-Finance-დან: ის მიაღწევს Router-East-ს, მაგრამ პაკეტი იქ იშლება, სანამ ის File-Server-ის მიმართულებით წავიდოდეს.",
+                "Router-East-ს არ აქვს მარშრუტიზაციის ჩანაწერი File-Server-ის მიმდინარე მისამართისთვის, რადგან File-Server მდებარეობს 10.0.8.0/24 დანიშნულების ქსელის გარეთ, სადაც იგი უნდა იყო.",
+                "File-Server-ზე, შეცვალეთ ნიღაბი 0-ის მისამართი 10.0.8.1-ზე 255.255.255.0 მნიშვნელით, რათა ის დაემთხვეს Router-West-ის უკან არსებული დანიშნულების ქსელს."
+            ],
+            "explanation": "მოწყობილობის IP მისამართი უნდა ემთხვეოდეს მის დაკავშირებული ქსელის ნაწილის დანიშნულების ქსელს. File-Server დაკონფიგურირებული იყო მის ადგილობრივი დანიშნულების ქსელის გარეთ მნიშვნელით, ამიტომ ზემოთ მდებარე მარშრუტიზატორებს არ ჰქონდათ შესაბამისი ილიკი და ისინი ცარი მოსთხოვნიდნენ ყველა პაკეტს მის განკუთვნილი."
+        },
+        "kk": {
+            "title": "Файлдар Аптасының Өзгерісінен Кейін Қол Жеткізілмейді",
+            "story": "Сырттай желінің аптасының өзгерісінен кейін PC-Finance-ның қызметкерлері файлдарды File-Server-ден ала алмаймын деп хабарлады. Байланыстыру мәрекесі ешқашан аяқталмайды.",
+            "objective": "PC-Finance-ден File-Server-ге HTTP қол жеткізуін қалпына келтіріңіз.",
+            "hints": [
+                "PC-Finance-ден сұрауды іздеңіз: ол Router-East-қа жетеді, бірақ пакет File-Server-ге бағыт алмастан бұрын онда құлап қалады.",
+                "Router-East-ң File-Server-ің ағымды мекенжайы үшін маршруттау кестесіне жазбасы жоқ, себебі File-Server 10.0.8.0/24 алушы желісінен тыс отыр, онда болуы керек.",
+                "File-Server-де, 0 портынің мекенжайын 10.0.8.1-ге 255.255.255.0 маскасы арқылы өзгертіңіз, сонда ол Router-West-тің артындағы алушы желісімен сәйкес келсін."
+            ],
+            "explanation": "Құрылғының IP мекенжайы оған қосылған желі бөлігінің алушы желісіне сәйкес болуы керек. File-Server оның ішінекі алушы желісінен тыс мекенжайы арқылы конфигурирленді, сондықтан жоғарыдағы маршруттарда сәйкес маршрут болмады және оны арнайтарға арналған әр пакетті құлап қойды."
+        },
+        "km": {
+            "title": "ឯកសារ មិនអាច ទទួលបាន បន្ទាប់ពីការផ្លាស់ប្តូរ ថ្ងៃ សុក្រ។",
+            "story": "ចាប់តាំងពីពេលផ្លាស់ប្តូរបណ្ដាញ ក្នុងសប្តាហ៍ដែលបានកន្លងផុត់ឯកសារ នៅ PC-Finance បានរាយការណ៍ថា ពួកគេ មិនអាច បើក ឯកសារ ពី File-Server នៅ ស្នូលម្មាង។ ការព្យាយាម ភ្ជាប់ ធម្មតា មិន ដែល បញ្ចប់។",
+            "objective": "ស្ដារ HTTP ដំណើរការ ពី PC-Finance ទៅ File-Server។",
+            "hints": [
+                "ដាក់ ពិនិត្យ ការ ស្នើសុំ ពី PC-Finance៖ វា ទៅ ដល់ Router-East ប៉ុន្តែ ប៉ាកេット ធ្លាក់ រង្វិល នៅទីនោះ មុនពេល វា អាច ឈានទៅ File-Server។",
+                "Router-East មិនមាន តារាងនាំផ្លូវ ធាតុ សម្រាប់ ឌីប៉ូ File-Server គឺ ព្រោះ File-Server ឈរ នៅខាង ក្រៅ 10.0.8.0/24 បណ្ដាញគោលដៅ វា គួរតែ ជា។",
+                "នៅលើ File-Server ផ្លាស់ប្តូរ លេខច្រក 0 ឌីប៉ូ ទៅ 10.0.8.1 ដោយ ឈ្មោះម៉ាស៊ីន 255.255.255.0 ដូច្នេះ វា ត្រូវគ្នា ជាមួយ បណ្ដាញគោលដៅ នៅពីក្រោយ Router-West។"
+            ],
+            "explanation": "ឌីប៉ូ IP របស់មជ្ឈមណ្ឌល ត្រូវតែផ្គូផ្គង បណ្ដាញគោលដៅ នៃ ផ្នែក បណ្ដាញ ដែលវា ត្រូវបាន តភ្ជាប់។ File-Server ត្រូវបាន កំណត់រចនាសម្ព័ន្ធ ដោយ ឌីប៉ូ នៅខាង ក្រៅ បណ្ដាញគោលដៅ ក្នុងស្ទង់មតិ ដូច្នេះ ល្មើ អាច ដល់ កាលប្បួល ឡើង មិនបាន ផ្គូផ្គង វិធីសាស្ត្រ និង បានធ្លាក់ ព្រាយ ប៉ាកេット ដែល មាន ឌីប៉ូ សម្រាប់វា។"
+        },
+        "kn": {
+            "title": "ವಾರಾಂತ್ಯದ ಬದಲಾವಣೆಯ ನಂತರ ಫೈಲ್‌ಗಳು ತಲುಪಲಾಗುವುದಿಲ್ಲ",
+            "story": "ವಾರಾಂತ್ಯದ ನೆಟ್‌ವರ್ಕ್ ಬದಲಾವಣೆಯ ನಂತರ, PC-Finance ನಲ್ಲಿ ಸಿಬ್ಬಂದಿ ಪ್ರಧಾನ ಕಛೇರಿಯಿಂದ File-Server ರಿಂದ ಫೈಲ್‌ಗಳನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಸಂಪರ್ಕ ಪ್ರಯತ್ನವು ಸರಳವಾಗಿ ಎಂದಿಗೂ ಪೂರ್ಣವಾಗುವುದಿಲ್ಲ.",
+            "objective": "PC-Finance ನಿಂದ File-Server ಗೆ HTTP ಪ್ರವೇಶ ಮರುಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Finance ನಿಂದ ವಿನಂತಿಯನ್ನು ಟ್ರೇಸ್ ಮಾಡಿ: ಇದು Router-East ನಿಗೆ ತಲುಪುತ್ತದೆ, ಆದರೆ ಪ್ಯಾಕೆಟ್ ಅಲ್ಲಿಯೇ ಬಿದ್ದುಹೋದಾಗ ಅದು File-Server ಕಡೆಗೆ ಹೋಗಲಾಗುವುದಿಲ್ಲ.",
+                "Router-East ನಲ್ಲಿ File-Server ನ ಪ್ರಸ್ತುತ ವಿಳಾಸಕ್ಕೆ ರೂಟಿಂಗ್ ಟೇಬಲ್ ಪ್ರವೇಶವಿಲ್ಲ ಏಕೆಂದರೆ File-Server ಪೀಟುಹೊಂದಿರಬೇಕಾದ 10.0.8.0/24 ಸಬ್‌ನೆಟ್‌ನ ಹೊರಗೆ ಮಲಗಿದೆ.",
+                "File-Server ನಲ್ಲಿ, ಪೋರ್ಟ್ 0 ನ ವಿಳಾಸವನ್ನು ಮಾಸ್ಕ್ 255.255.255.0 ನೊಂದಿಗೆ 10.0.8.1 ಗೆ ಬದಲಿಸಿ ಇದರಿಂದ ಅದು Router-West ನ ಹಿಂದಿನ ಸಬ್‌ನೆಟ್‌ನೊಂದಿಗೆ ಸಂಲಗ್ನವಾಗುತ್ತದೆ."
+            ],
+            "explanation": "ಸಾಧನದ IP ವಿಳಾಸವು ಅದು ಸಂಪರ್ಕಗೊಂಡಿರುವ ನೆಟ್‌ವರ್ಕ್ ವಿಭಾಗದ ಸಬ್‌ನೆಟ್‌ನೊಂದಿಗೆ ಹೊಂದಿಕೊಳ್ಳಬೇಕು. File-Server ಅನ್ನು ಅದರ ಸ್ಥಳೀಯ ಸಬ್‌ನೆಟ್‌ನ ಹೊರಗಿರುವ ವಿಳಾಸದೊಂದಿಗೆ ಸಂರೂಪಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಮೇಲಿನ ರೂಟರ್‌ಗಳು ಹೊಂದಿಕೆಯ ರೂಟ್ ಅನ್ನು ಹೊಂದಿರಲಿಲ್ಲ ಮತ್ತು ಪ್ರತಿಯೊಂದು ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಬಿಟ್ಟುಹಿಡಿಯಿತು."
+        },
+        "ky": {
+            "title": "Демалуу күндөн кийин файлдарга жетишүүгө болбойт",
+            "story": "Демалуу күнүндөгү тармактык өзгөртүүдөн кийин, PC-Finance ичиндеги ишчилер штабдагы File-Server ден файлдарын ача албай жатышат. Туташтыруу чабасы жөн эле аяктаган жок.",
+            "objective": "PC-Finance дан File-Server ге HTTP кирүүсүнө жетүүнү калыбына келтир.",
+            "hints": [
+                "PC-Finance дан сураныч каттоосун трейс кыл: ал Router-East ге жетет, бирок пакет бүтүнө өтүүнүн жараас-жараса (File-Server га жана барсын) салынат.",
+                "Router-East ичинде File-Server эксек даректемеси жокко чыккан, анткени File-Server болуш керек 10.0.8.0/24 подсетинин чыгына чыккан.",
+                "File-Server де 0 портунун даректемесин мас 255.255.255.0 менен 10.0.8.1 өкүндө өзгөрт, анткени ал Router-West этегинен арткы сабель соорунда болуш керек."
+            ],
+            "explanation": "Идентиданын IP даректемеси ал туташкан тармактык кесегинин подсетине дал килиш керек. File-Server анын жергилик подсетинен чыгындуу даректеме менен конфигурланган, ошондуктан ылдый тармактардагы маршруттерлер дал килген маршруту ээ болбосо жана ар бир пакетти түшүрүп салышкан."
+        },
+        "lo": {
+            "title": "ファイルのアクセスが毎週末の変更後に不可能",
+            "story": "毎週末のネットワーク変更の後、PC-Financeのスタッフは本社のFile-Serverからファイルを開くことができません。接続試行は単に完了しません。",
+            "objective": "PC-FinanceからFile-Serverへのアクセスを復元します。",
+            "hints": [
+                "PC-Financeからの要求をトレースします：Router-Eastに到達しますが、パケットはそこで削除され、File-Serverに向かうことができません。",
+                "Router-Eastには、File-Serverが所属するべき10.0.8.0/24サブネットの外にあるため、File-Serverのルーティングテーブルエントリがありません。",
+                "File-Serverで、ポート0のアドレスをマスク255.255.255.0で10.0.8.1に変更して、Router-Westの背後のサブネットと一致させます。"
+            ],
+            "explanation": "デバイスのIPアドレスは、接続されているネットワークセグメントのサブネットと一致する必要があります。File-Serverはローカルサブネットの外にあるアドレスで構成されているため、上流のルーターは一致するルートを持たず、すべてのパケットを削除しました。"
+        },
+        "lt": {
+            "title": "Failai nepasiekiami po savaitgalio pakeitimo",
+            "story": "Po savaitgalio tinklo pakeitimo, PC-Finance darbuotojai negali atidaryti failų iš File-Server centriniame skyriuje. Ryšio mėginimas niekada nepabaigiamas.",
+            "objective": "Atkurti HTTP prieigą iš PC-Finance į File-Server.",
+            "hints": [
+                "Sutrašykite užklausą iš PC-Finance: ji pasiekia Router-East, bet paketas ten nutraukiamas, prieš pradedant kelionę į File-Server.",
+                "Router-East neturi maršruto įrašo File-Server esamo adreso, nes File-Server yra išorėje 10.0.8.0/24 podsistemės, kuriai turėtų priklausyti.",
+                "File-Server naudodami pakeiskite prievado 0 adresą į 10.0.8.1 su kaukė 255.255.255.0, kad jis atitiktų Router-West nugaros tinklą."
+            ],
+            "explanation": "Įrenginio IP adresas turi atitikti jį sujungto tinklo segmento podsistemę. File-Server buvo sukonfigūruota su adresu už jos lokalaus podsistemo ribų, todėl viršutiniuose maršrutizatoriuose nebuvo suderintos maršruto ir jie numetė visus paketus, skirtus jai."
+        },
+        "lv": {
+            "title": "Faili nav pieejami pēc brīvdienā veiktajām izmaiņām",
+            "story": "Pēc brīvdienā veiktajām tīkla izmaiņām, PC-Finance personāls nevar atvērt failus no File-Server galvenajā birojā. Savienojuma mēģinājums vienkārši neizbeidzas.",
+            "objective": "Atjaunot HTTP piekļuvi no PC-Finance uz File-Server.",
+            "hints": [
+                "Izsekojiet pieprasījumu no PC-Finance: tas sasniedz Router-East, bet pakete tiek noraidīta, pirms tas var virzīties uz File-Server.",
+                "Router-East nav maršrutēšanas tabula ieraksta File-Server pašreizējai adresei, jo File-Server atrodas ārpus 10.0.8.0/24 apakštīkla, kuram tam vajadzētu piederēt.",
+                "File-Server pamatojoties mainiet porta 0 adresi uz 10.0.8.1 ar masku 255.255.255.0, lai tas atbilstu tīklam aiz Router-West."
+            ],
+            "explanation": "Ierīces IP adresi jāatbilst tā pieslēgtā tīkla segmenta apakštīklam. File-Server bija konfigurēts ar adresi ārpus tā lokālā apakštīkla, tāpēc augšstreamā esošajiem maršrutētājiem nebija derīga maršruta, un tie atmeta katru šim paredzēto paketi."
+        },
+        "mk": {
+            "title": "Датотеки недостижни по промена на викенд",
+            "story": "Откако се случи промена на мрежата во викендот, персоналот на PC-Finance пријавува дека не може да отвори датотеки од File-Server во седиштето. Обидот за поврзување едноставно не се завршува.",
+            "objective": "Восстави HTTP пристап од PC-Finance до File-Server.",
+            "hints": [
+                "Проследи го барањето од PC-Finance: пристига до Router-East, но пакетот се отстранува таму пред да може да стигне до File-Server.",
+                "Router-East нема запис во Рутирачката табела за тековната адреса на File-Server затоа што File-Server се наоѓа надвор од 10.0.8.0/24 подмрежата на која би требало да припаѓа.",
+                "На File-Server, промени адреса на порта 0 на 10.0.8.1 со Маска 255.255.255.0 така што ќе одговара на подмрежата зад Router-West."
+            ],
+            "explanation": "IP адреса на уредот мора да одговара на подмрежата на делот од мрежата на кој е поврзан. File-Server беше конфигуриран со адреса надвор од локалната подмрежа, затоа што рутерите нема подходен руту и го отстранија секој пакет намерен за него."
+        },
+        "ml": {
+            "title": "ഫയലുകൾ വിഷ്ണ്വാര ശേഷം ആക്‌സസ് ചെയ്യാൻ കഴിയാത്തത്",
+            "story": "വിഷ്ണ്വാര നെറ്റ്‌വർക്ക് മാറ്റത്തിനു ശേഷം, PC-Finance-ലെ സ്റ്റാഫ് റിപ്പോർട്ട് ചെയ്യുന്നത് ആസ്ഥാനത്തിലെ File-Server-ൽ നിന്ന് ഫയലുകൾ തുറക്കാൻ കഴിയാത്തതാണ്. കണക്ഷൻ ശ്രമം ഒരിക്കലും പൂർത്തിയാകാതെ പോയി.",
+            "objective": "PC-Finance-ൽ നിന്ന് File-Server-ിലേക്ക് HTTP ആക്‌സസ് പുനഃസ്ഥാപിക്കുക.",
+            "hints": [
+                "PC-Finance-ൽ നിന്നുള്ള അഭ്യർത്ഥന നിരീക്ഷിക്കുക: അത് Router-East-ിലെത്തുന്നു, പക്ഷേ പാക്കറ്റ് അവിടെ File-Server-ിലെത്താന് മുമ്പ് ഡ്രോപ്പ് ചെയ്യപ്പെടുന്നു.",
+                "Router-East-ിന് File-Server-ന്റെ നിലവിലെ വിലാസത്തിനായി റൂട്ടിംഗ് ടേബിൾ-ൽ എന്റ്രി നില്കുന്നില്ല കാരണം File-Server 10.0.8.0/24 ലക്ഷ്യ നെറ്റ്‌വർക്കിന് പുറത്ത് സ്ഥിതി ചെയ്യുന്നു.",
+                "File-Server-ൽ, പോർട്ട് 0-ന്റെ വിലാസം 10.0.8.1-ിലേക്ക് മാറ്റുക, മാസ്ക് 255.255.255.0-ഉം സജ്ജമാക്കുക, ഇത് Router-West-ിന് പിന്നിലെ ലക്ഷ്യ നെറ്റ്‌വർക്കിന് സമാനമാകും."
+            ],
+            "explanation": "ഒരു ഉപകരണത്തിന്റെ IP വിലാസം അത് ബന്ധിപ്പിച്ചിരിക്കുന്ന നെറ്റ്‌വർക്ക് സെഗ്‌മെന്റിന്റെ ലക്ഷ്യ നെറ്റ്‌വർക്കുമായി പൊരുത്തപ്പെടേണ്ടതാണ്. File-Server അതിന്റെ ലോക്കൽ ലക്ഷ്യ നെറ്റ്‌വർക്കിന് പുറത്തുള്ള വിലാസം ഉപയോഗിച്ച് കോൺഫിഗർ ചെയ്യപ്പെട്ടിരുന്നതിനാൽ, അപ്സ്ട്രീം റൂട്ടർമാർക്ക് യോജിച്ച റൂട്ട് ഇല്ലെന്നതും അതിനായുള്ള എല്ലാ പാക്കറ്റും ഡ്രോപ്പ് ചെയ്യപ്പെട്ടതുമാണ്."
+        },
+        "mn": {
+            "title": "Өмнөмөч өөрчлөлтийн дараа файлд хандах боломжгүй",
+            "story": "Өмнөмөч сүлжээг өөрчилсөний дараа, PC-Finance-ийн ажилтнууд Төв ажлын байрны File-Server-ээс файл нээх боломжгүй байна гэж мэдээлэв. Холболтын оролдлого хэзээ ч төгсөөгүй.",
+            "objective": "PC-Finance-ээс File-Server-лүү HTTP хандалтыг сэргээх.",
+            "hints": [
+                "PC-Finance-ээс явах хүсэлтийг дөслөх: энэ нь Router-East-лүү ирдэг, гэхдээ пакет File-Server-лүү явахаасаа өмнө тэнд хаясан байна.",
+                "Router-East-д File-Server-н одоогийн хаягийн Чиглүүлэлтийн хүснэгтэд оруулга байхгүй байна, учир нь File-Server нь 10.0.8.0/24 хүлээн авагч сүлжээний гадна байрлалаа.",
+                "File-Server дээр, 0 портын хаягийг 10.0.8.1 болгож, Маск 255.255.255.0 байхаар өөрчил. Ингэснээр Router-West-ийн ард байх хүлээн авагч сүлжээтэй таардаг болно."
+            ],
+            "explanation": "Уредын IP хаяг нь үүн дээр холбогдсон сүлжээний сегментийн хүлээн авагч сүлжээтэй таарах ёстой. File-Server нь орон нутгийн хүлээн авагч сүлжээний гадна байрлалаа хаягаар тохируулагдсан байсан тул, дээд шатны маршрутчид тохирох замгүй байсан бөгөөд түүнд зориулсан бүх пакетыг хайлуулав."
+        },
+        "mr": {
+            "title": "सप्ताहांतच्या बदलानंतर फाइलें अप्राप्य",
+            "story": "सप्ताहांतच्या नेटवर्क बदलानंतर, PC-Finance-वरील कर्मचारी असे अहवाल देतात की ते मुख्यालयातील File-Server वरून फाइलें उघडू शकत नाहीत. कनेक्शनचा प्रयत्न कधीच पूर्ण होत नाही.",
+            "objective": "PC-Finance वरून File-Server पर्यंत HTTP प्रवेश पुनर्संचयित करा.",
+            "hints": [
+                "PC-Finance वरून विनंती ट्रेस करा: ती Router-East वर पोहोचते, परंतु पाकेट File-Server कडे जाण्याआधी तेथे ड्रॉप होते.",
+                "Router-East कडे File-Server च्या सद्य पत्त्यासाठी राउटिंग टेबल मध्ये एंट्री नाही कारण File-Server 10.0.8.0/24 गंतव्य नेटवर्कच्या बाहेर आहे.",
+                "File-Server वर, पोर्ट 0 चा पत्ता 10.0.8.1 मध्ये मास्क 255.255.255.0 सह बदला जेणेकरून तो Router-West मागे असलेल्या गंतव्य नेटवर्कशी जुळेल."
+            ],
+            "explanation": "डिव्हाइसचा IP पत्ता ज्या नेटवर्क सेगमेंटला जोडलेला आहे त्याच्या गंतव्य नेटवर्कशी जुळणे आवश्यक आहे. File-Server त्याच्या स्थानिक गंतव्य नेटवर्कच्या बाहेरील पत्त्यासह कॉन्फिगर केला गेला होता, म्हणून अपस्ट्रीम राउटरकडे जुळणारा मार्ग नव्हता आणि त्याच्या लक्षस्थानी असलेल्या प्रत्येक पाकेटला ड्रॉप केले."
+        },
+        "ms": {
+            "title": "Fail Tidak Boleh Dijangkau Selepas Perubahan Hujung Minggu",
+            "story": "Sejak perubahan rangkaian hujung minggu, kakitangan di PC-Finance melaporkan mereka tidak dapat membuka fail dari File-Server di ibu pejabat. Percubaan sambungan tidak pernah selesai.",
+            "objective": "Pulihkan akses HTTP dari PC-Finance ke File-Server.",
+            "hints": [
+                "Jejak permintaan dari PC-Finance: ia mencapai Router-East, tetapi paket dijatuhkan di sana sebelum dapat menuju File-Server.",
+                "Router-East tidak memiliki entri dalam Jadual Penghalaan untuk alamat semasa File-Server kerana File-Server berada di luar rangkaian destinasi 10.0.8.0/24.",
+                "Pada File-Server, ubah alamat port 0 kepada 10.0.8.1 dengan Mask 255.255.255.0 supaya ia sepadan dengan rangkaian destinasi di belakang Router-West."
+            ],
+            "explanation": "Alamat IP perangkat mesti sepadan dengan rangkaian destinasi bagi segmen rangkaian tempatnya disambungkan. File-Server telah dikonfigurasi dengan alamat di luar rangkaian destinasi tempatnya, oleh itu penghala hulu tidak mempunyai laluan padanan dan menjatuhkan setiap paket yang ditujukan kepadanya."
+        },
+        "ne": {
+            "title": "सप्ताहान्त परिवर्तनपछि फाइलहरू अपहुंच्य",
+            "story": "सप्ताहान्त नेटवर्क परिवर्तनपछि, PC-Finance मा कर्मचारीहरुले मुख्यालयको File-Server बाट फाइलहरू खोल्न सक्दैनन्। जडान प्रयास कहिलै पूरा हुँदैन।",
+            "objective": "PC-Finance बाट File-Server सम्मको HTTP पहुँच पुनः स्थापन गर्नुहोस्।",
+            "hints": [
+                "PC-Finance बाट अनुरोध ट्रेस गर्नुहोस्: यो Router-East मा पुग्छ, तर पैकेट त्यहाँ File-Server तर्फ जाने अगि ड्रप हुन्छ।",
+                "Router-East मा File-Server को वर्तमान ठेगानाको लागि कुनै राउटिङ प्रविष्टि छैन किनभने File-Server 10.0.8.0/24 सबनेट बाहिर छ।",
+                "File-Server मा, पोर्ट 0 को ठेगाना 10.0.8.1 मा मास्क 255.255.255.0 सेट गर्नुहोस् ताकि यो Router-West पछाडि सबनेट सँग मेल खाएको हुन्छ।"
+            ],
+            "explanation": "डिभाइसको IP ठेगाना यो जोडिएको नेटवर्क खण्डको सबनेट सँग मेल खान्छ। File-Server यो स्थानीय सबनेट बाहिर ठेगाना सँग कन्फिगर गरिएको थियो, त्यसैले अपस्ट्रिम राउटरहरुसँग कुनै मेल खाएको मार्ग छैन र हरेक पैकेट यसको लागि ड्रप गर्छन्।"
+        },
+        "nl": {
+            "title": "Bestanden onbereikbaar na weekendverandering",
+            "story": "Na de netwerkverandering in het weekend melden medewerkers bij PC-Finance dat zij bestanden van File-Server in het hoofdkantoor niet kunnen openen. De verbindingspoging wordt nooit voltooid.",
+            "objective": "Herstel HTTP-toegang van PC-Finance naar File-Server.",
+            "hints": [
+                "Traceer het verzoek van PC-Finance: het bereikt Router-East, maar het pakket wordt daar gedropt voordat het naar File-Server kan gaan.",
+                "Router-East heeft geen routeringsinvoer voor het huidige adres van File-Server omdat File-Server zich buiten het 10.0.8.0/24 Doelnetwerk bevindt waar het thuishoort.",
+                "Wijzig op File-Server het adres van poort 0 naar 10.0.8.1 met Masker 255.255.255.0 zodat het overeenkomt met het Doelnetwerk achter Router-West."
+            ],
+            "explanation": "Het IP-adres van een apparaat moet overeenkomen met het subnet van het netwerksegment waaraan het is verbonden. File-Server was geconfigureerd met een adres buiten zijn lokale subnet, dus upstreamrouters hadden geen overeenkomende route en dropt elk pakket dat ervoor bestemd was."
+        },
+        "no": {
+            "title": "Filer utilgjengelige etter helgeendring",
+            "story": "Etter helgens nettverksendring rapporterer ansatte ved PC-Finance at de ikke kan åpne filer fra File-Server på hovedkontoret. Tilkoblingsforsøket blir aldri fullført.",
+            "objective": "Gjenopprett HTTP-tilgang fra PC-Finance til File-Server.",
+            "hints": [
+                "Spor forespørselen fra PC-Finance: den når Router-East, men pakken blir droppet der før den kan gå mot File-Server.",
+                "Router-East har ingen ruteingang for File-Servers nåværende adresse fordi File-Server befinner seg utenfor 10.0.8.0/24 Målnettverk som det skal tilhøre.",
+                "På File-Server endrer du adressen for port 0 til 10.0.8.1 med Maske 255.255.255.0 slik at den samsvarer med Målnettverk bak Router-West."
+            ],
+            "explanation": "En enhets IP-adresse må samsvare med subnett av nettverkssegmentet den er koblet til. File-Server var konfigurert med en adresse utenfor sitt lokale subnet, så oppstrøms rutere hadde ingen samsvarende rute og droppet hver pakke beregnet for den."
+        },
+        "or": {
+            "title": "ସପ୍ତାହ ଶେଷ ପରିବର୍ତ୍ତନ ପରେ ଫାଇଲଗୁଡ଼ିକ ଅସୁଲଭ",
+            "story": "ସପ୍ତାହ ଶେଷ ନେଟୱର୍କ ପରିବର୍ତ୍ତନ ପରେ, PC-Finance ରେ କର୍ମଚାରୀମାନେ ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟର File-Server ରୁ ଫାଇଲ ଖୋଲିପାରିନାହାଁନ୍ତି। ସଂଯୋଗ ପ୍ରୟାସ କଦାପି ସମ୍ପନ୍ନ ହୁଏ ନାହିଁ।",
+            "objective": "PC-Finance ରୁ File-Server ପର୍ଯ୍ୟନ୍ତ HTTP ପ୍ରବେଶାଧିକାର ପୁନରୁଦ୍ଧାର କରନ୍ତୁ।",
+            "hints": [
+                "PC-Finance ରୁ ଅନୁରୋଧ ଟ୍ରେସ କରନ୍ତୁ: ଏହା Router-East ରେ ପହଞ୍ଚାଏ, କିନ୍ତୁ ପ୍ୟାକେଟ File-Server ତରଫେ ଯିବା ପୂର୍ବରୁ ସେଠାରେ ଡ୍ରପ ହୁଏ।",
+                "Router-East ରେ File-Server ର ବର୍ତ୍ତମାନ ଠିକାଣାର ଜାଗାକୁ ରାଉଟିଂ ଟେବୁଲ ନିବେଶ ନାହିଁ କାରଣ File-Server 10.0.8.0/24 ଗନ୍ତବ୍ୟ ନେଟୱର୍କ ବାହାରେ ଅଛି।",
+                "File-Server ରେ, port 0 ର ଠିକାଣା 10.0.8.1 ରେ ମାସ୍କ 255.255.255.0 ସହିତ ପରିବର୍ତ୍ତନ କରନ୍ତୁ ଯାହାଦ୍ୱାରା ଏହା Router-West ପଛନ୍ଦରେ ଥିବା ଗନ୍ତବ୍ୟ ନେଟୱର୍କ ସହିତ ମେଳ ଖାଏ।"
+            ],
+            "explanation": "ଏକ ଡିଭାଇସର IP ଠିକାଣା ଏହା ସଂଯୁକ୍ତ ନେଟୱର୍କ ସେଗମେଣ୍ଟର ମାସ୍କ ସହିତ ମେଳ କରିବା ଆବଶ୍ୟକ। File-Server ଏହାର ସ୍ଥାନୀୟ ମାସ୍କ ବାହାରେ ଠିକାଣା ସହିତ କନଫିଗ୍ୟାର କରାଯାଇଥିଲା, ତେଣୁ ଅପଷ୍ଟ୍ରିମ ରାଉଟରଗୁଡ଼ିକର ମେଳ ଖାଉଥିବା ମାର୍ଗ ନଥିଲା ଏବଂ ଏହାର ଉଦ୍ଦେଶ୍ୟରେ ପ୍ରତ୍ୟେକ ପ୍ୟାକେଟ ଡ୍ରପ କଲେ।"
+        },
+        "pa": {
+            "title": "ویک اینڈ کی تبدیلی کے بعد فائلیں ناقابل رسائی",
+            "story": "ویک اینڈ کی نیٹ ورک تبدیلی کے بعد سے، PC-Finance پر کام کار رپورٹ کر رہے ہیں کہ وہ ہیڈ کوارٹرز میں موجود File-Server سے فائلیں کھول نہیں سکتے۔ کنکشن کی کوشش سادہ طور پر مکمل نہیں ہوتی۔",
+            "objective": "PC-Finance سے File-Server تک HTTP رسائی بحال کریں۔",
+            "hints": [
+                "PC-Finance سے درخواست کو ٹریس کریں: یہ Router-East تک پہنچتا ہے، لیکن پیکٹ وہاں ڈراپ ہو جاتا ہے پھر File-Server کی طرف جانے سے پہلے۔",
+                "Router-East کے پاس File-Server کے موجودہ پتے کے لیے کوئی ਰੂਟਿੰਗ ਟੇਬਲ ਪ੍ਰਵਿਸ਼ਟੀ نہیں ہے کیونکہ File-Server 10.0.8.0/24 سب نیٹ سے باہر ہے جس سے اسے تعلق رکھنا چاہیے۔",
+                "File-Server پر، port 0 کے پتے کو 10.0.8.1 مع ਮਾਸਕ 255.255.255.0 میں تبدیل کریں تاکہ یہ Router-West کے پیچھے سب نیٹ سے میل کھائے۔"
+            ],
+            "explanation": "کسی ڈیوائس کا IP پتہ اس نیٹ ورک سیگمنٹ کے سب نیٹ سے میل کھانا ضروری ہے جس سے یہ جڑا ہوا ہے۔ File-Server کو اپنے مقامی سب نیٹ سے باہر ایک پتہ کے ساتھ کنفیگر کیا گیا تھا، اس لیے اپ اسٹریم روٹرز کے پاس کوئی ملتا جلتا راستہ نہیں تھا اور اس کے لیے مقصود ہر پیکٹ کو ڈراپ کر دیا۔"
+        },
+        "pl": {
+            "title": "Pliki niedostępne po zmianach weekendowych",
+            "story": "Od czasu zmian w sieci dokonanych w weekend pracownicy z PC-Finance zgłaszają, że nie mogą otworzyć plików z File-Server w siedzibie. Próba połączenia po prostu nigdy się nie kończy.",
+            "objective": "Przywróć dostęp HTTP z PC-Finance do File-Server.",
+            "hints": [
+                "Śledź żądanie z PC-Finance: dociera do Router-East, ale pakiet zostaje odrzucony tam, zanim będzie mógł skierować się w stronę File-Server.",
+                "Router-East nie ma wpisu w Tabela routingu dla bieżącego adresu File-Server, ponieważ File-Server znajduje się poza podsiecią 10.0.8.0/24, do której powinien należeć.",
+                "Na File-Server zmień adres portu 0 na 10.0.8.1 z Maska 255.255.255.0, aby pasował do podsieci za Router-West."
+            ],
+            "explanation": "Adres IP urządzenia musi odpowiadać podsieci segmentu sieciowego, do którego jest podłączone. File-Server został skonfigurowany z adresem spoza sieci lokalnej, dlatego routery w górę nie miały pasującej trasy i odrzuciły każdy pakiet przeznaczony dla niego."
+        },
+        "pt-PT": {
+            "title": "Ficheiros inacessíveis após mudança no fim de semana",
+            "story": "Desde a mudança de rede feita no fim de semana, o pessoal em PC-Finance reporta que não consegue abrir ficheiros do File-Server na sede. A tentativa de ligação simplesmente nunca se completa.",
+            "objective": "Restaurar o acesso HTTP de PC-Finance para File-Server.",
+            "hints": [
+                "Rastreie o pedido de PC-Finance: chega até Router-East, mas o pacote é descartado antes de poder encaminhar-se para File-Server.",
+                "Router-East não tem uma entrada na Tabela de encaminhamento para o endereço atual do File-Server porque File-Server está fora da rede 10.0.8.0/24 onde deveria estar.",
+                "No File-Server, altere o endereço da porta 0 para 10.0.8.1 com Máscara 255.255.255.0 para corresponder à rede atrás de Router-West."
+            ],
+            "explanation": "O endereço IP de um dispositivo deve corresponder à rede do segmento de rede ao qual está ligado. O File-Server foi configurado com um endereço fora da sua rede local, portanto os routers a montante não tinham uma rota correspondente e descartaram cada pacote destinado a ele."
+        },
+        "rm": {
+            "title": "Datotecas betg ragiunablas suenter midada dal fin da segirada",
+            "story": "Dapi la midada da la rait faida en fin da segirada, persunal ina PC-Finance rapportan ch'els na puedan betg avrir datotecas dal File-Server en la centrala. L'entschatta da connexiun simplamain n'è mai cumplea.",
+            "objective": "Restaurar l'access HTTP da PC-Finance a File-Server.",
+            "hints": [
+                "Traciescha la dumonda da PC-Finance: ella arriva a Router-East, mo il pachet vegn blocca la avant ch'el pudess ir vers File-Server.",
+                "Router-East n'ha buca entradas en la Tabella da routing per l'adressa actuala dal File-Server, perquai che File-Server sa chatta ora dal subnet 10.0.8.0/24 nua ch'el duessan stà.",
+                "Ord File-Server, midlinescha l'adressa dal port 0 a 10.0.8.1 cun Mascra 255.255.255.0 per ch'ella corresponda al subnet daura da Router-West."
+            ],
+            "explanation": "L'adressa IP d'ina apparatscha sto corresponder al subnet dal segment da rait nua ch'ella è connectada. File-Server vegn configurà cun ina adressa ord dal rait locala, perquai n'avevan ils routerz a la part sura betg inginotg ruta che combinescha e ston bloccar mintga pachet destinà per el."
+        },
+        "ro": {
+            "title": "Fişiere inaccesibile după schimbarea de weekend",
+            "story": "De la schimbarea reţelei din weekend, personalul de la PC-Finance raportează că nu poate deschide fişiere de pe File-Server din sediu. Încercarea de conectare pur şi simplu nu se finalizează niciodată.",
+            "objective": "Restabiliţi accesul HTTP de la PC-Finance la File-Server.",
+            "hints": [
+                "Urmăriţi cererea de la PC-Finance: ajunge la Router-East, dar pachetul este aruncat acolo înainte de a putea merge spre File-Server.",
+                "Router-East nu are o intrare în Tabela de rutare pentru adresa curentă a File-Server deoarece File-Server se află în afara reţelei 10.0.8.0/24 căreia ar trebui să îi aparţină.",
+                "Pe File-Server, schimbaţi adresa portului 0 la 10.0.8.1 cu Mască 255.255.255.0 pentru a se potrivi cu reţeaua din spatele Router-West."
+            ],
+            "explanation": "Adresa IP a unui dispozitiv trebuie să se potrivească cu reţeaua segmentului de reţea la care este conectat. File-Server a fost configurat cu o adresă în afara reţelei sale locale, deci rutele superioare nu aveau o rută corespunzătoare şi au aruncat fiecare pachet destinat pentru aceasta."
+        },
+        "si": {
+            "title": "සপ්තාහවිඩු වෙනස්කිරීමෙන් පසු ගොනු කරගත නොහැකි",
+            "story": "සපතින ජාල වෙනස්කිරීමෙන් පසු, PC-Finance හි කාර්ය මණ්ඩලය ප්‍රධාන කාර්යාලයේ File-Server සිට ගොනු විවෘත කිරීමට හැකි නොවේ. සংযෝගයේ උත්සාහය සරලවම සම්පූර්ණ නොවේ.",
+            "objective": "PC-Finance සිට File-Server එකට HTTP ප්‍රවේශය復ටestablish කරන්න।",
+            "hints": [
+                "PC-Finance සිට ඉල්ලීම ට්‍රේස් කරන්න: එය Router-East ට ළඟා වේ, නමුත් පැකට් එය File-Server ට යාමට පෙර එතැනින් ඉවතලනු ලබයි।",
+                "Router-East හට File-Server හි වර්තමান ලිපිනය සඳහා ඉතිරි නොමැතිබැවින් එය 10.0.8.0/24 සබ්නෙට් ඉඩ හැර එතැනින් පිටතින් වාඩි වී ඉන්නේය.",
+                "File-Server හි, port 0 හි ලිපිනය 10.0.8.1 ට මාස්ක් 255.255.255.0 සමඟ වෙනස් කරන්න එවිට එය Router-West ඉතුරුවෙයි සබ්නෙට් ට ගැලපේ."
+            ],
+            "explanation": "උපකරණයේ IP ලිපිනය එය සংযුක්ත වන ජාල කොටසේ සබ්නෙට් එකට ගැලපිය යුතුයි. File-Server එහි දේශීය සබ්නෙට් ඉඩ හැර ලිපිනයකින් වින්යාස කරන ලද බැවින්, ඉහළට ඉදිරි ලබන ඉතිරි හට ගැලපෙන ඉතිරි නොමැතිබැවින් එය සෑම පැකටටම ඉවතලකින ලදු."
+        },
+        "sk": {
+            "title": "Súbory nedostupné po zmene počas víkendu",
+            "story": "Od zmeny siete počas víkendu zamestnanci na PC-Finance nemôžu otvoriť súbory z File-Server v ústredí. Pokus o pripojenie sa jednoducho nikdy nedokončí.",
+            "objective": "Obnovte HTTP prístup z PC-Finance na File-Server.",
+            "hints": [
+                "Sledujte požiadavku z PC-Finance: dosiahne Router-East, ale paket je tam zhodený skôr, ako by sa mohol smerovať k File-Server.",
+                "Router-East nemá smerovaciu tabuľku pre aktuálnu adresu File-Server, pretože File-Server sa nachádza mimo podsiete 10.0.8.0/24, do ktorej by mal patriť.",
+                "Na File-Server zmeňte adresu portu 0 na 10.0.8.1 s maskou 255.255.255.0, aby sa zhodovala s podsieťou za Router-West."
+            ],
+            "explanation": "IP adresa zariadenia musí zodpovedať podsieti segmentu siete, ku ktorému je pripojené. File-Server bol nakonfigurovaný s adresou mimo svojej lokálnej podsiete, preto upstream smerovaču nemali zodpovedajúcu rotu a každý paket určený pre neho zhodili."
+        },
+        "sl": {
+            "title": "Datoteke so nedostopne po spremembi v času vikenda",
+            "story": "Od spremembe omrežja v času vikenda zaposleni na PC-Finance ne morejo odpreti datotek s File-Server-ja v glavni pisarni. Poskus povezave se enostavno nikoli ne zaključi.",
+            "objective": "Obnovite HTTP dostop z PC-Finance do File-Server-ja.",
+            "hints": [
+                "Sledite zahtevo z PC-Finance: doseže Router-East, vendar je paket tam zavržen, preden se lahko usmeri k File-Server-ju.",
+                "Router-East nima usmerjevalne tabele za trenutni naslov File-Server-ja, ker je File-Server zunaj podseže 10.0.8.0/24, h kateri bi moral pripadati.",
+                "Na File-Server-ju spremenite naslov vrat 0 na 10.0.8.1 z masko 255.255.255.0, da se ujema z omrežjem za Router-West-om."
+            ],
+            "explanation": "IP naslov naprave se mora ujemati s podsežjo omrežnega segmenta, s katerim je povezana. File-Server je bil nastavljen z naslovom zunaj svoje lokalne podseže, zato tokovni usmerjevalnik ni imel ujemajoče se rote in je zavrgel vse pakete, namenjene zanj."
+        },
+        "sq": {
+            "title": "Skedarët nuk janë të arritshëm pas ndryshimit të fundjavës",
+            "story": "Që pas ndryshimit të rrjetit gjatë fundjavës, punonjësit në PC-Finance nuk mund të hapen skedarë nga File-Server në zyrën qendrore. Përpjekja e lidhjes thjesht nuk përfundohet kurrë.",
+            "objective": "Rivendosni aksesin HTTP nga PC-Finance në File-Server.",
+            "hints": [
+                "Gjurmoni kërkesën nga PC-Finance: arrin Router-East, por paketa bie atje përpara se të mund të drejtohet drejt File-Server-it.",
+                "Router-East nuk ka Tabelën e rrugëzimit për adresën aktuale të File-Server-it sepse File-Server ndodhet jashtë rrjetit 10.0.8.0/24 në të cilin duhet të bëjë pjesë.",
+                "Në File-Server, ndryshoni adresën e Numri i portit 0 në 10.0.8.1 me Maska 255.255.255.0 në mënyrë që të përputhet me rrjetin prapa Router-West-it."
+            ],
+            "explanation": "Adresa IP e një zyre duhet të përputhet me rrjetin e nënrrjetit të segmentit të rrjetit me të cilin është lidhur. File-Server u konfigurua me një adresë jashtë nënrrjetit të tij lokal, ndaj ruterët lart nuk kishin një rrugë që përputhet dhe hodhën poshtë çdo pako të destinuar për të."
+        },
+        "sr": {
+            "title": "Датотеке су недостижне после промене преко викенда",
+            "story": "Од промене мреже преко викенда, особље на PC-Finance не може да отвори датотеке са File-Server-а у централној канцеларији. Покушај кonekcije јеедноставно никад не заврши се.",
+            "objective": "Обновите HTTP приступ са PC-Finance на File-Server.",
+            "hints": [
+                "Пратите захтев са PC-Finance: стиже до Router-East, али је пакет тамо избачен пре него што може да се упути ка File-Server-у.",
+                "Router-East нема Табеле рутирања за текућу адресу File-Server-а јер је File-Server смештен ван подмреже 10.0.8.0/24 којој би требао да припада.",
+                "На File-Server-у, промените адресу Број порта 0 на 10.0.8.1 са Маском 255.255.255.0 како би се подударала са подмрежом иза Router-West-а."
+            ],
+            "explanation": "IP адреса уређаја мора да одговара подмрежи сегмента мреже на коју је повезана. File-Server је конфигурисан са адресом ван своје локалне подмреже, тако да устремљени рутери нису имали подударну руту и избацили су сваки пакет намењен за то."
+        },
+        "sv": {
+            "title": "Filer inte åtkomliga efter helgens ändring",
+            "story": "Efter helgens nätverksändring rapporterar personalen på PC-Finance att de inte kan öppna filer från File-Server på huvudkontoret. Anslutningsförsöket slutförs aldrig.",
+            "objective": "Återställ HTTP-åtkomst från PC-Finance till File-Server.",
+            "hints": [
+                "Spåra förfrågan från PC-Finance: den når Router-East, men paketet slängs där innan det kan gå mot File-Server.",
+                "Router-East har ingen routingpost för File-Server's nuvarande adress eftersom File-Server ligger utanför subnätet 10.0.8.0/24 där det borde höra hemma.",
+                "På File-Server, ändra port 0:s adress till 10.0.8.1 med mask 255.255.255.0 så att den matchar subnätet bakom Router-West."
+            ],
+            "explanation": "En enhets IP-adress måste matcha subnätet på nätverkssegmentet den är ansluten till. File-Server var konfigurerad med en adress utanför sitt lokala subnät, så routrarna uppströms hade ingen matchande rutt och slängde alla paket som var avsedda för den."
+        },
+        "sw": {
+            "title": "Faili Hazipatikani Baada ya Mabadiliko ya Wikendi",
+            "story": "Tangu mabadiliko ya mtandao ya wikendi, wafanyakazi katika PC-Finance wanasema hawezi kufungua faili kutoka File-Server katika makao makuu. Jaribio la uongezaji hailo kukamilika kila wakati.",
+            "objective": "Rejesha ufikiaji wa HTTP kutoka PC-Finance kwenda File-Server.",
+            "hints": [
+                "Fuatilia ombi kutoka PC-Finance: inafikia Router-East, lakini pakiti huacha huko kabla haiwezi kuelekea File-Server.",
+                "Router-East haina ingizo la uelekezaji kwa anwani halisi ya File-Server kwa sababu File-Server iko nje ya mtandao 10.0.8.0/24 ambapo inapaswa kuwa.",
+                "Kwenye File-Server, badilisha anwani ya port 0 kuwa 10.0.8.1 kwa mask 255.255.255.0 ili ifikie mtandao nyuma ya Router-West."
+            ],
+            "explanation": "Anwani ya IP ya kifaa lazima ilingane na mtandao wa sehemu ya mtandao inayounganishwa. File-Server ilikuwa na anwani nje ya mtandao wake wa ndani, kwa hivyo routers juu ya mtiririko haikuwa na njia inayolingana na kuacha kila pakiti iliyolenga."
+        },
+        "ta": {
+            "title": "வாரान்ત மாற்றத்திற்குப் பிறகு கோப்புகள் அணுக முடியவில்லை",
+            "story": "வாரான்தத்தின் நெட்வொர்க் மாற்றத்திற்குப் பிறகு, PC-Finance இல் பணியாளர்கள் முதன்மை அலுவலகத்தில் உள்ள File-Server இலிருந்து கோப்புகளைத் திறக்க முடியவில்லை என்று தெரிவிக்கின்றனர். இணைப்பு முயற்சி எப்போதுமே நிறைவடையாது.",
+            "objective": "PC-Finance இலிருந்து File-Server க்கு HTTP அணுகலை மீட்டெடுக்கவும்.",
+            "hints": [
+                "PC-Finance இலிருந்து கோரிக்கையைக் கண்டறியவும்: இது Router-East ஐ அடையும், ஆனால் அந்த பாக்கெட் அங்கே நிராகரிக்கப்படுகிறது File-Server இ่களிருந்து குறிப்பிட்டு செல்லலாம்.",
+                "Router-East க்கு File-Server இன் தற்போதைய முகவரிக்கான ரூட்டிங் நிবந்தனை இல்லை, ஏனெனில் File-Server 10.0.8.0/24 சேருமிட வெளியே உள்ளது.",
+                "File-Server இ்ல், போர்ட் 0 ஐ 10.0.8.1 ஐ மாஸ்க் 255.255.255.0 ஆக மாற்றவும், இதனால் இது Router-West க்கு பின்னால் உள்ள சேருமிட உடன் பொருந்துகிறது."
+            ],
+            "explanation": "ஒரு சாதனத்தின் IP முகவரி அது இணைக்கப்பட்ட நெட்வொர்க் பிரிவின் சேருமிட உடன் பொருந்த வேண்டும். File-Server அதன் உள்ளூர் சேருமிட வெளியே உள்ள முகவரியுடன் கட்டமைக்கப்பட்டிருந்தது, எனவே மேலாண ரூட்டர்களிடம் பொருந்தக்கூடிய ரூட் இல்லாமல் அதற்குக் கோரப்பட்ட ஒவ்வொரு பாக்கெட்டையும் நிராகரித்தது."
+        },
+        "te": {
+            "title": "వారాంతం మార్పు తర్వాత ఫైలుల్ అందుబాటులో లేవు",
+            "story": "వారాంతం నెట్‌వర్క్ మార్పు తర్వాత, PC-Finance వద్ద ఉన్న సిబ్బంది ప్రధాన కార్యాలయంలో File-Server నుండి ఫైలులను తెరవలేరని నివేదిస్తున్నారు. కనెక్షన్ ప్రయత్నం ఎప్పటికీ పూర్తి కాదు.",
+            "objective": "PC-Finance నుండి File-Server కు HTTP ఆక్సెస్‌ను పునరుద్ధరించండి.",
+            "hints": [
+                "PC-Finance నుండి అభ్యర్థనను ట్రేస్ చేయండి: ఇది Router-East కు చేరుకుంటుంది, కానీ పాకెట్ అక్కడ File-Server వైపు వెళ్లకముందే వదిలివేయబడుతుంది.",
+                "Router-East కు File-Server యొక్క ప్రస్తుత చిరునామా కోసం రూట్‌ ఎంట్రీ లేదు ఎందుకంటే File-Server 10.0.8.0/24 గమ్య నెట్‌వర్క్ వెలుపల ఉంది.",
+                "File-Server పై, పోర్ట్ 0 యొక్క చిరునామాను 10.0.8.1 కు మాస్క్ 255.255.255.0 తో మార్చండి, తద్వారా ఇది Router-West వెనుక గమ్య నెట్‌వర్క్‌కు సరిపోతుంది."
+            ],
+            "explanation": "ఒక పరికరం యొక్క IP చిరునామా అది అనుసంధానించిన నెట్‌వర్క్ విభాగం యొక్క గమ్య నెట్‌వర్క్‌కు సరిపోవాలి. File-Server దాని స్థానిక గమ్య నెట్‌వర్క్ వెలుపల చిరునామాతో కాన్ఫిగర్ చేయబడింది, కాబట్టి ఎడారి రూటర్‌లకు సరిపోయే రూట్ లేదు మరియు అందించిన ప్రతిটి పాకెట్‌ను విస్మరించాయి."
+        },
+        "uk": {
+            "title": "Файли недоступні після змін вихідних днів",
+            "story": "Після змін мережі у вихідні, персонал на PC-Finance повідомляє, що вони не можуть відкрити файли з File-Server у головному офісі. Спроба підключення так і не завершується.",
+            "objective": "Відновіть доступ HTTP від PC-Finance до File-Server.",
+            "hints": [
+                "Розташуйте запит з PC-Finance: він доходить до Router-East, але пакет там відкидається перед тим, як він може слідувати до File-Server.",
+                "Router-East не має запису маршрутизації для поточної адреси File-Server, оскільки File-Server знаходиться за межами мережі 10.0.8.0/24, де він мав би бути.",
+                "На File-Server змініть адресу порту 0 на 10.0.8.1 з маскою 255.255.255.0, щоб вона відповідала мережі за Router-West."
+            ],
+            "explanation": "IP-адреса пристрою повинна відповідати мережі сегменту мережі, до якого він підключений. File-Server був налаштований з адресою поза його локальною мережею, тому маршрутизатори вище за течією не мали відповідного маршруту і відкидали кожен пакет, призначений для нього."
+        },
+        "ur": {
+            "title": "ویک اینڈ کی تبدیلی کے بعد فائلیں غیر رسائی",
+            "story": "ویک اینڈ نیٹ ورک تبدیلی کے بعد سے، PC-Finance میں اہل کار رپورٹ کرتے ہیں کہ وہ File-Server سے صدر دفتر میں سے فائلیں نہیں کھول سکتے۔ کنکشن کی کوشش سادہ طور پر مکمل نہیں ہوتی۔",
+            "objective": "PC-Finance سے File-Server تک HTTP رسائی بحال کریں۔",
+            "hints": [
+                "PC-Finance سے درخواست کا پیچھا کریں: یہ Router-East تک پہنچتا ہے، لیکن پیکٹ وہاں ڈالا جاتا ہے اس سے پہلے کہ یہ File-Server کی طرف جا سکے۔",
+                "Router-East کے پاس File-Server کے موجودہ پتے کے لیے کوئی روٹنگ ٹیبل اندراج نہیں ہے کیونکہ File-Server 10.0.8.0/24 سب نیٹ سے باہر بیٹھا ہے جس سے اسے تعلق رکھنا چاہیے۔",
+                "File-Server پر، پورٹ 0 کے پتے کو 10.0.8.1 میں بدلیں 255.255.255.0 ماسک کے ساتھ تاکہ یہ Router-West کے پیچھے سب نیٹ سے میل کھاتا ہے۔"
+            ],
+            "explanation": "کسی ڈیوائس کا IP پتہ اس نیٹ ورک سیگمنٹ کے سب نیٹ سے میل کھانا چاہیے جس سے یہ جڑا ہوا ہے۔ File-Server کو اپنے مقامی سب نیٹ سے باہر کے ایک پتے کے ساتھ کنفیگر کیا گیا تھا، اس لیے اوپر کے روٹرز کے پاس کوئی بھی ملنے والا راستہ نہیں تھا اور ہر پیکٹ کو اس کے لیے مختص کیا گیا تھا۔"
+        },
+        "my": {
+            "title": "အပတ်စဉ်ပြောင်းလဲမှုအနောက် ဖိုင်များ မရောက်ရှိနိုင်",
+            "story": "အပတ်စဉ်ကွန်ရက်ပြောင်းလဲမှုအနောက်ပိုင်း၊ PC-Finance ရှိ ဝန်ထမ်းများသည် ကွန်ပိုင်ယ်တန်းခွဲ၏ File-Server မှ ဖိုင်များ ဖွင့်၍မရနိုင်ကြောင်း အစီရင်ခံပြီးသည်။ ချိတ်ဆက်မှုप্रयत्ནသည် အဆုံးအဖြတ်မည်သည့်အခါမျှ မပြည့်စုံပါ။",
+            "objective": "PC-Finance မှ File-Server သို့ HTTP အဆင့်သတ်မှတ်ခွင့်ကို ပြန်လည်ရယူပါ။",
+            "hints": [
+                "PC-Finance မှ တောင်းခံချက်ကို ခြင်းခြင်းခြင်းသွားလည်ပတ်ပါ။ ၎င်းသည် Router-East သို့ ရောက်ရှိသည်၊ သို့သော် packet သည် File-Server သို့ လွှဲပြောင်းမခွင့်ရမီ အိုင်တီ ကျဆင်းသွားသည်။",
+                "Router-East တွင် File-Server ၏ လက ကွန်ရက်၏ လမ်းကြောင်း ကြေးမုံမည်ကင်္စည်သည်။ File-Server သည် ၎င်းက တည်ရှိသင့်သည့် 10.0.8.0/24 ကွန်ရက်အပြင်ဆက်သည့် လူမှုကွန်ရက်ဒြပ်စင်ငယ်တွင် ရှိသည်။",
+                "File-Server ပေါ်တွင် port 0 ၏ လူမှုကွန်ရက်ကို 10.0.8.1 အဖြစ် သတ်မှတ်ပြီး mask 255.255.255.0 အဖြင့် ပြောင်းလဲ၍ Router-West အနောက်ရှိ ကွန်ရက်နှင့် ကိုက်ညီသည့်အခါ ပြီးစီးသည်။"
+            ],
+            "explanation": "Device IP လူမှုကွန်ရက်လိပ်စာသည် ၎င်းက ချိတ်ဆက်ထားသည့် ကွန်ရက်အပိုင်း၏ လူမှုကွန်ရက်နှင့် ကိုက်ညီသည်။ File-Server သည် ၎င်း၏ local လူမှုကွန်ရက်အပြင်ဆက်သည့် လူမှုကွန်ရက်လိပ်စာမှ အဆင့်သတ်မှတ်ခွင့်ကို အပြင်ဆက်သည့် အခါ၊ အစိုးရမှ အစီရင်ခံချက်သည် အခြင်းအခြင်းသည့်အခါ သက်သတ်သွားသည်။"
+        },
+        "zu": {
+            "title": "Amafayela Azifinikiwe Ngemuva Kwenguquko Yephutha Lwikhotho",
+            "story": "Ukusukela ngenguquko yenethiwekhi yephutha likhotho, abasebenza ku-PC-Finance babika ukuthi bakakaxi ukuvula amafayela evela ku-File-Server enkosikazi ethwaseni. Umzamo wokuxhuma awuphumeleli.",
+            "objective": "Buyisela ubukhubezi be-HTTP kusuka ku-PC-Finance kule-File-Server.",
+            "hints": [
+                "Landela umcimbi kusuka ku-PC-Finance: uyafika ku-Router-East, kodwa ipakethi ilahlwa lapho ngaphambi kokuba ande ku-File-Server.",
+                "Ku-Router-East akukho ithebula lemizila engeniso ye-File-Server indawo yamanje ngoba i-File-Server ihlala ngaphandle kwe-10.0.8.0/24 i-Mask okumele ihlale kuyo.",
+                "Ku-File-Server, guqula i-port 0 ikheli liye 10.0.8.1 kumaso i-Mask 255.255.255.0 ukuze kulingane ne-subnet ngamaphutha Router-West."
+            ],
+            "explanation": "Ikheli leIP ledivayisi kufanele linganise i-Mask yenethiwekhi yesigaba senethiwekhi esixhunyiwe kuyo. I-File-Server yasethathwa ngesikhali esingemuva kwe-subnet yayo endawo ekhona, ngakho abasikhuli abakwenzile emuva ayebenezindlela ezifanelana nokuthumela paketi liwina wonke umuntu owayethunyelwe kuyo."
+        }
+    }
+}
