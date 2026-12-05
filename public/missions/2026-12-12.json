@@ -1,0 +1,1314 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-12",
+    "number": 83,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "cable_unplugged",
+        "wrong_next_hop"
+    ],
+    "concepts": [
+        "physical-link",
+        "static-route",
+        "next-hop"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.6.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.6.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-East",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-East",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.6.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.4.1",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.12.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.4.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-West",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.4.2",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.12.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.6.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.4.1",
+                            "portIndex": 5
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-West",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Wiki-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.12.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.12.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 3
+    },
+    "text": {
+        "en": {
+            "title": "Wiki Unreachable from Reception",
+            "story": "The receptionist at the front desk says the company wiki page has not loaded since this morning, no matter how many times she retries.",
+            "objective": "Restore an HTTP GET from PC-Reception to Wiki-01 so the page loads successfully.",
+            "hints": [
+                "The request from PC-Reception never makes it past Router-East, and the trail goes cold again at Router-West before it ever reaches Wiki-01.",
+                "Router-East and Router-West have no physical link between them right now, and Router-West's routing table sends the 10.0.6.0 network out the wrong port instead of toward Router-East.",
+                "Connect a cable between Router-East and Router-West. On Router-West, delete the route to 10.0.6.0/255.255.255.0 via 10.0.4.1 on port 5, then add it again via 10.0.4.1 on port 0."
+            ],
+            "explanation": "A missing cable between the two routers broke the physical path, and a static route on Router-West pointed the return traffic out the wrong port. Both the link and the routing table entry must match before traffic can flow end to end."
+        },
+        "ja": {
+            "title": "受付からWikiに接続できない",
+            "story": "受付のスタッフから、今朝から何度やり直しても会社のWikiページが表示されないという連絡が入りました。",
+            "objective": "PC-ReceptionからWiki-01へのHTTP GETを復旧し、ページが正常に表示されるようにします。",
+            "hints": [
+                "PC-Receptionからのリクエストは、まずRouter-Eastを越えられず、またRouter-Westでも行き止まりになり、Wiki-01まで届いていません。",
+                "Router-EastとRouter-Westの間には現在物理的な接続がなく、さらにRouter-Westのルーティングテーブルでは10.0.6.0ネットワーク宛の通信が、Router-East方向ではなく誤ったポートに送られています。",
+                "Router-EastとRouter-Westの間をケーブルで接続します。Router-Westでは、10.0.6.0/255.255.255.0宛てのルート(中継先10.0.4.1、ポート5)を削除し、中継先10.0.4.1、ポート0で改めて追加してください。"
+            ],
+            "explanation": "2台のルーター間のケーブルが欠けていたことで物理的な経路が途切れており、さらにRouter-Westの静的ルートが戻りの通信を誤ったポートへ送っていました。通信が正しく端から端まで届くようにするには、物理的な接続とルーティングテーブルの設定の両方を正しく一致させる必要があります。"
+        },
+        "zh-CN": {
+            "title": "Wiki 从接待处无法访问",
+            "story": "前台接待员说，从今早开始，公司 wiki 页面无法加载，无论她重试多少次都没有成功。",
+            "objective": "恢复从 PC-Reception 到 Wiki-01 的 HTTP GET 请求，使页面成功加载。",
+            "hints": [
+                "来自 PC-Reception 的请求在 Router-East 处停止，然后在 Router-West 再次断开，从未到达 Wiki-01。",
+                "Router-East 和 Router-West 之间目前没有物理链接，Router-West 的路由表将 10.0.6.0 网络从错误的端口发出，而不是指向 Router-East。",
+                "在 Router-East 和 Router-West 之间连接一条网线。在 Router-West 上，删除经由 10.0.4.1 在端口 5 的 10.0.6.0/255.255.255.0 路由，然后再通过 10.0.4.1 在端口 0 添加一条。"
+            ],
+            "explanation": "两个路由器之间缺少的网线破坏了物理路径，Router-West 上的静态路由将返回流量指向错误的端口。物理链接和路由表条目必须匹配，流量才能端到端地流动。"
+        },
+        "zh-TW": {
+            "title": "Wiki 從接待處無法存取",
+            "story": "前台接待員表示，從今早開始，公司 wiki 頁面無法載入，無論她重試多少次都沒有成功。",
+            "objective": "復原從 PC-Reception 到 Wiki-01 的 HTTP GET 請求，使頁面成功載入。",
+            "hints": [
+                "來自 PC-Reception 的請求在 Router-East 處停止，然後在 Router-West 再次斷開，從未到達 Wiki-01。",
+                "Router-East 和 Router-West 之間目前沒有實體連結，Router-West 的路由表將 10.0.6.0 網路從錯誤的連接埠送出，而不是指向 Router-East。",
+                "在 Router-East 和 Router-West 之間連接一條網路線。在 Router-West 上，刪除經由 10.0.4.1 在連接埠 5 的 10.0.6.0/255.255.255.0 路由，然後再透過 10.0.4.1 在連接埠 0 新增一條。"
+            ],
+            "explanation": "兩個路由器之間缺少的網路線破壞了實體路徑，Router-West 上的靜態路由將返回流量指向錯誤的連接埠。實體連結和路由表條目必須相符，流量才能端到端地流動。"
+        },
+        "ko": {
+            "title": "Wi-Fi에서 Wiki 접근 불가",
+            "story": "프론트 데스크의 직원이 오늘 아침부터 회사 wiki 페이지가 로드되지 않는다고 말합니다. 아무리 재시도해도 작동하지 않습니다.",
+            "objective": "PC-Reception에서 Wiki-01로의 HTTP GET을 복원하여 페이지가 성공적으로 로드되도록 합니다.",
+            "hints": [
+                "PC-Reception의 요청이 Router-East를 넘지 못하고, Router-West에서 다시 끊어져 Wiki-01에 도달하지 못합니다.",
+                "Router-East와 Router-West 사이에 현재 물리적 연결이 없으며, Router-West의 라우팅 테이블이 10.0.6.0 네트워크를 Router-East 방향 대신 잘못된 포트로 보냅니다.",
+                "Router-East와 Router-West 사이에 케이블을 연결합니다. Router-West에서 포트 5의 10.0.4.1을 통한 10.0.6.0/255.255.255.0으로의 경로를 삭제한 후, 포트 0의 10.0.4.1을 통해 다시 추가합니다."
+            ],
+            "explanation": "두 라우터 사이의 끊어진 케이블이 물리적 경로를 차단했고, Router-West의 정적 경로가 반환 트래픽을 잘못된 포트로 보냅니다. 트래픽이 종단 간에 흐르려면 물리적 링크와 라우팅 테이블 항목이 모두 일치해야 합니다."
+        },
+        "es": {
+            "title": "Wiki Inaccesible desde Recepción",
+            "story": "La recepcionista de la oficina dice que la página wiki de la empresa no carga desde esta mañana, sin importar cuántas veces lo intente.",
+            "objective": "Restaura una solicitud HTTP GET de PC-Reception a Wiki-01 para que la página cargue correctamente.",
+            "hints": [
+                "La solicitud desde PC-Reception nunca pasa Router-East, y el rastreo se corta nuevamente en Router-West antes de llegar a Wiki-01.",
+                "Router-East y Router-West no tienen enlace físico en este momento, y la tabla de rutas de Router-West envía la red 10.0.6.0 por el puerto incorrecto en lugar de hacia Router-East.",
+                "Conecta un cable entre Router-East y Router-West. En Router-West, elimina la ruta a 10.0.6.0/255.255.255.0 vía 10.0.4.1 en puerto 5, luego agrégala nuevamente vía 10.0.4.1 en puerto 0."
+            ],
+            "explanation": "Un cable faltante entre los dos routers rompió la ruta física, y una ruta estática en Router-West envió el tráfico de retorno por el puerto incorrecto. Tanto el enlace como la entrada de la tabla de rutas deben coincidir antes de que el tráfico fluya de extremo a extremo."
+        },
+        "pt-BR": {
+            "title": "Wiki Inacessível da Recepção",
+            "story": "A recepcionista da recepção diz que a página wiki da empresa não carrega desde esta manhã, não importa quantas vezes ela tente.",
+            "objective": "Restaure uma solicitação HTTP GET de PC-Reception para Wiki-01 para que a página carregue com sucesso.",
+            "hints": [
+                "A solicitação de PC-Reception nunca passa por Router-East, e o rastreamento se interrompe novamente em Router-West antes de chegar a Wiki-01.",
+                "Router-East e Router-West não possuem link físico no momento, e a tabela de roteamento do Router-West envia a rede 10.0.6.0 pela porta incorreta em vez de em direção a Router-East.",
+                "Conecte um cabo entre Router-East e Router-West. No Router-West, delete a rota para 10.0.6.0/255.255.255.0 via 10.0.4.1 na porta 5 e, em seguida, adicione-a novamente via 10.0.4.1 na porta 0."
+            ],
+            "explanation": "Um cabo faltante entre os dois roteadores quebrou o caminho físico, e uma rota estática no Router-West direcionou o tráfego de retorno para a porta incorreta. Tanto o link quanto a entrada da tabela de roteamento devem corresponder antes que o tráfego possa fluir de ponta a ponta."
+        },
+        "de": {
+            "title": "Wiki von Empfangsbereich unerreichbar",
+            "story": "Die Empfangsdame berichtet, dass die Wiki-Seite des Unternehmens seit heute Morgen nicht geladen wird, egal wie oft sie versucht zu aktualisieren.",
+            "objective": "Stellen Sie einen HTTP GET von PC-Reception zu Wiki-01 wieder her, damit die Seite erfolgreich geladen wird.",
+            "hints": [
+                "Die Anfrage von PC-Reception kommt nicht über Router-East hinaus, und die Spur setzt sich bei Router-West ab, bevor sie Wiki-01 erreicht.",
+                "Router-East und Router-West haben derzeit keine physische Verbindung, und die Routing-Tabelle von Router-West sendet das Netzwerk 10.0.6.0 über den falschen Port statt zu Router-East.",
+                "Verbinden Sie ein Kabel zwischen Router-East und Router-West. Auf Router-West löschen Sie die Route zu 10.0.6.0/255.255.255.0 via 10.0.4.1 auf Port 5, dann fügen Sie sie erneut via 10.0.4.1 auf Port 0 hinzu."
+            ],
+            "explanation": "Ein fehlende Kabel zwischen den beiden Routern unterbrach den physischen Pfad, und ein statischer Eintrag in der Routing-Tabelle von Router-West leitete den Rückverkehr über den falschen Port weiter. Sowohl die Verbindung als auch der Routing-Tabelleneintrag müssen übereinstimmen, damit der Verkehr von Ende zu Ende fließen kann."
+        },
+        "fr": {
+            "title": "Wiki inaccessible depuis la réception",
+            "story": "La réceptionniste dit que la page wiki de l'entreprise ne se charge plus depuis ce matin, peu importe le nombre de fois où elle rafraîchit.",
+            "objective": "Rétablir une requête HTTP GET de PC-Reception vers Wiki-01 pour que la page se charge correctement.",
+            "hints": [
+                "La requête de PC-Reception n'arrive pas au-delà de Router-East, et la trace disparaît à nouveau à Router-West avant d'atteindre Wiki-01.",
+                "Router-East et Router-West n'ont aucun lien physique en ce moment, et la Table de routage de Router-West envoie le réseau 10.0.6.0 vers le mauvais port au lieu de Router-East.",
+                "Connectez un câble entre Router-East et Router-West. Sur Router-West, supprimez la route vers 10.0.6.0/255.255.255.0 via 10.0.4.1 sur le port 5, puis rajoutez-la via 10.0.4.1 sur le port 0."
+            ],
+            "explanation": "Un câble manquant entre les deux routeurs a rompu le chemin physique, et une route statique sur Router-West dirigeait le trafic de retour vers le mauvais port. Tant le lien que l'entrée de la Table de routage doivent correspondre pour que le trafic circule d'un bout à l'autre."
+        },
+        "hi": {
+            "title": "विकी रिसेप्शन से अप्राप्य है",
+            "story": "रिसेप्शन क्षेत्र की कर्मचारी कहती है कि कंपनी विकी पेज आज सुबह से लोड नहीं हो रहा है, चाहे वह कितनी बार भी रीफ्रेश करे।",
+            "objective": "PC-Reception से Wiki-01 तक HTTP GET को पुनः स्थापित करें ताकि पेज सफलतापूर्वक लोड हो।",
+            "hints": [
+                "PC-Reception का अनुरोध Router-East को पार नहीं कर सकता, और ट्रेल Wiki-01 तक पहुंचने से पहले Router-West पर फिर से बंद हो जाता है।",
+                "Router-East और Router-West के बीच वर्तमान में कोई भौतिक लिंक नहीं है, और Router-West की रूटिंग टेबल नेटवर्क 10.0.6.0 को Router-East की ओर न जाकर गलत पोर्ट पर भेजती है।",
+                "Router-East और Router-West के बीच एक केबल कनेक्ट करें। Router-West पर, 10.0.6.0/255.255.255.0 का रूट 10.0.4.1 के माध्यम से पोर्ट 5 पर हटाएं, फिर इसे 10.0.4.1 के माध्यम से पोर्ट 0 पर फिर से जोड़ें।"
+            ],
+            "explanation": "दो राउटर के बीच एक अनुपस्थित केबल ने भौतिक पथ को तोड़ दिया, और Router-West पर एक स्थिर रूट रिटर्न ट्रैफिक को गलत पोर्ट पर निर्देशित कर रहा था। ट्रैफिक को अंत से अंत तक प्रवाहित होने के लिए लिंक और रूटिंग टेबल प्रविष्टि दोनों का मिलान होना चाहिए।"
+        },
+        "id": {
+            "title": "Wiki Tidak Dapat Diakses dari Resepsionis",
+            "story": "Resepsionis di meja depan mengatakan halaman wiki perusahaan tidak termuat sejak pagi ini, tidak peduli berapa kali dia mencoba memuat ulang.",
+            "objective": "Pulihkan HTTP GET dari PC-Reception ke Wiki-01 agar halaman dimuat dengan berhasil.",
+            "hints": [
+                "Permintaan dari PC-Reception tidak pernah melampaui Router-East, dan jejak hilang lagi di Router-West sebelum pernah mencapai Wiki-01.",
+                "Router-East dan Router-West tidak memiliki tautan fisik sekarang, dan Tabel Routing Router-West mengirimkan jaringan 10.0.6.0 ke port yang salah, bukan menuju Router-East.",
+                "Hubungkan kabel antara Router-East dan Router-West. Di Router-West, hapus rute ke 10.0.6.0/255.255.255.0 via 10.0.4.1 pada port 5, lalu tambahkan kembali via 10.0.4.1 pada port 0."
+            ],
+            "explanation": "Kabel yang hilang antara dua router memutus jalur fisik, dan rute statis di Router-West mengarahkan lalu lintas kembali ke port yang salah. Baik tautan maupun entri Tabel Routing harus cocok agar lalu lintas dapat mengalir dari ujung ke ujung."
+        },
+        "ru": {
+            "title": "Вики недоступна с рецепции",
+            "story": "Секретарь на фронт-офисе говорит, что страница вики компании не загружается с этого утра, независимо от того, сколько раз она пытается обновить.",
+            "objective": "Восстановите HTTP GET с PC-Reception на Wiki-01, чтобы страница успешно загружалась.",
+            "hints": [
+                "Запрос с PC-Reception никогда не проходит через Router-East, и след теряется снова на Router-West, прежде чем он достигает Wiki-01.",
+                "Router-East и Router-West не имеют между собой физического соединения, а Таблица маршрутизации Router-West отправляет сеть 10.0.6.0 на неправильный порт вместо направления на Router-East.",
+                "Подключите кабель между Router-East и Router-West. На Router-West удалите маршрут к 10.0.6.0/255.255.255.0 через 10.0.4.1 на порту 5, затем добавьте его снова через 10.0.4.1 на порту 0."
+            ],
+            "explanation": "Отсутствующий кабель между двумя маршрутизаторами нарушил физический путь, а статический маршрут на Router-West направлял обратный трафик на неправильный порт. Для обеспечения сквозного потока трафика должны совпадать как соединение, так и запись Таблицы маршрутизации."
+        },
+        "it": {
+            "title": "Wiki non raggiungibile da Reception",
+            "story": "La receptionist dice che la pagina wiki aziendale non si carica da questa mattina, non importa quante volte riprovate.",
+            "objective": "Ripristina una richiesta HTTP GET da PC-Reception a Wiki-01 affinché la pagina si carichi correttamente.",
+            "hints": [
+                "La richiesta da PC-Reception non va mai oltre Router-East, e la traccia si interrompe di nuovo a Router-West prima di raggiungere Wiki-01.",
+                "Router-East e Router-West non hanno un collegamento fisico diretto in questo momento, e la Tabella di routing di Router-West invia la rete 10.0.6.0 sulla porta sbagliata invece che verso Router-East.",
+                "Collega un cavo tra Router-East e Router-West. Su Router-West, elimina il percorso verso 10.0.6.0/255.255.255.0 via 10.0.4.1 sulla porta 5, poi aggiungilo di nuovo via 10.0.4.1 sulla porta 0."
+            ],
+            "explanation": "Un cavo mancante tra i due router ha interrotto il percorso fisico, e un percorso statico su Router-West indirizzava il traffico di ritorno sulla porta sbagliata. Sia il collegamento che la voce della tabella di routing devono corrispondere prima che il traffico possa fluire da capo a capo."
+        },
+        "tr": {
+            "title": "Wiki Reception'dan Erişilemiyor",
+            "story": "Resepsiyondaki görevli, şirket wiki sayfasının bu sabahtan beri yüklenmediğini söylüyor, kaç kez yeniden deneseniz de.",
+            "objective": "PC-Reception'dan Wiki-01'e bir HTTP GET isteği gönder, böylece sayfa başarıyla yüklenir.",
+            "hints": [
+                "PC-Reception'dan gelen istek asla Router-East'i geçemez ve izleme Router-West'te yeniden kesilir, Wiki-01'e ulaşmadan.",
+                "Router-East ve Router-West'in şu anda aralarında fiziksel bir bağlantısı yok ve Router-West'in Yönlendirme Tablosu 10.0.6.0 ağını Router-East'e doğru yerine yanlış porta gönderiyor.",
+                "Router-East ile Router-West arasına bir kablo bağla. Router-West'te, 10.0.6.0/255.255.255.0 rotasını Sonraki sıçrama 10.0.4.1'e, port 5'ten sil, sonra Sonraki sıçrama 10.0.4.1'e, port 0'dan yeniden ekle."
+            ],
+            "explanation": "İki yönlendirici arasında eksik bir kablo fiziksel yolu kırdı ve Router-West'teki statik bir rota dönüş trafiğini yanlış porta yönlendiriyordu. Trafik uçtan uca akabilmesi için hem bağlantı hem de yönlendirme tablosu girdisi eşleşmelidir."
+        },
+        "th": {
+            "title": "Wiki ไม่สามารถเข้าถึงได้จาก Reception",
+            "story": "เจ้าหน้าที่บริการรับแขกกล่าวว่าหน้า wiki ของบริษัทไม่สามารถโหลดได้ตั้งแต่เช้านี้ ไม่ว่าจะลองใหม่กี่ครั้งก็ตาม",
+            "objective": "กู้คืน HTTP GET จาก PC-Reception ไปยัง Wiki-01 เพื่อให้หน้าโหลดได้สำเร็จ",
+            "hints": [
+                "คำขอจาก PC-Reception ไม่เคยไปผ่าน Router-East และเส้นทางหักขาดอีกครั้งที่ Router-West ก่อนที่จะถึง Wiki-01",
+                "Router-East และ Router-West ไม่มีลิงก์ทางกายภาพระหว่างกันในขณะนี้ และตารางเส้นทางของ Router-West ส่งเครือข่าย 10.0.6.0 ไปยังพอร์ตที่ผิด แทนที่จะไปยัง Router-East",
+                "เชื่อมต่อสายเคเบิลระหว่าง Router-East และ Router-West บน Router-West ให้ลบเส้นทาง 10.0.6.0/255.255.255.0 ฮ็อปถัดไป 10.0.4.1 พอร์ต 5 แล้วเพิ่มอีกครั้งฮ็อปถัดไป 10.0.4.1 พอร์ต 0"
+            ],
+            "explanation": "สายเคเบิลที่หายไประหว่างสองเร้าเตอร์ทำให้เส้นทางทางกายภาพหักขาด และเส้นทางแบบสแตติกบน Router-West ส่งการรับส่งข้อมูลกลับไปยังพอร์ตที่ผิด ทั้งลิงก์และรายการในตารางเส้นทางต้องตรงกันก่อนที่การรับส่งข้อมูลจะไหลจากปลายด้านหนึ่งไปยังอีกปลายด้านหนึ่ง"
+        },
+        "vi": {
+            "title": "Wiki không thể truy cập từ Reception",
+            "story": "Nhân viên tiếp tân ở quầy đón khách nói rằng trang wiki của công ty không tải được kể từ sáng nay, dù cô ấy thử lại bao nhiêu lần.",
+            "objective": "Khôi phục một yêu cầu HTTP GET từ PC-Reception đến Wiki-01 để trang tải thành công.",
+            "hints": [
+                "Yêu cầu từ PC-Reception không bao giờ vượt qua Router-East, và dấu vết lại bị mất tại Router-West trước khi đến Wiki-01.",
+                "Router-East và Router-West hiện không có liên kết vật lý giữa chúng, và bảng định tuyến của Router-West gửi mạng 10.0.6.0 đến cổng sai thay vì hướng về Router-East.",
+                "Nối cáp giữa Router-East và Router-West. Trên Router-West, xóa tuyến đến 10.0.6.0/255.255.255.0 Hop tiếp theo 10.0.4.1 cổng 5, rồi thêm lại với Hop tiếp theo 10.0.4.1 cổng 0."
+            ],
+            "explanation": "Sự thiếu cáp giữa hai bộ định tuyến đã phá vỡ đường dẫn vật lý, và một tuyến tĩnh trên Router-West đã hướng lưu lượng trở lại đến cổng sai. Cả liên kết và mục nhập bảng định tuyến phải khớp trước khi lưu lượng có thể chảy từ đầu này sang đầu kia."
+        },
+        "af": {
+            "title": "Wiki onbereikbaar vanuit Reception",
+            "story": "Die receptionis by die voorportaal sê dat die maatskappywiki-bladsy sedert vanoggende nie laai nie, ongeag hoeveel keer sy dit probeer.",
+            "objective": "Herstel 'n HTTP GET van PC-Reception na Wiki-01 sodat die bladsy suksesvol laai.",
+            "hints": [
+                "Die versoek van PC-Reception gaan nooit verby Router-East nie, en die spoor stol weer stil by Router-West voordat dit Wiki-01 bereik.",
+                "Router-East en Router-West het tans geen fisiese skakel tussen hulle nie, en Router-West se Roeteringstabel stuur die 10.0.6.0-netwerk uit die verkeerde poort in plaas van na Router-East.",
+                "Verbind 'n kabel tussen Router-East en Router-West. Op Router-West, verwyder die roete na 10.0.6.0/255.255.255.0 Volgende hop 10.0.4.1 poort 5, voeg dit dan weer by met Volgende hop 10.0.4.1 poort 0."
+            ],
+            "explanation": "'n Ontbrekende kabel tussen die twee roeteerders het die fisiese pad verbreek, en 'n statiese roete op Router-West het die terugverkeer na die verkeerde poort gestuur. Beide die skakel en die roeteringstatabelinskrywing moet pas voordat verkeer van end tot end kan vloei."
+        },
+        "am": {
+            "title": "ዊኪ ከ PC-Reception ወደ ኋላ የተመለሰ",
+            "story": "በቢሮው ስቴቪ ለሰላም ተገቢ የወደወደ ጊዜ ፣ ሪሴፕሽን ጣቢያ ማግኘት አልቻለችም። ምንም ያህል ስንሞክር ምንም ሳይሆን ምግብ ወደ ወሰደ።",
+            "objective": "HTTP GET ከ PC-Reception ወደ Wiki-01 ይድረሳ ከዚያም ሉዓላዊ ሥፍራ በተሳካ ተንቀሳቅስ።",
+            "hints": [
+                "የ PC-Reception ምርመራ Router-East ወደ ጫፍ አልደረሰም ፣ የመፈለግ ምልክት ደግሞ Router-West ላይ ያበቃል ወደ Wiki-01 አልደረሰ።",
+                "Router-East እና Router-West በአሁኑ ጊዜ ቀጥተኛ ፊዚካል ሪንክ የላቸውም ፣ እንደገና Router-West ያማዘዋወሪያ ሰንጠረዥ 10.0.6.0 አውታረ መረብ ወደ ስህተት 포ርት ይላክ Router-East ሳይሆን።",
+                "ሩጫ ሪምት በ Router-East እና Router-West መካከል ያገናኙ። Router-West ላይ ሉዓላዊ ወደ 10.0.6.0/255.255.255.0 በ 10.0.4.1 በ ፖርት 5 ስልጠና ያቅርቡ ፣ ከዚያም ሁለተኛ ወደ 10.0.4.1 በ ፖርት 0 ላይ ደግሞ ያክሉ።"
+            ],
+            "explanation": "የጠፋ ሪምት በሁለቱ Router መካከል ፊዚካል ሥራ ሰበረ ፣ ስታቲስ ወደ Router-West ትርኢት ወደ ተወሰደ ፖርት ምልክት። ሁለቱም ሪምት እና የማዘዋወሪያ ሰንጠረዥ ዓባል ከዛ ወደ ደርሳ ፍሳሽ ፍሰት በሪህ መጀመር ያስፈልግ።"
+        },
+        "ar": {
+            "title": "صفحة ويكي غير قابلة للوصول من استقبال",
+            "story": "تقول موظفة الاستقبال في الواجهة الأمامية إن صفحة ويكي الشركة لم يتم تحميلها منذ هذا الصباح ، بغض النظر عن عدد مرات إعادة المحاولة.",
+            "objective": "استعادة HTTP GET من PC-Reception إلى Wiki-01 بحيث يتم تحميل الصفحة بنجاح.",
+            "hints": [
+                "الطلب من PC-Reception لا يمر أبداً عبر Router-East ، ويتوقف المسار مجدداً عند Router-West قبل الوصول إلى Wiki-01.",
+                "Router-East و Router-West لا يوجد بينهما رابط فيزيائي حالياً ، وجدول التوجيه في Router-West يرسل شبكة 10.0.6.0 عبر منفذ خاطئ بدلاً من توجيهها نحو Router-East.",
+                "قم بتوصيل كابل بين Router-East و Router-West. في Router-West ، احذف المسار إلى 10.0.6.0/255.255.255.0 عبر 10.0.4.1 على المنفذ 5 ، ثم أضفه مرة أخرى عبر 10.0.4.1 على المنفذ 0."
+            ],
+            "explanation": "أدى الكابل المفقود بين جهازي التوجيه إلى قطع المسار الفيزيائي ، وأدت مسار ثابت في Router-West إلى توجيه حركة الإرجاع عبر المنفذ الخاطئ. يجب أن يتطابق كل من الرابط وإدخال جدول التوجيه قبل أن تتمكن الحركة من التدفق من طرف إلى طرف."
+        },
+        "az": {
+            "title": "Wiki PC-Reception-dən əlçatmaz",
+            "story": "Qəbul masasında sekreter deyir ki, şirkətin wiki səhifəsi bu sabahddan bəri yüklənmirlər, nə qədər cəhd etsə də.",
+            "objective": "PC-Reception-dən Wiki-01-ə HTTP GET bərpa edin ki, səhifə uğurla yüklənsin.",
+            "hints": [
+                "PC-Reception-dən sorğu heç vaxt Router-East-dən keçmir və iz yenidən Router-West-də kəsilir Wiki-01-ə çatmamışdan.",
+                "Router-East və Router-West arasında hazırda fiziki əlaqə yoxdur və Router-West-in marşrutlaşdırma cədvəli 10.0.6.0 şəbəkəsini Router-East-ə doğru göndərmək əvəzinə yanlış porta göndərir.",
+                "Router-East və Router-West arasında kabel bağlayın. Router-West-də 10.0.6.0/255.255.255.0-ə olan marşrutu 10.0.4.1 vasitəsilə port 5-də silin, sonra 10.0.4.1 vasitəsilə port 0-da yenidən əlavə edin."
+            ],
+            "explanation": "İki router arasındakı itmiş kabel fiziki yolu kəsti və Router-West-dəki statik marşrut geri trafikini yanlış porta yönəltdi. Hər iki əlaqə və marşrutlaşdırma cədvəli girişi uyğun gəlməlidir ki, trafik uçtan-uca axsın."
+        },
+        "be": {
+            "title": "Wiki недаступны з PC-Reception",
+            "story": "Прыёмніца каме ў фронт-офісе каже, што корпаратыўная старонка вікі не загружалася з гэтага ранку, незалежна ад таго, колькі разоў яна спрабуе.",
+            "objective": "Аднавіць HTTP GET ад PC-Reception да Wiki-01, каб старонка загрузілася паспяхова.",
+            "hints": [
+                "Запыт ад PC-Reception ніколі не праходзіць праз Router-East, і слід зноў губляецца на Router-West да дасягнення Wiki-01.",
+                "Router-East і Router-West у цяперашні час не маюць прамой фізічнай сувязі, і табліца маршрутызацыі Router-West адпраўляе сетку 10.0.6.0 па хібным порце замест кірування на Router-East.",
+                "Падключыце кабель паміж Router-East і Router-West. На Router-West выдаліце маршрут да 10.0.6.0/255.255.255.0 праз 10.0.4.1 на порце 5, потым яшчэ раз дадайце яго праз 10.0.4.1 на порце 0."
+            ],
+            "explanation": "Адсутны кабель паміж двума маршрутызатарамі разбіў фізічны шлях, і статычны маршрут на Router-West адправіў зваротны трафік па хібным порце. Перш чым трафік сможа праходзіць ад канца да канца, павінны адпавядаць як сувязь, так і запіс у табліцы маршрутызацыі."
+        },
+        "bg": {
+            "title": "Wiki недостъпна от PC-Reception",
+            "story": "Рецепционисткинята на фронт-деска казва, че фирменната wiki страница не се е заредила тази сутрин, независимо колко пъти опитва повторно.",
+            "objective": "Възстановете HTTP GET от PC-Reception до Wiki-01, за да се зареди страницата успешно.",
+            "hints": [
+                "Заявката от PC-Reception никога не преминава Router-East и пътят отново затихва на Router-West, преди да достигне Wiki-01.",
+                "Router-East и Router-West в момента нямат физическа връзка помежду си, а таблицата за маршрутизация на Router-West изпраща мрежата 10.0.6.0 към неправилния порт вместо към Router-East.",
+                "Свържете кабел между Router-East и Router-West. На Router-West изтрийте маршрута до 10.0.6.0/255.255.255.0 чрез 10.0.4.1 на порт 5, след това го добавете отново чрез 10.0.4.1 на порт 0."
+            ],
+            "explanation": "Липсващ кабел между двата маршрутизатора прекъси физическия път, а статичен маршрут на Router-West насочи обратния трафик към неправилния порт. И двата пътя и записът в таблицата за маршрутизация трябва да се съответстват, преди трафикът да може да протича от край до край."
+        },
+        "bn": {
+            "title": "রিসেপশন থেকে Wiki অ্যাক্সেসযোগ্য নয়",
+            "story": "ফ্রন্ট ডেস্কে রিসেপশনিস্ট বলেছেন যে আজ সকাল থেকে কোম্পানির wiki পেজ লোড হচ্ছে না, তিনি যত বার রিট্রাই করেন না কেন।",
+            "objective": "PC-Reception থেকে Wiki-01 এ HTTP GET পুনরুদ্ধার করুন যাতে পেজটি সফলভাবে লোড হয়।",
+            "hints": [
+                "PC-Reception থেকে অনুরোধ কখনও Router-East অতিক্রম করে না এবং Router-West এ ট্রেইল আবার শেষ হয়ে যায় এবং এটি Wiki-01 এ কখনও পৌঁছায় না।",
+                "Router-East এবং Router-West এর মধ্যে এখন কোনও ফিজিক্যাল লিঙ্ক নেই এবং Router-West এর রাউটিং টেবিল 10.0.6.0 নেটওয়ার্ককে পোর্ট 5 এ গলত দিকে পাঠায় বদলে Router-East এর দিকে পাঠানোর।",
+                "Router-East এবং Router-West এর মধ্যে একটি কেবল সংযোগ করুন। Router-West এ 10.0.6.0/255.255.255.0 রুট পোর্ট 5 এ নেক্সট হপ 10.0.4.1 এর মাধ্যমে মুছুন, তারপর পোর্ট 0 এ নেক্সট হপ 10.0.4.1 এর মাধ্যমে এটি আবার যোগ করুন।"
+            ],
+            "explanation": "দুটি রাউটারের মধ্যে একটি অনুপস্থিত কেবল ফিজিক্যাল পাথ ভেঙে দিয়েছে এবং Router-West এ একটি স্ট্যাটিক রুট রিটার্ন ট্রাফিককে গলত পোর্টে পাঠিয়েছে। ট্রাফিক এন্ড-টু-এন্ড প্রবাহিত হওয়ার আগে লিঙ্ক এবং রাউটিং টেবিল এন্ট্রি উভয়ই মেলা আবশ্যক।"
+        },
+        "ca": {
+            "title": "Wiki inabastable des de Recepció",
+            "story": "La recepcionista de la recepció diu que la pàgina wiki de l'empresa no ha carregat des d'aquesta matinada, per més retents que faci.",
+            "objective": "Restaurar una sol·licitud HTTP GET de PC-Reception a Wiki-01 perquè la pàgina es carregui correctament.",
+            "hints": [
+                "La sol·licitud de PC-Reception mai no passa per Router-East, i la pista es perd novament a Router-West, sense arribar mai a Wiki-01.",
+                "Router-East i Router-West no tenen cap enllaç físic entre ells en aquest moment, i la taula d'encaminament de Router-West envia la xarxa 10.0.6.0 per el port equivocat en lloc de cap a Router-East.",
+                "Connecta un cable entre Router-East i Router-West. A Router-West, suprimeix la ruta a 10.0.6.0/255.255.255.0 via 10.0.4.1 al port 5, i després afegeix-la novament via 10.0.4.1 al port 0."
+            ],
+            "explanation": "Un cable absent entre els dos encaminadors ha interromput la ruta física, i una ruta estàtica a Router-West ha dirigit el trànsit de retorn al port incorrecte. Tant l'enllaç com l'entrada de la taula d'encaminament han de coincidir perquè el trànsit circuli d'extrem a extrem."
+        },
+        "cs": {
+            "title": "Wiki není dostupná z recepce",
+            "story": "Recepční na přepážce říká, že podniková wiki stránka se od této rána nenačítá, bez ohledu na to, kolikrát se pokusí znovu.",
+            "objective": "Obnovte HTTP GET z PC-Reception do Wiki-01, aby se stránka úspěšně načetla.",
+            "hints": [
+                "Požadavek z PC-Reception se nikdy nedostane kolem Router-East a stopa se ztratí znovu na Router-West, než se vůbec dostane do Wiki-01.",
+                "Router-East a Router-West v tuto chvíli nemají mezi sebou fyzické spojení a Směrovací tabulka Router-West posílá síť 10.0.6.0 na nesprávný port místo směru k Router-East.",
+                "Připojte kabel mezi Router-East a Router-West. Na Router-West odstraňte trasu na 10.0.6.0/255.255.255.0 přes 10.0.4.1 na portu 5, pak ji znovu přidejte přes 10.0.4.1 na portu 0."
+            ],
+            "explanation": "Chybějící kabel mezi oběma routery přerušil fyzickou cestu a statická trasa na Router-West poslala návratový provoz na nesprávný port. Aby mohl provoz proudit od konce ke konci, musí se shodovat jak spojení, tak položka směrovací tabulky."
+        },
+        "da": {
+            "title": "Wiki utilgængelig fra Modtagelsen",
+            "story": "Receptionist ved skranken siger, at virksomhedens wiki-side ikke er blevet indlæst siden i morges, uanset hvor mange gange hun genforsøger.",
+            "objective": "Gendan en HTTP GET fra PC-Reception til Wiki-01, så siden indlæses korrekt.",
+            "hints": [
+                "Anmodningen fra PC-Reception kommer aldrig forbi Router-East, og sporene køles af igen ved Router-West, før den nogensinde når Wiki-01.",
+                "Router-East og Router-West har i øjeblikket ingen fysisk forbindelse mellem hinanden, og Routingtabel på Router-West sender netværket 10.0.6.0 ud af den forkerte port i stedet for mod Router-East.",
+                "Forbind et kabel mellem Router-East og Router-West. På Router-West skal du slette ruten til 10.0.6.0/255.255.255.0 via 10.0.4.1 på port 5 og derefter tilføje den igen via 10.0.4.1 på port 0."
+            ],
+            "explanation": "Et manglende kabel mellem de to routere brød den fysiske sti, og en statisk rute på Router-West sendte returtrafikken ud af den forkerte port. Både forbindelsen og Routingtabel-indgangen skal stemme overens, før trafikken kan flyde fra ende til anden."
+        },
+        "el": {
+            "title": "Wiki μη προσβάσιμη από τη Δεκτική",
+            "story": "Η υποδοχή στο ταμείο λέει ότι η σελίδα wiki της εταιρείας δεν έχει φορτωθεί από τα ξημερώματα, όσες φορές και να προσπαθήσει ξανά.",
+            "objective": "Επαναφέρετε ένα HTTP GET από το PC-Reception στο Wiki-01 ώστε η σελίδα να φορτωθεί με επιτυχία.",
+            "hints": [
+                "Το αίτημα από το PC-Reception δεν περνά ποτέ από το Router-East και το ίχνος χάνεται ξανά στο Router-West πριν φτάσει ποτέ στο Wiki-01.",
+                "Το Router-East και το Router-West δεν έχουν φυσική σύνδεση μεταξύ τους αυτή τη στιγμή, και ο Πίνακας δρομολόγησης του Router-West στέλνει το δίκτυο 10.0.6.0 από την λάθος θύρα αντί προς το Router-East.",
+                "Συνδέστε ένα καλώδιο μεταξύ του Router-East και του Router-West. Στο Router-West, διαγράψτε τη διαδρομή προς 10.0.6.0/255.255.255.0 μέσω 10.0.4.1 στη θύρα 5, στη συνέχεια προσθέστε την ξανά μέσω 10.0.4.1 στη θύρα 0."
+            ],
+            "explanation": "Ένα ​​λείπει καλώδιο μεταξύ των δύο δρομολογητών κατέστρεψε τη φυσική διαδρομή και μια στατική διαδρομή στο Router-West κατηύθυνε την κίνηση επιστροφής από τη λάθος θύρα. Τόσο ο σύνδεσμος όσο και η εγγραφή του Πίνακα δρομολόγησης πρέπει να ταιριάζουν πριν η κίνηση μπορεί να ρέει από άκρο σε άκρο."
+        },
+        "et": {
+            "title": "Wiki pole vastuvõtust kättesaadav",
+            "story": "Vastuvõtus töötav sekretäär ütleb, et ettevõtte wiki lehekülg ei laadi hommikust peale, olenemata sellest, kui mitu korda ta uuesti proovib.",
+            "objective": "Taastage HTTP GET PC-Reception seadmest Wiki-01-le, et lehekülg laadiks edukalt.",
+            "hints": [
+                "PC-Reception päring ei jõua kunagi Router-East jätkamispiirini, ja jälg läheb uuesti kaduma Router-West juures enne kui jõuab Wiki-01-le.",
+                "Router-East ja Router-West vahel puudub praegu füüsiline ühendus, ja Router-West marsruutimistabel saadab 10.0.6.0 võrgu valele poordile, mitte Router-East suunas.",
+                "Ühendage kaabel Router-East ja Router-West vahele. Muutke Router-West marsruutimistabelis: kustutage marsruut 10.0.6.0/255.255.255.0 järgmine hüpe 10.0.4.1 pordinumber 5, seejärel lisage see uuesti järgmine hüpe 10.0.4.1 pordinumber 0."
+            ],
+            "explanation": "Puuduv kaabel kahe ruuteri vahel katkestas füüsilise tee ja staatiline marsruut Router-West-il oli tagasitulevat liiklust suunamas valele poordile. Nii füüsiline ühendus kui ka marsruutimistabeli kirje peavad klapima, enne kui liiklus saab otsast otsani voolama."
+        },
+        "eu": {
+            "title": "Wiki ez da Reception-etik eskuragarri",
+            "story": "Janartzean lanean diharduen sekretariak dioenez, enpresakoaren wiki orrialdea ez da kargatzen goizean hasi zenetik, berriro saiatu duen arren.",
+            "objective": "Berrezarri HTTP GET PC-Reception-etik Wiki-01-era, orrialdea behar bezala kargatzeko.",
+            "hints": [
+                "PC-Reception-etik datorren eskaera ez da inoiz Router-East mugatik gainditzen, eta arrastoa galdu egiten da berriro Router-West-ean Wiki-01-era iritsi baino lehen.",
+                "Router-East eta Router-West bitartean ez dago loturarik orain, eta Router-West-en bideratze-taula 10.0.6.0 sarea ataka zenbaki okerra bidaltzen du Router-East-en aurka.",
+                "Kabalda bat konektatu Router-East eta Router-West bitartean. Router-West-en, ezabatu 10.0.6.0/255.255.255.0 hurrengo jauzia 10.0.4.1 ataka zenbakia 5 bidea, ondoren gehitu berriro hurrengo jauzia 10.0.4.1 ataka zenbakia 0 bidea."
+            ],
+            "explanation": "Bi bideratzaileen artean falta zen kabalda fisikoa moztuta zegoen bidea, eta Router-West-en bideratze-taula sarrerak trafikoa ataka zenbaki okerra bidaltzen zuen. Fisikoa lotura eta bideratze-taula sarrera bat etorri behar dute trafikoa muturretik muturrera ahal dadin."
+        },
+        "fa": {
+            "title": "ویکی از رسپشن در دسترس نیست",
+            "story": "منشی دریافت کننده در میز پذیرش می‌گوید صفحه ویکی شرکت از صبح امروز بارگذاری نشده، هر چند بارها دوباره تلاش کند.",
+            "objective": "HTTP GET از PC-Reception به Wiki-01 را بازیابی کنید تا صفحه با موفقیت بارگذاری شود.",
+            "hints": [
+                "درخواست از PC-Reception هرگز از Router-East عبور نمی‌کند، و ردپا دوباره در Router-West قطع می‌شود قبل از اینکه به Wiki-01 برسد.",
+                "Router-East و Router-West در حال حاضر کابل فیزیکی بین یکدیگر ندارند، و جدول مسیریابی Router-West شبکه 10.0.6.0 را به پورت اشتباه می‌فرستد نه به سمت Router-East.",
+                "کابل بین Router-East و Router-West وصل کنید. در Router-West، مسیر 10.0.6.0/255.255.255.0 با هاپ بعدی 10.0.4.1 شماره پورت 5 را حذف کنید، سپس دوباره با هاپ بعدی 10.0.4.1 شماره پورت 0 اضافه کنید."
+            ],
+            "explanation": "کابل گمشده بین دو روتر مسیر فیزیکی را قطع کرده بود، و یک مسیر ایستا در Router-West ترافیک برگشتی را به پورت اشتباه هدایت می‌کرد. هم پیوند فیزیکی و هم ورودی جدول مسیریابی باید مطابقت داشته باشند تا ترافیک از یک سر به سر دیگر جریان یابد."
+        },
+        "fi": {
+            "title": "Wiki ei ole vastaanottotiskista saavutettavissa",
+            "story": "Vastaanottotiskin työntekijä sanoo, että yrityksen wiki-sivua ei ole ladattu aamulla lähtien, vaikka hän yrittää uudelleen.",
+            "objective": "Palauta HTTP GET -pyyntö PC-Reception-laitteesta Wiki-01-palvelimelle, jotta sivu latautuu onnistuneesti.",
+            "hints": [
+                "PC-Reception-laitteesta peräisin oleva pyyntö ei koskaan pääse Router-East-laitteen läpi, ja jälki menetetään jälleen Router-West-laitteessa ennen kuin se saavuttaa Wiki-01-palvelimen.",
+                "Router-East- ja Router-West-laitteiden välillä ei ole tällä hetkellä fyysistä yhteyttä, ja Router-West-laitteen reititystaulu lähettää 10.0.6.0-verkon väärän portin kautta Router-East-laitteen sijasta.",
+                "Kytke kaapeli Router-East- ja Router-West-laitteiden välille. Poista Router-West-laitteelta reitti 10.0.6.0/255.255.255.0 seuraava hyppy 10.0.4.1 porttinumero 5, sitten lisää se takaisin seuraava hyppy 10.0.4.1 porttinumero 0."
+            ],
+            "explanation": "Puuttuva kaapeli kahden reitittimen välillä katkaissi fyysisen reitin, ja staattinen reitti Router-West-laitteella ohjasi paluuliikenteen väärän portin kautta. Sekä fyysisen yhteyden että reititystaulu-merkinnän on oltava yhtä ennen kuin liikenne voi virrata päästä päähän."
+        },
+        "fil": {
+            "title": "Wiki ay Hindi Maaabot mula sa Reception",
+            "story": "Ang tanggapan sa reception desk ay nagsasabi na ang wiki page ng kumpanya ay hindi nag-load simula ngayong umaga, gaano man siya kapagsikap na subukan muli.",
+            "objective": "Ibalik ang HTTP GET mula PC-Reception papunta Wiki-01 upang ang pahina ay matagumpay na mag-load.",
+            "hints": [
+                "Ang kahilingan mula PC-Reception ay hindi kailanman umabot sa Router-East, at ang trail ay mawawala muli sa Router-West bago ito makaabot sa Wiki-01.",
+                "Walang physical link sa pagitan ng Router-East at Router-West ngayon, at ang routing table ng Router-West ay nagpapadala ng 10.0.6.0 network sa maling port sa halip na papunta sa Router-East.",
+                "Magkonekta ng kable sa pagitan ng Router-East at Router-West. Sa Router-West, burahin ang ruta papunta 10.0.6.0/255.255.255.0 via 10.0.4.1 on port 5, pagkatapos ay idagdag ito muli via 10.0.4.1 on port 0."
+            ],
+            "explanation": "Ang nawawalang kable sa pagitan ng dalawang routers ay sinira ang physical path, at ang static route sa Router-West ay nagturo ng return traffic sa maling port. Ang physical link at ang routing table entry ay dapat magkasama bago ang traffic ay maaaring dumuon mula simula hanggang dulo."
+        },
+        "gl": {
+            "title": "Wiki non accesible desde Recepción",
+            "story": "A recepcionista da recepción diz que a páxina wiki da empresa non se cargou desde esta mañana, por moitas veces que reintente.",
+            "objective": "Restaurar un HTTP GET desde PC-Reception a Wiki-01 para que a páxina se cargue con éxito.",
+            "hints": [
+                "A solicitude desde PC-Reception nunca pasa de Router-East, e o rastro pérdese de novo en Router-West antes de chegar a Wiki-01.",
+                "Router-East e Router-West non teñen ligazón física entre eles agora, e a Táboa de enrutamento de Router-West envía a rede 10.0.6.0 polo porto incorrecto en lugar de cara a Router-East.",
+                "Conecta un cable entre Router-East e Router-West. En Router-West, elimina a ruta a 10.0.6.0/255.255.255.0 a través de 10.0.4.1 no porto 5 e logo engádea de novo a través de 10.0.4.1 no porto 0."
+            ],
+            "explanation": "Un cable que faltaba entre os dous enrutadores rompeu a ruta física, e unha entrada de ruta estática en Router-West enviou o tráfico de retorno polo porto incorrecto. Tanto a ligazón como a entrada da táboa de enrutamento deben coincidir antes de que o tráfico poida fluír de beira a beira."
+        },
+        "gu": {
+            "title": "Wiki ને Reception થી પ્રાપ્ત કરી શકાતું નથી",
+            "story": "રિસેપશન ડેસ્ક પર કર્મચારીમહિલા કહે છે કે કંપનીનું વિકિ પૃષ્ઠ આજ સવારથી લોડ થયું નથી, તે કેટલી વાર પણ પુનઃપ્રયાસ કરે.",
+            "objective": "PC-Reception થી Wiki-01 સુધી HTTP GET પુનઃસ્થાપિત કરો જેથી પૃષ્ઠ સફળતાથી લોડ થાય.",
+            "hints": [
+                "PC-Reception પાસેથીનો વિનંતી Router-East ને પાર કરી જતું નથી, અને Router-West પર ટ્રેઈલ Wiki-01 ને પહોંચતા પહેલા ફરીથી ઠપ્પ પડે છે.",
+                "Router-East અને Router-West વચ્ચે હાલમાં કોઈ ભૌતિક લિંક નથી, અને Router-West ના રાઉટિંગ ટેબલ 10.0.6.0 નેટવર્ક ખોટા પોર્ટ પર મોકલે છે Router-East તરફ બજાયની જાણે.",
+                "Router-East અને Router-West વચ્ચે કેબલ કનેક્ટ કરો. Router-West પર, પોર્ટ 5 પર 10.0.4.1 વિધેયક 10.0.6.0/255.255.255.0 માટે રૂટ કાઢી નાખો, પછી તેને પોર્ટ 0 પર 10.0.4.1 વિધેયક ફરીથી ઉમેરો."
+            ],
+            "explanation": "બે રાઉટર વચ્ચે કેબલ ખોવાયો હોવાથી ભૌતિક પાથ તુટ્યો, અને Router-West પર સ્થિર રૂટ એન્ટ્રી રીટર્ન ટ્રાફિક ખોટા પોર્ટ પર મોકલ્યો. ટ્રાફિક અંત-થી-અંત વહી શકે તે પહેલાં લિંક અને રાઉટિંગ ટેબલ એન્ટ્રી બંને મેળ ખાતા હોવા જોઈએ."
+        },
+        "he": {
+            "title": "ויקי לא נגיש מ-Reception",
+            "story": "הקולט בדלפק קבלת הקהל אומר שדף הויקי של החברה לא נטען מהבוקר, לא משנה כמה פעמים היא בוחרת שוב.",
+            "objective": "שחזור HTTP GET מ-PC-Reception אל Wiki-01 כך שהעמוד יטען בהצלחה.",
+            "hints": [
+                "הבקשה מ-PC-Reception לא עוברת את Router-East, והעקבות אבודות שוב ב-Router-West לפני שהיא אי פעם מגיעה ל-Wiki-01.",
+                "בין Router-East ו-Router-West אין קישור פיזי כרגע, וטבלת הניתוב של Router-West שולחת את הרשת 10.0.6.0 ליציאה הלא נכונה במקום לכיוון Router-East.",
+                "חבר כבל בין Router-East ו-Router-West. ב-Router-West, מחק את המסלול אל 10.0.6.0/255.255.255.0 דרך 10.0.4.1 ביציאה 5, ואז הוסף אותו שוב דרך 10.0.4.1 ביציאה 0."
+            ],
+            "explanation": "כבל חסר בין שני הנתבים שבר את הנתיב הפיזי, וערך נתיב סטטי ב-Router-West הפנה את תעבורת ההחזרה ליציאה הלא נכונה. הן הקישור והן ערך טבלת הניתוב חייבים להתאים לפני שתעבורה יכולה לזרום מקצה לקצה."
+        },
+        "hr": {
+            "title": "Wiki nije dostupna od Reception",
+            "story": "Recepcionarka na pultu javlja da se korporativna wiki stranica nije učitala od jutra, bez obzira koliko puta ponovo pokušava.",
+            "objective": "Obnovite HTTP GET zahtjev od PC-Reception prema Wiki-01 kako bi se stranica učitala uspješno.",
+            "hints": [
+                "Zahtjev od PC-Reception nikada ne prolazi Router-East, a trag se opet gubi kod Router-West prije nego što ikada dosegne Wiki-01.",
+                "Router-East i Router-West trenutno nemaju fizičku vezu, a Tablica usmjeravanja Router-West šalje mrežu 10.0.6.0 na pogrešan port umjesto prema Router-East.",
+                "Spojite kabel između Router-East i Router-West. Na Router-West, obriši rutu do 10.0.6.0/255.255.255.0 putem 10.0.4.1 na portu 5, zatim je ponovno dodaj putem 10.0.4.1 na portu 0."
+            ],
+            "explanation": "Nedostajući kabel između dva rutera prekinuo je fizičku putanju, a statička ruta na Router-West usmjerila je povratni promet na pogrešan port. Prije nego što promet može biti preusmjeren s kraja na kraj, i veza i unos Tablice usmjeravanja moraju biti usklađeni."
+        },
+        "hu": {
+            "title": "Wiki nem érhető el a Reception felőlről",
+            "story": "Az unoka recepciós azt mondja, hogy a vállalat wiki oldala ma reggel óta nem töltődik be, függetlenül attól, hányszor próbálkozik újra.",
+            "objective": "Állítsa vissza a HTTP GET-et a PC-Reception-ról a Wiki-01-re, hogy az oldal sikeresen betöltődjön.",
+            "hints": [
+                "A kérés a PC-Reception-ból soha nem jut túl a Router-East-en, és a nyom ismét elveszik a Router-West-en, mielőtt elérnék a Wiki-01-et.",
+                "A Router-East és a Router-West között jelenleg nincs fizikai kapcsolat, és a Router-West Routing táblája a 10.0.6.0 hálózatot a hibás portra küldi a Router-East felé helyett.",
+                "Kösse össze a Router-East és a Router-West közé a kábelt. A Router-West-en törölje a 10.0.6.0/255.255.255.0 útvonalat a 10.0.4.1 felé az 5. porton, majd adja hozzá újra a 10.0.4.1 felé a 0. porton."
+            ],
+            "explanation": "Az két útválasztó közötti hiányzó kábel megzavarta a fizikai útvonalat, és a Router-West-en lévő statikus útvonal a visszatérő forgalmat a helytelen portra irányította. Az alkalmazás végpontok közötti forgalmáig mind a kapcsolatnak, mind az Routing tábla bejegyzésének egyezniük kell."
+        },
+        "hy": {
+            "title": "Wiki անհասանելի Ընդունարանից",
+            "story": "Ընդունարանի վարչ ասում է, որ ընկերության վիկի էջը այս առավոտից չի բեռնվել, անկախ նրանից, թե քանի անգամ նա փորձում է վերականգնել:",
+            "objective": "Վերականգնել HTTP GET-ը PC-Reception-ից Wiki-01-ին, որպեսզի էջը հաջողությամբ բեռնվի:",
+            "hints": [
+                "PC-Reception-ից հարցումը երբեք չի անցնում Router-East-ից հետո, և հետքը կրկին կորչում է Router-West-ում, նախքան այն երբևէ Wiki-01-ին հասնի:",
+                "Router-East և Router-West-ի միջև ներկայումս ֆիզիկական կապ չկա, և Router-West-ի Երթուղավորման աղյուսակը 10.0.6.0 ցանցը ուղարկում է սխալ պորտի միջով, ինչ որ Router-East-ի կողմը չէ:",
+                "Միացրեք մալուխ Router-East և Router-West-ի միջև։ Router-West-ում ջնջեք 10.0.6.0/255.255.255.0 երթուղը, որը ոտնձգում է 10.0.4.1-ին պորտ 5-ի վրա, ապա կրկին ավելացրեք այն 10.0.4.1-ի միջով պորտ 0-ի վրա:"
+            ],
+            "explanation": "Router-ների միջև բացակայող մալուխը ծломել է ֆիզիկական ուղին, և Router-West-ի ստատիկ երթուղը վերադարձ տրաֆիկն ուղղել է սխալ պորտի միջով: Երկու կապերն էլ և Երթուղավորման աղյուսակի գրառումը պետք է համապատասխանեն, նախքան տրաֆիկն ամբողջ ճանապարհով հոսի:"
+        },
+        "is": {
+            "title": "Wiki ótengjanleg frá Ónæmum",
+            "story": "Móttökudaminn að skrifborðinu segir að vefsíða fyrirtækisins wiki hefur ekki hlaðist inn síðan í morgun, sama hversu margt sinnum hún reynir aftur.",
+            "objective": "Endurkoma HTTP GET frá PC-Reception til Wiki-01 þannig að síðan hlaðist inn með góðum árangri.",
+            "hints": [
+                "Beiðnin frá PC-Reception kemst aldrei fram hjá Router-East og slóðin hverfur aftur hjá Router-West áður en hún nær til Wiki-01.",
+                "Router-East og Router-West hafa engan líkamlega tengingu fyrir tilstundu, og Beinitafla Router-West sendir 10.0.6.0 netið út rangt tengi í stað þess að beina það til Router-East.",
+                "Tengdu kapla á milli Router-East og Router-West. Á Router-West skaltu eyða leiðinni til 10.0.6.0/255.255.255.0 um 10.0.4.1 á tengi 5, síðan bætir þú henni aftur um 10.0.4.1 á tengi 0."
+            ],
+            "explanation": "Galdraðir kapli á milli tveggja router endurritaðir líkamlega slóðina og kyrrstöð leið á Router-West benti endurkomnu umferð út rangt tengi. Bæði tengillinn og Beinitöflufærslan verða að passa áður en umferð getur flætt frá endanlegum."
+        },
+        "ka": {
+            "title": "Wiki უწვდომელი მიმღებიდან",
+            "story": "მიმღები მიმღებიდან ამბობს, რომ კომპანიის wiki გვერდი დღის დილიდან ვერ ჩაიტვირთა, რამდენი ბრძანებაც არ უთხოვა მას.",
+            "objective": "აღადგინეთ HTTP GET PC-Reception-დან Wiki-01-მდე, რათა გვერდი წარმატებით ჩაიტვირთოს.",
+            "hints": [
+                "PC-Reception-ის მოთხოვნა არასოდეს გადის Router-East-ის გარეთ, ხოლო კვალი ისევ აკარ Router-West-ში, სანამ Wiki-01-მდე მიადგა.",
+                "Router-East-სა და Router-West-ს შორის ამ დროს ფიზიკური კავშირი არ არის, და Router-West-ის მარშრუტიზაციის ცხრილი 10.0.6.0 ქსელს გაუშვებს მცდარ პორტზე Router-East-ის ნაცვლად.",
+                "დაუკავშირეთ კაბელი Router-East-სა და Router-West-ს შორის. Router-West-ზე წაშალეთ მარშრუტი 10.0.6.0/255.255.255.0-მდე 10.0.4.1-ის გავლით პორტ 5-ზე, შემდეგ კვლავ დაამატეთ 10.0.4.1-ის გავლით პორტ 0-ზე."
+            ],
+            "explanation": "კაბელის არარსებობა ორ Router-ს შორის დაარღვია ფიზიკური ბილიკი, ხოლო სტატიკური მარშრუტი Router-West-ზე მიმოქცევის ტრაფიკი მცდარ პორტზე გაუშვო. კავშირი და მარშრუტიზაციის ცხრილის ჩანაწერი უნდა დაემთხვეს, სანამ ტრაფიკი ბოლოდან დასასრულამდე იმოძრაოს:"
+        },
+        "kk": {
+            "title": "Wiki Ресепшнде қол жетпес",
+            "story": "Ресепшндегі машинист ұйымның wiki беті бүгін таңертең бері жүктелмегені айтады, ол неше рет қайта ырықтамасына қарамастан.",
+            "objective": "PC-Reception-дан Wiki-01-ге HTTP GET-ті қалпына келтіріңіз, сонда беті сәтті жүктелсін.",
+            "hints": [
+                "PC-Reception-дан сұраныс Router-East-тен өтпейді, ал із Router-West-те қайтадан бір ғана болады, бұл Wiki-01-ге жетпейтін бұрын.",
+                "Router-East пен Router-West-тің арасында ауытқы болмаған физикалық байланыс жоқ, және Router-West-тің Маршруттау кестесі 10.0.6.0 желісін Router-East қарай емес, қате портқа жібереді.",
+                "Router-East пен Router-West арасына кабель қосыңыз. Router-West-те 10.0.6.0/255.255.255.0-ға маршрутты 10.0.4.1 арқылы 5 портта өшіріңіз, содан кейін оны 10.0.4.1 арқылы 0 портта қайта қосыңыз."
+            ],
+            "explanation": "Екі маршрутташтың арасындағы жетіспеген кабель физикалық жолды бұзды, ал Router-West-дегі статикалық маршрут қайта трафикті қате портқа бағыттады. Трафик ұштан құтысына ағындарының алдында бәрі байланыс пен Маршруттау кестесі жазбасының келісімі болуы керек."
+        },
+        "km": {
+            "title": "Wiki មិនអាចទៅដល់ពីការទទួលយក",
+            "story": "បុគ្គលិកទទួលយកនៅតុផ្នែកខាងមុខបាននិយាយថាទំព័រវិគីរបស់ក្រុមហ៊ុនមិនបានផ្ទុកចាប់តាំងពីព្រឹក ដោយមិនគិតពីចំនួនដងដែលនាងព្យាយាមឡើងវិញ។",
+            "objective": "ស្ដារលក្ខណៈ HTTP GET ពី PC-Reception ទៅ Wiki-01 ដូច្នេះទំព័រផ្ទុកដោយជោគជ័យ។",
+            "hints": [
+                "សំណើពី PC-Reception មិនដែលលើស Router-East ទេ ហើយដានក៏បាត់ម្ដងទៀតនៅ Router-West មុនពេលវាឈានដល់ Wiki-01។",
+                "Router-East និង Router-West មិនមានការតភ្ជាប់ផ្នែកទឹកកកក្នុងពេលនេះ ហើយតារាងនាំផ្លូវរបស់ Router-West ផ្ញើបណ្ដាញ 10.0.6.0 ចេញពីច្រកខុស ជំនួសឱ្យការនាំទៅ Router-East។",
+                "ភ្ជាប់ខ្សែកាប់រវាង Router-East និង Router-West។ នៅលើ Router-West សូមលុបផ្លូវទៅ 10.0.6.0/255.255.255.0 ឆ្លងកាត់ 10.0.4.1 នៅច្រក 5 ពេលហើយបន្ថែមវាម្ដងទៀតឆ្លងកាត់ 10.0.4.1 នៅច្រក 0។"
+            ],
+            "explanation": "ខ្សែកាប់ដែលបាត់រវាង Routers ទាំងពីរបានផ្ដាច់ផ្លូវរូបវន្ត ហើយផ្លូវស្ថិតិនៅលើ Router-West បានចង្អុលចរាចរណ៍ត្រឡប់ទៅច្រកខុស។ ទាំងលីងក៍ និងធាតុតារាងនាំផ្លូវត្រូវតែផ្គូផ្គងមុនពេលចរាចរណ៍អាចហូរចេញពីចុងទៅចុង។"
+        },
+        "kn": {
+            "title": "ವಿಕಿ ರಿಸೆಪ್ಶನ್‌ನಿಂದ ತಲುಪುವ ಅಸಾಧ್ಯ",
+            "story": "ಸ್ವಾಗತ ಮೇಜಿನಲ್ಲಿರುವ ಸ್ವಾಗತಿಯು ಅಂಗಡಿ ವಿಕಿ ಪುಟವು ಇಂದು ಬೆಳಿಗ್ಗೆಯಿಂದ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ ಎಂದು ಹೇಳುತ್ತಾನೆ, ಅವಳು ಎಷ್ಟು ಬಾರಿ ಪುನಃ ಪ್ರಯತ್ನ ಮಾಡಿದರೂ.",
+            "objective": "PC-Reception ನಿಂದ Wiki-01 ಗೆ HTTP GET ಅನ್ನು ಪುನಃಸ್ಥಾಪಿಸಿ ಇದರಿಂದ ಪುಟವು ಯಶಸ್ವಿಯಾಗಿ ಲೋಡ್ ಆಗುತ್ತದೆ.",
+            "hints": [
+                "PC-Reception ನಿಂದ ಬರುವ ವಿನಂತಿ Router-East ನನ್ನು ಅತಿಕ್ರಮಿಸುತ್ತಿಲ್ಲ, ಮತ್ತು Router-West ನಲ್ಲಿ ನಡೆಮಾರ್ಗ ಮತ್ತೆ ತಣ್ಣಗೆಯಾಗುತ್ತದೆ ಮತ್ತು Wiki-01 ನೆಭ್ರ ತಲುಪುತ್ತಿಲ್ಲ.",
+                "Router-East ಮತ್ತು Router-West ನ ನಡುವೆ ಇದೀಗ ಭೌತಿಕ ಸಂಪರ್ಕ ಇಲ್ಲ, ಮತ್ತು Router-West ನ ರೂಟಿಂಗ್ ಟೇಬಲ್ 10.0.6.0 ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ತಪ್ಪು ಪೋರ್ಟ್‌ನಿಂದ Router-East ಕಡೆಗೆ ಕಳುಹಿಸುತ್ತದೆ.",
+                "Router-East ಮತ್ತು Router-West ನ ನಡುವೆ ಕೇಬಲ್ ಸಂಪರ್ಕ ಮಾಡಿ. Router-West ನಲ್ಲಿ, 10.0.6.0/255.255.255.0 ನ ರೂಟ್ ಅನ್ನು ಪೋರ್ಟ್ 5 ನಲ್ಲಿ 10.0.4.1 ನೆಕ್ಸ್ಟ್ ಹಾಪ್ ಮೂಲಕ ಅಳಿಸಿ, ನಂತರ ಪೋರ್ಟ್ 0 ನಲ್ಲಿ ಮತ್ತೆ ಸೇರಿಸಿ."
+            ],
+            "explanation": "Router-East ಮತ್ತು Router-West ನ ನಡುವೆ ಕೇಬಲ್ ಕೊರತೆ ಭೌತಿಕ ಮಾರ್ಗವನ್ನು ಭಂಗ ಮಾಡಿದೆ, ಮತ್ತು Router-West ನಲ್ಲಿನ ನಿಶ್ಚಿತ ರೂಟ್ ರಿಟರ್ನ ಟ್ರೆಫಿಕ್ ಅನ್ನು ತಪ್ಪು ಪೋರ್ಟ್‌ಗೆ ಸೂಚಿಸಿದೆ. ಸಾಂಚೆ ಸಂಪೂರ್ಣತೆ ಅಂತ್ಯದಿಂದ ಹರಿಯಬೇಕಾದರೆ ಲಿಂಕ್ ಮತ್ತು ರೂಟಿಂಗ್ ಟೇಬಲ್ ಎಂಟ್ರಿ ಎರಡೂ ಸರಿಹೊಂದಿಸಬೇಕು."
+        },
+        "ky": {
+            "title": "Wiki Reception ден жетишпейт",
+            "story": "Кабылдоо үстөлүндөгү кабылдоочу компаниялык вики бети бүгүн эртең менен жүктөлбөй жаткан экен, ал канча жолу экпосторуна аракет жасасын.",
+            "objective": "PC-Reception тан Wiki-01 ге чейин HTTP GET кайра иштетиңиз, ошондуктан бет ийгиликтүү жүктөлсүн.",
+            "hints": [
+                "PC-Reception тан келген сурам Router-East ден өтпөйт, ал эми Router-West де жол бүтүнөмдү Wiki-01 ге чейин жетпейинче.",
+                "Router-East жана Router-West нын ортосунда азыр физикалык байланыш жок, жана Router-West нын маршруттоо таблицасы 10.0.6.0 тармакты ошол жакка таалаш эмес портудан чыгаруу.",
+                "Router-East жана Router-West нын ортосуна кабель туташтырыңыз. Router-West те, 10.0.6.0/255.255.255.0 ге барган маршрутту порт 5 ве 10.0.4.1 кимдик түйүн аркылуу өчүрүңүз, андан соң порт 0 де кайра кошуңуз."
+            ],
+            "explanation": "Эки маршруткочтун ортосундагы кабелдин жокчулугу физикалык жолду сынчи жалгатты, жана Router-West тен статикалык маршрут кайтуу трафигин туура эмес португа көрсөтүштү. Трафик аягынан аяга чейин өтө алышы үчүн чынжыр жана маршруттоо таблицасынын жазуусу бири-бирине туура келиши керек."
+        },
+        "lo": {
+            "title": "Wiki ບໍ່ສາມາດເຂົ້າເຖິງຈາກ Reception",
+            "story": "ພະນັກງານຕ້ອນຮັບທີ່ໂຕະກ້ອນຫນ້າກ່າວວ່າໜ້າວິກິຂອງບໍລິສັດບໍ່ໄດ້ໂຫລດຕັ້ງແຕ່ເຊົ້າມືນ້ອຍບໍ່ວ່າວ່າທ່ານກະລັບລອງຫຼາຍເທື່ອ.",
+            "objective": "ຄືນໃຫ້ HTTP GET ຈາກ PC-Reception ໄປຫາ Wiki-01 ເພື່ອໃຫ້ໜ້າໂຫລດໄດ້ສຳເລັດ.",
+            "hints": [
+                "ການຮ້ອງຂໍຈາກ PC-Reception ບໍ່ເຄີຍເກີນ Router-East, ແລະຍ່າງບໍ່ມີຄວາມມືນ Router-West ກ່ອນທີ່ມັນຈະເຖິງ Wiki-01.",
+                "Router-East ແລະ Router-West ບໍ່ມີຕົວភ່ອມໃນເວລານີ້, ແລະຕາຕະລາງເສັ້ນທາງ Router-West ສົ່ງເຄືອຂ່າຍ 10.0.6.0 ອອກປະตູທີ່ບໍ່ຖືກຕ້ອງແທນທີ່ຈະໄປ Router-East.",
+                "ເຊື່ອມຕໍ່ສາຍ ケーブル ລະຫວ່າງ Router-East ແລະ Router-West. ເທິງ Router-West, ລົບເສັ້ນທາງໄປ 10.0.6.0/255.255.255.0 ໂດຍ 10.0.4.1 ເທິງປະຕູ 5, ແລ້ວເພີ່ມໃຫມ່ຜ່ານ 10.0.4.1 ເທິງປະຕູ 0."
+            ],
+            "explanation": "ສາຍເສັ້ນທີ່ຫາຍໄປລະຫວ່າງສອງ Routers ໄດ້ທໍາລາຍເສັ້ນທາງທາງດ້ານຮ່າງກາຍ, ແລະເສັ້ນທາງທີ່ກໍານົດໄວ້ໃນ Router-West ຊີ້ໃຫ້ເຫັນການຈະລາຈອນກັບຄືນໄປໃນປະຕູທີ່ບໍ່ຖືກຕ້ອງ. ທັງລິ້ງ ແລະລາຍການ ຕາຕະລາງເສັ້ນທາງຕ້ອງກົງກັນກ່ອນທີ່ການຈະລາຈອນສາມາດໄຫລ່ໄດ້ຈາກສິ້ນສຸດເປັນສິ້ນສຸດ."
+        },
+        "lt": {
+            "title": "Wiki nepasiekiama iš Reception",
+            "story": "Priėmimo stalo darbuotoja sako, kad bendrovės viki puslapis nuo ryto nesisikrauna, nesvarbu kiek kartų ji bandytų iš naujo.",
+            "objective": "Atkurkite HTTP GET iš PC-Reception į Wiki-01, kad puslapis įsilogautų sėkmingai.",
+            "hints": [
+                "Prašymas iš PC-Reception niekada nepersigrupavimu Router-East, o pėdsakas išnyksta dar kartą Router-West prieš jei jis kada nors pasiektų Wiki-01.",
+                "Router-East ir Router-West šiuo metu neturi fizinio ryšio, o Router-West maršrutų lentelė siunčia 10.0.6.0 tinklą iš neteisingo prievado vietoj to, kad nukreiptų į Router-East.",
+                "Prijunkite kabelį tarp Router-East ir Router-West. Router-West, ištrinkite maršrutą į 10.0.6.0/255.255.255.0 per 10.0.4.1 prievade 5, tada pridėkite jį iš naujo per 10.0.4.1 prievade 0."
+            ],
+            "explanation": "Trūkstamas kabelis tarp dviejų maršrutizatorių nutraukė fizinę kelią, o statinis maršrutas Router-West nukreipė grįžtamąjį srautą iš neteisingo prievado. Prieš pradedant srautui tekėti nuo galo iki galo, tiek jungtis, tiek maršrutų lentelės įrašas turi atitikti."
+        },
+        "lv": {
+            "title": "Wiki nav sasniedzama no Reception",
+            "story": "Viesmīļa pie pieņemšanas galda saka, ka uzņēmuma wiki lapa nav ielādējusies kopš šī rīta, neatkarīgi no tā, cik reižu viņa mēģina.",
+            "objective": "Atjaunojiet HTTP GET no PC-Reception uz Wiki-01, lai lapa veiksmīgi ielādētos.",
+            "hints": [
+                "Pieprasījums no PC-Reception nekad nepāriet Router-East, un pēdas pazūd atkal Router-West, pirms tas jebkad sasniedz Wiki-01.",
+                "Router-East un Router-West pašlaik nav fiziski savienoti, un Router-West maršrutēšanas tabula nosūta tīklu 10.0.6.0 uz nepareizu portu, nevis uz Router-East.",
+                "Pievienojiet kabeļa skaņu starp Router-East un Router-West. Router-West izdzēsiet maršrutu uz 10.0.6.0/255.255.255.0 caur 10.0.4.1 uz portu 5, pēc tam pievienojiet to atkal caur 10.0.4.1 uz portu 0."
+            ],
+            "explanation": "Trūkstošais kabelis starp diviem maršrutētājiem salauzīja fizisku ceļu, un statiskais maršruts Router-West norādīja atpakaļ sūtīto datus uz nepareizu portu. Lai dati plūstu no gala līdz galam, gan saite, gan maršrutēšanas tabulas ieraksts ir jāsakrīt."
+        },
+        "mk": {
+            "title": "Wiki недостижна од Прием",
+            "story": "Преприимачката на прием вели дека страницата на компанискиот вики не се вчитува од јутрос, без разлика колку пати повторува.",
+            "objective": "Обновете HTTP GET од PC-Reception до Wiki-01 така што страницата ќе се вчита успешно.",
+            "hints": [
+                "Барањето од PC-Reception никогаш не стигнува понатаму од Router-East, и траката се прекинува повторно на Router-West пред да стигне до Wiki-01.",
+                "Router-East и Router-West немаат физичка врска меѓу нив во моментот, и рутирачката табела на Router-West ја испраќа мрежата 10.0.6.0 низ погрешниот порт наместо кон Router-East.",
+                "Поврзете кабел меѓу Router-East и Router-West. На Router-West, обришете ја рутата до 10.0.6.0/255.255.255.0 преку 10.0.4.1 на порт 5, потоа додајте ја повторно преку 10.0.4.1 на порт 0."
+            ],
+            "explanation": "Недостасувачкиот кабел меѓу двата рутера ја прекина физичката патека, и статичка рута на Router-West ја испрати враќачката сообраќа низ погрешниот порт. И врската и записот во рутирачката табела мораат да се совпаѓаат пред сообраќата да може да тече од крај до крај."
+        },
+        "ml": {
+            "title": "വിക്കി റിസപ്ഷനിൽ നിന്ന് എത്തിക്കാൻ കഴിയാത്തതാണ്",
+            "story": "ഫ്രണ്ട് ഡെസ്കിലെ റിസപ്ഷനിസ്റ്റ് പറയുന്നത് കമ്പനി വിക്കി പേജ് ഈ പ്രഭാതം മുതൽ ലോഡ് ആകാത്തതായി, എത്ര തവണ ശ്രമിച്ചാലും മാറുന്നില്ല.",
+            "objective": "PC-Reception ൽ നിന്ന് Wiki-01 ലേക്കുള്ള HTTP GET പുനഃസ്ഥാപിച്ച് പേജ് വിജയകരമായി ലോഡ് ചെയ്യുക.",
+            "hints": [
+                "PC-Reception മുതൽ ആരംഭിച്ച അഭ്യർത്ഥന Router-East കളഞ്ഞ് മുൻപോട്ട് പോകാതെ, Router-West-ൽ വീണ്ടും നിലയ്ക്കുന്നു Wiki-01-ൽ എത്തുന്നതിനുമുൻപ്.",
+                "Router-East നും Router-West നും ഇപ്പോൾ ശാരീരിക കണക്ഷൻ ഇല്ല, കൂടാതെ Router-West ന്റെ റൂട്ടിംഗ് ടേബിൾ 10.0.6.0 നെറ്റ്‌വർക്ക് നിയതവഹൾ പോർട്ടിലൊഴിച്ച് തെറ്റായ പോർട്ടിലൂടെ അയയ്ക്കുന്നു.",
+                "Router-East നും Router-West നും ഇടയിൽ കേബിൾ ബന്ധിപ്പിക്കുക. Router-West-ൽ, 10.0.6.0/255.255.255.0 ലേക്കുള്ള പോർട്ട് 5-ലെ 10.0.4.1 വഴിയുള്ള റൂട്ട് ഡിലീറ്റ് ചെയ്ത് പോർട്ട് 0-ൽ വീണ്ടും ചേർക്കുക."
+            ],
+            "explanation": "രണ്ട് റൂട്ടർ തമ്മിലുള്ള കേബിൾ നഷ്ടപ്പെടൽ ശാരീരിക പാത തകർത്തു, കൂടാതെ Router-West-ലെ സ്റ്റാറ്റിക് റൂട്ട് റിട്ടൺ ട്രാഫിക് തെറ്റായ പോർട്ടിലൂടെ അയച്ചു. ട്രാഫിക് അറ്റത്ത് നിന്ന് അറ്റത്തേക്ക് പ്രവാഹിക്കാൻ കണക്ഷനും റൂട്ടിംഗ് ടേബിൾ എൻട്രിയും പൊരുത്തപ്പെടേണ്ടതുണ്ട്."
+        },
+        "mn": {
+            "title": "Дүүгийн хуудас хүлээн авалтаас сул байна",
+            "story": "Үүдний нүхэнд суувал дүүгийн компанийн хуудас өглөөнөөс хойш ачаалдаагүйг хэлдэг, хичнээн дахин оролдсон ч.",
+            "objective": "PC-Reception-ээс Wiki-01-д HTTP GET-ийг сэргээвэл хуудас амжилттай ачаалагдах болно.",
+            "hints": [
+                "PC-Reception-ээс ирсэн хүсэлт Router-East-ээс цааш явахгүй байгаа, сүүлийн замын оборудлол Router-West-д дахин тасрагдсан байгаа, Wiki-01 хүрэхээс өмнө.",
+                "Router-East болон Router-West хооронд физик холбоос байхгүй байгаа, мөн Router-West-ийн Чиглүүлэлтийн хүснэгтэд 10.0.6.0 сүлжээг Router-East-ийн чиглэлийн оронд буруу портоор илгээж байгаа.",
+                "Router-East болон Router-West хооронд кабель холбоок. Router-West-д 10.0.6.0/255.255.255.0-н 10.0.4.1-ээр 5-р портоор ирсэн маршрут устгаж, 10.0.4.1-ээр 0-р портоор дахин нэмнэ."
+            ],
+            "explanation": "Хоёр чиглүүлэгчийн хооронд байсан кабель алдалтаас физик замын үзүүлэлт тасарсан, мөн Router-West-ийн статик маршрут буцах сүлжээний эргэлтийг буруу портоор илгээсэн. Эцэс төрсөн сүлжээний эргэлт ажиллахын өмнө холбоос болон маршрутийн хүснэгтийн гадуур нэхэмжлэх хэрэгтэй."
+        },
+        "mr": {
+            "title": "विकि रिसेप्शनपासून अपहुंच आहे",
+            "story": "फ्रंट डेस्कवरील रिसेप्शनिस्ट म्हणते की कंपनीचे विकी पेज आज सकाळपासून लोड होत नाही, तिने किती वेळा पुन्हा प्रयत्न केला तरीही.",
+            "objective": "PC-Reception पासून Wiki-01 पर्यंत HTTP GET पुनर्संचयित करा जेणेकरून पेज यशस्वीरित्या लोड होईल.",
+            "hints": [
+                "PC-Reception पासूनचे विनंती Router-East पलीकडे कधीच जात नाही, आणि मार्ग Router-West वर पुन्हा थंडावतो आणि Wiki-01 पर्यंत पोहोचू शकत नाही.",
+                "Router-East आणि Router-West यांच्यात सद्यस्थितीत कोणता शारीरिक दुवा नाही, आणि Router-West ची राउटिंग टेबल 10.0.6.0 नेटवर्क Router-East कडे न जाता चुकीच्या पोर्टबाहेर पाठवते.",
+                "Router-East आणि Router-West मधील केबल कनेक्ट करा. Router-West वर, 10.0.6.0/255.255.255.0 चा मार्ग पोर्ट 5 वर 10.0.4.1 द्वारा हटवा, नंतर पोर्ट 0 वर 10.0.4.1 द्वारे पुन्हा जोडा."
+            ],
+            "explanation": "दोन राउटर्स दरम्यान गहाळ केबल भौतिक मार्ग तोडला, आणि Router-West वरचा स्थिर मार्ग परत येणारी ट्रॅफिक चुकीच्या पोर्टबाहेर पाठवला. ट्रॅफिक अंतापासून अंतापर्यंत वाहू शकण्यापूर्वी दुवा आणि राउटिंग टेबल प्रविष्टी दोन्हीशी जुळणे आवश्यक आहे."
+        },
+        "ms": {
+            "title": "Wiki Tidak Dapat Dicapai dari Resepsi",
+            "story": "Resepsionis di meja depan mengatakan halaman wiki perusahaan belum dimuat sejak pagi ini, tidak peduli berapa kali dia mencoba lagi.",
+            "objective": "Pulihkan HTTP GET dari PC-Reception ke Wiki-01 agar halaman dimuat dengan berhasil.",
+            "hints": [
+                "Permintaan dari PC-Reception tidak pernah melewati Router-East, dan jalur terputus lagi di Router-West sebelum mencapai Wiki-01.",
+                "Router-East dan Router-West tidak memiliki tautan fisik di antara mereka sekarang, dan Jadual Penghalaan Router-West mengirim jaringan 10.0.6.0 melalui port yang salah, bukan ke arah Router-East.",
+                "Hubungkan kabel antara Router-East dan Router-West. Pada Router-West, hapus rute ke 10.0.6.0/255.255.255.0 melalui 10.0.4.1 pada port 5, kemudian tambahkan kembali melalui 10.0.4.1 pada port 0."
+            ],
+            "explanation": "Kabel yang hilang antara kedua router memutuskan jalur fisik, dan rute statis di Router-West mengarahkan lalu lintas kembali ke port yang salah. Baik tautan maupun entri tabel penghalaan harus cocok sebelum lalu lintas dapat mengalir dari ujung ke ujung."
+        },
+        "my": {
+            "title": "Wiki သည် Reception မှ ရောက်လို့ မရပါ",
+            "story": "ရုံး၏ လက်ခံရန်ခန်းက ကုန်ပဏ္ဍည်င်း၏ wiki စာမျက်နှာသည် နံနက်ပိုင်းကစ၍ မည်သည့်အခါမျှ မဆုံးဆိုမည်ဆိုင်း အဆင်သည့်အရာမျိုးကို ထပ်မံကြိုးစားလည်း လုံးဝ မတင်ပြပါဟု ပြောကြားလိုက်သည်။",
+            "objective": "PC-Reception မှ Wiki-01 သို့ HTTP GET ကို ပြန်လည်ရယူ၍ စာမျက်နှာအား အောင်မြင်စွာ တင်ပြလုပ်ဆောင်နိုင်အောင်သတ်မှတ်ပါ။",
+            "hints": [
+                "PC-Reception ထံမှ မည်သည့်တောင်းဆိုမှုမျိုးမျ Router-East ကို ကျော်သွားမည်မဟုတ်ပြီး၊ ကွန်ရက်လမ်းကြောင်း သည် Router-West မှ ပြန်လည်အံ့အားသင့်သွားပြီး Wiki-01 ထံသို့ မည်သည့်အခါမျှ ရောက်ရှိမည်မဟုတ်သည်။",
+                "Router-East နှင့် Router-West တို့သည် လက်ရှိတွင် ရုပ်ပိုင်းဆိုင်ရာ ချိတ်ဆက်မှုမျိုး မရှိသည့်အပြင်၊ Router-West ၏ routing table သည် 10.0.6.0 ကွန်ရက်အား Router-East ဆီသို့ မည်သည့်အခါမျှ မလွှင့်လှဲမည်ဆိုင်း အမှားအခွင့်ကင်းသည့် port သို့ ပိတ်ဆင်းထားသည်။",
+                "Router-East နှင့် Router-West တို့အကြား cable ကို ချိတ်ဆက်ပါ။ Router-West ပေါ်တွင်၊ 10.0.6.0/255.255.255.0 မှ route ကို ネクストホップ 10.0.4.1၊ port 5 ဖြင့် ဖျက်ပါ။ ထို့နောက် ၎င်းကို ပြန်လည်ထည့်သွင်းပြီး ネクストホップ 10.0.4.1၊ port 0 ဖြင့်သည့်အရာမျိုးကို ပြည့်စုံအောင်ပြုလုပ်ပါ။"
+            ],
+            "explanation": "Router နှစ်ခုအကြား cable ပျောက်ကွယ်သွားမှုက ရုပ်ပိုင်းဆိုင်ရာ လမ်းကြောင်းကို ချိုးဖောက်ပြီး၊ Router-West ရှိ static route သည် ပြန်လည်သွားလာမှုက အမှားအခွင့်ကင်းသည့် port သို့ လွှင့်လှဲထားသည်။ အဆုံးမှအစ ကွန်ရက်လုံးလုံးတွင် အသံတုံးသွားမှီသည့်အတွက် link နှင့် routing table entry တို့သည် မှန်ကန်အောင်ကိုက်ညီသည့်အရာမျိုးဖြစ်ရမည်။"
+        },
+        "ne": {
+            "title": "Wiki-01 पहुंचायोग्य छैन",
+            "story": "अग्रभागको रिसेप्शनिस्टले भन्छिन् कि आज बिहान भएरदेखि कम्पनीको विकी पृष्ठ लोड हुन सकेको छैन, कितनै पनि कोशिश गरे पनि।",
+            "objective": "PC-Reception बाट Wiki-01 सम्मको HTTP GET पुनः स्थापन गरि पृष्ठ सफलतापूर्वक लोड हुन सकेको अवस्था बनाउनुहोस्।",
+            "hints": [
+                "PC-Reception बाट आएको अनुरोध Router-East बाट आगे जान सकेको छैन, र लिमिट Router-West मा फेरि ठप्प भएर Wiki-01 सम्म कहिले पनि पुग्न सकेको छैन।",
+                "Router-East र Router-West बीच हाल कुनै भौतिक लिङ्क छैन, र Router-West को राउटिङ तालिका ले 10.0.6.0 नेटवर्कलाई Router-East को दिशामा नभई गलत पोर्टमा पठाइरहेको छ।",
+                "Router-East र Router-West बीचमा क्याबल जोडनुहोस्। Router-West मा, 10.0.6.0/255.255.255.0 को route लाई नेक्स्ट हप 10.0.4.1, पोर्ट नम्बर 5 बाट हटाइ, त्यसपछी नेक्स्ट हप 10.0.4.1, पोर्ट नम्बर 0 मा फेरि जोडनुहोस्।"
+            ],
+            "explanation": "दुई राउटरको बीचमा क्याबलको अभावले भौतिक लिमिट भाँचिदिएको छ, र Router-West को स्ट्याटिक राउट ले फर्का ट्रैफिक गलत पोर्टमा पठाइरहेको छ। ट्रैफिक अन्तबिन्दुसम्म प्रवाह हुनको लागि लिङ्क र राउटिङ तालिका प्रविष्टि दुवै सहि अवस्थामा हुनुपर्छ।"
+        },
+        "nl": {
+            "title": "Wiki onbereikbaar vanuit Reception",
+            "story": "De receptionist aan de balie zegt dat de bedrijfswikipagina sinds vanochtend niet laadt, hoe vaak ze het ook probeert.",
+            "objective": "Herstel een HTTP GET van PC-Reception naar Wiki-01 zodat de pagina succesvol wordt geladen.",
+            "hints": [
+                "Het verzoek van PC-Reception gaat niet voorbij Router-East, en het spoor loopt dood bij Router-West voordat het Wiki-01 ooit bereikt.",
+                "Router-East en Router-West hebben momenteel geen fysieke koppeling, en de Routeringstabel van Router-West stuurt het 10.0.6.0-netwerk naar de verkeerde Poortnummer in plaats van naar Router-East.",
+                "Verbind een kabel tussen Router-East en Router-West. Op Router-West verwijdert u de route naar 10.0.6.0/255.255.255.0 via 10.0.4.1 op Poortnummer 5, en voegt deze daarna opnieuw toe via 10.0.4.1 op Poortnummer 0."
+            ],
+            "explanation": "Een ontbrekende kabel tussen de twee routers verbroken het fysieke pad, en een statische route op Router-West stuurde het retourverkeer naar de verkeerde Poortnummer. Zowel de koppeling als de Routeringstabel moeten passen voordat verkeer end-to-end kan stromen."
+        },
+        "no": {
+            "title": "Wiki utilgjengelig fra mottaket",
+            "story": "Resepsjonisten ved skranken sier at bedriftens wikisiside ikke har lastet siden i morges, uansett hvor mange ganger hun prøver igjen.",
+            "objective": "Gjenopprett en HTTP GET fra PC-Reception til Wiki-01 slik at siden lastes uten problemer.",
+            "hints": [
+                "Forespørselen fra PC-Reception kommer ikke forbi Router-East, og sporene mistes igjen ved Router-West før den noen gang når Wiki-01.",
+                "Router-East og Router-West har ingen fysisk forbindelse mellom seg nå, og Rutetabellen på Router-West sender nettverket 10.0.6.0 ut på feil Portnummer i stedet for mot Router-East.",
+                "Koble en kabel mellom Router-East og Router-West. På Router-West sletter du ruten til 10.0.6.0/255.255.255.0 via 10.0.4.1 på Portnummer 5, og legger den deretter til igjen via 10.0.4.1 på Portnummer 0."
+            ],
+            "explanation": "En manglende kabel mellom de to rutene brøt den fysiske banen, og en statisk rute på Router-West rettet returtrafikkinen på feil Portnummer. Både forbindelsen og Rutetabelloppføringen må samsvare før trafikken kan flyte end-to-end."
+        },
+        "or": {
+            "title": "Wiki ରିସେପ୍ସନ ଠାରୁ ଅସୁଲଭ",
+            "story": "ଫ୍ରଣ୍ଟ ଡେସକ୍ସର ରିସେପ୍ସନିଷ୍ଟ କହୁଛନ୍ତି ଯେ ଆଜ ସକାଳ ଭରିସାରି କମ୍ପାନୀ ଉଇକି ପୃଷ୍ଠା ଲୋଡ ହୋଇନାହିଁ, ସେ ଯେତେଥର ଚେଷ୍ଟା କରିଥାଆନ୍ତ।",
+            "objective": "PC-Reception ଠାରୁ Wiki-01 କୁ ଏକ HTTP GET ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ଯାହାଦ୍ବାରା ପୃଷ୍ଠଟି ସଫଳତାର ସହିତ ଲୋଡ ହୋଇଯାଏ।",
+            "hints": [
+                "PC-Reception ଠାରୁ ଅନୁରୋଧ Router-East ର ବାହାରକୁ ଯାଏ ନାହିଁ ଏବଂ ଟ୍ରେଲ Router-West ରେ ଦୁବାରା ଶୀତଳ ହୋଇଯାଏ, ତାହା Wiki-01 ରେ କେବେ ପହଂଚଏ ନାହିଁ।",
+                "Router-East ଏବଂ Router-West ର ମଧ୍ୟରେ ବର୍ତ୍ତମାନ କୋନୋ ଭୌତିକ ସଂଯୋଗ ନାହିଁ, ଏବଂ Router-West ର ରାଉଟିଂ ଟେବୁଲ 10.0.6.0 ନେଟୱର୍କକୁ Router-East ଆଡକୁ ନ ଯାଇ ଗଲତ ପୋର୍ଟ ନମ୍ବର ରେ ପଠାଉଛି।",
+                "Router-East ଏବଂ Router-West ମଧ୍ୟରେ କେବୁଲ ସଂଯୋଗ କରନ୍ତୁ। Router-West ରେ, 10.0.6.0/255.255.255.0 ର ରୁଟ ନେକ୍ସଟ ହପ୍ 10.0.4.1, ପୋର୍ଟ ନମ୍ବର 5 ରୁ ଡିଲିଟ କରନ୍ତୁ, ତାପରେ ଏହାକୁ ନେକ୍ସଟ ହପ୍ 10.0.4.1, ପୋର୍ଟ ନମ୍ବର 0 ରେ ପୁନଃ ଯୋଡା କରନ୍ତୁ।"
+            ],
+            "explanation": "ଦୁଇଟି ରାଉଟର ମଧ୍ୟରେ ନିଖୋଜ ତାର ଭୌତିକ ମାର୍ଗ ଭାଙ୍ଗିଦେଇଛି ଏବଂ Router-West ରେ ଏକ ସ୍ଟାଟିକ ରୁଟ ରିଟର୍ନ ଟ୍ରାଫିକ୍ ଗଲତ ପୋର୍ଟ ନମ୍ବର ରେ ନିର୍ଦେଶ କରୁଛି। ଟ୍ରାଫିକ୍ ଏଣ୍ଡ ଟୁ ଏଣ୍ଡ ପ୍ରବାହିତ ହେବାର ପୂର୍ବରେ ଉଭୟ ଲିଙ୍କ ଏବଂ ରାଉଟିଂ ଟେବୁଲ ଏଂଟ୍ରି ମେଳ ଖାଉ ଆବଶ୍ୟକ।"
+        },
+        "pa": {
+            "title": "Wiki PC-Reception ਤੋਂ ਪਹੁੰਚਾ ਨਹੀਂ ਜਾ ਸਕਦਾ",
+            "story": "ਰਿਸੈਪਸ਼ਨ ਡੈਸਕ ਉੱਤੇ ਰਿਸੈਪਸ਼ਨਿਸਟ ਕਹਿੰਦੀ ਹੈ ਕਿ ਕੰਪਨੀ ਦਾ ਵਿਕੀ ਪੰਨਾ ਅੱਜ ਸਵੇਰੇ ਤੋਂ ਲੋਡ ਨਹੀਂ ਹੋ ਰਿਹਾ ਹੈ, ਭਾਵੇਂ ਉਹ ਕਿੰਨੀ ਵੀ ਬਾਰ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੇ।",
+            "objective": "PC-Reception ਤੋਂ Wiki-01 ਤੱਕ ਇੱਕ HTTP GET ਮੁੜ ਸਥਾਪਿਤ ਕਰੋ ਤਾਂ ਜੋ ਪੰਨਾ ਸਫਲਤਾ ਨਾਲ ਲੋਡ ਹੋ ਜਾਵੇ।",
+            "hints": [
+                "PC-Reception ਤੋਂ ਜੋ ਬੇਨਤੀ ਆਉਂਦੀ ਹੈ ਉਹ Router-East ਦੇ ਪਾਰ ਕਦੇ ਨਹੀਂ ਜਾਂਦੀ, ਅਤੇ ਰਸਤਾ Router-West ਤੇ ਦੁਬਾਰਾ ਖਤਮ ਹੋ ਜਾਂਦਾ ਹੈ ਪਹਿਲਾਂ ਕਿ ਇਹ Wiki-01 ਤੱਕ ਪਹੁੰਚਦਾ ਹੈ।",
+                "Router-East ਅਤੇ Router-West ਵਿਚਕਾਰ ਇਸ ਸਮੇਂ ਕੋਈ ਭੌਤਿਕ ਲਿਕ ਨਹੀਂ ਹੈ, ਅਤੇ Router-West ਦੀ ਰੂਟਿੰਗ ਟੇਬਲ 10.0.6.0 ਨੈੱਟਵਰਕ ਨੂੰ ਗਲਤ ਪੋਰਟ ਤੇ ਭੇਜ ਰਹੀ ਹੈ Router-East ਵੱਲ ਜਾਣ ਦੀ ਬਜਾਏ।",
+                "Router-East ਅਤੇ Router-West ਵਿਚਕਾਰ ਇੱਕ ਕੇਬਲ ਲਗਾਓ। Router-West ਉੱਤੇ, 10.0.6.0/255.255.255.0 ਦਾ ਰੂਟ ਹਟਾਓ ਜੋ 10.0.4.1 ਦੁਆਰਾ ਪੋਰਟ 5 ਤੇ ਜਾ ਰਿਹਾ ਹੈ, ਫਿਰ ਇਸ ਨੂੰ 10.0.4.1 ਦੁਆਰਾ ਪੋਰਟ 0 ਤੇ ਦੁਬਾਰਾ ਜੋੜੋ।"
+            ],
+            "explanation": "Router ਦੋ ਰਾਊਟਰਾਂ ਵਿੱਚ ਖਤਮ ਕੀਤਾ ਗਿਆ ਕੇਬਲ ਭੌਤਿਕ ਮਾਰਗ ਨੂੰ ਖਰਾਬ ਕਰ ਗਿਆ, ਅਤੇ Router-West ਉੱਤੇ ਇੱਕ ਸਥਿਰ ਮਾਰਗ ਵਾਪਸੀ ਟ੍ਰੈਫਿਕ ਨੂੰ ਗਲਤ ਪੋਰਟ ਤੇ ਦਿੰਦਾ ਹੈ। ਟ੍ਰੈਫਿਕ ਸਿਰੇ ਤੋਂ ਇਲਾਖ ਤੱਕ ਵਗ ਸਕਦਾ ਹੈ ਪਹਿਲਾਂ ਲਿਕ ਅਤੇ ਰੂਟਿੰਗ ਟੇਬਲ ਐਂਟਰੀ ਦੋਨੋਂ ਮੇਲ ਖਾਣੀਆਂ ਪੈਣਗੀਆਂ।"
+        },
+        "pl": {
+            "title": "Wiki Niedostępna z Reception",
+            "story": "Recepcjonistka przy biurku front-office mówi, że strona wiki firmy nie ładuje się od tego ranka, niezależnie od tego, ile razy ponawia próbę.",
+            "objective": "Przywróć HTTP GET z PC-Reception do Wiki-01, aby strona załadowała się pomyślnie.",
+            "hints": [
+                "Żądanie z PC-Reception nigdy nie przechodzi Router-East, a ślad ginie ponownie w Router-West, zanim osiągnie Wiki-01.",
+                "Router-East i Router-West nie mają teraz fizycznego połączenia, a tablica routingu Router-West wysyła sieć 10.0.6.0 na niewłaściwy port zamiast w stronę Router-East.",
+                "Podłącz kabel między Router-East i Router-West. Na Router-West usuń trasę do 10.0.6.0/255.255.255.0 przez 10.0.4.1 na porcie 5, a następnie dodaj ją ponownie przez 10.0.4.1 na porcie 0."
+            ],
+            "explanation": "Brakujący kabel między dwoma routerami przerwał ścieżkę fizyczną, a statyczna trasa w Router-West kierowała ruch zwrotny na niewłaściwy port. Zarówno połączenie, jak i wpis w tablicy routingu muszą się zgadzać, aby ruch mógł przepływać z końca na koniec."
+        },
+        "pt-PT": {
+            "title": "Wiki Inacessível da Reception",
+            "story": "A recepcionista na recepção diz que a página da wiki da empresa não carrega desde esta manhã, independentemente de quantas vezes ela tenta novamente.",
+            "objective": "Restaure um HTTP GET de PC-Reception para Wiki-01 para que a página seja carregada com sucesso.",
+            "hints": [
+                "O pedido de PC-Reception nunca ultrapassa Router-East, e o rasto esfuma-se novamente em Router-West antes de chegar a Wiki-01.",
+                "Router-East e Router-West não têm nenhuma ligação física entre eles agora, e a Tabela de encaminhamento de Router-West envia a rede 10.0.6.0 para a porta errada em vez de em direção a Router-East.",
+                "Ligue um cabo entre Router-East e Router-West. Em Router-West, elimine a rota para 10.0.6.0/255.255.255.0 pelo 10.0.4.1 na porta 5, depois adicione-a novamente pelo 10.0.4.1 na porta 0."
+            ],
+            "explanation": "Um cabo em falta entre os dois routers interrompeu o caminho físico, e uma rota estática em Router-West direcionou o tráfego de retorno para a porta errada. Tanto a ligação como o registo da tabela de encaminhamento devem corresponder antes de o tráfego poder fluir de ponta a ponta."
+        },
+        "rm": {
+            "title": "Wiki Inaccessibla da Reception",
+            "story": "L'impiegada a la recepziun al disch front end di, che la pagina wiki da l'interpresa na cargha pli dapi'l maun, betg impurtant co sovain che ella empriva danovs.",
+            "objective": "Restaura ina dumonda HTTP GET da PC-Reception a Wiki-01 per che la pagina vegna cargada sin success.",
+            "hints": [
+                "La dumonda da PC-Reception na passescha mai dapier Router-East, e la vegia sa spörkla danovs en Router-West avant che quella ingian a Wiki-01.",
+                "Router-East e Router-West n'han actualmain nagin link physical entras els, e la Tabella da routing da Router-West tramessa la rait 10.0.6.0 en ina port fallada empè da nuorma Router-East.",
+                "Conectescha in cavel entras Router-East e Router-West. En Router-West, stizzescha la ruta a 10.0.6.0/255.255.255.0 via 10.0.4.1 en port 5, e dajbain zuntgienda quella danovs via 10.0.4.1 en port 0."
+            ],
+            "explanation": "In cavel manchant entras ils dus routers ha rutga la vegia physica, e ina ruta statica en Router-West ha tramess il traffic da returnar en ina port fallada. Tochen il link sco er l'entrada en la tabella da routing ston esser concunbels avant che il traffic po fluor dal comainz ina l'end."
+        },
+        "ro": {
+            "title": "Wiki Inaccesibilă din Reception",
+            "story": "Recepționera de la birou spune că pagina wiki a companiei nu se încarcă de dimineață, indiferent de câte ori încearcă din nou.",
+            "objective": "Restabiliți o cerere HTTP GET de la PC-Reception la Wiki-01 pentru ca pagina să se încarce cu succes.",
+            "hints": [
+                "Cererea de la PC-Reception nu trece niciodată de Router-East, iar urma se pierde din nou în Router-West înainte de a ajunge la Wiki-01.",
+                "Router-East și Router-West nu au nicio legătură fizică între ele acum, iar Tabela de rutare a Router-West trimite rețeaua 10.0.6.0 pe portul greșit în loc să meargă către Router-East.",
+                "Conectați un cablu între Router-East și Router-West. Pe Router-West, ștergeți ruta către 10.0.6.0/255.255.255.0 prin 10.0.4.1 pe portul 5, apoi adăugați-o din nou prin 10.0.4.1 pe portul 0."
+            ],
+            "explanation": "Un cablu lipsă între cei doi routeri a întrerupt calea fizică, iar o rută statică pe Router-West a direcționat traficul de retur pe portul greșit. Atât legătura cât și intrarea din tabelul de rutare trebuie să se potrivească înainte ca traficul să poată circula de la capăt la capăt."
+        },
+        "si": {
+            "title": "Wiki PC-Reception වෙතින් ළඟාකරගත නොහැකි",
+            "story": "ගිණුම් කර්මාකරු කියයි සමස්ත කර්මන්ත්‍ර විකි පිටුව අද උදෙසින් පටන්ගෙන නැඟුම් කර නැත, ඇය කිතුවටත් නැත එය නැවත උත්සාහ කරයි.",
+            "objective": "PC-Reception වෙතින් Wiki-01 වෙත HTTP GET ලබා දීම පුනර්ස්ථාපනය කරන්න එවිට පිටුව සාර්ථකව පූරණය වේ.",
+            "hints": [
+                "PC-Reception වෙතින් ඉල්ලීම Router-East හරහා කිසි විටෙකත් ගලා යන්නේ නැත, සහ පෙත්‍රිකාව නැවතත් Router-West දී අවසන් වේ Wiki-01 ළඟා වීමට පෙර.",
+                "Router-East සහ Router-West දැනට භෞතික සබඳතාවක් නැත, සහ Router-West ඩුවරුටින් වගුව 10.0.6.0 ජාලය වැරදි පෝට් එකෙන් بাहر එය සපයන්න Router-East දෙසට වඩා.",
+                "Router-East සහ Router-West අතර කේබල සংযුක්ත කරන්න. Router-West වෙතින්, 10.0.6.0/255.255.255.0 ඉදිරිපත් කරන ලද ශ්‍රේණිය මකා දමා 10.0.4.1 දිගේ පෝට් 5 දී, ඉන්පසු එය නැවතත් එක් කරන්න 10.0.4.1 දිගේ පෝට් 0 දී."
+            ],
+            "explanation": "Router දෙක අතර නැතිවූ කේබල භෞතික පෙත්‍රිකාව බිඳුවා, සහ Router-West වෙතින් ස්ථිතික ශ්‍රේණිය ආපසු ගමන් ගිණුම් වැරදි පෝට් එකෙන් පෙන්වා. සබඳතාවද ඩුවරුටින් වගුව ඇතුළත් කිරීම ගිණුම් කර්මාකරු අවසරයි එකතු වීම විශ්වාසය කිරීම ගිණුම් කර්මාකරු අවසරයි ගිණුම් කර්මාකරු අවසරයි."
+        },
+        "sk": {
+            "title": "Wiki nedostupná z Reception",
+            "story": "Recepčná pracovníčka pri recepčnom pulte hovorí, že podniková stránka wiki sa od rána neotváral bez ohľadu na to, koľkokrát sa pokúsila znovu načítať.",
+            "objective": "Obnovte HTTP GET z PC-Reception na Wiki-01, aby sa stránka úspešne načítala.",
+            "hints": [
+                "Požiadavka z PC-Reception nikdy nepôjde cez Router-East a stopa sa znova stratí na Router-West skôr, ako by dosiahla Wiki-01.",
+                "Router-East a Router-West nemajú v súčasnosti fyzické prepojenie, a Smerovacia tabuľka Router-West posiela sieť 10.0.6.0 nesprávnym portom namiesto smerom k Router-East.",
+                "Pripojte kábel medzi Router-East a Router-West. Na Router-West odstrániť trasu na 10.0.6.0/255.255.255.0 cez 10.0.4.1 na porte 5, potom ju znova pridajte cez 10.0.4.1 na porte 0."
+            ],
+            "explanation": "Chýbajúci kábel medzi dvoma smerovačmi prerušil fyzickú cestu a statická trasa na Router-West nasmerovala spätný prenos na nesprávný port. Aby mohla prepojiť prenos od konca do konca, musia sa zhodovať aj prepojenie aj položka Smerovacia tabuľka."
+        },
+        "sl": {
+            "title": "Wiki nedostopna z Reception",
+            "story": "Receptorka pri spredajnem pultu pravi, da se korporativna wiki stran od jutri ni naložila, ne glede na to, kolikokrat je poskusila ponovno naložiti.",
+            "objective": "Obnovite HTTP GET iz PC-Reception v Wiki-01, da se stran uspešno naloži.",
+            "hints": [
+                "Zahtevek iz PC-Reception nikoli ne gre skozi Router-East in sled se znova izgubi pri Router-West preden bi dosegel Wiki-01.",
+                "Router-East in Router-West trenutno nimata fizične povezave, in Usmerjevalna tabela Router-West pošlje omrežje 10.0.6.0 na napačna vrata namesto proti Router-East.",
+                "Povežite kabel med Router-East in Router-West. Na Router-West izbrišite smer k 10.0.6.0/255.255.255.0 prek 10.0.4.1 na vratih 5, nato jo dodajte ponovno prek 10.0.4.1 na vratih 0."
+            ],
+            "explanation": "Manjkajoči kabel med dvema usmerjevalnikoma je prekinil fizično pot, in statična smer na Router-West je povratno prometu usmerila na napačna vrata. Preden lahko prenos steče od konca do konca, se morata ujemati tako povezava kot vnos v Usmerjevalni tabeli."
+        },
+        "sq": {
+            "title": "Wiki i paarritshëm nga Reception",
+            "story": "Recepcionistja në pultën e pranimit thotë se faqja e wiki-s të kompanisë nuk ka ngarkuar që këtë mëngjes, sa herë që ajo përpiqet të rifreskojë.",
+            "objective": "Rivendosni një HTTP GET nga PC-Reception në Wiki-01 në mënyrë që faqja të ngarkohet me sukses.",
+            "hints": [
+                "Kërkesa nga PC-Reception nuk kalon kurrë nëpër Router-East dhe rruga humbet përsëri në Router-West para se të arrij Wiki-01.",
+                "Router-East dhe Router-West nuk kanë lidhje fizike midis tyre tani, dhe Tabela e rrugëzimit të Router-West dërgon rrjetin 10.0.6.0 në portin e gabuar në vend se drejt Router-East.",
+                "Lidhni një kabllo midis Router-East dhe Router-West. Në Router-West, fshini rrugën në 10.0.6.0/255.255.255.0 përmes 10.0.4.1 në portin 5, pastaj shtojeni atë përsëri përmes 10.0.4.1 në portin 0."
+            ],
+            "explanation": "Kablloja e munguar midis dy rutorëve ndërpreu rrugën fizike, dhe një rrugë statike në Router-West drejtoi trafikun e kthimit nëpër portin e gabuar. Përpara se të mund të rrjedhë trafiku nga fundi në fund, të dy lidhja dhe hyrja në Tabelën e rrugëzimit duhet të përputhen."
+        },
+        "sr": {
+            "title": "Wiki недостижна из Reception",
+            "story": "Рецепционерка на пријемном пулту каже да се кorporativna wiki страница није учитала од јутрос, без обзира колико пута покуша да је поново учита.",
+            "objective": "Обновите HTTP GET из PC-Reception у Wiki-01 како би се страница успешно учитала.",
+            "hints": [
+                "Захтев из PC-Reception никада не прође кроз Router-East и траг се поново губи на Router-West пре него што достигне Wiki-01.",
+                "Router-East и Router-West немају физичку везу између себе сада, и Табела рутирања Router-West шаље мрежу 10.0.6.0 кроз погрешан порт уместо ка Router-East.",
+                "Повежите кабел између Router-East и Router-West. На Router-West избришите руту за 10.0.6.0/255.255.255.0 преко 10.0.4.1 на порту 5, затим је поново додајте преко 10.0.4.1 на порту 0."
+            ],
+            "explanation": "Недостајући кабел између два рутера прекинуо је физичку путању, а статична рута на Router-West усмерила је повратни саобраћај кроз погрешан порт. Пре него што саобраћај може тећи од краја до краја, и веза и унос у Табели рутирања морају се поклапати."
+        },
+        "sv": {
+            "title": "Wiki ej nåbar från Reception",
+            "story": "Receptionisten vid skrivbordet säger att företagets wikisida inte har lästs in sedan denna morgon, oavsett hur många gånger hon försöker igen.",
+            "objective": "Återställ en HTTP GET från PC-Reception till Wiki-01 så att sidan läses in utan problem.",
+            "hints": [
+                "Begäran från PC-Reception kommer aldrig förbi Router-East, och spåret går kallt igen vid Router-West innan det någonsin når Wiki-01.",
+                "Router-East och Router-West har ingen fysisk länk mellan sig just nu, och Router-West:s routingtabell skickar 10.0.6.0-nätverket ut på fel port istället för mot Router-East.",
+                "Anslut en kabel mellan Router-East och Router-West. Ta bort rutten till 10.0.6.0/255.255.255.0 via 10.0.4.1 på portnummer 5 på Router-West, lägg sedan till den igen via 10.0.4.1 på port 0."
+            ],
+            "explanation": "En saknad kabel mellan de två routrarna bröt den fysiska vägen, och en statisk rutt på Router-West pekade returrtrafiken ut på fel port. Både länken och routingtabellingången måste matcha innan trafiken kan flöda från änden till änden."
+        },
+        "sw": {
+            "title": "Wiki Haipatikani kutoka Reception",
+            "story": "Mfananyaji wa pande la kukamatia soko unaasema ukurasa wa wiki wa kampuni haujafungua tangu asubuhi, haijalipuka ni shughuli ngapi anajaribu tena.",
+            "objective": "Rejesha HTTP GET kutoka PC-Reception kwenda Wiki-01 ili ukurasa ufunge kwa mafanikio.",
+            "hints": [
+                "Ombi kutoka PC-Reception halilafiki zaidi ya Router-East, na njia inapozeeka tena katika Router-West kabla haijawahi kufikia Wiki-01.",
+                "Router-East na Router-West hazina kiungo cha kimwili kati yao sasa, na jedwali la uelekezaji la Router-West linatuma mtandao wa 10.0.6.0 nje ya port si sahihi badala ya mkondo Router-East.",
+                "Unganisha kabel kati ya Router-East na Router-West. Kwenye Router-West, futa njia kwenda 10.0.6.0/255.255.255.0 kupitia 10.0.4.1 kwenye nambari ya port 5, kisha iongeze tena kupitia 10.0.4.1 kwenye port 0."
+            ],
+            "explanation": "Kabel inayokosekana kati ya mitezi miwili iliyavunja njia ya kimwili, na njia tuli kwenye Router-West ilielekeza trafiki ya kurudi nje ya port si sahihi. Kiungo na kiingilio cha jedwali la uelekezaji lazima kilingane kabla trafiki kuingia mwisho hadi mwisho."
+        },
+        "ta": {
+            "title": "Wiki ரிசெப்शனிலிருந்து அடையமுடியாது",
+            "story": "முன்பக்க மேசை பெண் கூறுகிறார் நிறுவன விக்கி பக்கம் இந்த காலை முதல் ஏற்றப்படவில்லை, எத்தனை முறை மீண்டும் முயற்சி செய்தாலும் பயனில்லை.",
+            "objective": "PC-Reception இலிருந்து Wiki-01 க்கு HTTP GET ஐ மீட்டெடுக்கவும் பக்கம் வெற்றிகரமாக ஏற்றப்படும்.",
+            "hints": [
+                "PC-Reception இலிருந்து அனுப்பப்பட்ட கோரிக்கை Router-East ஐ விட்டுச் செல்லாமல் போகிறது, Wiki-01 ஐ எட்டுவதற்கு முன் Router-West இல் வழி மாறிவிடுகிறது.",
+                "Router-East மற்றும் Router-West க்கு இப்போது இடையே உடல் இணைப்பு இல்லை, Router-West ின் ரூட்டிங் அட்டவணை 10.0.6.0 நெட்வொர்க்கை Router-East நோக்கிய நிலைக்குப் பதிலாக தவறான போர்ட் வழியாக அனுப்புகிறது.",
+                "Router-East மற்றும் Router-West க்கிடையே கேபிள் இணையவும். Router-West இல், 10.0.6.0/255.255.255.0 க்கான ரூட்டை போர்ட் 5 இல் 10.0.4.1 வழியாக நீக்கவும், பிறகு அதைப் போர்ட் 0 இல் 10.0.4.1 வழியாக மீண்டும் சேர்க்கவும்."
+            ],
+            "explanation": "இரு ரூட்டர்களுக்கிடையே கேபிள் இல்லாமல் உடல் பாதை உடைந்தது, Router-West இல் உள்ள நிலையான ரூட் திரும்பி வரும் ট்ராஃபிக்கை தவறான போர்ட்டுக்கு அனுப்பியது. இணைப்பு மற்றும் ரூட்டிங் அட்டவணை உள்ளீடு ஆகிய இரண்டும் பொருந்த வேண்டும் முடிவிலிருந்து முடிவுவரை ட்ராஃபிக் பரவ முடியும்."
+        },
+        "te": {
+            "title": "Wiki రిసెప్షన్ నుండి చేరుకోలేనిది",
+            "story": "సామने ఉన్న డెస్క్‌లో రిసెప్షనిస్ట్ సంస్థ విక్కీ పేజీ ఈ ఉదయం నుండి లోడ్ కాలేదని చెప్పారు, ఆమె ఎన్నిసార్లు తిరిగి ప్రయత్నించినా సరే.",
+            "objective": "PC-Reception నుండి Wiki-01 కు HTTP GET ను పునరుద్ధరించండి, తద్వారా పేజీ విజయవంతంగా లోడ్ అవుతుంది.",
+            "hints": [
+                "PC-Reception నుండి అభ్యర్థన Router-East దాటి ఎప్పుడూ రాదు, మరియు నిशానా Wiki-01 చేరక మధ్యలో Router-West వద్ద ఆపిపోతుంది.",
+                "Router-East మరియు Router-West ఇప్పుడు ఒకదానికొకటి భౌతిక లింక్ లేనివి, మరియు Router-West యొక్క రూటింగ్ టేబుల్ 10.0.6.0 నెట్‌వర్క్‌ను Router-East దిశకు బదులుగా తప్పు పోర్ట్ ద్వారా పంపుతుంది.",
+                "Router-East మరియు Router-West ల మధ్య కేబిల్‌ను కనెక్ట్ చేయండి. Router-West పై, పోర్ట్ 5 పై 10.0.4.1 ద్వారా 10.0.6.0/255.255.255.0 కు రూట్‌ను తీసివేయండి, ఆపై దానిని పోర్ట్ 0 పై 10.0.4.1 ద్వారా మళ్లీ జోడించండి."
+            ],
+            "explanation": "రెండు రౌటర్‌ల మధ్య తప్పిపోయిన కేబిల్ భౌతిక మార్గాన్ని విచ్ఛిన్నం చేసింది, మరియు Router-West పై నిశ్చిత రూట్ రిటర్న్ ట్రాఫిక్‌ను తప్పు పోర్ట్ ద్వారా సూచించాము. ట్రాఫిక్ చివరి నుండి చివరకు ప్రవహించడానికి ముందు లింక్ మరియు రూటింగ్ టేబుల్ ఎంట్రీ రెండూ సరిపోలవాలి."
+        },
+        "uk": {
+            "title": "Wiki недосяжна з рецепції",
+            "story": "Рецепціоністка біля стійки повідомляє, що сторінка вікіпедії компанії не завантажується з цього ранку, незважаючи на те, скільки разів вона намагається знову.",
+            "objective": "Відновіть HTTP GET від PC-Reception до Wiki-01, щоб сторінка успішно завантажилась.",
+            "hints": [
+                "Запит від PC-Reception ніколи не проходить через Router-East, і слід піднімається знову на Router-West, перш ніж коли-небудь досягти Wiki-01.",
+                "Router-East і Router-West наразі не мають фізичного зв'язку один з одним, і таблиця маршрутизації Router-West відправляє мережу 10.0.6.0 неправильним портом замість напрямку до Router-East.",
+                "Підключіть кабель між Router-East та Router-West. На Router-West видаліть маршрут до 10.0.6.0/255.255.255.0 через 10.0.4.1 на номері порту 5, а потім додайте його знову через 10.0.4.1 на порту 0."
+            ],
+            "explanation": "Відсутній кабель між двома маршрутизаторами розірвав фізичний шлях, і статичний маршрут на Router-West спрямовував вихідний трафік неправильним портом. Як зв'язок, так і запис у таблиці маршрутизації повинні співпадати, перш ніж трафік зможе протікати від одного кінця до іншого."
+        },
+        "ur": {
+            "title": "Wiki PC-Reception سے قابل رسائی نہیں",
+            "story": "رسیپشن ڈیسک پر موجود ری سیپشنسٹ کہتی ہے کہ کمپنی کی wiki کا صفحہ آج صبح سے لوڈ نہیں ہو رہا ہے، چاہے وہ کتنی بھی بار دوبارہ کوشش کرے۔",
+            "objective": "PC-Reception سے Wiki-01 تک ایک HTTP GET کو بحال کریں تاکہ صفحہ کامیابی سے لوڈ ہو۔",
+            "hints": [
+                "PC-Reception سے درخواست Router-East سے آگے نہیں جاتی، اور سراغ Router-West پر دوبارہ بند ہو جاتا ہے اس سے پہلے کہ یہ Wiki-01 تک پہنچے۔",
+                "Router-East اور Router-West کے درمیان اس وقت کوئی فزیکل لنک نہیں ہے، اور Router-West کی روٹنگ ٹیبل 10.0.6.0 نیٹ ورک کو Router-East کی طرف بھیجنے کی بجائے غلط پورٹ سے بھیجتی ہے۔",
+                "Router-East اور Router-West کے درمیان ایک کیبل لگائیں۔ Router-West پر، منزل نیٹ ورک 10.0.6.0/255.255.255.0 کو نیکسٹ ہاپ 10.0.4.1 پورٹ نمبر 5 سے ہٹائیں، پھر اسے نیکسٹ ہاپ 10.0.4.1 پورٹ نمبر 0 سے دوبارہ شامل کریں۔"
+            ],
+            "explanation": "دونوں روٹرز کے درمیان کیبل کی کمی نے فزیکل راستے کو توڑ دیا، اور Router-West پر ایک static route نے ری ٹرن ٹریفک کو غلط پورٹ سے بھیجا۔ ٹریفک کو سرے سے سرے تک بہنے سے پہلے لنک اور روٹنگ ٹیبل کی entry دونوں کا ملنا ضروری ہے۔"
+        },
+        "zu": {
+            "title": "I-Wiki Ayinafinike Ifika PC-Reception",
+            "story": "Umuntu osebenza ku-reception etafuleni elingu-front usemsiza esithi ikhasi le-wiki yenkampani alilwenzi selulwazi ngakho okusukela, napho abuye esolele kaningi.",
+            "objective": "Buyisela i-HTTP GET esuka ku-PC-Reception ukuya ku-Wiki-01 uphe ikhasi lilwenzi ngempumelelo.",
+            "hints": [
+                "Isicelo esisuka ku-PC-Reception asikaze siduze ngakuya ku-Router-East, futhi indlela ibuyela ekhotheke kumuva kumva ku-Router-West ngaphambi kokuba sifinike ku-Wiki-01.",
+                "I-Router-East ne-Router-West azinakho umuntu onzima oyamaeni ekutheni njengamanje, futhi ithebula lemizila ye-Router-West lithumela inethiwekhi engu-10.0.6.0 ephothini elingalungile esikhundleni sokukhomba ku-Router-East.",
+                "Xhuma ikhebu phakathi kwe-Router-East ne-Router-West. Ku-Router-West, susa indlela enginethiwekhi engu-10.0.6.0/255.255.255.0 nge-i-next hop engu-10.0.4.1 ephothini engu-5, bese uyiyongeza futhi nge-i-next hop engu-10.0.4.1 ephothini engu-0."
+            ],
+            "explanation": "Ikhebu elinqubekela phakathi kwamawothi amabili libi.Iphakthe ifisikale, futhi umzila onquma static ku-Router-West wathunyelela ithrafiki eyibuyisayo ephothini elingalungile. Kokubili umuntu onzima neingxinyana yethebula lemizila kufanele zihambisane ngaphambi kokuqala uthrafiki olondlela umuntu elipele."
+        }
+    }
+}
