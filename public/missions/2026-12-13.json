@@ -1,0 +1,1339 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-13",
+    "number": 84,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": true,
+    "archetype": "vlan_floor",
+    "faultIds": [
+        "vlan_mismatch",
+        "missing_default_gateway"
+    ],
+    "concepts": [
+        "vlan",
+        "default-gateway"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Support",
+                "x": 80.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.19.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-client2": {
+                "id": "dev-client2",
+                "type": "CLIENT",
+                "name": "PC-Lab",
+                "x": 320.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client2-p0",
+                        "index": 0,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.19.12",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p1",
+                        "index": 1,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p2",
+                        "index": 2,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p3",
+                        "index": 3,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.19.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client3": {
+                "id": "dev-client3",
+                "type": "CLIENT",
+                "name": "PC-Design",
+                "x": 80.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-client3-p0",
+                        "index": 0,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.29.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p1",
+                        "index": 1,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p2",
+                        "index": 2,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p3",
+                        "index": 3,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client4": {
+                "id": "dev-client4",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 320.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-client4-p0",
+                        "index": 0,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.29.12",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p1",
+                        "index": 1,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p2",
+                        "index": 2,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p3",
+                        "index": 3,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-vlan1": {
+                "id": "dev-vlan1",
+                "type": "VLAN_SWITCH",
+                "name": "Switch-Access",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-vlan1-p0",
+                        "index": 0,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 30
+                    },
+                    {
+                        "id": "dev-vlan1-p1",
+                        "index": 1,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p2",
+                        "index": 2,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p3",
+                        "index": 3,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p4",
+                        "index": 4,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:04",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p5",
+                        "index": 5,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:05",
+                        "connectedLinkId": "link-6",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p6",
+                        "index": 6,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p7",
+                        "index": 7,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 20
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.19.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "ipAddress": "10.0.29.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-6",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "ipAddress": "10.0.10.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-7",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Wiki-01",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:00",
+                        "ipAddress": "10.0.10.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-7",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.10.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-vlan1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-client2-p0",
+                "targetPortId": "dev-vlan1-p1",
+                "sourceDeviceId": "dev-client2",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-client3-p0",
+                "targetPortId": "dev-vlan1-p3",
+                "sourceDeviceId": "dev-client3",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-client4-p0",
+                "targetPortId": "dev-vlan1-p4",
+                "sourceDeviceId": "dev-client4",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-vlan1-p2",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-vlan1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-6": {
+                "id": "link-6",
+                "sourcePortId": "dev-vlan1-p5",
+                "targetPortId": "dev-router1-p1",
+                "sourceDeviceId": "dev-vlan1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-7": {
+                "id": "link-7",
+                "sourcePortId": "dev-router1-p2",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        },
+        {
+            "id": "c2",
+            "kind": "send",
+            "sourceDeviceId": "dev-client3",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "icmp",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1",
+            "dev-router1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "PC-Support Can't Reach the Wiki",
+            "story": "PC-Support in the front office has lost access to the internal Wiki-01 page since this morning. Other staff nearby report no trouble reaching the wiki, so the complaint seems limited to this one PC.",
+            "objective": "Restore an HTTP connection from PC-Support to Wiki-01.",
+            "hints": [
+                "The packet from PC-Support never even leaves its own switch port on Switch-Access, and separately, PC-Support never manages to send anything past itself toward the router.",
+                "Switch-Access has PC-Support's port assigned to the wrong VLAN, isolating it from its intended network segment; PC-Support also has no default gateway set, so it has no way to send traffic off its own subnet.",
+                "On Switch-Access, change port 0 back to VLAN 10. On PC-Support, set the default gateway to 10.0.19.254."
+            ],
+            "explanation": "Devices must be on the correct VLAN to reach their intended subnet, and every client needs a default gateway configured to send traffic beyond its own local network. Missing either one blocks communication even if everything else is wired correctly."
+        },
+        "ja": {
+            "title": "PC-SupportがWikiに接続できない",
+            "story": "受付オフィスのPC-Supportが、今朝から社内のWiki-01ページにアクセスできなくなっています。近くの他のスタッフはwikiに問題なく接続できているため、この問題はこの1台のPCに限られているようです。",
+            "objective": "PC-SupportからWiki-01へのHTTP接続を復旧してください。",
+            "hints": [
+                "PC-Supportからのパケットは、Switch-Access上の自分のスイッチポートから先に進めていません。それとは別に、PC-Support自身からルーターへ何かを送ることもできていません。",
+                "Switch-Access上でPC-Supportのポートが誤ったVLANに割り当てられており、本来接続すべきネットワークセグメントから切り離されています。また、PC-Supportにはデフォルトゲートウェイが設定されていないため、自分のサブネットの外へ通信を送る手段がありません。",
+                "Switch-Access上でポート0をVLAN 10に戻してください。PC-Supportでは、デフォルトゲートウェイを10.0.19.254に設定してください。"
+            ],
+            "explanation": "デバイスは、本来接続すべきサブネットに到達するために正しいVLANに属している必要があります。また、すべてのクライアントは自分のローカルネットワークの外へ通信を送るためにデフォルトゲートウェイを設定しておく必要があります。どちらか一方でも欠けていると、他の設定が正しくても通信はブロックされてしまいます。"
+        },
+        "zh-CN": {
+            "title": "PC-Support 无法访问 Wiki",
+            "story": "前办公室的 PC-Support 从今天早上起就无法访问内部 Wiki-01 页面。附近的其他工作人员报告没有问题访问 wiki，所以问题似乎仅限于这台 PC。",
+            "objective": "恢复从 PC-Support 到 Wiki-01 的 HTTP 连接。",
+            "hints": [
+                "来自 PC-Support 的数据包甚至没有离开 Switch-Access 上自己的交换机端口，同时 PC-Support 也无法向路由器发送任何数据。",
+                "Switch-Access 将 PC-Support 的端口分配给了错误的 VLAN，将其与目标网络段隔离；PC-Support 也没有设置 默认网关，所以它无法向自己的子网之外发送流量。",
+                "在 Switch-Access 上，将端口 0 改回 VLAN 10。在 PC-Support 上，将 默认网关 设置为 10.0.19.254。"
+            ],
+            "explanation": "设备必须在正确的 VLAN 上才能访问其目标子网，每个 Client 都需要配置 默认网关 以向其本地网络之外发送流量。缺少其中任何一个都会阻止通信，即使其他所有配置都正确。"
+        },
+        "zh-TW": {
+            "title": "PC-Support 無法存取 Wiki",
+            "story": "前辦公室的 PC-Support 從今天早上起就無法存取內部 Wiki-01 頁面。附近的其他工作人員報告沒有問題存取 wiki，所以問題似乎僅限於這台 PC。",
+            "objective": "恢復從 PC-Support 到 Wiki-01 的 HTTP 連線。",
+            "hints": [
+                "來自 PC-Support 的封包甚至沒有離開 Switch-Access 上自己的交換機連接埠，同時 PC-Support 也無法向路由器傳送任何資料。",
+                "Switch-Access 將 PC-Support 的連接埠分配給了錯誤的 VLAN，將其與目的網路隔離；PC-Support 也沒有設置 預設閘道，所以它無法向自己的子網之外傳送流量。",
+                "在 Switch-Access 上，將連接埠 0 改回 VLAN 10。在 PC-Support 上，將 預設閘道 設置為 10.0.19.254。"
+            ],
+            "explanation": "設備必須在正確的 VLAN 上才能存取其目的網路，每個 Client 都需要配置 預設閘道 以向其本地網路之外傳送流量。缺少其中任何一個都會阻止通訊，即使其他所有配置都正確。"
+        },
+        "ko": {
+            "title": "PC-Support가 Wiki에 접근할 수 없음",
+            "story": "전면 사무실의 PC-Support는 오늘 아침부터 내부 Wiki-01 페이지에 접근할 수 없습니다. 근처의 다른 직원들은 wiki에 접근하는 데 문제가 없다고 보고했으므로, 이 문제는 이 한 대의 PC에만 국한된 것으로 보입니다.",
+            "objective": "PC-Support에서 Wiki-01으로의 HTTP 연결을 복원합니다.",
+            "hints": [
+                "PC-Support의 패킷이 Switch-Access의 자신의 스위치 포트를 벗어나지 못하며, 동시에 PC-Support는 자신을 넘어 라우터로 트래픽을 보낼 수 없습니다.",
+                "Switch-Access가 PC-Support의 포트를 잘못된 VLAN에 할당하여 목적지 네트워크에서 격리시켰고, PC-Support에 기본 게이트웨이도 설정되지 않아 자신의 서브넷 외부로 트래픽을 보낼 수 없습니다.",
+                "Switch-Access에서 포트 0을 VLAN 10으로 변경합니다. PC-Support에서 기본 게이트웨이를 10.0.19.254로 설정합니다."
+            ],
+            "explanation": "디바이스는 목적지 네트워크에 도달하기 위해 올바른 VLAN에 있어야 하며, 모든 Client는 자신의 로컬 네트워크 외부로 트래픽을 보내기 위해 기본 게이트웨이를 구성해야 합니다. 둘 중 하나가 없으면 다른 모든 것이 올바르게 설정되어 있더라도 통신이 차단됩니다."
+        },
+        "es": {
+            "title": "PC-Support No Puede Acceder a la Wiki",
+            "story": "PC-Support en la oficina frontal ha perdido acceso a la página interna Wiki-01 desde esta mañana. Otros empleados cercanos reportan que no tienen problemas para acceder a la wiki, por lo que la queja parece limitada a esta única PC.",
+            "objective": "Restaurar la conexión HTTP desde PC-Support a Wiki-01.",
+            "hints": [
+                "El paquete de PC-Support ni siquiera sale del puerto de su propio Switch en Switch-Access, y por separado, PC-Support nunca logra enviar nada más allá de sí mismo hacia el Router.",
+                "Switch-Access ha asignado el puerto de PC-Support a la VLAN incorrecta, aislándolo de su segmento de red previsto; PC-Support tampoco tiene Gateway predeterminado configurado, por lo que no tiene forma de enviar tráfico fuera de su propia subred.",
+                "En Switch-Access, cambie el puerto 0 de nuevo a VLAN 10. En PC-Support, establezca el Gateway predeterminado en 10.0.19.254."
+            ],
+            "explanation": "Los dispositivos deben estar en la VLAN correcta para alcanzar su subred prevista, y cada Client necesita un Gateway predeterminado configurado para enviar tráfico más allá de su red local. La falta de cualquiera de estos dos bloquea la comunicación aunque todo lo demás esté correctamente conectado."
+        },
+        "pt-BR": {
+            "title": "PC-Support Não Consegue Acessar a Wiki",
+            "story": "PC-Support no escritório frontal perdeu o acesso à página Wiki-01 interna desde esta manhã. Outros funcionários próximos relatam que não têm problemas para acessar a wiki, então a reclamação parece limitada a este único PC.",
+            "objective": "Restaurar a conexão HTTP de PC-Support para Wiki-01.",
+            "hints": [
+                "O pacote de PC-Support nem sequer sai da porta do próprio Switch em Switch-Access, e separadamente, PC-Support nunca consegue enviar nada além de si mesmo em direção ao Router.",
+                "Switch-Access atribuiu a porta de PC-Support à VLAN incorreta, isolando-a do seu segmento de rede pretendido; PC-Support também não tem Gateway padrão configurado, então não tem como enviar tráfego para fora de sua própria subrede.",
+                "Em Switch-Access, mude a porta 0 de volta para VLAN 10. Em PC-Support, defina o Gateway padrão como 10.0.19.254."
+            ],
+            "explanation": "Os dispositivos devem estar na VLAN correta para alcançar sua subrede pretendida, e cada Client precisa de um Gateway padrão configurado para enviar tráfego além de sua rede local. A falta de qualquer um desses dois bloqueia a comunicação mesmo que tudo mais esteja conectado corretamente."
+        },
+        "de": {
+            "title": "PC-Support kann die Wiki nicht erreichen",
+            "story": "PC-Support im Vorderzimmer hat seit heute Morgen keinen Zugriff auf die interne Seite Wiki-01 mehr. Andere Mitarbeiter in der Nähe berichten, dass sie die Wiki ohne Probleme erreichen können, daher scheint die Beschwerde auf diesen einen PC beschränkt zu sein.",
+            "objective": "Stellen Sie eine HTTP-Verbindung von PC-Support zu Wiki-01 wieder her.",
+            "hints": [
+                "Das Paket von PC-Support verlässt seinen Switch-Port auf Switch-Access nie und trennt sich auch nicht ab; PC-Support schafft es auch nie, etwas über sich hinaus zum Router zu senden.",
+                "Switch-Access hat den Port von PC-Support dem falschen VLAN zugeordnet, was ihn vom beabsichtigten Netzwerksegment isoliert; PC-Support hat auch keinen Standard-Gateway gesetzt, daher hat es keine Möglichkeit, Datenverkehr außerhalb seines eigenen Subnetzes zu senden.",
+                "Ändern Sie auf Switch-Access Port 0 zurück auf VLAN 10. Setzen Sie auf PC-Support den Standard-Gateway auf 10.0.19.254."
+            ],
+            "explanation": "Geräte müssen sich auf dem richtigen VLAN befinden, um ihr beabsichtigtes Subnetz zu erreichen, und jeder Client benötigt ein konfiguriertes Standard-Gateway, um Datenverkehr über sein eigenes lokales Netzwerk hinaus zu senden. Fehlt eines davon, wird die Kommunikation blockiert, auch wenn alles andere richtig verdrahtet ist."
+        },
+        "fr": {
+            "title": "PC-Support ne peut pas accéder au Wiki",
+            "story": "PC-Support dans le bureau avant-plan a perdu l'accès à la page Wiki-01 interne depuis ce matin. D'autres membres du personnel à proximité ne signalent aucun problème pour accéder au wiki, la plainte semble donc limitée à ce seul PC.",
+            "objective": "Rétablissez une connexion HTTP de PC-Support vers Wiki-01.",
+            "hints": [
+                "Le paquet de PC-Support ne quitte jamais son port de switch sur Switch-Access, et séparément, PC-Support ne parvient jamais à envoyer quoi que ce soit au-delà de lui-même vers le routeur.",
+                "Switch-Access a le port de PC-Support assigné au mauvais VLAN, l'isolant de son segment réseau prévu; PC-Support n'a pas non plus de Passerelle par défaut définie, il n'a donc aucun moyen d'envoyer du trafic en dehors de son propre sous-réseau.",
+                "Sur Switch-Access, remettez le port 0 au VLAN 10. Sur PC-Support, définissez la Passerelle par défaut sur 10.0.19.254."
+            ],
+            "explanation": "Les appareils doivent être sur le bon VLAN pour accéder à leur sous-réseau prévu, et chaque client a besoin d'une Passerelle par défaut configurée pour envoyer du trafic au-delà de son propre réseau local. L'absence de l'une ou l'autre bloque la communication, même si tout le reste est correctement câblé."
+        },
+        "hi": {
+            "title": "PC-Support विकी तक नहीं पहुंच सकता",
+            "story": "आगे के कार्यालय में PC-Support को आज सुबह से आंतरिक Wiki-01 पृष्ठ तक पहुंच खो गई है। पास के अन्य कर्मचारी विकी तक पहुंचने में कोई समस्या की रिपोर्ट नहीं करते हैं, इसलिए शिकायत इस एक PC तक सीमित प्रतीत होती है।",
+            "objective": "PC-Support से Wiki-01 तक HTTP कनेक्शन को पुनः स्थापित करें।",
+            "hints": [
+                "PC-Support से पैकेट Switch-Access पर अपने स्विच पोर्ट को कभी नहीं छोड़ता है, और अलग से, PC-Support स्वयं से आगे राउटर की ओर कुछ भी भेजने में कभी सफल नहीं होता है।",
+                "Switch-Access के पास PC-Support का पोर्ट गलत VLAN को असाइन है, जो इसे अपने इच्छित नेटवर्क सेगमेंट से अलग करता है; PC-Support के पास कोई डिफ़ॉल्ट गेटवे भी सेट नहीं है, इसलिए इसके पास अपनी स्वयं की सबनेट से परे ट्रैफिक भेजने का कोई तरीका नहीं है।",
+                "Switch-Access पर, पोर्ट 0 को VLAN 10 में वापस बदलें। PC-Support पर, डिफ़ॉल्ट गेटवे को 10.0.19.254 पर सेट करें।"
+            ],
+            "explanation": "डिवाइस को अपने इच्छित सबनेट तक पहुंचने के लिए सही VLAN पर होना चाहिए, और प्रत्येक क्लाइंट को अपने स्वयं के स्थानीय नेटवर्क से परे ट्रैफिक भेजने के लिए कॉन्फ़िगर किए गए डिफ़ॉल्ट गेटवे की आवश्यकता है। यदि कोई भी नहीं है तो संचार अवरुद्ध हो जाता है, भले ही बाकी सब कुछ सही तरीके से वायर्ड हो।"
+        },
+        "id": {
+            "title": "PC-Support Tidak Bisa Mengakses Wiki",
+            "story": "PC-Support di kantor depan telah kehilangan akses ke halaman Wiki-01 internal sejak pagi ini. Staf lain di sekitarnya melaporkan tidak ada masalah dalam mengakses wiki, jadi keluhan tampaknya terbatas pada PC satu ini saja.",
+            "objective": "Pulihkan koneksi HTTP dari PC-Support ke Wiki-01.",
+            "hints": [
+                "Paket dari PC-Support tidak pernah meninggalkan port switch-nya di Switch-Access, dan secara terpisah, PC-Support tidak pernah berhasil mengirim apa pun melampaui dirinya menuju router.",
+                "Switch-Access memiliki port PC-Support yang ditetapkan ke VLAN yang salah, mengisolasinya dari segmen jaringan yang dimaksudkan; PC-Support juga tidak memiliki Gateway Default yang ditetapkan, jadi tidak ada cara untuk mengirim lalu lintas di luar subnet-nya sendiri.",
+                "Di Switch-Access, kembalikan port 0 ke VLAN 10. Di PC-Support, atur Gateway Default ke 10.0.19.254."
+            ],
+            "explanation": "Perangkat harus berada di VLAN yang benar untuk menjangkau subnet yang dimaksudkan, dan setiap klien memerlukan Gateway Default yang dikonfigurasi untuk mengirim lalu lintas di luar jaringan lokal mereka sendiri. Kurangnya salah satu ini memblokir komunikasi bahkan jika semuanya yang lain dikabel dengan benar."
+        },
+        "ru": {
+            "title": "PC-Support не может получить доступ к Wiki",
+            "story": "PC-Support в передней части офиса потерял доступ к внутренней странице Wiki-01 с этого утра. Другие сотрудники рядом сообщают, что не имеют проблем с доступом к вики, поэтому жалоба похоже касается только этого одного ПК.",
+            "objective": "Восстановите HTTP-соединение от PC-Support к Wiki-01.",
+            "hints": [
+                "Пакет от PC-Support никогда не покидает свой порт коммутатора на Switch-Access, и отдельно PC-Support не может отправить ничего дальше себя в сторону маршрутизатора.",
+                "Switch-Access назначил порт PC-Support неправильной VLAN, изолируя его от предназначенного сегмента сети; PC-Support также не имеет установленного Шлюза по умолчанию, поэтому он не может отправлять трафик за пределы своей собственной подсети.",
+                "На Switch-Access верните порт 0 обратно в VLAN 10. На PC-Support установите Шлюз по умолчанию на 10.0.19.254."
+            ],
+            "explanation": "Устройства должны находиться в правильной VLAN для доступа к предназначенной им подсети, и каждый клиент должен иметь настроенный Шлюз по умолчанию для отправки трафика за пределы своей собственной локальной сети. Отсутствие любого из них блокирует связь, даже если все остальное подключено правильно."
+        },
+        "it": {
+            "title": "PC-Support non raggiunge il Wiki",
+            "story": "PC-Support in reception ha perso l'accesso alla pagina Wiki-01 interna da questa mattina. Gli altri colleghi nelle vicinanze non hanno problemi a raggiungere il wiki, quindi il reclamo sembra limitato a questo PC.",
+            "objective": "Ripristinare una connessione HTTP da PC-Support a Wiki-01.",
+            "hints": [
+                "Il pacchetto da PC-Support non esce nemmeno dalla propria porta di switch su Switch-Access e, separatamente, PC-Support non riesce a inviare nulla oltre se stesso verso il router.",
+                "Su Switch-Access, la porta di PC-Support è assegnata alla VLAN sbagliata, isolandola dal suo segmento di rete previsto; PC-Support inoltre non ha un Gateway predefinito configurato, quindi non può inviare traffico al di là della propria subnet.",
+                "Su Switch-Access, riporta la porta 0 alla VLAN 10. Su PC-Support, imposta il Gateway predefinito su 10.0.19.254."
+            ],
+            "explanation": "I dispositivi devono trovarsi sulla VLAN corretta per raggiungere la loro subnet prevista e ogni Client ha bisogno di un Gateway predefinito configurato per inviare traffico oltre la propria rete locale. Se manca uno dei due, la comunicazione viene bloccata anche se tutto il resto è collegato correttamente."
+        },
+        "tr": {
+            "title": "PC-Support Wiki'ye Ulaşamıyor",
+            "story": "Resepsiyondaki PC-Support bu sabahtan beri dahili Wiki-01 sayfasına erişimini kaybetti. Yakındaki diğer personel wiki'ye ulaşmakta sorun yaşamıyor, bu nedenle şikayet bu tek PC ile sınırlı görünüyor.",
+            "objective": "PC-Support'tan Wiki-01'e HTTP bağlantısını geri yükle.",
+            "hints": [
+                "PC-Support'tan gelen paket Switch-Access üzerindeki kendi switch portundan çıkmıyor bile ve ayrıca PC-Support yönlendiriciye doğru kendisinin ötesine hiçbir şey gönderemezsiniz.",
+                "Switch-Access üzerinde, PC-Support'un portu yanlış VLAN'a atanmış ve onu amaçlanan ağ segmentinden izole ediyor; PC-Support'un ayrıca Varsayılan ağ geçidi ayarlanmamış, bu nedenle trafiği kendi alt ağının ötesine gönderemiyor.",
+                "Switch-Access üzerinde, port 0'ı VLAN 10'a geri değiştirin. PC-Support'ta, Varsayılan ağ geçidini 10.0.19.254 olarak ayarlayın."
+            ],
+            "explanation": "Cihazlar amaçlanan alt ağlarına ulaşmak için doğru VLAN'da olmalı ve her Client, kendi yerel ağının ötesine trafik göndermek için Varsayılan ağ geçidi ayarlanmış olmalıdır. Birini kaçırırsanız, diğer her şey doğru şekilde bağlanmış olsa bile iletişim engellenir."
+        },
+        "th": {
+            "title": "PC-Support ไม่สามารถเข้าถึง Wiki",
+            "story": "PC-Support ในสำนักงานต้อนรับสูญเสียการเข้าถึงหน้า Wiki-01 ภายในตั้งแต่เช้านี้ เจ้าหน้าที่คนอื่นๆ ในบริเวณใกล้เคียงไม่มีปัญหาในการเข้าถึง wiki ดังนั้นข้อร้องเรียนจึงดูเหมือนจำกัดเพียง PC เครื่องเดียวนี้",
+            "objective": "คืนการเชื่อมต่อ HTTP จาก PC-Support ไปยัง Wiki-01",
+            "hints": [
+                "แพ็กเก็ตจาก PC-Support ไม่ได้ออกจากพอร์ต switch ของตัวเองบน Switch-Access เลย และนอกจากนี้ PC-Support ไม่สามารถส่งสิ่งใดไปยังตัวเองไปยัง ส่วนเกตเวย์ได้",
+                "บน Switch-Access พอร์ตของ PC-Support ถูกกำหนดให้กับ VLAN ที่ผิด ซึ่งแยกออกจากส่วนเครือข่ายที่ตั้งใจไว้ นอกจากนี้ PC-Support ไม่มีเกตเวย์เริ่มต้นตั้งค่าไว้ ดังนั้นจึงไม่สามารถส่งการรับส่งข้อมูลเกินกว่า subnet ของตัวเองได้",
+                "บน Switch-Access เปลี่ยนพอร์ต 0 กลับไป VLAN 10 บน PC-Support ตั้งเกตเวย์เริ่มต้นเป็น 10.0.19.254"
+            ],
+            "explanation": "อุปกรณ์ต้องอยู่บน VLAN ที่ถูกต้องเพื่อเข้าถึง subnet ที่ตั้งใจไว้ และทุก Client จำเป็นต้องมีเกตเวย์เริ่มต้นที่ตั้งค่าไว้เพื่อส่งการรับส่งข้อมูลเกินกว่าเครือข่ายท้องถิ่นของตัวเอง การขาดหนึ่งในสองสิ่งนี้จะบล็อกการสื่อสารแม้ว่าสิ่งอื่นทั้งหมดจะต่อสายได้อย่างถูกต้อง"
+        },
+        "vi": {
+            "title": "PC-Support Không Thể Truy Cập Wiki",
+            "story": "PC-Support tại quầy tiếp tân đã mất quyền truy cập vào trang Wiki-01 nội bộ kể từ sáng nay. Nhân viên khác ở gần đó không gặp vấn đề khi truy cập wiki, vì vậy khiếu nại dường như chỉ giới hạn ở PC này.",
+            "objective": "Khôi phục kết nối HTTP từ PC-Support đến Wiki-01.",
+            "hints": [
+                "Gói tin từ PC-Support thậm chí không rời khỏi cổng switch riêng của nó trên Switch-Access và riêng biệt, PC-Support không bao giờ gửi được bất cứ thứ gì vượt quá chính nó hướng tới bộ định tuyến.",
+                "Trên Switch-Access, cổng của PC-Support được gán cho VLAN sai, cô lập nó khỏi phân đoạn mạng dự định; PC-Support cũng không có cổng mặc định được đặt, vì vậy nó không có cách để gửi lưu lượng truy cập vượt quá subnet riêng của nó.",
+                "Trên Switch-Access, đổi cổng 0 trở lại VLAN 10. Trên PC-Support, đặt cổng mặc định thành 10.0.19.254."
+            ],
+            "explanation": "Các thiết bị phải nằm trên VLAN chính xác để truy cập subnet dự định của chúng và mọi Client cần có cổng mặc định được cấu hình để gửi lưu lượng truy cập vượt quá mạng cục bộ của chúng. Thiếu bất kỳ cái nào sẽ chặn liên lạc ngay cả khi mọi thứ khác được nối dây chính xác."
+        },
+        "af": {
+            "title": "PC-Support Kan nie by Wiki Uitkom nie",
+            "story": "PC-Support in die ontvangkamer het vanmore sy toegang tot die interne Wiki-01-bladsy verloor. Ander personeel in die buurt rapporteer geen probleme met die wiki nie, dus die klag lyk asof dit slegs op hierdie een rekenaar beperk is.",
+            "objective": "Herstel 'n HTTP-verbinding van PC-Support na Wiki-01.",
+            "hints": [
+                "Die pakket van PC-Support verlaat nie eens sy eie skakelpoort op Switch-Access nie, en apart, PC-Support slaag nie daarin om iets verbypas homself na die router te stuur nie.",
+                "Op Switch-Access is PC-Support se poort aan die verkeerde VLAN toegeken, wat dit van sy beoogde netwerkgedeelte isoleer; PC-Support het ook geen Verstek-gateway ingestel nie, dus het dit geen manier om verkeer buite sy eie subnet te stuur nie.",
+                "Op Switch-Access, verander poort 0 terug na VLAN 10. Op PC-Support, stel die Verstek-gateway in op 10.0.19.254."
+            ],
+            "explanation": "Toestelle moet op die regte VLAN wees om hul beoogde subnet te bereik, en elke Client moet 'n Verstek-gateway ingestel hê om verkeer buite sy eie plaaslike netwerk te stuur. As jy enige een ontbreek, word kommunikasie geblokkeer, selfs al is alles ander korrek bedrading."
+        },
+        "am": {
+            "title": "PC-Support ወደ Wiki-01 ማግኘት できnot",
+            "story": "PC-Support በግንባር ቢሮ ከዛሬ ጠዋት ወዲህ ወደ ውስጣዊ Wiki-01 ገጽ መዳረሱን 잃었습니다። በአቅራቢያ ያሉ ሌሎች ሠራተኞች ወደ ዊኪው ማግኘት ምንም ችግር አላደሩም፣ ስለዚህ አቤቱታ ወደ ይህ ብቻ ማለት ይቻላል።",
+            "objective": "ከ PC-Support ወደ Wiki-01 HTTP ግንኙነት ወደነበረበት ያቅርቡ።",
+            "hints": [
+                "ከ PC-Support ያለው ፓኬት Switch-Access ላይ ከ ራሱ ስዊች ወደ ውጨት ወደዚያ ምንም ወቅቱ አያልፍም። በተለይ ፣ PC-Support ወደ ራውተር ሞያ ዘልቆ መላክ ስኬት አላግኝም።",
+                "Switch-Access ላይ PC-Support ፖርት ወደ ስህተት VLAN ተመደበ ፣ ሪ መመንጫ ከ ታሰበው ሰነበወር ይወያየሰ ፤ PC-Support እንዲሁም ነባሪ ጌትዌይ አልቀናበረም ፣ ስለዚህ ቢስራዓል ራሩ መኰስ ወደ ውጨ ጉዞ ክልል ተሞክሮ መተላለፍ።",
+                "በ Switch-Access ላይ ፖርት 0 ወደ VLAN 10 ተመለስ። በ PC-Support ላይ ነባሪ ጌትዌይ ወደ 10.0.19.254 ያዘጋጁ።"
+            ],
+            "explanation": "ብቻ መሳሪያ የምኖዓቸው ሰነበወር ወደ ታሰበው ሰነበወር ዳሰሳ ፤ እና ሁሉም ክላይንት ወደ ራሱ ስፌት ስስተላልፍ ወደ ቢሳ የማደርግ ዕዋቅ ሊብሰ። ወደ ሪ-ሳተ ስቼደ ተሞክሮ ሩጦ ሪ-ራሉ ወደ ሪ-ወርሪደ።"
+        },
+        "ar": {
+            "title": "PC-Support لا يستطيع الوصول إلى Wiki-01",
+            "story": "فقدت PC-Support في المكتب الأمامي إمكانية الوصول إلى صفحة Wiki-01 الداخلية منذ هذا الصباح. لا يبلغ الموظفون الآخرون القريبون عن أي مشاكل في الوصول إلى الويكي، لذا يبدو أن الشكوى تقتصر على هذا الكمبيوتر الواحد فقط.",
+            "objective": "استعادة اتصال HTTP من PC-Support إلى Wiki-01.",
+            "hints": [
+                "الحزمة من PC-Support لا تترك حتى منفذ المحول الخاص بها على Switch-Access، وبشكل منفصل، لا تتمكن PC-Support أبداً من إرسال أي شيء بعدها تجاه الموجه.",
+                "تم تعيين منفذ PC-Support على Switch-Access إلى VLAN خاطئ، مما يعزلها عن شريحة الشبكة المقصودة؛ كما أن PC-Support لا تملك بوابة افتراضية محددة، لذا لا توجد طريقة لإرسال حركة المرور خارج شبكتها الخاصة.",
+                "على Switch-Access، أعد المنفذ 0 إلى VLAN 10. على PC-Support، اضبط البوابة الافتراضية على 10.0.19.254."
+            ],
+            "explanation": "يجب أن تكون الأجهزة على VLAN الصحيحة للوصول إلى شبكتها المقصودة، وكل عميل يحتاج إلى بوابة افتراضية مكونة لإرسال حركة المرور خارج شبكتها المحلية. الحد من أي من الاثنين يحجب الاتصال حتى لو كان كل شيء آخر متصلاً بشكل صحيح."
+        },
+        "az": {
+            "title": "PC-Support Wiki-01-ə Çata Bilmir",
+            "story": "Ön ofisdəki PC-Support bu səhərdən bəri daxili Wiki-01 səhifəsinə girə bilmir. Yaxınlıqdakı digər işçilər viki-yə çatmaqda heç bir problem bildirmir, buna görə də şikayət yalnız bu bir kompüterlə məhdudlaşır.",
+            "objective": "PC-Support-dan Wiki-01-ə HTTP bağlantısını bərpa edin.",
+            "hints": [
+                "PC-Support-dan gələn paket Switch-Access-dəki öz switch portunu tərk etmir, ayrıca PC-Support heçbir şeyi router istiqamətində göndərə biləmir.",
+                "Switch-Access-də PC-Support-un portu yanlış VLAN-a təyin edilib, onu nəzərdə tutulan şəbəkə seqmentindən ayırır; PC-Support-un da defolt şlüz qurğusu yoxdur, buna görə də trafikini öz subneti xaricinə göndərə biləmir.",
+                "Switch-Access-də port 0-ı VLAN 10-a qaytarın. PC-Support-da defolt şlüzü 10.0.19.254-ə təyin edin."
+            ],
+            "explanation": "Cihazlar nəzərdə tutulan subneti çatmaq üçün düzgün VLAN-da olmalıdırlar və hər bir müştəri trafikini öz lokal şəbəkəsindən kənara göndərmək üçün defolt şlüz ilə konfigurə olunmalıdır. Hər iki tərəfdən birinin olmaması, digər hər şey düzgün şəkildə birləşsə belə, kommunikasiyanı bloklar."
+        },
+        "be": {
+            "title": "PC-Support не можа доступіць да Wiki-01",
+            "story": "PC-Support у фронт-офісе страціў доступ да ўнутранай тураніцы Wiki-01 з гэтага раніцы. Іншыя работнікі паблізу не мяркуюць ніякіх праблем з доступам да вікі, таму скарга, здаецца, абмежавана гэтым адным комп'ютарам.",
+            "objective": "Аднавіць HTTP-зв'язак ад PC-Support да Wiki-01.",
+            "hints": [
+                "Пакет ад PC-Support наўпрост не адходзіць з яго ўласнага портуа switch на Switch-Access, і адасоблена, PC-Support не можа адправіць нічога мімо сябе ў напрамку маршрутызатара.",
+                "На Switch-Access порт PC-Support прызначаны хібнаму VLAN, што ізалюе яго ад патрэбнага сегмента сецькі; PC-Support таксама не мае наладанага шлюза па змаўчанні, таму ён не мае магчымасці адправіць трафік па-за сваю ўласную падсетку.",
+                "На Switch-Access вярніце порт 0 да VLAN 10. На PC-Support наставіце шлюз па змаўчанні на 10.0.19.254."
+            ],
+            "explanation": "Прыстасаванні павінны быць на правільным VLAN, каб доступіць да сваёй патрэбнай падсеткі, і кожны клієнт патрабуе наладаны шлюз па змаўчанні для адправкі трафіка па-за сваю мясцовую сетку. Брак адзін ці другі блокуе сувязь, нават калі ўсё іншае правільна падключана."
+        },
+        "bg": {
+            "title": "PC-Support Не Може Да Достигне Wiki-01",
+            "story": "PC-Support във фронт офиса загуби достъп до вътрешната страница Wiki-01 от тази сутрин. Други служители в близост не докладват никакви проблеми при достъп до wiki-то, така че оплаката изглежда ограничена до този един компютър.",
+            "objective": "Възстановете HTTP връзка от PC-Support до Wiki-01.",
+            "hints": [
+                "Пакетът от PC-Support дори не напуска своя собствен порт на превключвателя на Switch-Access, и отделно, PC-Support никога не успява да изпрати нищо покрай себе си към маршрутизатора.",
+                "На Switch-Access портът на PC-Support е присвоен на грешния VLAN, изолирайки го от предвидения сегмент на мрежата; PC-Support също няма зададен шлюз по подразбиране, така че няма начин да изпрати трафик извън своята собствена подмрежа.",
+                "На Switch-Access променете порт 0 обратно на VLAN 10. На PC-Support задайте шлюза по подразбиране на 10.0.19.254."
+            ],
+            "explanation": "Устройствата трябва да бъдат на правилния VLAN, за да достигнат целевата си подмрежа, и всеки клиент трябва да има зададен шлюз по подразбиране за изпращане на трафик извън собствената си локална мрежа. Липсата на някой от двата блокира комуникацията, дори ако всичко останало е свързано правилно."
+        },
+        "bn": {
+            "title": "PC-Support কীভাবে Wiki-এ পৌঁছাতে পারে না",
+            "story": "ফ্রন্ট অফিসের PC-Support আজ সকাল থেকে অভ্যন্তরীণ Wiki-01 পৃষ্ঠায় প্রবেশাধিকার হারিয়েছে। পাশে অন্যান্য কর্মীরা উইকিতে পৌঁছাতে কোন সমস্যার প্রতিবেদন দেন না, তাই অভিযোগটি এই একটি PC-তে সীমাবদ্ধ বলে মনে হয়।",
+            "objective": "PC-Support থেকে Wiki-01 এ HTTP সংযোগ পুনরুদ্ধার করুন।",
+            "hints": [
+                "PC-Support থেকে প্যাকেটটি Switch-Access এর নিজের সুইচ পোর্ট থেকেও বের হয় না, এবং আলাদাভাবে, PC-Support কখনও নিজের দিক থেকে রাউটারের দিকে কোনো ট্রাফিক পাঠাতে পারে না।",
+                "Switch-Access এ PC-Support এর পোর্ট ভুল VLAN এ নির্ধারিত, এটি তার উদ্দেশ্যমূলক নেটওয়ার্ক সেগমেন্ট থেকে আলাদা করছে; PC-Support এ কোনো ডিফল্ট গেটওয়ে সেট নেই, তাই এর নিজস্ব সাবনেট থেকে ট্রাফিক পাঠানোর কোনো উপায় নেই।",
+                "Switch-Access এ, পোর্ট 0 কে VLAN 10 এ ফেরত পরিবর্তন করুন। PC-Support এ, ডিফল্ট গেটওয়ে 10.0.19.254 এ সেট করুন।"
+            ],
+            "explanation": "ডিভাইসগুলি তাদের উদ্দেশ্যমূলক সাবনেটে পৌঁছাতে সঠিক VLAN এ থাকতে হবে, এবং প্রতিটি ক্লায়েন্টকে নিজস্ব স্থানীয় নেটওয়ার্কের বাইরে ট্রাফিক পাঠাতে একটি ডিফল্ট গেটওয়ে কনফিগার করা প্রয়োজন। দুটির মধ্যে একটি অনুপস্থিত থাকলেও যোগাযোগ বাধাগ্রস্ত হয়, এমনকি অন্য সবকিছু সঠিকভাবে তারযুক্ত থাকলেও।"
+        },
+        "ca": {
+            "title": "PC-Support no pot arribar a la Wiki",
+            "story": "PC-Support a la recepció ha perdut l'accés a la pàgina interna Wiki-01 des d'aquesta matinada. Altres empleats propers no reportan problemes per arribar al wiki, de manera que la queixa sembla limitada a aquest PC.",
+            "objective": "Restaurar una connexió HTTP des de PC-Support a Wiki-01.",
+            "hints": [
+                "El paquet de PC-Support mai ni tan sols surt del seu propi port de commutador a Switch-Access, i per separat, PC-Support mai no aconsegueix enviar res més allà de si mateix cap al router.",
+                "Switch-Access té el port de PC-Support assignat a la VLAN incorrecta, aïllant-lo del seu segment de xarxa previst; PC-Support tampoc no té cap Passarel·la per defecte configurada, de manera que no té forma d'enviar tràfic més allà de la seva pròpia subxarxa.",
+                "A Switch-Access, canvieu el port 0 a la VLAN 10. A PC-Support, establiu la Passarel·la per defecte a 10.0.19.254."
+            ],
+            "explanation": "Els dispositius han d'estar a la VLAN correcta per arribar a la seva subxarxa prevista, i tot client necessita una Passarel·la per defecte configurada per enviar tràfic més allà de la seva pròpia xarxa local. L'absència de qualsevol dels dos bloqueja la comunicació fins i tot si tot els altres està correctament cablejat."
+        },
+        "cs": {
+            "title": "PC-Support nemůže dosáhnout Wiki",
+            "story": "PC-Support v přední kanceláři ztratil přístup k interní stránce Wiki-01 od dnešního rána. Ostatní zaměstnanci v okolí hlásí žádný problém s přístupem do wiki, takže stížnost se zdá být omezena pouze na tento jeden PC.",
+            "objective": "Obnovit HTTP spojení z PC-Support na Wiki-01.",
+            "hints": [
+                "Paket z PC-Support nikdy neopustí vlastní port spínače na Switch-Access, a zvlášť, PC-Support nikdy nezvládne poslat nic mimo sebe směrem k routeru.",
+                "Switch-Access má port PC-Support přiřazen ke špatné VLAN, což jej izoluje od jeho zamýšleného síťového segmentu; PC-Support také nemá nakonfigurovanou Výchozí bránu, takže nemá způsob, jak poslat provoz mimo svou vlastní podsíť.",
+                "Na Switch-Access změňte port 0 zpět na VLAN 10. Na PC-Support nastavte Výchozí bránu na 10.0.19.254."
+            ],
+            "explanation": "Zařízení musí být na správné VLAN, aby dosáhla svého zamýšleného segmentu podsítě, a každý klient potřebuje nakonfigurovanou Výchozí bránu pro odeslání provozu mimo svou místní síť. Chybí-li kterýkoli z nich, blokuje komunikaci, i když je všechno ostatní zapojeno správně."
+        },
+        "da": {
+            "title": "PC-Support kan ikke nå Wiki",
+            "story": "PC-Support på frontkontoret har mistet adgangen til det interne Wiki-01-site siden i morges. Andre medarbejdere i nærheden rapporterer ingen problemer med at nå wikien, så klagen synes begrænset til denne ene PC.",
+            "objective": "Gendan HTTP-forbindelsen fra PC-Support til Wiki-01.",
+            "hints": [
+                "Pakken fra PC-Support forlader ikke engang sin egen switchport på Switch-Access, og uafhængigt kan PC-Support aldrig sende noget ud over sig selv mod routeren.",
+                "Switch-Access har PC-Support's port tildelt til forkert VLAN, hvilket isolerer den fra dens tilsigtede netværkssegment; PC-Support har heller ingen Standardgateway indstillet, så den har ingen måde at sende trafik ud over sit eget undernet.",
+                "Skift port 0 på Switch-Access tilbage til VLAN 10. Indstil Standardgateway til 10.0.19.254 på PC-Support."
+            ],
+            "explanation": "Enheder skal være på det korrekte VLAN for at nå deres tilsigtede undernet, og hver klient skal have en Standardgateway konfigureret for at sende trafik ud over sit eget lokale netværk. Hvis en af dem mangler, blokeres kommunikationen, selv hvis alt andet er korrekt tilsluttet."
+        },
+        "el": {
+            "title": "Η PC-Support δεν μπορεί να φτάσει το Wiki",
+            "story": "Η PC-Support στο front office έχει χάσει την πρόσβαση στη σελίδα του εσωτερικού Wiki-01 από το πρωί. Άλλο προσωπικό κοντά δεν αναφέρει προβλήματα με την πρόσβαση στο wiki, οπότε η παράπονο φαίνεται περιορισμένη σε αυτόν τον ένα υπολογιστή.",
+            "objective": "Επαναφορά μιας σύνδεσης HTTP από PC-Support σε Wiki-01.",
+            "hints": [
+                "Το πακέτο από PC-Support δεν φεύγει ποτέ ούτε καν από τη δική του θύρα διακόπτη στο Switch-Access, και ξεχωριστά, η PC-Support δεν καταφέρνει ποτέ να στείλει τίποτα πέρα από τον εαυτό της προς το router.",
+                "Το Switch-Access έχει τη θύρα PC-Support εκχωρημένη στη λάθος VLAN, απομονώνοντάς την από το προοριζόμενο τμήμα δικτύου της. Η PC-Support δεν έχει ούτε Προεπιλεγμένη πύλη ρυθμισμένη, επομένως δεν έχει τρόπο να στείλει κίνηση πέρα από το δικό της τοπικό δίκτυο.",
+                "Στο Switch-Access, αλλάξτε τη θύρα 0 πίσω σε VLAN 10. Στην PC-Support, ορίστε την Προεπιλεγμένη πύλη σε 10.0.19.254."
+            ],
+            "explanation": "Οι συσκευές πρέπει να είναι στη σωστή VLAN για να φτάσουν το προοριζόμενο υποδίκτυό τους, και κάθε client χρειάζεται να έχει ρυθμισμένη μια Προεπιλεγμένη πύλη για να στέλνει κίνηση πέρα από το δικό του τοπικό δίκτυο. Η απουσία οποιουδήποτε εξ αυτών σταματά την επικοινωνία, ακόμη κι αν όλα τα υπόλοιπα είναι σωστά καλωδιωμένα."
+        },
+        "et": {
+            "title": "PC-Support ei jõua Wiki-lehele",
+            "story": "PC-Support esiskontoris on kadutanud juurdepääsu sisemisele Wiki-01 lehele alates tänast hommikust. Teised lähedal asuvad töötajad raporteerivad, et neil pole probleemi wiki-lehele ligipääsemisel, nii et probleem näib olevat piiratud ainult sellele ühele arvutile.",
+            "objective": "Taastada HTTP-ühendus PC-Support'ist Wiki-01-le.",
+            "hints": [
+                "Pakett PC-Support'ist ei lahku isegi oma lüliti Switch-Access pordi kaudu ning eraldi PC-Support ei suuda midagi peale iseenda routeri suunas saata.",
+                "Switch-Access'il on PC-Support'i port määratud valele VLAN-ile, isoleerides selle sihtvõrgust; PC-Support'il puudub ka Vaikelüüs, nii et tal pole võimalust liiklust oma alamvõrgust väljasaata.",
+                "Switch-Access'is muutke port 0 tagasi VLAN 10-le. PC-Support'is määrake Vaikelüüs väärtusele 10.0.19.254."
+            ],
+            "explanation": "Seadmed peavad olema õigel VLAN-il, et jõuda soovitud alamvõrguni, ja igal kliendil peab olema konfigureeritud Vaikelüüs, et saata liiklust väljaspool oma kohalikku võrku. Ühe neist puudumine blokeerib kommunikatsiooni isegi siis, kui kõik muu on õigesti ühendatud."
+        },
+        "eu": {
+            "title": "PC-Support ezin da Wiki-01-ra iritsi",
+            "story": "PC-Support bulegoan dagoena gaur goizean barneranean Wiki-01 orrialdera sarrera galdu du. Inguruko beste enpleguatu batzuek ez dute inongo arazoa wiki-orrialdera sarbidean, beraz, proteста bat bakarra PC horretan mugatuta dagoela dirudi.",
+            "objective": "Berrezarri HTTP konexioa PC-Support'etik Wiki-01-era.",
+            "hints": [
+                "PC-Support'etik datorren pakete-ak Switch-Access'-en bere portuko lülitzetik ez du uzten, eta bereizita, PC-Support'-ek routeraren noranzkoan edozer bidali ezin du.",
+                "Switch-Access'-en PC-Support'-en portua VLAN okerrera esleituta dago, sarea bere helburua sarea isolatzean; PC-Support'-ek ez du Atebide lehenetsia konfiguratzearik, beraz, ez du bere sarera trafiko bidaltzeko modurik.",
+                "Switch-Access'-en, aldatu 0 portua VLAN 10-era. PC-Support'-en, ezarri Atebide lehenetsia 10.0.19.254-ra."
+            ],
+            "explanation": "Sareak beren helmuga-sareetan iritsi behar dute zuzena Helmuga-sarea izan behar dute, eta beharrezkoa da kliente bakoitzak Atebide lehenetsia konfiguratzea trafikoa bere sare lokala baino harantzago bidaltzeko. Horietako baten falta komunikazioa blokeatzen du, nahiz eta beste guztia zuzen txapatuta egon."
+        },
+        "fa": {
+            "title": "PC-Support نمی‌تواند به Wiki-01 متصل شود",
+            "story": "PC-Support در دفتر جلویی از زمان امروز صبح دسترسی به صفحه Wiki-01 داخلی را از دست داده است. سایر کارمندان نزدیک به این دستگاه گزارش می‌دهند که هیچ مشکلی در دسترسی به wiki ندارند، بنابراین شکایت به نظر تنها برای این یک رایانه محدود است.",
+            "objective": "اتصال HTTP را از PC-Support به Wiki-01 بازسازی کنید.",
+            "hints": [
+                "بسته‌ای از PC-Support حتی از پورت سوئیچ خود روی Switch-Access ترک نمی‌کند و به طور جداگانه، PC-Support نمی‌تواند هیچ چیزی فراتر از خود به سمت روتر بفرستد.",
+                "Switch-Access دارای پورت PC-Support به VLAN غلط اختصاص داده است و آن را از قسمت شبکه مورد نظر جدا می‌کند؛ PC-Support نیز دارای دروازه پیش‌فرض تنظیم‌شده‌ای نیست، بنابراین هیچ راهی برای ارسال ترافیک خارج از شبکه خود ندارد.",
+                "روی Switch-Access، پورت 0 را به VLAN 10 تغییر دهید. روی PC-Support، دروازه پیش‌فرض را به 10.0.19.254 تنظیم کنید."
+            ],
+            "explanation": "دستگاه‌ها باید روی شبکه صحیح VLAN قرار گیرند تا به شبکه مقصد خود برسند، و هر رایانه‌ی کلاینت باید دارای دروازه پیش‌فرض پیکربندی‌شده باشد تا ترافیک را فراتر از شبکه محلی خود بفرستد. فقدان هریک از این موارد ارتباط را مسدود می‌کند حتی اگر همه چیز دیگر به درستی متصل باشد."
+        },
+        "fi": {
+            "title": "PC-Support ei pääse Wiki-01-lle",
+            "story": "PC-Support etupiste on menettänyt pääsyn sisäiselle Wiki-01-sivulle tänä aamuna. Muut lähekkäin olevat työntekijät raportoivat, että heillä ei ole ongelmaa wikiin pääsemisessä, joten ongelma näyttää rajoittuvan vain tähän yhteen tietokoneeseen.",
+            "objective": "Palauta HTTP-yhteys PC-Support'ista Wiki-01-lle.",
+            "hints": [
+                "Paketti PC-Support'ista ei edes poistu omasta kytkimestään Switch-Access'issa, ja erikseen PC-Support ei pysty lähettämään mitään itsensä ohi kohti reitittäjää.",
+                "Switch-Access'issa PC-Support'in portti on määritetty väärään VLAN-iin, mikä eristää sen aiottua verkkoaan; PC-Support'illa ei myöskään ole Oletusyhdyskäytävää määritetty, joten sillä ei ole tapaa lähettää liikennettä oman aliverkonsa ulkopuolelle.",
+                "Muuta Switch-Access'issa portti 0 takaisin VLAN 10:een. Aseta PC-Support'issa Oletusyhdyskäytävä arvoon 10.0.19.254."
+            ],
+            "explanation": "Laitteiden on oltava oikeassa VLAN-issa tavoitellakseen niiden tarkoitettua aliverkkoa, ja jokaisen kliennin on oltava Oletusyhdyskäytävä määritetty lähettääkseen liikennettä oman paikallisen verkon ulkopuolelle. Jomman kumman puuttuminen estää tiedonsiirron, vaikka kaikki muu olisi kytketty oikein."
+        },
+        "fil": {
+            "title": "PC-Support Hindi Makaabot sa Wiki-01",
+            "story": "PC-Support sa front office ay nawalan ng access sa internal Wiki-01 page mula ngayong umaga. Ang iba pang staff na malapit ay nag-report na walang problema sa pag-access sa wiki, kaya ang komplain ay mukhang limitado lang sa isang PC.",
+            "objective": "Ibalik ang HTTP connection mula PC-Support hanggang Wiki-01.",
+            "hints": [
+                "Ang packet mula PC-Support ay hindi umalis sa sarili nitong switch port sa Switch-Access, at sa kabilang dako, PC-Support ay hindi makakagawa ng kahit anong traffic papunta sa router.",
+                "Sa Switch-Access, ang port ng PC-Support ay naassign sa maling VLAN, na nag-isolate sa intended network segment nito; ang PC-Support din ay walang default gateway na naset, kaya walang paraan para magpadala ng traffic sa sarili nitong subnet.",
+                "Sa Switch-Access, baguhin ang port 0 pabalik sa VLAN 10. Sa PC-Support, i-set ang default gateway sa 10.0.19.254."
+            ],
+            "explanation": "Ang mga device ay dapat nasa tamang VLAN upang maabot ang kanilang target network, at bawat client ay kailangang may configured na default gateway para magpadala ng traffic sa labas ng local network. Ang pagkawala ng alinman ay nakahahadlang sa communication kahit lahat ay properly connected."
+        },
+        "gl": {
+            "title": "PC-Support Non Pode Chegar ao Wiki",
+            "story": "PC-Support na oficina frontal perdeu o acceso á páxina interna Wiki-01 desde esta mañá. Outro persoal cercano informa que non ten problemas en acceder ao wiki, polo que a queixa semella limitada a este único PC.",
+            "objective": "Restaurar unha conexión HTTP desde PC-Support a Wiki-01.",
+            "hints": [
+                "O paquete de PC-Support nunca nin saíu do seu propio porto de switch en Switch-Access, e por separado, PC-Support nunca consegue enviar nada máis alá de si mesmo cara ao router.",
+                "Switch-Access ten o porto de PC-Support asignado ao VLAN incorrecto, illándoo do seu segmento de rede pretendido; PC-Support tampouco ten ningunha Pasarela predeterminada configurada, polo que non ten forma de enviar tráfico fóra da súa propia subrede.",
+                "En Switch-Access, cambia o porto 0 de volta a VLAN 10. En PC-Support, establece a Pasarela predeterminada a 10.0.19.254."
+            ],
+            "explanation": "Os dispositivos deben estar no VLAN correcto para alcanzar a súa subrede pretendida, e cada Client precisa dunha Pasarela predeterminada configurada para enviar tráfico máis alá da súa propia rede local. A falta de calquera un deles bloquea a comunicación incluso se todo o resto está conectado correctamente."
+        },
+        "gu": {
+            "title": "PC-Support Wiki સુધી પહોંચી શકતું નથી",
+            "story": "આજે સવારથી અગ્રભાગના કાર્યાલયમાં PC-Support આંતરિક Wiki-01 પૃષ્ઠ માટે অ্যাক্সেস ગુમાવી દીધી છે. નજીકના અન્ય સ્ટાફ ने વિકિ સુધી પહોંચવામાં કોઈ પણ મુશ્કેલી અહીં નથી બताવી, તેથી ફરિયાદ આ એક PC સુધી મર્યાદિત લાગે છે.",
+            "objective": "PC-Support થી Wiki-01 સુધી HTTP જોડાણ પુનઃસ્થાપિત કરો.",
+            "hints": [
+                "PC-Support માંથી આવતી પેકેટ Switch-Access પર તેના પોતાના સ્વીચ પોર્ટ પણ નથી છોડી દીધો, અને અલગ રીતે, PC-Support ક્યારેય પણ રાઉટર તરફ પોતાને આગળ કંઈ પણ મોકલવામાં સફળ નથી.",
+                "Switch-Access પર PC-Support ની પોર્ટ ખોટા વીલેન સાથે સોંપેલી છે, તેને તેના અભિપ્રાય નેટવર્ક સેગમેન્ટ પર અલગ કરી રહ્યું છે; PC-Support પણ કોઈ ડિફૉલ્ટ ગેટવે સેટ કરેલ નથી, તેથી તેની પોતાનો સબનેટ બહાર ટ્રાફિક મોકલવાનો કોઈ રસ્તો નથી.",
+                "Switch-Access પર, પોર્ટ 0 ને VLAN 10 પર પાછું બદલો. PC-Support પર, ડિફૉલ્ટ ગેટવે ને 10.0.19.254 પર સેટ કરો."
+            ],
+            "explanation": "ઉપકરણો તેમના અભિપ્રાય સબનેટ સુધી પહોંચવા માટે સાચા વીલેન પર હોવા જોઈએ, અને દરેક Client ને તેના પોતાનો સ્થાનીય નેટવર્ક તેમજ પાર ટ્રાફિક મોકલવા માટે ડિફૉલ્ટ ગેટવે કોન્ફિગર કરેલ હોવું જોઈએ. બંને માંથી કોઈ પણ ગુમ થાય તો બાકીનું બધું સાચું તાર કરેલું હોય તોપણ કોમ્યુનિકેશન અટકી જાય છે."
+        },
+        "he": {
+            "title": "PC-Support לא יכול להגיע לויקי",
+            "story": "PC-Support במשרד הקידמי איבד גישה לעמוד Wiki-01 הפנימי מבוקר בבוקר. צוות אחר בקרבת מקום דיווח שאין להם בעיה בהגעה לויקי, ולכן התלונה נראית מוגבלת למחשב זה בלבד.",
+            "objective": "שחזר חיבור HTTP מ-PC-Support אל Wiki-01.",
+            "hints": [
+                "החבילה מ-PC-Support לא אפילו עזבה את פורט ה-switch שלה ב-Switch-Access, וגם, PC-Support לעולם לא מצליח לשלוח משהו הלאה מעבר לעצמו לכיוון הנתב.",
+                "ל-Switch-Access יש את היציאה של PC-Support משויכת ל-VLAN לא נכון, מבודדת אותה מקטע הרשת המיועד; ל-PC-Support גם אין שער ברירת מחדל מוגדר, ולכן אין לו דרך לשלוח תעבורה מחוץ לרשת שלו.",
+                "ב-Switch-Access, שנה את היציאה 0 חזרה ל-VLAN 10. ב-PC-Support, קבע את שער ברירת מחדל ל-10.0.19.254."
+            ],
+            "explanation": "התקנים חייבים להיות ב-VLAN הנכון כדי להגיע לרשת היעד שלהם, וכל Client צריך שער ברירת מחדל מוגדר כדי לשלוח תעבורה מעבר לרשת המקומית שלו. חסרון של אחד מהם חוסם תקשורת גם אם כל השאר מחובר כמו שצריך."
+        },
+        "hr": {
+            "title": "PC-Support Ne Može Dosegnuti Wiki",
+            "story": "PC-Support u prednjem uredu izgubio je pristup internoj Wiki-01 stranici od jutros. Drugi zaposleni u blizini izvještavaju da nemaju problema u dosezanju wikija, pa se žalba čini ograničena na ovaj jedan PC.",
+            "objective": "Obnovite HTTP vezu od PC-Support do Wiki-01.",
+            "hints": [
+                "Paket od PC-Support nikada ni nije napustio vlastiti port switch-a na Switch-Access, i zasebno, PC-Support nikada nije uspio poslati bilo što izvan sebe prema ruteru.",
+                "Switch-Access ima port PC-Support dodijeljen krnjoj VLAN-u, izolirajući ga od njegove namjeravane mrežne segmente; PC-Support također nema nikakav Zadani pristupnik postavljen, pa nema način za slanje prometa izvan vlastite podmreže.",
+                "Na Switch-Access, promijenite port 0 natrag na VLAN 10. Na PC-Support, postavite Zadani pristupnik na 10.0.19.254."
+            ],
+            "explanation": "Uređaji moraju biti u ispravnoj VLAN-u da bi dostigli namjeravanu podmrežu, i svaki Client mora imati konfiguriran Zadani pristupnik kako bi slao promet izvan vlastite lokalne mreže. Nedostanak bilo kojega od njih blokira komunikaciju čak i ako je sve ostalo ispravno spojeno."
+        },
+        "hu": {
+            "title": "PC-Support Nem Tud Elérni a Wikit",
+            "story": "A PC-Support az előszobában ma reggel óta elvesztette a hozzáférést a belső Wiki-01 oldalhoz. A közeli más munkatársak azt számolják be, hogy nincs problémájuk a wiki eléréséhez, ezért a panasz csak erre az egy PC-re korlátozódni tűnik.",
+            "objective": "Állítsa vissza a HTTP-kapcsolatot a PC-Support és a Wiki-01 között.",
+            "hints": [
+                "A PC-Support-ból érkező csomag nem hagyja el saját switch portját a Switch-Access-en, és külön, a PC-Support soha nem tudja küldeni semmi továbbit a router felé.",
+                "A Switch-Access-en a PC-Support portja hibás VLAN-hoz van rendelve, elszigetelve az attól szándékolt hálózati szegmenttől; a PC-Support-nak nincsen Alapértelmezett átjáró beállítva sem, ezért nincs módja a forgalom saját alhálózatán kívülre küldésére.",
+                "A Switch-Access-en a port 0-t módosítsa vissza a VLAN 10-re. A PC-Support-on az Alapértelmezett átjárót állítsa 10.0.19.254-re."
+            ],
+            "explanation": "Az eszközöknek a megfelelő VLAN-on kell lenniük az attól szándékolt alhálózat eléréséhez, és minden Client-nek be kell állítani az Alapértelmezett átjárót ahhoz, hogy a forgalmat a helyi hálózatán túlra küldhesse. Ezek közül bármelyik hiánya blokkolja a kommunikációt, még ha minden más helyesen van összekötve."
+        },
+        "hy": {
+            "title": "PC-Support չի կարողանում հասնել Wiki-ին",
+            "story": "Առաջին գրասենյակի PC-Support-ը այս առավոտից կորցրել է մուտք ներքին Wiki-01 էջ: Մոտակա աշխատակիցները հաղորդում են, որ Wiki-ին հասնել նրանց համար խնդիր չկա, ուստի խմբավորումը կարծես սահմանափակ է այս մեկ համակարգչում:",
+            "objective": "PC-Support-ից Wiki-01 ստ: HTTP կապ վերականգնել:",
+            "hints": [
+                "PC-Support-ից փաթեթը երբեք չի փոխարկում Switch-Access-ի վրա իր սեփական switch port-ից և առանձին, PC-Support-ը երբեք չի կարողանում որևէ բան ուղարկել իր ուղղությամբ դեպի router:",
+                "Switch-Access-ի վրա PC-Support-ի port-ը վերագրված է սխալ VLAN-ի, մեկուսացնում է այն իր նպատակային ցանցային հատվածից, PC-Support-ի վրա նաև դա կարգավորված չէ Լռելյայն դարպասի, ուստի այն չունի ցանցային երթուղավորման կարողություն իր սեփական ենթացանցից դուրս:",
+                "Switch-Access-ի վրա փոխել port 0-ը VLAN 10-ի, PC-Support-ի վրա կարգավորել Լռելյայն դարպասը 10.0.19.254 ի համար:"
+            ],
+            "explanation": "Սարքերը պետք է գտնվեն ճիշտ VLAN-ի վրա՝ իրենց նպատակային ենթացանցին հասնելու համար, և յուրաքանչյուր Client-ի համար անհրաժեշտ է կարգավորել Լռելյայն դարպասը՝ իր տեղական ցանցից դուրս ցանցային երթուղավորման համար: Նույնիսկ մեկի բացակայությունը արգելափակում է հաղորդակցությունը, եթե մնացած ամեն ինչ ճիշտ մետաղապров նկարազարդ համար:"
+        },
+        "is": {
+            "title": "PC-Support getur ekki náð Wiki-01",
+            "story": "PC-Support á skrifstofu hefur misst aðgang að innri Wiki-01 síðunni frá þessari morgni. Aðrir starfsmenn í næmstu umhverfi tilkynna engan vanda við að ná til wiki-síðunnar, svo kvartanir virðist takmarkaðar við þessa eina tölvu.",
+            "objective": "Endurheimta HTTP tengingu frá PC-Support til Wiki-01.",
+            "hints": [
+                "Pakkinn frá PC-Support yfirgefur aldrei eigin switch port-inn á Switch-Access og aðskilið, PC-Support nær aldrei að senda neitt fram hjá sér í átt að router.",
+                "Switch-Access hefur port PC-Support úthlutað vitlausum VLAN, sem einangrar hann frá ætluðu netkerfishluti; PC-Support hefur heldur ekki Sjálfgefna gátt stillt, svo hann hefur enga leið til að senda flutning út af eigin undirneti.",
+                "Á Switch-Access breyttu port 0 aftur í VLAN 10. Á PC-Support stilltu Sjálfgefna gátt á 10.0.19.254."
+            ],
+            "explanation": "Tæki verða að vera á réttum VLAN til að ná til ætlaðs undirnets, og hver Client þarf Sjálfgefna gátt skilgreinda til að senda flutning út fyrir eigið staðarnet. Ef annað hvort vantar er sperrt samskipti jafnvel þó allt annað sé tengt rétt."
+        },
+        "ka": {
+            "title": "PC-Support ვერ ღწვება Wiki-01-ს",
+            "story": "ფრონტალურ ოფისში PC-Support დღიდან დილიდან დაკარგა დაშვება შიდა Wiki-01 გვერდზე. სხვა თანამშრომლები ახლომდებარე რეგიონში ანგარიშობენ, რომ wiki-ს მიკვლევაში სირთულე არ აქვთ, ამიტომ აჩივი შეიძლება შეზღუდული იყოს ამ ერთ კომპიუტერზე.",
+            "objective": "HTTP კავშირი PC-Support-დან Wiki-01-ში აღადგინეთ.",
+            "hints": [
+                "PC-Support-დან პაკეტი არასოდეს ტოვებს მის საკუთარ გადამრთველი პორტს Switch-Access-ზე და ცალკე, PC-Support არასოდეს ახერხებს რაიმე გაგზავნას თავის თავის გარეთ router-ის მიმართულებით.",
+                "Switch-Access-ზე PC-Support-ის პორტი დანიშნულია არასწორ VLAN-ზე, რომელიც იზოლირებს მას მისი ამნიშვნელი ქსელის სეგმენტიდან; PC-Support-ზე აგრეთვე არ არის დაკონფიგურირებული ნაგულისხმევი შლუზი, ამიტომ მას არ აქვს გზა ტრაფიკის გაგზავნისა თავისი სახელმწიფო საფუძველზე გარეთ.",
+                "Switch-Access-ზე შეცვალეთ port 0 დაბრუნდით VLAN 10-ზე. PC-Support-ზე დააკონფიგურირეთ ნაგულისხმევი შლუზი 10.0.19.254 დამისთვის."
+            ],
+            "explanation": "მოწყობილობები სწორ VLAN-ზე უნდა იყვნენ მათი მიზნის ქსელამდე მისაწვდომლად, და თითოეულ Client-ს დაკონფიგურირებული ნაგულისხმევი შლუზი სჭირდება ტრაფიკის გაგზავნისთვის მის საკუთარი ლოკალური ქსელის ფარგლებს გარეთ. ერთი რამის დაკარგვაც კი უკრძალავს კომუნიკაციას მაშინაც კი, თუ ყველაფერი სხვა სწორად არის დაკაბელა."
+        },
+        "kk": {
+            "title": "PC-Support Wiki-01-ге жете алмайды",
+            "story": "Алдыңғы офистегі PC-Support бүгін таңнан бері ішкі Wiki-01 беттеріне қол жеткіз алмайды. Маңайдағы басқа қызметшілер wiki-ге жетудің қиынға ұшырамайтынын хабарлайды, сондықтан оның шағымы тек осы бір компьютер бойына шектеулі болып көрінеді.",
+            "objective": "PC-Support бөлінісінен Wiki-01-ге HTTP байланысын қалпына келтіріңіз.",
+            "hints": [
+                "PC-Support-тан пакет ешқашан Switch-Access-тегі өз портынан кетпейді және бөлек, PC-Support ешқашан маршрутизаторға қарай өзінің ілінінен өтіне е жіберіл алмайды.",
+                "Switch-Access-та PC-Support портысы қате VLAN-ға тағайындалған, оны көзделген желі сегменттен оқшау ете отырып; PC-Support бөлінісінде де әдепкі шлюз орнатылмайды, сондықтан оның өз ішкі желісінен тыс ауырынды жіберудің ешбір жолы жоқ.",
+                "Switch-Access-та порт 0-ді VLAN 10-ға өзгертіңіз. PC-Support-та әдепкі шлюзді 10.0.19.254 ретінде орнатыңыз."
+            ],
+            "explanation": "Құрылғылар өздерінің арналық желіге қол жеткіз алу үшін дұрыс VLAN-да болуы керек, ал әрбір Client өз жергілік желісінен тысқары ауырынды жіберу үшін әдепкі шлюз конфигурациясы болуы керек. Екеуінің кез келгені жетіспесе, өзге барлығы дұрыс сымдалған болса да, байланыс бөгеленеді."
+        },
+        "km": {
+            "title": "PC-Support មិនអាចដល់ Wiki-01 បានទេ",
+            "story": "PC-Support នៅលេខាធិការការងារខាងមុខ បានបាត់បង់ការទស្សន៍ទាក់ទងទៅផ្ទាំង Wiki-01 ខាងក្នុងចាប់ពីព្រឹក។ បុគ្គលិកផ្សេងទៀតក្នុងតំបន់ជិតខាង របាយការណ៍ថាពួកគេមិនមានបញ្ហាក្នុងការទស្សន៍ទាក់ទងទៅវិគីសារនោះទេ ដូច្នេះការត្រូវបានកាត់សម្ពាធហាក់ដូចជាកំនត់ត្រូវលើកុំព្យូទ័រមួយនេះប៉ុណ្ណោះ។",
+            "objective": "ស្ដារលម្អិត HTTP ពី PC-Support ទៅ Wiki-01។",
+            "hints": [
+                "ប្រាកដ័ท៍ពី PC-Support មិនដែលចាកចេញពីច្រក switch របស់វាលើ Switch-Access ហើយដាច់ដោយឡែក PC-Support មិនដែលអាចផ្ញើអ្វីក៏ដោះ ឆ្លងកាត់ខ្លួនឯងឆ្ពោះទៅ router។",
+                "Switch-Access មាន port របស់ PC-Support ដែលផ្តល់ចាប់ VLAN មិនត្រឹមត្រូវ ដែលបែងចែក PC-Support ពីផ្នែក ដែលបង្ហាញលក្ខណៈរបស់វា ហើយ PC-Support ក៏មិនមាន gateway លំនាំដើម ដែលកំណត់ជាក់ស្តែងទេ ដូច្នេះវាមិនមាន​ធម្មតា ដែលផ្ញើចរាចរណ៍ឆ្លងផ្តាច់ពីសាលករបស់វា។",
+                "នៅលើ Switch-Access ផ្លាស់ប្តូរ port 0 ត្រឡប់ទៅ VLAN 10។ នៅលើ PC-Support កំណត់ gateway លំនាំដើមទៅ 10.0.19.254។"
+            ],
+            "explanation": "ឧបករណ៍ត្រូវតែស្ថិតក្នុង VLAN ត្រឹមត្រូវដើម្បីដល់បណ្ដាញយ៉ាងណាក៏ដោះ ដែលមានបំណងរបស់វា ហើយក្រុម Client បង្ហាញផ្នែកក្នុង gateway លំនាំដើម ដែលកំណត់នៅលើដើម្បីផ្ញើចរាចរណ៍លើសពីបណ្ដាញក្នុងស្រុក។ ការលាច់ដោយឡែកវាមួយចំនួនរារាំងការប្រាក់ទាក់ទង ទោះបីជាអ្វីផ្សេងទៀតត្រូវបានភ្ជាប់ត្រឹមត្រូវក៏ដោយ។"
+        },
+        "kn": {
+            "title": "PC-Support ವಿಕಿ-01 ನನ್ನು ತಲುಪಲಾರದೆ ಇದೆ",
+            "story": "ಪ್ರವೇಶ ಕಛೇರಿಯಲ್ಲಿರುವ PC-Support ಇಂದು ಬೆಳಿಗ್ಗೆ ಮೀಂದಿನಿಂದ ಆಂತರಿಕ Wiki-01 ಪುಟಕ್ಕೆ ಪ್ರವೇಶವನ್ನು ಕಳೆದುಕೊಂಡಿದೆ. ಸಮೀಪವರ್ತಿ ಇತರ ಸಿಬ್ಬಂದಿ ವಿಕಿ ತಲುಪಲು ಯಾವ ತೊಂದರೆಯನ್ನೂ ವರದಿ ಮಾಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಒಂದು PC ಗೆ ಮಾತ್ರ ಮೀನು ನಿರ್ಬಂಧಿತವೆಂದು ತೋರುತ್ತಿದೆ.",
+            "objective": "PC-Support ನಿಂದ Wiki-01 ಗೆ HTTP ಸಂಪರ್ಕವನ್ನು ಪುನಃಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Support ಿಂದ ಪ್ಯಾಕೆಟ್ Switch-Access ನಲ್ಲಿ ತನ್ನ ಸ್ವಂತ ಸ್ವಿಚ್ ಪೋರ್ಟ್ ನಿಂದ ಹೊರಬರುತ್ತೆ ಅಲ್ಲ, ಮತ್ತು ಪ್ರತ್ಯೇಕವಾಗಿ, PC-Support ರೂಟರ್ ಕಡೆಗೆ ಯಾವುದನ್ನೂ ಕಳುಹಿಸಿದೆ ಅಲ್ಲ.",
+                "Switch-Access ನಲ್ಲಿ PC-Support ನ ಪೋರ್ಟ್ ತಪ್ಪು VLAN ಗೆ ನಿಯೋಜಿತವಾಗಿದೆ, ಇದು ಅದರ ಉದ್ದೇಶಿತ ನೆಟ್‌ವರ್ಕ್ ವಿಭಾಗದಿಂದ ಪ್ರತ್ಯೇಕವಾಗಿದೆ; PC-Support ನ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಸಹ ಹೊಂದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದರ ಸ್ವಂತ ಸಬ್‌ನೆಟ್ ನಿಂದ ಟ್ರಾಫಿಕ್ ಕಳುಹಿಸಲು ಯಾವುದೇ ಮಾರ್ಗವಿಲ್ಲ.",
+                "Switch-Access ನಲ್ಲಿ, ಪೋರ್ಟ್ 0 ಅನ್ನು VLAN 10 ಗೆ ಮರಳಿ ಬದಲಿಸಿ. PC-Support ನಲ್ಲಿ, ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ 10.0.19.254 ಗೆ ಹೊಂದಿಸಿ."
+            ],
+            "explanation": "ಸಾಧನಗಳು ಅವುಗಳ ಉದ್ದೇಶಿತ ಸಬ್‌ನೆಟ್‌ಗೆ ತಲುಪಲು ಸರಿಯಾದ VLAN ನಲ್ಲಿರಬೇಕು, ಮತ್ತು ಪ್ರತಿಯೊಂದು ಕ್ಲೈಂಟ್‌ಗೆ ತನ್ನ ಸ್ವಂತ ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೊರಗೆ ಟ್ರಾಫಿಕ್ ಕಳುಹಿಸಲು ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಸಂರಚಿತಗೊಳಿಸಬೇಕು. ಎರಡೂ ಒಂದನ್ನು ತಪ್ಪಿಸುವುದು ಎಲ್ಲಾ ಬೆತ್ತಮೆಟ್ಟಲೂ ಸರಿಯಾಗಿ ಬಲೆ ಬರೆದಾಗಲೂ ಸಂವಾದವನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "PC-Support Wiki-01 сайтына жетпей жатат",
+            "story": "Офистин алдыңкы бөлүмүндөгү PC-Support бүгүн менен ички Wiki-01 бетине чыгы жүүнү жоготкон. Жанындагы башка ишчилер вики сайтына жетүүдө кыйынчылык кылбаганын айтып жатышат, ошондуктан баш катаал бул PC ге гана чектелген сыяктуу.",
+            "objective": "PC-Support дан Wiki-01 ге чейин HTTP байланышын калыбына келтир.",
+            "hints": [
+                "PC-Support дан келген пакет Switch-Access ундагы өз коммутатор портунан чыгып да кетпейт жана айрым-айрым, PC-Support маршруттулагычка карай эч нерседи жиберип кетпейт.",
+                "Switch-Access боюнча PC-Support портуна туура эмес VLAN белиги берилген, ошондо ал каалаган тармак сегментинен бөлүнүп калат; PC-Support демейки шлюзү да орнотулган жок, андыктан өз подсетинен тышкары трафик жиберүүнүн жолу жок.",
+                "Switch-Access боюнча, 0 портун VLAN 10 га кайра өзгөрт. PC-Support боюнча, демейки шлюзүнүн адресин 10.0.19.254 кылып коё."
+            ],
+            "explanation": "Жабдуулар өз каалаган подсетине жетүү үчүн туура VLAN де болушу керек жана ар бир кліент өз локалдык тармагынан тышкары трафик жиберүүгө демейки шлүз конфигурациялашы керек. Экөөнүн бирин жокко чыгаруу бардык калгандар туура туташтырылса да, сүйлөшүүнүн пути жоолотот."
+        },
+        "lo": {
+            "title": "PC-Support ບໍ່ສາມາດຮອດ Wiki-01",
+            "story": "PC-Support ໃນຫ້ອງການທາງໜ້າໄດ້ສູນເສຍການເຂົ້າເຖິງໜ້າ Wiki-01 ພາຍໃນຕັ້ງແຕ່ເຊົ້ານີ້. ເພື່ອນຮ່ວມງານໂຕອື່ນໆທີ່ຢູ່ໃກ້ໆບໍ່ໄດ້ລາຍງານວ່າມີບັນຫາໃດໆໃນການຮອດວິກິ, ດັ່ງນັ້ນຄໍາຮ້ອງສະຫມັກນີ້ຈຶ່ງເບິ່ງວ່າຈຳກັດຢູ່ PC ດຽວນີ້ເທົ່ານັ້ນ.",
+            "objective": "ກູ້ຄືນການເຊື່ອມຕໍ່ HTTP ຈາກ PC-Support ໄປ Wiki-01.",
+            "hints": [
+                "ແພັກເກັດຈາກ PC-Support ບໍ່ເຄີຍອອກຈາກພອດສະວິັຊຂອງຕົວເອງໃນ Switch-Access ເລີຍ, ແລະແຍກຕ່າງຫາກ, PC-Support ບໍ່ສາມາດສົ່ງສິ່ງໃດໆຜ່ານຕົວມັນເອງໄປຫາເສັ້ນທາງທີ່ກໍາລັງວ່າງ.",
+                "Switch-Access ມີພອດ PC-Support ຖືກມອບໝາຍໃຫ້ VLAN ທີ່ບໍ່ຖືກຕ້ອງ, ແຍກມັນອອກຈາກສ່ວນເຄືອຂ່າຍທີ່ຕັ້ງໄວ້; PC-Support ກໍ່ບໍ່ມີ default gateway ກໍານົດໄວ້, ດັ່ງນັ້ນມັນບໍ່ມີວິທີໃດໆທີ່ຈະສົ່ງ trафик ອອກຈາກ subnet ຂອງຕົວມັນເອງ.",
+                "ກ່ຽວກັບ Switch-Access, ປ່ຽນພອດ 0 ກັບ VLAN 10. ກ່ຽວກັບ PC-Support, ກໍານົດ default gateway ເປັນ 10.0.19.254."
+            ],
+            "explanation": "ອຸປະກອນຕ້ອງຢູ່ໃນ VLAN ທີ່ຖືກຕ້ອງເພື່ອສາມາດຮອດ subnet ທີ່ຕັ້ງໄວ້, ແລະ Client ທຸກລາຍອາດຈະຕ້ອງມີ default gateway ທີ່ກໍານົດໄວ້ເພື່ອສົ່ງ trафик ນອກເຂດ network ທ້ອງຖິ່ນຂອງຕົວມັນເອງ. ການຂາດອຍ່າງໃດອຍ່າງໜຶ່ງທີ່ກາ່າວ ສາກເກາະໄວ້ ເວັ້ນວ່າ ທຸກໆສິ່ງອື່ນໆໄດ້ຮັບສາຍທີ່ຖືກຕ້ອງ."
+        },
+        "lt": {
+            "title": "PC-Support negali pasiekti Wiki-01",
+            "story": "PC-Support iš priekinės ofiso nuo šiandien ryto neteko prieigos prie vidaus Wiki-01 puslapio. Kiti šalia esantys darbuotojai praneša, kad problemos pasiekiant wiki neturi, todėl atrodo, kad šis ginčas apsiriboja tik šiuo PC.",
+            "objective": "Atstatyti HTTP ryšį iš PC-Support į Wiki-01.",
+            "hints": [
+                "Paketas iš PC-Support niekada net neišeina iš savo jungties prievado Switch-Access, o be to, PC-Support niekada nepavyksta nieko išsiųsti iš savęs link maršruto.",
+                "Switch-Access turi PC-Support prievadą priskirti neteisingai VLAN, izoliuodama ją iš norimo tinklo segmento; PC-Support taip pat nėra nustatytas numatytasis šliuzas, todėl jam nėra būdo siųsti eismą iš savojo podsitulio.",
+                "Switch-Access, keiskite prievadą 0 atgal į VLAN 10. PC-Support, nustatyti numatytąjį šliuzą į 10.0.19.254."
+            ],
+            "explanation": "Prietaisai turi būti teisingame VLAN, kad pasiektų numatytą podsulį, o kiekvienas klientas turi sukonfigūruoti numatytąjį šliuzą, kad siųsti eismą už savojo lokalaus tinklo. Jei nėra nei vieno iš jų, komunikacija nustoja veikti net jei visa kita sujungta teisingai."
+        },
+        "lv": {
+            "title": "PC-Support nevar sasniegt Wiki-01",
+            "story": "PC-Support priekšējā birojā ir zaudējis piekļuvi iekšējās Wiki-01 lapai kopš šā rīta. Cits tuvumā strādājošais personāls neziņo par problēmām viki sasniedzamībā, tāpēc sūdzība šķiet ierobežota tikai šim vienam datoram.",
+            "objective": "Atjaunot HTTP savienojumu no PC-Support uz Wiki-01.",
+            "hints": [
+                "Paketes no PC-Support ne reizi neizkļūst no paša komutācijas porta Switch-Access, un atsevišķi, PC-Support nekad nepanāk nosūtīt neko garām sev uz maršrutētāju.",
+                "Switch-Access ir PC-Support porta piešķīris nepareizai VLAN, izolējot to no paredzētā tīkla segmenta; PC-Support arī nav iestatīta noklusējuma vārteja, tāpēc tam nav veida, kā sūtīt satiksmi aiz paša apakštīkla.",
+                "Switch-Access, mainiet portu 0 atpakaļ uz VLAN 10. PC-Support, iestatiet noklusējuma vārtēju uz 10.0.19.254."
+            ],
+            "explanation": "Ierīcēm jābūt pareizajā VLAN, lai sasniegutu paredzēto apakštīklu, un katram klientam jābūt konfigurētai noklusējuma vārtējai, lai sūtītu satiksmi aiz sava lokālā tīkla. Ja trūkst kaut viena no šiem, komunikācija ir zablokēta pat tad, ja viss pārējais ir pareizi savienots."
+        },
+        "mk": {
+            "title": "PC-Support не може да достигне Wiki",
+            "story": "PC-Support во преден офис го загуби пристапот до внатрешната Wiki-01 страна од денес наутро. Другите вработени поблиску пријавуваат без проблем достигнување до wiki, па жалбата изгледа да е ограничена на овој еден PC.",
+            "objective": "Вратете HTTP врска од PC-Support до Wiki-01.",
+            "hints": [
+                "Пакетот од PC-Support никогаш не го напушта портот на своја сопствена switch на Switch-Access, и одделно, PC-Support никогаш не успева да пратит нешто покрај себе кон рутерот.",
+                "Switch-Access го има портот на PC-Support доделен на погрешен VLAN, изолирајќи го од предвидената мрежна сегмент; PC-Support исто така нема конфигуриран Default gateway, па нема начин да прати трафик надвор од своја сопствена подмрежа.",
+                "На Switch-Access, промените портот 0 назад на VLAN 10. На PC-Support, поставете Default gateway на 10.0.19.254."
+            ],
+            "explanation": "Уредите мораат да бидат на вистинскиот VLAN за да достигнат своја намерна подмрежа, и секој Client треба да има конфигуриран Default gateway за да прати трафик надвор од своја локална мрежа. Недостасување на некој од нив го блокира комуникацијата дури и ако сѐ останато е правилно поврзано."
+        },
+        "ml": {
+            "title": "PC-Support വിക്കി എത്താൻ കഴിയുന്നില്ല",
+            "story": "PC-Support അവസാനം ഓഫീസിൽ ഇന്നത്തെ പത്ത് മുതൽ ആന്തരിക Wiki-01 പേജിലേക്കുള്ള പ്രവേശനം നഷ്ടപ്പെട്ടു. സമീപത്തുള്ള മറ്റ് സ്റ്റാഫ് വിക്കി എത്താനിൽ പ്രശ്നമൊന്നും റിപോർട്ട് ചെയ്യുന്നില്ല, അതിനാൽ പരാതി ഈ ഒരു PC യിലേക്ക് മാത്രം പരിമിതമാണെന്ന് തോന്നുന്നു.",
+            "objective": "PC-Support മുതൽ Wiki-01 വരെ HTTP കണക്ഷൻ പുനഃസ്ഥാപിക്കുക.",
+            "hints": [
+                "PC-Support ൽ നിന്നുള്ള പാക്കറ്റ് Switch-Access യിലെ അതിന്റെ സ്വന്ത switch പോർട്ട് പോലും ഉപേക്ഷിക്കുന്നില്ല, കൂടാതെ PC-Support റൂട്ടറിലേക്കുള്ള പാത പിന്നിലേക്ക് എന്തെങ്കിലും അയക്കാൻ കഴിയുന്നില്ല.",
+                "Switch-Access ൽ PC-Support യുടെ പോർട്ട് തെറ്റായ VLAN നൽകിയിരിക്കുന്നു, അത് നിർദ്ദിഷ്ട നെറ്റ്‌വർക്ക് സെഗ്‌മെന്റിൽ നിന്ന് വേർതിരിച്ചിരിക്കുന്നു; PC-Support യിലും ഡിഫോൾട്ട് ഗേറ്റ്‌വേ സജ്ജീകരിച്ചിട്ടില്ല, അതിനാൽ അതിന്റെ സ്വന്ത സബ്‌നെറ്റിന്റെ പുറത്തേക്ക് ട്രാഫിക് അയക്കാനുള്ള വഴി ഇല്ല.",
+                "Switch-Access ൽ, പോർട്ട് 0 വീണ്ടും VLAN 10 കളേക്ക് മാറ്റുക. PC-Support ൽ, ഡിഫോൾട്ട് ഗേറ്റ്‌വേ 10.0.19.254 ആയി സജ്ജീകരിക്കുക."
+            ],
+            "explanation": "ഉപകരണങ്ങൾ അവയുടെ ഉദ്ദേശ്യമായ സബ്‌നെറ്റ്‌വർക്കിലെത്താൻ ശരിയായ VLAN ൽ ഉണ്ടായിരിക്കണം, കൂടാതെ ഓരോ ക്ലയന്റിനും അതിന്റെ സ്വന്ത ലോക്കൽ നെറ്റ്‌വർക്കിന്റെ പുറത്തേക്ക് ട്രാഫിക് അയയ്ക്കുന്നതിന് ഡിഫോൾട്ട് ഗേറ്റ്‌വേ ക്രമീകരിച്ചിരിക്കണം. ഒന്നും നഷ്ടപ്പെട്ടാൽ മറ്റെല്ലാം ശരിയായി ബന്ധിപ്പിച്ചിരുന്നാലും ആശയവിനിമയം തടയുന്നു."
+        },
+        "mn": {
+            "title": "PC-Support Wiki-01 хүрэж чадахгүй",
+            "story": "Урд байрны PC-Support өнөө өглөө дотоод Wiki-01 хуудасруу хандах эрхээ алдсан. Ойр орших бусад ажилтнууд вики-д хандахад асуудал байхгүй гэж мэдээлдэг тул энэ нэг PC-ээс л шалтгаалсан санаагүй байна.",
+            "objective": "PC-Support-ээс Wiki-01 хүртэлх HTTP холболтыг сэргээнэ үү.",
+            "hints": [
+                "PC-Support-ын пакет Switch-Access-ийн өөрийн switch портыг хүртэл орхихгүй, нэмж дурдвал PC-Support рутер руу ямар нэг зүйл илгээж чадахгүй.",
+                "Switch-Access нь PC-Support-ын портыг буруу VLAN-д хуваарилсан байгаа бөгөөд энэ нь сүлжээний төлөвлөсөн хэсгээс тусгаарлагдсан; мөн PC-Support дээр Default gateway тохируулаагүй байгаа тул өөрийн дэд сүлжээний гадаад трафик явуулах аргагүй байна.",
+                "Switch-Access дээр порт 0-ийг буцаан VLAN 10 руу өөрчлөнө үү. PC-Support дээр Default gateway-ийг 10.0.19.254 болгоно уу."
+            ],
+            "explanation": "Төхөөрөмж нь үзүүлэхээр төлөвлөсөн дэд сүлжээнд хүрэхийн тулд зөв VLAN дээр байх ёстой ба ямар ч Client нь өөрийн орон нутгийн сүлжээний гадаад трафик явуулахын тулд Default gateway-г тохируулсан байх ёстой. хоёулын аль нэг нь дутмагдсан бол бусад бүхэлдээ зөв холбогдсон байсан ч коммуникаци тасалдана."
+        },
+        "mr": {
+            "title": "PC-Support विकी तक पहुंचू शकत नाही",
+            "story": "PC-Support मुख्य कार्यालयात आज सकाळपासून अंतर्गत Wiki-01 पृष्ठावर प्रवेश गमावला आहे. जवळपास असलेल्या इतर कर्मचारी विकी तक पोहोचण्यात कोणतीही अडचण नोंदवत नाहीत, म्हणून तक्रार फक्त या एका PC ला मर्यादित असल्याचे दिसते.",
+            "objective": "PC-Support वरून Wiki-01 पर्यंत HTTP कनेक्शन पुनर्संचयित करा.",
+            "hints": [
+                "PC-Support वरून पाकेट Switch-Access वरील स्वतःच्या switch पोर्टला हरकत न करता सोडून जाते आणि अलग, PC-Support रूटरकडे कोणतीही गोष्ट पाठवू शकत नाही.",
+                "Switch-Access वर PC-Support चा पोर्ट चुकीच्या VLAN ला नियुक्त आहे, ते त्याच्या हेतू मेय नेटवर्क सेगमेंटपासून अलग करून; PC-Support वर Default gateway सेट केलेला नाही, त्यामुळे त्याच्या स्वतःच्या सबनेटच्या बाहेर ट्रॅफिक पाठवण्याचा कोणताही मार्ग नाही.",
+                "Switch-Access वर, पोर्ट 0 परत VLAN 10 वर बदला. PC-Support वर, Default gateway 10.0.19.254 वर सेट करा."
+            ],
+            "explanation": "डिव्हाइस त्यांच्या हेतू अनुसार सबनेटवर पोहोचण्यासाठी योग्य VLAN वर असणे आवश्यक आहे, आणि प्रत्येक Client ला त्याच्या स्वतःच्या स्थानिक नेटवर्कच्या बाहेर ट्रॅफिक पाठवण्यासाठी Default gateway कॉन्फिगर करावा लागतो. कोणतीही एक गहाळ असल्यास सर्व काही योग्यरित्या वायर्ड असले तरी संप्रेषण तयार होते."
+        },
+        "ms": {
+            "title": "PC-Support Tidak Dapat Mencapai Wiki",
+            "story": "PC-Support di pejabat utama telah kehilangan akses ke halaman Wiki-01 internal sejak pagi ini. Kakitangan lain berdekatan melaporkan tidak ada masalah menjangkau wiki, jadi aduan nampaknya terbatas pada PC tunggal ini.",
+            "objective": "Pulihkan sambungan HTTP dari PC-Support ke Wiki-01.",
+            "hints": [
+                "Paket dari PC-Support tidak pernah meninggalkan port switch sendirinya di Switch-Access, dan secara terpisah, PC-Support tidak pernah berhasil mengirim apa pun melampaui dirinya menuju router.",
+                "Switch-Access mempunyai port PC-Support ditugaskan ke VLAN yang salah, mengisolasi darinya segmen jaringan yang dimaksudkan; PC-Support juga tidak mempunyai Get Laluan Lalai ditetapkan, jadi tidak ada cara untuk mengirim lalu lintas di luar subnet sendirinya.",
+                "Di Switch-Access, ubah port 0 kembali ke VLAN 10. Di PC-Support, tetapkan Get Laluan Lalai ke 10.0.19.254."
+            ],
+            "explanation": "Peranti mesti berada di VLAN yang betul untuk mencapai subnet yang dimaksudkan, dan setiap Client memerlukan Get Laluan Lalai yang dikonfigurasi untuk menghantar trafik di luar rangkaian setempat mereka sendiri. Kehilangan mana-mana satu memblokir komunikasi walaupun semuanya dipasang dengan betul."
+        },
+        "my": {
+            "title": "PC-Support ကွန်ရက်သို့ ရောက်ရှိ၍ မရပါ",
+            "story": "နံနက်ပိုင်းကစ၍ ရှေ့ရပ်ခန်းရှိ PC-Support သည် ကွန်ရက်အတွင်းရှိ Wiki-01 စာမျက်နှာသို့ အသုံးပြုမှုကို ဆုံးရှုံးခဲ့သည်။ အနီးအနားရှိ အခြား အဆင့်မြင့် အလုပ်သမားများမှ wiki သို့ ရောက်ရှိရာတွင် အခက်အခဲမရှိကြသည်၊ ထို့ကြောင့် ဤ PC တစ်ခုသာ ကန့်သတ်ထားသည့်အတူ ပြည့်ဝစွာ တည်ရှိသည်။",
+            "objective": "PC-Support မှ Wiki-01 သို့ HTTP ချိတ်ဆက်မှုကို ပြန်လည်ရယူပါ။",
+            "hints": [
+                "PC-Support မှ packet သည် Switch-Access ပေါ်ရှိ එကျင့်သုံးစွဲသည့် port မှ သည်တစ်ခါမျှ ထွက်ခွာမည်မဟုတ်ပြီး၊ သီးခြားစွာ PC-Support သည် ရူတာတစ်ခုထံသို့ ကိုယ်ပိုင်အပြင်သို့ အဘယ်အရာကိုမျှ ပို့လွှတ်ရန် မအောင်မြင်ပါ။",
+                "Switch-Access ပေါ်ရှိ PC-Support ၏ port သည် အမှားအယွင်း VLAN သို့ သတ်မှတ်ထားပြီး၊ ကွန်ရက်ကွက်လပ်ပိုင်းစုံမှ ပိတ်ဆင့်ထားသည်။ PC-Support သည် ပုံမှန်အားဖြင့် gateway မှတ်ပုံတင်မထားပါ။ ကြောင့်၊ ကွန်ရက်အတွင်းခွဲခြင်းအပြင်သို့ အပ်ပြီးသည့်တရားအရ ကွန်ရက်သို့ ပို့လွှတ်ရန်အတွက် အခွင့်အလမ်းမည်သည့်အရာမျှ ရှိမည်မဟုတ်ပါ။",
+                "Switch-Access တွင် port 0 ကို ကျပ်လည်း VLAN 10 သို့ ပြောင်းလဲပါ။ PC-Support ပေါ်တွင် ပုံမှန်အားဖြင့် gateway ကို 10.0.19.254 သို့ သတ်မှတ်ပါ။"
+            ],
+            "explanation": "ကွန်ရက်များသည် ရည်မှန်းချက်ကွန်ရက်အတွက် မှန်ကန်သည့် VLAN ပေါ်ရှိ ရှိရမည်ပြီး၊ Client တစ်ခုစီသည် ကွန်ရက်အတွင်းခွဲခြင်းအပြင်သို့ အပ်ပြီးသည့်တရားအရ ကွန်ရက်သို့ ပို့လွှတ်ရန်အတွက် ပုံမှန်အားဖြင့် gateway ကို မှတ်ပုံတင်ထားရမည်ဖြစ်သည်။ သို့သော် နှစ်ခုလုံးသည် အခြားအရာမည်သည်အရာမျှ မှန်ကန်အားဖြင့် အသုံးပြုထားသည့်တိုင်အောင် ဆက်သွယ်မှုကို တွန့်ဆုတ်စေသည်။"
+        },
+        "ne": {
+            "title": "PC-Support विकिमा पहुँच गर्न सक्दैन",
+            "story": "आज बिहानदेखি फ्रन्ट अफिसमा रहेको PC-Support ले आन्तरिक Wiki-01 पृष्ठमा पहुँच गुमाएको छ। आसपास अन्य कर्मचारीहरूले विकिमा पहुँच गर्न कुनै समस्या नरिपोर्ट गरेका छैनन्, त्यसैले शिकायत यो एक PC मा सीमित देखिन्छ।",
+            "objective": "PC-Support बाट Wiki-01 मा HTTP जडान पुनर्स्थापन गर्नुहोस्।",
+            "hints": [
+                "PC-Support बाट आएको प्याकेट Switch-Access मा आफ्नै स्विच port बाहिर निस्किन सक्दैन, र अलगै गरी, PC-Support ले राउटर तर्फ आफैलाई पछाडि पठाउन सक्दैन।",
+                "Switch-Access मा PC-Support को port गलत VLAN मा तोकिएको छ, यसलाई यसको उद्देश्यको नेटवर्क खण्डबाट अलग गर्दै; PC-Support को कुनै पनि डिफल्ट गेटवे सेट गरिएको छैन, त्यसकारण यसले आफ्नो सबनेट बाहिर ट्राफिक पठाउन कुनै तरिका छैन।",
+                "Switch-Access मा, port 0 लाई VLAN 10 मा फिर्ता परिवर्तन गर्नुहोस्। PC-Support मा, डिफल्ट गेटवे लाई 10.0.19.254 मा सेट गर्नुहोस्।"
+            ],
+            "explanation": "यन्त्रहरू आफ्नो अभिप्रेत सबनेटमा पहुँच गर्न सही VLAN मा हुनुपर्छ, र प्रत्येक Client को नेटवर्क खण्डको बाहिर ट्राफिक पठाउन डिफल्ट गेटवे कन्फिगर गरिनुपर्छ। यदि कुनै एक पनि छैन भने, अन्य सबै कुरा सही तरिकले जडान भए पनि संचार बाधित हुन्छ।"
+        },
+        "nl": {
+            "title": "PC-Support kan wiki niet bereiken",
+            "story": "PC-Support op het kantoor kan sinds vanochtend geen toegang meer krijgen tot de interne Wiki-01-pagina. Ander personeel in de buurt rapporteert geen problemen met het bereiken van de wiki, dus de klacht lijkt beperkt tot deze ene PC.",
+            "objective": "Herstel een HTTP-verbinding van PC-Support naar Wiki-01.",
+            "hints": [
+                "Het pakket van PC-Support verlaat zijn eigen switch-poort op Switch-Access niet eens, en afzonderlijk slaagt PC-Support er niet in iets voorbij zichzelf naar de router te sturen.",
+                "Op Switch-Access is de poort van PC-Support aan de verkeerde VLAN toegewezen, waardoor deze van het beoogde netwerksegment wordt geïsoleerd; PC-Support heeft ook geen Standaardgateway ingesteld, dus het kan geen verkeer buiten zijn eigen subnet sturen.",
+                "Wijzig op Switch-Access poort 0 terug naar VLAN 10. Stel op PC-Support de Standaardgateway in op 10.0.19.254."
+            ],
+            "explanation": "Apparaten moeten zich op het juiste VLAN bevinden om hun beoogde subnet te bereiken, en elke Client moet een Standaardgateway hebben geconfigureerd om verkeer buiten zijn eigen lokale netwerk te verzenden. Als een van beide ontbreekt, wordt communicatie geblokkeerd, zelfs als al het andere correct is bedraakt."
+        },
+        "no": {
+            "title": "PC-Support kan ikke nå wikien",
+            "story": "PC-Support på kontoret foran har mistet tilgang til den interne Wiki-01-siden siden i morges. Andre ansatte i nærheten rapporterer ingen problemer med å nå wikien, så klagen ser ut til å være begrenset til denne ene PC-en.",
+            "objective": "Gjenopprett en HTTP-tilkobling fra PC-Support til Wiki-01.",
+            "hints": [
+                "Pakken fra PC-Support forlater ikke engang sin egen switch-port på Switch-Access, og separat klarer PC-Support ikke å sende noe forbi seg selv mot ruteren.",
+                "På Switch-Access er PC-Support sin port tildelt den gale VLAN-en, noe som isolerer den fra sitt tiltenkte nettverkssegment; PC-Support har heller ingen Standard gateway satt, så det har ingen måte å sende trafikk utenfor sitt eget undernet.",
+                "På Switch-Access endrer du port 0 tilbake til VLAN 10. På PC-Support setter du Standard gateway til 10.0.19.254."
+            ],
+            "explanation": "Enheter må være på riktig VLAN for å nå sitt tiltenkte undernet, og hver Client må ha en Standard gateway konfigurert for å sende trafikk utover sitt eget lokale nettverk. Hvis en av disse mangler, blokkeres kommunikasjonen selv om alt annet er koblet opp riktig."
+        },
+        "or": {
+            "title": "PC-Support ୱିକିକୁ ପହଁଚିପାରେ ନାହିଁ",
+            "story": "ଆଜ ସକାଳରୁ ଫ୍ରଣ୍ଟ ଅଫିସରେ ଥିବା PC-Support ଆନ୍ତଃନେଟୱର୍କ Wiki-01 ପୃଷ୍ଠାକୁ ଅ୍ୟାକ୍ସେସ କରିବାର କ୍ଷମତା ହରାଇଛି। ନିକଟ ଅନ୍ୟ କର୍ମଚାରୀମାନେ ୱିକିକୁ ପହଁଚିବାରେ କୌଣସି ସମସ୍ୟା ରିପୋର୍ଟ କରିନାହାଁନ୍ତି, ତେଣୁ ଅଭିଯୋଗ ଏହି ଏକ PC ରେ ସୀମିତ ମନେହୁଏ।",
+            "objective": "PC-Support ରୁ Wiki-01 କୁ HTTP ସଂଯୋଗ ପୁନରୋଦ୍ଧାର କରନ୍ତୁ।",
+            "hints": [
+                "PC-Support ରୁ ଆସୁଥିବା ପ୍ୟାକେଟ Switch-Access ରେ ନିଜର ସୁଇଚ୍ ପୋର୍ଟ ତଳେ ନଯାଏ, ଏବଂ ଅଲଗା ଭାବେ, PC-Support ନିଜକୁ ରାଉଟର ଦିକକୁ ଏଗିୟେ ପଠାଇ ପାରେ ନାହିଁ।",
+                "Switch-Access ରେ PC-Support ର ପୋର୍ଟ ଭୁଲ VLAN ରେ ନିଯୁକ୍ତ ଅଛି, ଏହାକୁ ଏହାର ଉଦ୍ଦେଶ୍ୟମୂଳକ ନେଟୱର୍କ ସେଗମେଣ୍ଟ ରୁ ଅଲଗା କରେ; PC-Support ର କୌଣସି ଡିଫଲ୍ଟ ଗେଟୱେ ସେଟ ନାହିଁ, ତେଣୁ ଏହାର ନିଜର ସବନେଟ ବାହାରକୁ ଟ୍ରାଫିକ ପଠାଇବାର କୌଣସି ଉପାୟ ନାହିଁ।",
+                "Switch-Access ରେ, ପୋର୍ଟ 0 କୁ VLAN 10 କୁ ଫେରାଇ ଦିন। PC-Support ରେ, ଡିଫଲ୍ଟ ଗେଟୱେ କୁ 10.0.19.254 ରେ ସେଟ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଯନ୍ତ୍ରଗୁଡ଼ିକ ସେମାନଙ୍କର ଉଦ୍ଦେଶ୍ୟମୂଳକ ସବନେଟକୁ ପହଁଚିବା ପାଇଁ ସଠିକ VLAN ରେ ରହିବା ଆବଶ୍ୟକ, ଏବଂ ପ୍ରତ୍ୟେକ Client ର ନିଜର ସ୍ଥାନୀୟ ନେଟୱର୍କ ବାହାରକୁ ଟ୍ରାଫିକ ପଠାଇବା ପାଇଁ ଏକ ଡିଫଲ୍ଟ ଗେଟୱେ କନଫିଗର ଥିବା ଆବଶ୍ୟକ। ଯଦି ଉଭୟଟି ମିସ ହୁଏ, ତାହାବେ ଅନ୍ୟ ସବୁ କିଛୁ ସଠିକଭାବେ ତାର ହୋଇଥିଲେ ମଧ୍ୟ ଯୋଗାଯୋଗ ବ୍ଲକ ହୁଏ।"
+        },
+        "pa": {
+            "title": "PC-Support Wiki ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦਾ",
+            "story": "ਫ੍ਰੰਟ ਆਫਿਸ ਵਿੱਚ PC-Support ਨੂੰ ਅੱਜ ਸਵੇਰੇ ਤੋਂ ਅੰਦਰੂਨੀ Wiki-01 ਪੰਨੇ ਤੱਕ ਪਹੁੰਚ ਗੁਆ ਹੈ। ਨੇੜੇ ਦੇ ਹੋਰ ਸਟਾਫ ਨੂੰ ਵਿਕੀ ਤੱਕ ਪਹੁੰਚਣ ਵਿੱਚ ਕੋਈ ਮੁਸੀਬਤ ਨਹੀਂ ਲੱਗ ਰਹੀ, ਇਸ ਲਈ ਸ਼ਿਕਾਇਤ ਸਿਰਫ ਇਸ ਇੱਕ PC ਤੱਕ ਸੀਮਤ ਜਾਪ ਰਹੀ ਹੈ।",
+            "objective": "PC-Support ਤੋਂ Wiki-01 ਤੱਕ ਇੱਕ HTTP ਕਨੈਕਸ਼ਨ ਬਹਾਲ ਕਰੋ।",
+            "hints": [
+                "PC-Support ਤੋਂ ਪੈਕਿਟ Switch-Access ਉੱਤੇ ਆਪਣੇ ਸਵਿਚ ਪੋਰਟ ਤੋਂ ਕਦੇ ਜਾਂਦਾ ਪੁੱਛ ਨਹੀਂ, ਅਤੇ ਵੱਖਰੇ ਤੌਰ ਤੇ, PC-Support ਰਾਊਟਰ ਵੱਲ ਆਪ ਤੋਂ ਅੱਗੇ ਕੋਈ ਚੀਜ਼ ਭੇਜਣ ਵਿੱਚ ਕਦੇ ਕਾਮਯਾਬ ਨਹੀਂ ਹੁੰਦਾ।",
+                "Switch-Access ਉੱਤੇ PC-Support ਦੀ ਪੋਰਟ ਗਲਤ VLAN ਨੂੰ ਨਿਰਧਾਰਤ ਹੈ, ਇਸਨੂੰ ਇਸਦੇ ਇੱਛਾ ਨੈੱਟਵਰਕ ਖੰਡ ਤੋਂ ਅਲੱਗ ਕਰ ਰਹੀ ਹੈ; PC-Support ਕੋਲ ਕੋਈ ਡਿਫਾਲਟ ਗੇਟਵੇ ਵੀ ਸੈਟ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਸ ਕੋਲ ਆਪਣੀ ਸਬਨੈਟ ਤੋਂ ਟ੍ਰੈਫਿਕ ਭੇਜਣ ਦਾ ਕੋਈ ਤਰੀਕਾ ਨਹੀਂ ਹੈ।",
+                "Switch-Access ਉੱਤੇ, ਪੋਰਟ 0 ਨੂੰ VLAN 10 ਵਿੱਚ ਵਾਪਸ ਬਦਲੋ। PC-Support ਉੱਤੇ, ਡਿਫਾਲਟ ਗੇਟਵੇ ਨੂੰ 10.0.19.254 ਤੇ ਸੈਟ ਕਰੋ।"
+            ],
+            "explanation": "ਡਿਵਾਈਸਾਂ ਨੂੰ ਆਪਣੀ ਇੱਛਾ ਸਬਨੈਟ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਸਹੀ VLAN ਉੱਤੇ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ, ਅਤੇ ਹਰ ਕਲਾਇਂਟ ਨੂੰ ਆਪਣੇ ਸਥਾਨਕ ਨੈੱਟਵਰਕ ਤੋਂ ਪਰੇ ਟ੍ਰੈਫਿਕ ਭੇਜਣ ਲਈ ਇੱਕ ਡਿਫਾਲਟ ਗੇਟਵੇ ਸਕਫਿਗਰ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ। ਇੱਕ ਵੀ ਗੁੰਮ ਹੋਣ ਨਾਲ ਯੋਗਾਤਾ ਬਲੌਕ ਹੋ ਜਾਂਦੀ ਹੈ ਭਾਵੇਂ ਬਾਕੀ ਸਭ ਕੁਝ ਸਹੀ ਤਰੀਕੇ ਨਾਲ ਜੁੜਿਆ ਹੋਵੇ।"
+        },
+        "pl": {
+            "title": "PC-Support nie może dotrzeć do Wiki",
+            "story": "PC-Support w biurze głównym od dzisiaj rano utraciła dostęp do wewnętrznej strony Wiki-01. Inni pracownicy w pobliżu nie zgłaszają problemów z dostępem do wiki, więc problem wydaje się ograniczony do tego jednego komputera.",
+            "objective": "Przywróć połączenie HTTP z PC-Support do Wiki-01.",
+            "hints": [
+                "Pakiet z PC-Support nigdy nie opuszcza portu przełącznika Switch-Access, a ponadto PC-Support nigdy nie wysyła nic poza siebie w kierunku routera.",
+                "Switch-Access przypisał port PC-Support do złej sieci VLAN, izolując go od zamierzonego segmentu sieci; PC-Support nie ma również skonfigurowanej bramy domyślnej, więc nie ma sposobu na wysyłanie ruchu poza swoją własną podsieć.",
+                "W Switch-Access zmień port 0 z powrotem na VLAN 10. W PC-Support ustaw bramę domyślną na 10.0.19.254."
+            ],
+            "explanation": "Urządzenia muszą być w prawidłowej sieci VLAN, aby dotrzeć do zamierzonej podsieci, a każdy klient musi mieć skonfigurowaną bramę domyślną do wysyłania ruchu poza swoją lokalną sieć. Brak któregokolwiek z nich blokuje komunikację, nawet jeśli wszystko inne jest podłączone prawidłowo."
+        },
+        "pt-PT": {
+            "title": "PC-Support Não Consegue Aceder à Wiki",
+            "story": "PC-Support no escritório frontal perdeu acesso à página interna Wiki-01 desde esta manhã. Outros funcionários próximos não relatam dificuldades em aceder à wiki, portanto a reclamação parece limitada a este único PC.",
+            "objective": "Restaurar uma conexão HTTP de PC-Support para Wiki-01.",
+            "hints": [
+                "O pacote de PC-Support nunca sai sequer da sua porta de comutador em Switch-Access, e separadamente, PC-Support nunca consegue enviar nada para além de si próprio na direcção do encaminhador.",
+                "Switch-Access tem a porta PC-Support atribuída à VLAN errada, isolando-a do seu segmento de rede pretendido; PC-Support também não tem nenhum gateway predefinido definido, portanto não tem forma de enviar tráfego para além da sua própria sub-rede.",
+                "Em Switch-Access, altere a porta 0 para a VLAN 10. Em PC-Support, defina o gateway predefinido para 10.0.19.254."
+            ],
+            "explanation": "Os dispositivos devem estar na VLAN correcta para chegar à sua sub-rede destinada, e cada cliente necessita de um gateway predefinido configurado para enviar tráfego para além da sua rede local. A falta de qualquer um deles bloqueia a comunicação, mesmo que tudo o resto esteja ligado correctamente."
+        },
+        "rm": {
+            "title": "PC-Support na ragiunza Wiki",
+            "story": "PC-Support nell'ufficio davant ha persu l'access al document internal Wiki-01 daspö intenschiadas matinal. Autras persunas vicin na rapporteschan difficultads a ragiunzar la wiki, perquai il problem sembra limitau soletta a quel sch PC.",
+            "objective": "Restaurar ina connexiun HTTP da PC-Support a Wiki-01.",
+            "hints": [
+                "Il paket da PC-Support na laschegna mo la glieud da port dal switch sin Switch-Access, e separadamain, PC-Support na tscherna mo betg schar seis eir viersun ruter.",
+                "Switch-Access ha la port da PC-Support assignada a la glieud VLAN, isolonth la dals segment da rait intents; PC-Support na sai mo betg ina default gateway, perquai na sai mo betg empuonza per trametter traffic inavon dal seis subnet.",
+                "Sin Switch-Access, midar la port 0 era VLAN 10. Sin PC-Support, definir il default gateway a 10.0.19.254."
+            ],
+            "explanation": "Ils devices ston esser sin la giusta VLAN per ragiunzar il subnet intents, e mintga client sto haver ina default gateway configurada per trametter traffic inavon da seis rait local. Sch mancha ina daile duals bloca la communicaziun, ers quel che rest sai connectau giusts."
+        },
+        "ro": {
+            "title": "PC-Support Nu Poate Accesa Wiki-ul",
+            "story": "PC-Support din birou a pierdut accesul la pagina internă Wiki-01 de dimineață. Alți angajați din apropiere nu raportează probleme în accesarea wiki-ului, deci plângerea pare limitată doar la acest PC.",
+            "objective": "Restabiliți o conexiune HTTP de la PC-Support la Wiki-01.",
+            "hints": [
+                "Pachetul de la PC-Support nu pleacă niciodată nici măcar portul propriului comutator pe Switch-Access, și separat, PC-Support nu reușește niciodată să trimită ceva dincolo de sine însuși spre router.",
+                "Switch-Access are portul PC-Support atribuit la VLAN-ul greșit, izolând-o de segmentul de rețea dorit; PC-Support nu are nici un gateway implicit setat, deci nu are nicio cale de a trimite trafic dincolo de propria sa subrețea.",
+                "Pe Switch-Access, schimbați portul 0 înapoi la VLAN 10. Pe PC-Support, setați gateway-ul implicit la 10.0.19.254."
+            ],
+            "explanation": "Dispozitivele trebuie să fie pe VLAN-ul corect pentru a atinge subretea dorită, iar fiecare client are nevoie de un gateway implicit configurat pentru a trimite trafic dincolo de rețeaua sa locală. Absența oricăruia blochează comunicarea chiar dacă totul celelalte este conectat corect."
+        },
+        "si": {
+            "title": "PC-Support විසින් Wiki එකට ළඟා නොහැකි ය",
+            "story": "ගැබිනෙයි කාර්යාලයේ PC-Support පිට එක්සත්‍ය සිටින පසුවයි අභ්‍යන්තර Wiki-01 පිටුවට ප්‍රවේශ අහිමි වී ඇත. ඉතින් ස්ටාෆ් සගයෝ විකි තුළට ළඟා නොවිට විකි පිටුවට ලඟා පෑමට නොගැතුම්කරෙයි, එමනිසා පැමිණිල්ල මෙම PC එකටම සීමා පෙනේ.",
+            "objective": "PC-Support සිට Wiki-01 දක්වා HTTP සংයෝගය ප්‍රතිස්ථාපනය කරන්න.",
+            "hints": [
+                "PC-Support සිට පැකට එක්කයි Switch-Access හි නිරිතරණ පෝට්ටුවෙන් ඉවතින්නේ නැත, එවිටුවෙතින්, PC-Support නිතරණ චරිතයි රවුටරයි දෙසින් ඉදිරිගිය යුතුය.",
+                "Switch-Access හි PC-Support පෝට්ටුව වැරදි VLAN එකට පවරා දී ඇති බැවින් එය සිට අයිතිකරු ජාල කොටස සිට එකබඳි කර ඉඩ දී ඇත; PC-Support සිට පෙරනිමි ගේට්වේ එක්කයි සැකසුම් කිරීම නැතිබඳු එමනිසා එය සිට නිරිතරණ ජාලය ඉක්මවා ගිය ටිකුණු ඉදිරිගිය යුතුය.",
+                "Switch-Access හි, පෝට් 0 VLAN 10 ට නැවතින්න. PC-Support, පෙරනිමි ගේට්වේ 10.0.19.254 ට සැකසුම් කරන්න."
+            ],
+            "explanation": "ඒකක ඔවුන්ගේ අයිතිකරු ජාල කොටස ලඟා පැමිණිම සඳහා නිවැරදි VLAN එකේ ඉන්න ඉඩ දී ඇත, එවිටුවෙතින්, ගනුදෙනුකරු සිට ඔවුන්ගේ පෙරනිමි ගේට්වේ ජාලය ඉක්මවා ගිය ටිකුණු ඉදිරිගිය යුතුය. එක්කයි එක්කයි නැතිබඳු බඳින ගිය සිට, එවිටුවෙතින්, සිට නැවතින සෙවිකයි එතුවෙතින් තිබුණෝ නිවැරදි තිබුණවත්, සිට භාෂණ ඒකක සිට එක්කයි ඔසවා."
+        },
+        "sk": {
+            "title": "PC-Support Nemôže Dosiahnuť Wiki",
+            "story": "PC-Support v prednej kancelárii stratil prístup na internú stránku Wiki-01 od dnešného rána. Ostatní zamestnanci v blízkosti hlásia bez problémov prístup na wiki, takže problém sa zdá byť obmedzený len na tento jeden počítač.",
+            "objective": "Obnovte HTTP pripojenie z PC-Support na Wiki-01.",
+            "hints": [
+                "Paket z PC-Support nikdy neopustí svoj vlastný port prepínača na Switch-Access a PC-Support sa nikdy nepodarí poslať čokoľvek minulo seba smerom k smerovači.",
+                "Switch-Access má port PC-Support priradený k chybnej VLAN, čím ho izoluje od jeho určeného segmentu siete; PC-Support tiež nemá nastavenu Predvolená brána, takže nemá možnosť odoslať prevádzku mimo svoje vlastnej podsiete.",
+                "Na Switch-Access zmeňte port 0 späť na VLAN 10. Na PC-Support nastavte Predvolená brána na 10.0.19.254."
+            ],
+            "explanation": "Zariadenia musia byť v správnej VLAN, aby dosahli svoj určený podsieť, a každý klient potrebuje nakonfigurovanú Predvolená brána na odoslanie prevádzky mimo svojej vlastnej lokálnej siete. Chýbajúci ktorýkoľvek z nich blokuje komunikáciu, aj keď je všetko ostatné správne zapojené."
+        },
+        "sl": {
+            "title": "PC-Support NeMore Doseči Wiki",
+            "story": "PC-Support v sprednji pisarni je izgubil dostop do notranje strani Wiki-01 od jutri zjutraj. Drugi zaposleni v bližini poročajo, da nimajo težav pri dostopu do wikija, zato se pritožba zdi omejena na ta en računalnik.",
+            "objective": "Obnovite HTTP povezavo s PC-Support na Wiki-01.",
+            "hints": [
+                "Paket z PC-Support nikoli ne zapusti svoje lastne vhode v switch na Switch-Access, hkrati pa PC-Support nikoli ne uspe poslati ničesar mimo sebe proti usmernjevalniku.",
+                "Switch-Access ima vhod PC-Support dodeljen napačni VLAN, kar ga izolira od njegovega namenskega segmenta omrežja; PC-Support tudi nima nastavljenega Privzetega prehoda, zato nima načina za pošiljanje prometa zunaj lastnega podomrežja.",
+                "Na Switch-Access spremenite vhod 0 nazaj na VLAN 10. Na PC-Support nastavite Privzeti prehod na 10.0.19.254."
+            ],
+            "explanation": "Naprave morajo biti v pravilni VLAN, da dosežejo svoje namenjeno podomrežje, in vsak odjemalec potrebuje nastavljeni Privzeti prehod za pošiljanje prometa zunaj lastnega lokalnega omrežja. Manjkajoča katerakoli od teh dveh stvari blokira komunikacijo, tudi če je vse ostalo pravilno povezano."
+        },
+        "sq": {
+            "title": "PC-Support Nuk Mund të Arrijë Wiki",
+            "story": "PC-Support në zyran e përparmë ka humbur qasjen në faqen e brendshme të Wiki-01 që nga këtë mëngjes. Stafi tjetër pranë nuk raporton probleme në arritjen e wiki, kështu që ankesa duket të jetë e kufizuar vetëm në këtë kompjuter.",
+            "objective": "Rivendosni një lidhje HTTP nga PC-Support në Wiki-01.",
+            "hints": [
+                "Paketa nga PC-Support nuk largohet as nga porti i vet i ndërprerësit në Switch-Access, dhe veçmas, PC-Support nuk arrin kurrë të dërgojë asgjë përtej vetes drejt rrugëzimit.",
+                "Switch-Access ka portin e PC-Support të caktuar në VLAN-in e gabuar, duke e izoluar atë nga segmenti i tij i qëllimtë të rrjetit; PC-Support gjithashtu nuk ka Porta e paracaktuar të caktuar, kështu që nuk ka mënyrë për të dërguar trafikun jashtë nënrrjetit të vet.",
+                "Në Switch-Access, ndryshoni portin 0 përsëri në VLAN 10. Në PC-Support, caktoni Porta e paracaktuar në 10.0.19.254."
+            ],
+            "explanation": "Pajisjet duhet të jenë në VLAN-in e saktë për të arritur nënrrjetin e tyre të qëllimtë, dhe çdo klient ka nevojë për një Porta e paracaktuar të konfiguruar për të dërguar trafikun përtej rrjetit të tij lokal. Mungesa e ndonjërit nga këta dy bllokon komunikimin edhe nëse gjithçka tjetër është lidhur saktë."
+        },
+        "sr": {
+            "title": "PC-Support Не Може Да Достави Wiki",
+            "story": "PC-Support у предњој канцеларији је изгубио приступ унутрашњој страници Wiki-01 од јутрос. Осталих особље у близини изештава да немају проблема са достављањем на вики, тако да се жалба чини ограничена на овај један рачунар.",
+            "objective": "Обновите HTTP везу са PC-Support на Wiki-01.",
+            "hints": [
+                "Пакет из PC-Support никада не напусти своју властиту порту за прекидач на Switch-Access, и одвојено, PC-Support никада не успе да пошаље ништа изван себе према рутеру.",
+                "Switch-Access има порту PC-Support додељену погрешном VLAN-у, изолујући га од његовог намењеног сегмента мреже; PC-Support такође нема подешавање Подразумевани мрежни пролаз, тако да нема начина за слање саобраћаја ван његове властите подмреже.",
+                "На Switch-Access, промените порту 0 назад на VLAN 10. На PC-Support, поставите Подразумевани мрежни пролаз на 10.0.19.254."
+            ],
+            "explanation": "Уређаји морају бити на правилном VLAN-у да би достигли своју намењену подмрежу, и сваки клијент мора имати подешен Подразумевани мрежни пролаз за слање саобраћаја изван своје локалне мреже. Недостатак било којег од та два блокира комуникацију чак и ако је све остало правилно повезано."
+        },
+        "sv": {
+            "title": "PC-Support kan inte nå Wiki",
+            "story": "PC-Support i receptionen har förlorat åtkomsten till den interna Wiki-01-sidan sedan denna morgon. Andra personal i närheten rapporterar ingen svårighet att nå wikin, så klagomålet verkar begränsat till denna enskilda dator.",
+            "objective": "Återställ en HTTP-anslutning från PC-Support till Wiki-01.",
+            "hints": [
+                "Paketet från PC-Support lämnar aldrig ens sin egen switchport på Switch-Access, och dessutom lyckas PC-Support aldrig skicka någonting förbi sig själv mot routern.",
+                "Switch-Access har PC-Support:s port tilldelad till fel VLAN, vilket isolerar den från dess avsedda nätverkssegment; PC-Support har dessutom ingen Standardgateway inställd, så den har inget sätt att skicka trafik från sitt eget subnät.",
+                "På Switch-Access, ändra port 0 tillbaka till VLAN 10. På PC-Support, ställ in Standardgateway till 10.0.19.254."
+            ],
+            "explanation": "Enheter måste vara på rätt VLAN för att nå sitt avsedda subnät, och varje Client behöver en Standardgateway konfigurerad för att skicka trafik bortom sitt eget lokala nätverk. Om någon av dessa saknas blockeras kommunikationen även om allt annat är anslutet korrekt."
+        },
+        "sw": {
+            "title": "PC-Support Haiwezi Kufikia Wiki",
+            "story": "PC-Support katika ofisi ya mbele imepoteza ufikaji wa ukurasa wa ndani wa Wiki-01 tangu asubuhi hii. Wafanyakazi wengine karibu hauwakilishi tatizo lolote la kufikia wiki, kwa hivyo malalamiko yanaeleweka kuwa yamepunguzwa kwa kesi hii tu ya PC.",
+            "objective": "Rejezesha muunganisho wa HTTP kutoka PC-Support kwenda Wiki-01.",
+            "hints": [
+                "Pakiti kutoka PC-Support haiwezi kuondoka hata kwenye bandari yake mwenyewe ya switch kwenye Switch-Access, na kando, PC-Support haiwezi kutuma kitu chochote kupita yenyewe kuelekea ruta.",
+                "Switch-Access ina bandari ya PC-Support iliyopunguzwa kwa VLAN isiyo sahihi, inayotenganisha kutoka sehemu ya mtandao inayokusudiwa; PC-Support pia haina Lango chaguo-msingi iliyowekwa, kwa hivyo haina njia ya kutuma trafiki kutoka subneti yake mwenyewe.",
+                "Kwenye Switch-Access, badilisha bandari 0 kurudi VLAN 10. Kwenye PC-Support, weka Lango chaguo-msingi kuwa 10.0.19.254."
+            ],
+            "explanation": "Vifaa lazima viko kwenye VLAN sahihi ili kufikia mtandao wao inayokusudiwa, na kila Client inahitaji Lango chaguo-msingi iliyosanidiwa ili kutuma trafiki zaidi ya mtandao wake ndani mwenyewe. Kukosa mojawapo kunakuzuia mawasiliano hata kama kila kitu kingine kimeunganishwa kwa beeni."
+        },
+        "te": {
+            "title": "PC-Support వికీకి చేరుకోలేనిది",
+            "story": "ముందు కార్యాలయంలో PC-Support ఈ ఉదయం నుండి అంతర్గత Wiki-01 పేజీకి ప్రాప్యతను కోల్పోయింది. సమీపంలో ఉన్న ఇతర సిబ్బంది వికీని చేరుకోవడంలో ఎటువంటి ఇబ్బంది లేదని నివేదించారు, కాబట్టి ఆయោग ఈ ఒకే PC కు పరిమితమైన అనిపిస్తుంది.",
+            "objective": "PC-Support నుండి Wiki-01కు HTTP కనెక్షన్‌ను పునరుద్ధరించండి.",
+            "hints": [
+                "PC-Support నుండి ప్যাకెట్ Switch-Access వద్ద తన స్వంత స్విచ్ పోర్ట్ నుండి బయటకు రాదు, మరియు ప్రత్యేకంగా, PC-Support రౌటర్ వైపు తనను దాటించిన ఏమీ పంపలేదు.",
+                "Switch-Access PC-Support యొక్క పోర్ట్‌ను తప్పు VLAN కు కేటాయించారు, ఇది దాని ఉద్దేశించిన నెట్‌వర్క్ విభాగం నుండి ఇతర చేస్తుంది; PC-Support కు డిఫాల్ట్ గేట్‌వే కూడా సెట్ చేయలేదు, కాబట్టి అది తన స్వంత సాబ్‌నెట్ నుండి ట్రాఫిక్‌ను పంపడానికి ఎటువంటి మార్గం లేనిది.",
+                "Switch-Access పై, పోర్ట్ 0 ను VLAN 10 కు తిరిగి మార్చండి. PC-Support పై, డిఫాల్ట్ గేట్‌వే ను 10.0.19.254 కు సెట్ చేయండి."
+            ],
+            "explanation": "సాధనాలు వాటి ఉద్దేశించిన సాబ్‌నెట్‌కు చేరుకోవడానికి సరైన VLAN పై ఉండాలి, మరియు ప్రతిটి Client దాని స్వంత స్థానిక నెట్‌వర్క్‌కు మించిన ట్రాఫిక్‌ను పంపడానికి డిఫాల్ట్ గేట్‌వే కొంత సెట్ చేయవలసి ఉంటుంది. రెండిన్నిలో ఏవైనా లేనిది కమ్యూనికేషన్‌ను నిరోధిస్తుంది, ఉన్నా ఇతర సమస్తం సరిగ్గా వైర్ చేయబడినప్పుడు."
+        },
+        "uk": {
+            "title": "PC-Support не може досягти Wiki",
+            "story": "PC-Support у приймальні втратив доступ до внутрішньої сторінки Wiki-01 з цього ранку. Інші співробітники поблизу повідомляють про відсутність проблем із доступом до вікі, тому скарга, схоже, обмежена лише цим одним ПК.",
+            "objective": "Відновити HTTP-з'єднання від PC-Support до Wiki-01.",
+            "hints": [
+                "Пакет від PC-Support не залишає навіть власний порт комутатора на Switch-Access, крім того, PC-Support не може надіслати нічого через себе до маршрутизатора.",
+                "На Switch-Access порт PC-Support призначено неправильній VLAN, що ізолює його від належного мережевого сегмента; крім того, на PC-Support не встановлено шлюзу за замовчуванням, тому він не може надсилати трафік за межи своєї підмережі.",
+                "На Switch-Access змініть порт 0 назад на VLAN 10. На PC-Support встановіть шлюз за замовчуванням на 10.0.19.254."
+            ],
+            "explanation": "Пристрої повинні перебувати на правильній VLAN, щоб досягти призначеної підмережі, і кожен Client потребує налаштованого шлюзу за замовчуванням для надсилання трафіку за межи власної локальної мережі. Відсутність будь-якого з них блокує зв'язок, навіть якщо все інше правильно підключено."
+        },
+        "ur": {
+            "title": "PC-Support Wiki تک رسائی نہیں کر سکتا",
+            "story": "سامنے کے دفتر میں PC-Support کو آج صبح سے اندرونی Wiki-01 صفحہ تک رسائی کھو گئی ہے۔ قریب کے دوسرے عملہ کو wiki تک رسائی میں کوئی مسئلہ نہیں ہے، اس لیے شکایت صرف اسی ایک PC تک محدود لگتی ہے۔",
+            "objective": "PC-Support سے Wiki-01 تک HTTP کنکشن بحال کریں۔",
+            "hints": [
+                "PC-Support سے آنے والا پیکٹ Switch-Access پر اپنے اسوچ پورٹ سے باہر نہیں نکلتا ہے، اور علیحدہ طور پر، PC-Support خود سے روٹر کی طرف کچھ بھی بھیجنے میں کامیاب نہیں ہوتا۔",
+                "Switch-Access کے پاس PC-Support کا پورٹ غلط VLAN میں تفویض ہے، جو اسے اپنے مطلوبہ نیٹ ورک سیگمنٹ سے الگ کر رہا ہے؛ PC-Support کے پاس کوئی ڈیفالٹ گیٹ وے بھی سیٹ نہیں ہے، اس لیے اس کے پاس اپنے سبنیٹ سے باہر ٹریفک بھیجنے کا کوئی طریقہ نہیں ہے۔",
+                "Switch-Access پر، پورٹ 0 کو VLAN 10 میں واپس بدلیں۔ PC-Support پر، ڈیفالٹ گیٹ وے کو 10.0.19.254 پر سیٹ کریں۔"
+            ],
+            "explanation": "ڈیوائسز کو اپنے مطلوبہ سبنیٹ تک رسائی کے لیے درست VLAN پر ہونا چاہیے، اور ہر کلائنٹ کو اپنے مقامی نیٹ ورک سے باہر ٹریفک بھیجنے کے لیے ڈیفالٹ گیٹ وے کی ضرورت ہے۔ اگر کوئی بھی غائب ہو تو باقی سب کچھ صحیح طریقے سے وائر کیا ہوا ہونے کے باوجود بھی مواصلات میں رکاوٹ ہے۔"
+        },
+        "zu": {
+            "title": "PC-Support Ayikwazi Ukufinyelela ku-Wiki",
+            "story": "I-PC-Support e-ofisini yesibaya ilahlekelwe ukufinyelela khona ku-Wiki-01 elingaphakathi kusukela nge-athi namhlanje. Abanye abasebenzi baseduzane ubabikela bengabonakali yinkinga ekufinyeleleni ku-wiki, ngakho isiklamu kumele sikhawulele kule PC eyodwa kuphela.",
+            "objective": "Buyisela ukulungiselela i-HTTP evela ku-PC-Support kusiya ku-Wiki-01.",
+            "hints": [
+                "I-packet evela ku-PC-Support ayiphumi futhi ku-port yayo ye-switch ku-Switch-Access, futhi ngakohlukene, i-PC-Support ayikwazi lutho ngaphandle kwayo yokuthintela umzila ubume kwangu-router.",
+                "I-Switch-Access inePort ye-PC-Support efakwe ku-VLAN engalungile, iyixolose kulomhlaba wonethiwekhi owamethembile; i-PC-Support ayenayo futhi i-default gateway efakwe, ngakho ayinandlela yokuthuma uthilalelo ngaphandle kwesabunete sayo.",
+                "Ku-Switch-Access, bhexa iphothi 0 ibuyele ku-VLAN 10. Ku-PC-Support, hlela i-default gateway ibe 10.0.19.254."
+            ],
+            "explanation": "Amadivaysi kufanele akube ku-VLAN efanelekile ukufinyelela esabuneti sabo okumisiwe, kanye nokuthi onke ama-Client adinga ukulungiselela i-default gateway ukuthumela umthamo nangaphandle kwenethiwekhi yabo yendawo. Ngolunye lwento okungabikho kwayo, kuzuza ixwayiso ekunxoxeni naba umuntu onke omanye enethiwekhi eboshiwe kahle."
+        },
+        "ta": {
+            "title": "PC-Support விக்கியை அடைய முடியவில்லை",
+            "story": "முன் அலுவலக PC-Support இன் பயனர் இன்று காலை முதல் உள் Wiki-01 பக்கத்திற்கான அணுகல் இழந்துவிட்டார். அருகில் உள்ள மற்ற பணியாளர்கள் விக்கியை அடைவதில் சிக்கல் இல்லை என்று தெரிவிக்கிறார்கள், எனவே வசன்தை இந்த ஒரு PC-Support க்கு மட்டுமே உள்ளது.",
+            "objective": "PC-Support থেকে Wiki-01 க்கு HTTP সংযোগ복원 செய்யவும்.",
+            "hints": [
+                "PC-Support இருந்து வரும் பாக்கெட் Switch-Access இல் அதன் சொந்த போர்ட் விட்டு வெளியேறவே இல்லை, மேலும் PC-Support கோர்ட்டர் நோக்கி எதையும் அனுப்ப முடியவில்லை.",
+                "Switch-Access இல் PC-Support இன் போர்ட் தவறான VLAN க்கு அமைக்கப்பட்டுள்ளது, இது அதன் நோக்கம் நেட்வொர்க் பிரிவிலிருந்து தனிமைப்படுத்துகிறது; PC-Support க்கும் இயல்புநிலை கேட்வே அமைக்கப்படவில்லை, எனவே அதன் சொந்த சாபநெட்டுக்கு அப்பால் ট்ராஃபிக் அனுப்ப வழி இல்லை.",
+                "Switch-Access இல், போர்ட் 0 ஐ மீண்டும் VLAN 10 க்கு மாற்றவும். PC-Support இல், இயல்புநிலை கேட்வே 10.0.19.254 க்கு அமைக்கவும்."
+            ],
+            "explanation": "சாதனங்கள் அவற்றின் நோக்கம் சாபநெட்டை அடைய சரியான VLAN இல் இருக்க வேண்டும், மேலும் ஒவ்வொரு Client இன் சொந்த স்থানীய நெட்வொர்க்கைத் தாண்டி ট்ராஃபிக் அனுப்ப இயல்புநிலை கேட்வே கட்டமைக்கப்பட வேண்டும். இவற்றில் ஏதேனும் இல்லாவிட்டால், மற்ற எல்லாம் சரியாக வயரிங் செய்யப்பட்டிருந்தாலும் যোগাযோகம் தடைப்படுகிறது."
+        }
+    }
+}
