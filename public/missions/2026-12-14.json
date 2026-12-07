@@ -1,0 +1,1283 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-14",
+    "number": 85,
+    "difficulty": 2,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "dns_office",
+    "faultIds": [
+        "dns_record_missing"
+    ],
+    "concepts": [
+        "dns",
+        "a-record"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Dev",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.15.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.15.254",
+                    "dnsServer": "10.0.18.53",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-2F",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.15.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.18.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-DC",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-dns1": {
+                "id": "dev-dns1",
+                "type": "DNS_SERVER",
+                "name": "DNS-01",
+                "x": 80.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-dns1-p0",
+                        "index": 0,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.18.53",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p1",
+                        "index": 1,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p2",
+                        "index": 2,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p3",
+                        "index": 3,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.18.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "File-Server",
+                "x": 320.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.18.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.18.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-dns1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-dns1",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p2",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "domain_http",
+                "method": "GET",
+                "path": "/",
+                "body": "",
+                "domain": "intranet.example.org"
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "The Intranet Site Won't Load",
+            "story": "An employee at PC-Dev reports that the intranet site has been unreachable by name since this morning, even though nothing on the desk has changed.",
+            "objective": "Make an HTTP request from PC-Dev to intranet.example.org succeed.",
+            "hints": [
+                "The request from PC-Dev never gets past DNS-01 — the name lookup itself fails there.",
+                "DNS-01 has no entry mapping intranet.example.org to an address, so it cannot answer the query.",
+                "On DNS-01, add an A record: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Browsing by name requires a DNS server to hold a matching A record. Without one, the resolver has nothing to return and the connection never starts, even though the web server itself is reachable and fine."
+        },
+        "ja": {
+            "title": "イントラネットサイトが表示されない",
+            "story": "PC-Devの従業員から、今朝からイントラネットサイトに名前で接続できないと報告がありました。PC側の設定は何も変更していないとのことです。",
+            "objective": "PC-Devからintranet.example.orgへのHTTPリクエストを成功させてください。",
+            "hints": [
+                "PC-Devからのリクエストは、DNS-01より先に進んでいません。ここで名前解決自体が失敗しています。",
+                "DNS-01にはintranet.example.orgをアドレスに対応付けるレコードがないため、問い合わせに応答できません。",
+                "DNS-01に、intranet.example.org -> 10.0.18.1 というAレコードを追加してください。"
+            ],
+            "explanation": "名前でアクセスするには、DNSサーバーに対応するAレコードが登録されている必要があります。レコードがないと、リゾルバーが返す情報がなく接続自体が開始されません。Webサーバー自体には問題がなく、正常に到達可能な状態です。"
+        },
+        "zh-CN": {
+            "title": "内网网站无法加载",
+            "story": "PC-Dev 上的一名员工报告说，内网网站自今早以来一直无法通过域名访问，尽管员工的工作台上没有任何变化。",
+            "objective": "使 PC-Dev 对 intranet.example.org 的 HTTP 请求成功。",
+            "hints": [
+                "从 PC-Dev 发出的请求无法通过 DNS-01 — 域名查询在那里失败了。",
+                "DNS-01 中没有将 intranet.example.org 映射到某个地址的记录，所以它无法回答该查询。",
+                "在 DNS-01 上，添加一条 A 记录：intranet.example.org -> 10.0.18.1。"
+            ],
+            "explanation": "按名称浏览需要 DNS 服务器存储匹配的 A 记录。没有这样的记录，DNS 解析器就没有任何内容可以返回，连接永远无法开始，即使 Web 服务器本身是可访问的且工作正常。"
+        },
+        "zh-TW": {
+            "title": "內網網站無法載入",
+            "story": "PC-Dev 上的一名員工報告說，內網網站自今早以來一直無法透過網域名稱存取，儘管員工的工作台上沒有任何變化。",
+            "objective": "使 PC-Dev 對 intranet.example.org 的 HTTP 請求成功。",
+            "hints": [
+                "從 PC-Dev 發出的請求無法通過 DNS-01 — 網域名稱查詢在那裡失敗了。",
+                "DNS-01 中沒有將 intranet.example.org 對應到某個位址的紀錄，所以它無法回答該查詢。",
+                "在 DNS-01 上，新增一筆 A 記錄：intranet.example.org -> 10.0.18.1。"
+            ],
+            "explanation": "按名稱瀏覽需要 DNS 伺服器存儲相符的 A 記錄。沒有這樣的記錄，DNS 解析器就沒有任何內容可以傳回，連線永遠無法開始，即使 Web 伺服器本身是可存取的且運作正常。"
+        },
+        "ko": {
+            "title": "인트라넷 사이트를 열 수 없음",
+            "story": "PC-Dev의 한 직원이 오늘 아침부터 인트라넷 사이트에 도메인명으로 접속할 수 없다고 보고했습니다. 책상 위의 어떤 것도 변경되지 않았는데도 말입니다.",
+            "objective": "PC-Dev에서 intranet.example.org로의 HTTP 요청이 성공하도록 만들기.",
+            "hints": [
+                "PC-Dev에서 보낸 요청이 DNS-01을 통과하지 못합니다 — 도메인명 조회가 거기서 실패합니다.",
+                "DNS-01에 intranet.example.org를 주소로 매핑하는 항목이 없어서 쿼리에 응답할 수 없습니다.",
+                "DNS-01에 A 레코드를 추가하세요: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "도메인명으로 웹을 탐색하려면 DNS 서버가 일치하는 A 레코드를 보유해야 합니다. 그런 레코드가 없으면 리졸버가 반환할 것이 없어서 웹 서버 자체가 접근 가능하고 정상 작동하더라도 연결이 시작되지 않습니다."
+        },
+        "es": {
+            "title": "El sitio intranet no carga",
+            "story": "Un empleado en PC-Dev reporta que el sitio intranet ha sido inaccesible por nombre desde esta mañana, aunque nada en su escritorio ha cambiado.",
+            "objective": "Lograr que una solicitud HTTP desde PC-Dev a intranet.example.org tenga éxito.",
+            "hints": [
+                "La solicitud desde PC-Dev nunca pasa por DNS-01 — la búsqueda de nombre falla allí.",
+                "DNS-01 no tiene una entrada que asigne intranet.example.org a una dirección, por lo que no puede responder a la consulta.",
+                "En DNS-01, agregue un registro A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Navegar por nombre requiere que un servidor DNS tenga un registro A coincidente. Sin uno, el resolver no tiene nada que devolver y la conexión nunca comienza, aunque el servidor web en sí esté accesible y funcione correctamente."
+        },
+        "pt-BR": {
+            "title": "O site da intranet não carrega",
+            "story": "Um funcionário em PC-Dev relata que o site da intranet está inacessível por nome desde esta manhã, embora nada tenha mudado em sua mesa.",
+            "objective": "Fazer com que uma solicitação HTTP de PC-Dev para intranet.example.org seja bem-sucedida.",
+            "hints": [
+                "A solicitação de PC-Dev nunca passa por DNS-01 — a consulta de nome falha lá.",
+                "DNS-01 não possui uma entrada mapeando intranet.example.org para um endereço, portanto não consegue responder a consulta.",
+                "Em DNS-01, adicione um registro A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Navegar por nome requer que um Servidor DNS possua um registro A correspondente. Sem um, o resolvedor não tem nada a retornar e a conexão nunca é iniciada, mesmo que o servidor web em si esteja acessível e funcionando perfeitamente."
+        },
+        "de": {
+            "title": "Die Intranet-Site lädt nicht",
+            "story": "Ein Mitarbeiter an PC-Dev meldet, dass die Intranet-Site seit heute Morgen unter ihrem Namen nicht erreichbar ist, obwohl sich nichts am Schreibtisch verändert hat.",
+            "objective": "Machen Sie eine HTTP-Anfrage von PC-Dev zu intranet.example.org erfolgreich.",
+            "hints": [
+                "Die Anfrage von PC-Dev kommt nie über DNS-01 hinaus — die Namensauflösung schlägt dort fehl.",
+                "DNS-01 hat keinen Eintrag, der intranet.example.org einer Adresse zuordnet, daher kann es die Abfrage nicht beantworten.",
+                "Fügen Sie auf DNS-01 einen A-Datensatz hinzu: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Das Durchsuchen nach Namen erfordert einen DNS-Server mit einem passenden A-Datensatz. Ohne diesen hat der Resolver nichts zu liefern und die Verbindung beginnt nie, auch wenn der Web-Server selbst erreichbar und funktionsfähig ist."
+        },
+        "fr": {
+            "title": "Le site intranet ne se charge pas",
+            "story": "Un employé sur PC-Dev signale que le site intranet est inaccessible par son nom depuis ce matin, même si rien n'a changé sur le bureau.",
+            "objective": "Rendre réussie une requête HTTP de PC-Dev vers intranet.example.org.",
+            "hints": [
+                "La requête de PC-Dev ne franchit jamais le Serveur DNS DNS-01 — la résolution de nom échoue là-bas.",
+                "DNS-01 n'a pas d'entrée mappant intranet.example.org à une adresse, donc il ne peut pas répondre à la requête.",
+                "Sur DNS-01, ajoutez un enregistrement A : intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "La navigation par nom nécessite un Serveur DNS contenant un enregistrement A correspondant. Sans celui-ci, le résolveur n'a rien à retourner et la connexion ne commence jamais, même si le serveur web est accessible et fonctionne correctement."
+        },
+        "hi": {
+            "title": "इंट्रानेट साइट लोड नहीं हो रहा है",
+            "story": "PC-Dev पर एक कर्मचारी की रिपोर्ट है कि इंट्रानेट साइट आज सुबह से इसके नाम से पहुंचने योग्य नहीं है, भले ही डेस्क पर कुछ भी नहीं बदला है।",
+            "objective": "PC-Dev से intranet.example.org को एक HTTP अनुरोध सफल बनाएं।",
+            "hints": [
+                "PC-Dev का अनुरोध कभी DNS-01 को पार नहीं करता — नाम रिज़ॉल्यूशन वहां विफल हो जाता है।",
+                "DNS-01 के पास intranet.example.org को किसी पते पर मैप करने के लिए कोई प्रविष्टि नहीं है, इसलिए यह क्वेरी का उत्तर नहीं दे सकता।",
+                "DNS-01 पर, एक A रिकॉर्ड जोड़ें: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "नाम से ब्राउज़ करने के लिए एक DNS सर्वर की आवश्यकता होती है जिसमें एक मेल खाने वाली A रिकॉर्ड हो। बिना इसके, रिज़ॉल्वर के पास कुछ भी नहीं है जो लौटाया जाए और कनेक्शन कभी शुरू नहीं होता है, भले ही वेब सर्वर स्वयं पहुंचने योग्य और ठीक हो।"
+        },
+        "id": {
+            "title": "Situs Intranet Tidak Memuat",
+            "story": "Seorang karyawan di PC-Dev melaporkan bahwa situs intranet tidak dapat diakses dengan nama sejak pagi ini, meskipun tidak ada yang berubah di meja.",
+            "objective": "Buat permintaan HTTP dari PC-Dev ke intranet.example.org berhasil.",
+            "hints": [
+                "Permintaan dari PC-Dev tidak pernah melewati DNS-01 — resolusi nama gagal di sana.",
+                "DNS-01 tidak memiliki entri yang memetakan intranet.example.org ke alamat, jadi tidak dapat menjawab kueri.",
+                "Di DNS-01, tambahkan catatan A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Penelusuran berdasarkan nama memerlukan Server DNS dengan catatan A yang cocok. Tanpa itu, resolver tidak memiliki apa pun untuk dikembalikan dan koneksi tidak pernah dimulai, meskipun server web itu sendiri dapat diakses dan berfungsi dengan baik."
+        },
+        "ru": {
+            "title": "Интранет-сайт не загружается",
+            "story": "Сотрудник на PC-Dev сообщает, что интранет-сайт с этого утра недоступен по имени, хотя ничего на столе не изменилось.",
+            "objective": "Сделать успешным HTTP-запрос от PC-Dev к intranet.example.org.",
+            "hints": [
+                "Запрос от PC-Dev никогда не проходит через DNS-01 — разрешение имени там не срабатывает.",
+                "DNS-01 не имеет записи, связывающей intranet.example.org с адресом, поэтому не может ответить на запрос.",
+                "На DNS-01 добавьте A-запись: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Просмотр по имени требует DNS-сервера с соответствующей A-записью. Без неё преобразователь не имеет ничего для возврата, и соединение никогда не начинается, даже если сам веб-сервер доступен и функционирует правильно."
+        },
+        "it": {
+            "title": "Il sito intranet non si carica",
+            "story": "Un dipendente su PC-Dev segnala che il sito intranet è irraggiungibile per nome da questa mattina, sebbene nulla sulla scrivania sia cambiato.",
+            "objective": "Fare in modo che una richiesta HTTP da PC-Dev a intranet.example.org abbia successo.",
+            "hints": [
+                "La richiesta da PC-Dev non va oltre DNS-01 — la ricerca dei nomi stessa fallisce lì.",
+                "DNS-01 non ha una voce che mappa intranet.example.org a un indirizzo, quindi non può rispondere alla query.",
+                "Su DNS-01, aggiungi un record A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "La navigazione per nome richiede un Server DNS che contenga un record A corrispondente. Senza uno, il resolver non ha nulla da restituire e la connessione non si avvia mai, anche se il server web stesso è raggiungibile e funzionante."
+        },
+        "tr": {
+            "title": "İntranet Sitesi Yüklenmiyor",
+            "story": "PC-Dev'deki bir çalışan, bu sabahtan beri intranet sitesine ad ile erişilememesini bildiriyor. Masada hiçbir şey değişmemiş olmasına rağmen bağlantı kurulamıyor.",
+            "objective": "PC-Dev'den intranet.example.org adresine yapılan bir HTTP isteğinin başarılı olmasını sağlayın.",
+            "hints": [
+                "PC-Dev'den gelen istek DNS-01'i geçemiyor — ad sorgusu orada başarısız oluyor.",
+                "DNS-01, intranet.example.org'u bir adrese eşleyen bir kayıt içermez, bu nedenle sorguya yanıt veremez.",
+                "DNS-01 üzerinde bir A kaydı ekleyin: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Ad ile gezinme, eşleşen bir A kaydı barındıran bir DNS Sunucusu gerektirir. Biri olmadan, çözümleyicinin döndürecek hiçbir şeyi yoktur ve bağlantı hiç başlamaz. Hatta web sunucusu erişilebilir ve sorunsuz çalışsa bile başlamaz."
+        },
+        "th": {
+            "title": "ไซต์อินทราเน็ตไม่โหลด",
+            "story": "พนักงานที่ PC-Dev รายงานว่าไซต์อินทราเน็ตไม่สามารถเข้าถึงได้ตั้งแต่เช้านี้ แม้ว่าไม่มีสิ่งใดบนโต๊ะเปลี่ยนแปลง",
+            "objective": "ทำให้คำขอ HTTP จาก PC-Dev ไปยัง intranet.example.org สำเร็จ",
+            "hints": [
+                "คำขอจาก PC-Dev ไม่ผ่าน DNS-01 — การค้นหาชื่อนั้นล้มเหลวที่นั่น",
+                "DNS-01 ไม่มีรายการแมป intranet.example.org ไปยังที่อยู่ จึงไม่สามารถตอบสนองต่อการค้นหา",
+                "บน DNS-01 เพิ่มบันทึก A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "การเรียกดูตามชื่อต้องใช้เซิร์ฟเวอร์ DNS ที่มีบันทึก A ที่ตรงกัน หากไม่มี ตัวแก้ไขจะไม่มีอะไรให้ส่งคืน และการเชื่อมต่อจะไม่เริ่มต้น แม้ว่าเซิร์ฟเวอร์เว็บเองจะเข้าถึงได้และทำงานได้ดีก็ตาม"
+        },
+        "vi": {
+            "title": "Trang Nội bộ Không Tải",
+            "story": "Nhân viên tại PC-Dev báo cáo rằng trang nội bộ không thể truy cập được theo tên kể từ sáng nay, mặc dù không có gì trên bàn thay đổi.",
+            "objective": "Thực hiện yêu cầu HTTP từ PC-Dev đến intranet.example.org thành công.",
+            "hints": [
+                "Yêu cầu từ PC-Dev không vượt quá DNS-01 — tìm kiếm tên thất bại ở đó.",
+                "DNS-01 không có mục nhập ánh xạ intranet.example.org tới một địa chỉ, vì vậy nó không thể trả lời truy vấn.",
+                "Trên DNS-01, thêm bản ghi A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Duyệt web theo tên yêu cầu Máy chủ DNS chứa bản ghi A phù hợp. Không có bản ghi này, trình phân giải không có gì để trả về và kết nối sẽ không bao giờ bắt đầu, ngay cả khi máy chủ web có thể truy cập được và hoạt động tốt."
+        },
+        "af": {
+            "title": "Die Intranetwerf Laai nie",
+            "story": "ʼn Werknemer by PC-Dev meld dat die intranetwerf sedert vanoggend onbereikbaar by naam is, alhoewel niks op die lessenaar verander het.",
+            "objective": "Maak ʼn HTTP-versoek van PC-Dev na intranet.example.org suksesvol.",
+            "hints": [
+                "Die versoek van PC-Dev kom nie verby DNS-01 — die naamopsoek misluk daar.",
+                "DNS-01 het geen inskrywing wat intranet.example.org na ʼn adres karteer nie, dus dit kan nie die navraag beantwoord nie.",
+                "Op DNS-01, voeg ʼn A-rekord by: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Blaai by naam vereis ʼn DNS Server wat ʼn ooreenstemmende A-rekord bevat. Sonder een het die oplosser niks om terug te gee nie en die verbinding begin nooit, selfs al is die webwerf self bereikbaar en funksioneer dit goed."
+        },
+        "am": {
+            "title": "The Intranet Site Won't Load",
+            "story": "An employee at PC-Dev reports that the intranet site has been unreachable by name since this morning, even though nothing on the desk has changed.",
+            "objective": "Make an HTTP request from PC-Dev to intranet.example.org succeed.",
+            "hints": [
+                "The request from PC-Dev never gets past DNS-01 — the name lookup itself fails there.",
+                "DNS-01 has no entry mapping intranet.example.org to an address, so it cannot answer the query.",
+                "On DNS-01, add an A record: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Browsing by name requires a DNS server to hold a matching A record. Without one, the resolver has nothing to return and the connection never starts, even though the web server itself is reachable and fine."
+        },
+        "ar": {
+            "title": "موقع الإنترانت لن يتم تحميله",
+            "story": "يبلغ موظف في PC-Dev أن موقع الإنترانت أصبح غير قابل للوصول بالاسم منذ صباح اليوم، على الرغم من عدم تغيير أي شيء على المكتب.",
+            "objective": "جعل طلب HTTP من PC-Dev إلى intranet.example.org ينجح.",
+            "hints": [
+                "الطلب من PC-Dev لا يتجاوز أبداً DNS-01 — فشل البحث عن الاسم نفسه هناك.",
+                "DNS-01 ليس لديه إدخال يربط intranet.example.org بعنوان، لذا لا يمكنه الإجابة على الاستعلام.",
+                "على DNS-01، أضف سجل A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "البحث بالاسم يتطلب خادم DNS يحتفظ بسجل A مطابق. بدونها، لا يملك المحلل أي شيء للعودة به والاتصال لا يبدأ أبداً، على الرغم من أن خادم الويب نفسه قابل للوصول وبحالة جيدة."
+        },
+        "az": {
+            "title": "Intranet Saytı Yüklənmir",
+            "story": "PC-Dev-dəki bir əməkdaş intranet saytının bu sabahdan bəri ad ilə əlçatmazlığından xəbər verir, baxmayaraq ki masada heç bir şey dəyişməmişdir.",
+            "objective": "PC-Dev-dən intranet.example.org-a HTTP sorğusu uğurlu olsun.",
+            "hints": [
+                "PC-Dev-dən olan sorğu heç vaxt DNS-01-i keçmir — adın axtarışı orada uğursuz olur.",
+                "DNS-01-in intranet.example.org-u ünvana əlaqələndirən girişi yoxdur, buna görə sorğuya cavab verə bilməz.",
+                "DNS-01-də A qeydi əlavə edin: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Ad ilə Vebdə axtarış DNS Server-in uyğun A qeydi saxlamasını tələb edir. Onsuz, həll edən geri qaytarmaq üçün heç nə yoxdur və bağlantı heç vaxt başlamır, baxmayaraq ki veb serveri özü əlçatandır və yaxşı işləyir."
+        },
+        "be": {
+            "title": "Сайт Інтранета не загружаецца",
+            "story": "Работнік з PC-Dev паведамляе, што сайт інтранета недаступны па імяні з утра, хаця ніякіх змен на праца не было.",
+            "objective": "Зрабіць HTTP-запыт з PC-Dev да intranet.example.org удалым.",
+            "hints": [
+                "Запыт з PC-Dev ніколі не мінуе DNS-01 — пошук імяў там немагчымы.",
+                "DNS-01 не маюць запіса, які звязвае intranet.example.org з адрасам, таму не могуць адказаць на запыт.",
+                "На DNS-01 дадайце запіс A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Вандроўка па імяні патрабуе DNS-сервера са адпаведным запісам A. Без яго, распрацоўшчык неэффектыўны, і адлюстрава ніколі не пачынаецца, хаця веб-сервер сам даступны і адлічана."
+        },
+        "bg": {
+            "title": "Сайтът на интранета няма да се зарежда",
+            "story": "Служител от PC-Dev съобщава, че сайтът на интранета е недостъпен по име от сутринта, въпреки че нищо на работния плот не се е променило.",
+            "objective": "Направете HTTP заявка от PC-Dev до intranet.example.org успешна.",
+            "hints": [
+                "Заявката от PC-Dev никога не преминава DNS-01 — самото търсене на име там се неудачи.",
+                "DNS-01 няма запис, който да съпостави intranet.example.org с адрес, така че не може да отговори на запитването.",
+                "На DNS-01 добавете A запис: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Преглеждането по име изисква DNS Server да съхранява съответния A запис. Без него, преобразувателят няма какво да върне и връзката никога не стартира, въпреки че самият уеб сървър е достъпен и функционира."
+        },
+        "bn": {
+            "title": "ইন্ট্রানেট সাইট লোড হবে না",
+            "story": "PC-Dev-এ একজন কর্মচারী জানায় যে সকাল থেকে ইন্ট্রানেট সাইটটি নাম দ্বারা অ্যাক্সেসযোগ্য হয়নি, যদিও ডেস্কে কিছুই পরিবর্তিত হয়নি।",
+            "objective": "PC-Dev থেকে intranet.example.org-এ HTTP অনুরোধ সফল করুন।",
+            "hints": [
+                "PC-Dev থেকে অনুরোধটি DNS-01-এ থেমে যায় — নাম রেজোলিউশন সেখানেই ব্যর্থ হয়।",
+                "DNS-01-এর কাছে intranet.example.org কে কোনো ঠিকানায় ম্যাপ করার কোনো এন্ট্রি নেই, তাই এটি প্রশ্নের উত্তর দিতে পারে না।",
+                "DNS-01-এ একটি A রেকর্ড যোগ করুন: intranet.example.org -> 10.0.18.1।"
+            ],
+            "explanation": "নাম দ্বারা ব্রাউজিং করার জন্য DNS সার্ভারের একটি মিলিত A রেকর্ড থাকা প্রয়োজন। এটি ছাড়া, রেজোলভারের কাছে ফেরত দেওয়ার কিছু নেই এবং সংযোগ কখনও শুরু হয় না, যদিও ওয়েব সার্ভার নিজেই পৌঁছানো এবং ভাল অবস্থায় আছে।"
+        },
+        "ca": {
+            "title": "El lloc d'intranet no es carrega",
+            "story": "Un empleat a PC-Dev informa que el lloc d'intranet ha estat inaccessible per nom des d'aquest matí, tot i que res a l'escriptori ha canviat.",
+            "objective": "Aconseguir que una sol·licitud HTTP de PC-Dev a intranet.example.org tingui èxit.",
+            "hints": [
+                "La sol·licitud de PC-Dev mai no passa de DNS-01 — la consulta de nom falla allà.",
+                "DNS-01 no té cap entrada que mapegi intranet.example.org a una adreça, així que no pot respondre la consulta.",
+                "A DNS-01, afegiu un registre A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Navegar per nom requereix que un Servidor DNS tingui un registre A coincident. Sense un, el resolutor no té res per retornar i la connexió mai no comença, tot i que el servidor web en si és assequible i funciona bé."
+        },
+        "cs": {
+            "title": "Intranetová stránka se nenačítá",
+            "story": "Zaměstnanec na PC-Dev hlásí, že intranetová stránka je od rána nedostupná podle názvu, přestože se na stole nic nezměnilo.",
+            "objective": "Zajistěte, aby byl HTTP požadavek z PC-Dev na intranet.example.org úspěšný.",
+            "hints": [
+                "Požadavek z PC-Dev se nikdy nedostane dál než DNS-01 — vyhledávání názvu tam selhává.",
+                "DNS-01 nemá žádnou položku mapující intranet.example.org na adresu, takže nemůže na dotaz odpovědět.",
+                "V DNS-01 přidejte záznam A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Procházení podle názvu vyžaduje, aby DNS Server měl odpovídající záznam A. Bez něj nemá resolver co vrátit a připojení se vůbec nespustí, i když je samotný webový server dostupný a funguje dobře."
+        },
+        "da": {
+            "title": "Intranetstedet indlæses ikke",
+            "story": "En medarbejder på PC-Dev rapporterer, at intranetstedet har været utilgængeligt efter navn siden i morges, selvom intet på skrivebordet har ændret sig.",
+            "objective": "Få en HTTP-anmodning fra PC-Dev til intranet.example.org til at lykkes.",
+            "hints": [
+                "Anmodningen fra PC-Dev kommer aldrig videre end DNS-01 — navneopslaget mislykkes der.",
+                "DNS-01 har ingen post, der knytter intranet.example.org til en adresse, så det kan ikke besvare forespørgslen.",
+                "Tilføj en A-post på DNS-01: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Browsing efter navn kræver, at en DNS-server har en matchende A-post. Uden en sådan har resolver intet at returnere, og forbindelsen starter aldrig, selvom webserveren selv er tilgængelig og fungerer fint."
+        },
+        "el": {
+            "title": "Η ιστοσελίδα Intranet δεν φορτώνεται",
+            "story": "Ένας υπάλληλος στο PC-Dev αναφέρει ότι η ιστοσελίδα intranet είναι απρόσιτη κατά όνομα από τις πρωινές ώρες, παρόλο που τίποτα στο γραφείο δεν έχει αλλάξει.",
+            "objective": "Να επιτύχει μια HTTP αίτηση από το PC-Dev προς το intranet.example.org.",
+            "hints": [
+                "Το αίτημα από το PC-Dev δεν φτάνει ποτέ πέρα ​​από το DNS-01 — η αναζήτηση ονόματος αποτυγχάνει εκεί.",
+                "Το DNS-01 δεν έχει καμία καταχώριση που να αντιστοιχίζει το intranet.example.org σε μια διεύθυνση, επομένως δεν μπορεί να απαντήσει στο ερώτημα.",
+                "Στο DNS-01, προσθέστε έναν αρχείο A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Η περιήγηση κατά όνομα απαιτεί ο DNS Server να έχει μια αντίστοιχη εγγραφή A. Χωρίς αυτήν, ο επιλύτης δεν έχει τίποτα να επιστρέψει και η σύνδεση δεν ξεκινά ποτέ, ακόμη και αν ο ίδιος ο διακομιστής ιστού είναι προσβάσιμος και λειτουργεί καλά."
+        },
+        "et": {
+            "title": "Intranetiumi sait ei laadi",
+            "story": "Töötaja PC-Dev-is teatab, et intranetiumi saidile ei ole võimalik nime järgi ligipääsu juba sellest hommikust saadik, kuigi laual midagi pole muutunud.",
+            "objective": "Teha HTTP-päring PC-Dev-ist intranet.example.org-ile edukalt.",
+            "hints": [
+                "Päring PC-Dev-ist ei jõua kunagi DNS-01-st edasi — nimelahendus nurjub juba seal.",
+                "DNS-01 peal pole sissekandeid, mis vastendaksid intranet.example.org-i aadressile, seega ei saa see päringule vastata.",
+                "Lisage DNS-01-le A-kirje: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Nime järgi otsimine nõuab DNS-serverit, millel on vastav A-kirje. Ilma selleta pole resolveri-l midagi tagastada ja ühendus ei alusta kunagi, kuigi veebiserver ise on jõutav ja toimib korrektselt."
+        },
+        "eu": {
+            "title": "Intraneteko ataria ez dago kargatzen",
+            "story": "PC-Dev-eko enpleguak txosten egiten du intraneteko ataria izena bidez eskuraezina dagoela goizean sarrenetik, nahiz eta neskaren gainean ezer ez den aldatu.",
+            "objective": "HTTP eskaera egitea PC-Dev-etik intranet.example.org-era arrakastaz.",
+            "hints": [
+                "PC-Dev-etik eginiko eskaera ez dago DNS-01etik aurrera geritzen — izenak bilaketaren hutsegitea han geritzen da.",
+                "DNS-01-en ez dago intranet.example.org helbide batera mapeatzen duten sarrerarik, beraz ez dake eskaera erantzun.",
+                "DNS-01-en, gehitu A erregistro bat: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Izena bidez arakatzeak DNS zerbitzaria behar du dagokion A erregistroa izanda. Horrik gabe, resolbatzailea ez du ezer itzultzeko eta konexioa ez dator hasiera, web zerbitzaria bera eskuragarria eta ongi dagoen arren."
+        },
+        "fa": {
+            "title": "سایت اینترانت بارگیری نمی‌شود",
+            "story": "کارمند در PC-Dev گزارش می‌دهد که سایت اینترانت از صبح امروز به نام در دسترس نیست، اگرچه هیچ چیزی روی میز تغییر نکرده است.",
+            "objective": "درخواست HTTP از PC-Dev به intranet.example.org موفق باشد.",
+            "hints": [
+                "درخواست از PC-Dev هیچ‌گاه از DNS-01 عبور نمی‌کند — جستجوی نام خود آن‌جا ناموفق است.",
+                "DNS-01 هیچ ورودی برای نگاشت intranet.example.org به آدرس ندارد، بنابراین نمی‌تواند به پرس‌وجو پاسخ دهد.",
+                "در DNS-01، یک رکورد A اضافه کنید: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "مرور سایت به نام نیاز به سرور DNS دارد که رکورد A مطابقت دهنده داشته باشد. بدون آن، resolver چیزی برای بازگرداندن ندارد و اتصال هیچ‌گاه شروع نمی‌شود، حتی اگر وب سرور خود در دسترس و درست کار کند."
+        },
+        "fi": {
+            "title": "Intranetin sivusto ei lataudu",
+            "story": "Työntekijä PC-Dev-ssa ilmoittaa, että intranetin sivustolle ei ole pääsyä nimellä jo tänä aamuna, vaikka pöydällä ei ole mitään muuttunut.",
+            "objective": "Tehdä HTTP-pyyntö PC-Dev-stä osoitteeseen intranet.example.org onnistuneesti.",
+            "hints": [
+                "Pyyntö PC-Dev-stä ei koskaan mene DNS-01-n läpi — nimenratkaisun epäonnistuminen tapahtuu siellä.",
+                "DNS-01-lla ei ole merkintää, joka yhdistäisi intranet.example.org-in osoitteeseen, joten se ei voi vastata kyselyyn.",
+                "Lisää DNS-01-lle A-tietue: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Selailua nimellä varten vaaditaan DNS-palvelin, jolla on vastaava A-tietue. Ilman sitä resolverilla ei ole mitään palautettavaa ja yhteys ei koskaan käynnisty, vaikka web-palvelin itse olisikin tavoitettavissa ja toimisi oikein."
+        },
+        "fil": {
+            "title": "Ang Intranet Site Ay Hindi Nag-load",
+            "story": "Isang empleyado sa PC-Dev ay nag-ulat na ang intranet site ay hindi maaabot sa pamamagitan ng pangalan mula pa noong umaga, kahit na walang nagbago sa desk.",
+            "objective": "Gawing matagumpay ang HTTP request mula PC-Dev hanggang intranet.example.org.",
+            "hints": [
+                "Ang request mula PC-Dev ay hindi kailanman lumampas sa DNS-01 — ang name lookup mismo ay nabigo doon.",
+                "Ang DNS-01 ay walang entry na nag-map ng intranet.example.org sa isang address, kaya hindi ito makakapag-sagot ng query.",
+                "Sa DNS-01, magdagdag ng A record: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Ang pag-browse sa pamamagitan ng pangalan ay nangangailangan ng DNS server na may tumutugmang A record. Nang wala ito, ang resolver ay walang dapat ibalik at ang koneksyon ay hindi kailanman nagsisimula, kahit na ang web server mismo ay maabot at gumagana nang maayos."
+        },
+        "gl": {
+            "title": "O Sitio da Intranet Non Carga",
+            "story": "Un empregado en PC-Dev informa que o sitio intranet é inaccesible polo nome desde esta mañana, aínda que nada no escritorio mudou.",
+            "objective": "Facer que unha solicitude HTTP desde PC-Dev a intranet.example.org teña éxito.",
+            "hints": [
+                "A solicitude desde PC-Dev nunca vai máis aló de DNS-01 — a búsqueda de nomes falla alí.",
+                "DNS-01 non ten entrada que mapee intranet.example.org a un enderezo, polo que non pode responder á consulta.",
+                "En DNS-01, engade un rexistro A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Navegar polo nome require un Servidor DNS que teña un rexistro A coincidente. Sen un, o resolvedor non ten nada que devolver e a conexión nunca comeza, aínda que o servidor web sexa accesible e estea ben."
+        },
+        "gu": {
+            "title": "ઇન્ટ્રાનેટ સાઇટ લોડ થતી નથી",
+            "story": "PC-Dev પર એક કર્મચારી અહેવાલ આપે છે કે ઇન્ટ્રાનેટ સાઇટ આજ સવારથી નામ દ્વારા અપ્રાપ્ય છે, જોકે ડેસ્ક પર કોઈ પણ વસ્તુ બદલાઈ નથી.",
+            "objective": "PC-Dev થી intranet.example.org પર HTTP વિનંતી સફળ બનાવો.",
+            "hints": [
+                "PC-Dev થી વિનંતી DNS-01 ને પસાર નથી કરી જાય — નામ લુકઅપ ત્યાં નિષ્ફળ જાય છે.",
+                "DNS-01 પાસે intranet.example.org ને સરનામા સાથે મેપ કરતી કોઈ નોંધ નથી, તેથી તે વિનંતીનો જવાબ આપી શકતું નથી.",
+                "DNS-01 પર, A રેકોર્ડ ઉમેરો: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "નામ દ્વારા બ્રાઉઝ કરવા માટે DNS સર્વર પાસે મેળ ખાતો A રેકોર્ડ હોવો જરૂરી છે. તેના વિના, રિઝોલ્વર પાસે કોઈ પણ જવાબ આપવાનું કોઈ નથી અને જોડાણ ક્યારેય શરૂ થતું નથી, જોકે વેબ સર્વર પ્રાપ્ય છે અને સારું છે."
+        },
+        "he": {
+            "title": "אתר האינטראנט לא נטען",
+            "story": "עובד ב-PC-Dev דיווח שאתר האינטראנט אינו נגיש לפי שם מאז הבוקר, למרות שלא התרחש שום שינוי על השולחן.",
+            "objective": "הפוך בקשת HTTP מ-PC-Dev אל intranet.example.org להצליח.",
+            "hints": [
+                "הבקשה מ-PC-Dev לא עוברת את DNS-01 — חיפוש השמות נכשל שם.",
+                "ל-DNS-01 אין רשומה הממפה את intranet.example.org לכתובת, כך שהוא לא יכול לענות על השאילתה.",
+                "ב-DNS-01, הוסף רשומת A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "גלישה לפי שם דורשת שרת DNS יחזיק רשומת A תואמת. ללא כזו, הפותר אין לו מה להחזיר וההתחברות לא מתחילה כלל, למרות שהשרת ברשת עצמו נגיש וטוב."
+        },
+        "hr": {
+            "title": "Intranetska Stranica Se Ne Učitava",
+            "story": "Zaposlenik na PC-Dev izvještava da je intranetska stranica nedostupna po imenu od jutros, iako se ništa na radnom stolu nije promijenilo.",
+            "objective": "Učini da je HTTP zahtjev od PC-Dev do intranet.example.org uspješan.",
+            "hints": [
+                "Zahtjev od PC-Dev nikada ne ide dalje od DNS-01 — traživanje imena tamo ne uspijeva.",
+                "DNS-01 nema unosa koji mapira intranet.example.org na adresu, pa ne može odgovoriti na upit.",
+                "Na DNS-01, dodaj A zapis: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Pregledavanje po imenu zahtijeva DNS Server koji sadrži podudarajući A zapis. Bez njega, razrješivač nema što vratiti i veza se nikada ne počinje, iako je web Server dostupan i radi."
+        },
+        "hu": {
+            "title": "Az Intranetoldal Nem Töltődik Be",
+            "story": "A PC-Dev munkatársa azt jelenti, hogy az intranetoldal ma reggel óta nem érhető el név alapján, pedig az asztalon semmi nem változott.",
+            "objective": "Végezz el egy HTTP-kérést PC-Dev-ből az intranet.example.org-hoz.",
+            "hints": [
+                "A kérés PC-Dev-ből soha nem jut túl a DNS-01-en — a név keresése ott meghiúsul.",
+                "A DNS-01-nek nincs bejegyzése, amely az intranet.example.org-ot egy címre feltérképezné, így nem tud válaszolni a lekérdezésre.",
+                "A DNS-01-en adj hozzá egy A rekordot: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Név alapján történő böngészéshez szükség van egy DNS-szerverre, amely egy megfelelő A rekordot tartalmaz. Enélkül a feloldónak nincs mit visszaadnia, és a kapcsolat soha nem kezdődik el, bár a webkiszolgáló maga elérhető és működik."
+        },
+        "hy": {
+            "title": "Ինտրանետային կայքը չի բեռնվում",
+            "story": "PC-Dev կամ­պ­յու­տե­րի օգ­տա­գ­ծ­ա­կը հե­տ­քե­լել է, որ ինտ­րա­նե­տային կայ­քը այս առա­ծ­մե­ւ ցա­ցի­ս քա­ղա­քա­նա­մե­ի միջ­ո­ցով հա­մա­պատ­կե­ր չէ, չ­նա­յ այն­որ ստո­ւ­կա­ցա­ծի ո­ւ­ն­ե­րը ո­չ մի բա­ն չ­են փո­փո­խ­վել:",
+            "objective": "HTTP հար­ցում PC-Dev-ից intranet.example.org-ի հա­ճա­քայ­քա­կ հաս­պե­լ:",
+            "hints": [
+                "PC-Dev-ից հար­ցումը երբեք DNS-01-ի միջ­ո­ցով չի անց­նում — հա­ն­գա­մա­նակ­շ­ռա­քը ինքն այ­կ­տե­ղում է ձախ­ա­գ­ծվում:",
+                "DNS-01-ը intranet.example.org-ը հա­ս­կա­ցե­լու հետ կա­ճա­կա­ցած գ­գա­վո­րում չ­ունի, հո­ղո­վի չ­կա­րե­լի պա­տա­սխա­նել հար­ցմանը:",
+                "DNS-01-ում ավե­լ­ցե­ք A գա­վա­ռ՝ intranet.example.org -> 10.0.18.1:"
+            ],
+            "explanation": "Անա­վ­նա­վո­րե­ն դրա­ցո­ղա­վո­ր­մա­նը պա­հա­պա­նել DNS սե­րվե­րա­յ­լ շա­ռա­մել։ Չ­ո­լե­լիս այ­ն, լ­ծա­վա­լու­ճը ո­չ մի բա­ն չ­ունի վե­ր­ա­վո­րե­լու, եւ կա­ճա­ցա­մբը երբեք չի սկ­սել, չ­նա­յ այն­որ վե­բային սե­րվե­րա­կը ո­չ շա­ռա­մել է եւ ճ­վս­տ ա­ռաց:"
+        },
+        "is": {
+            "title": "Intranetvefsíðan hlaðast ekki",
+            "story": "Starfsmaður á PC-Dev tilkynnir að intranetvefsíðan hafi verið óaðgengileg með nafni frá þessu morgni, þó að ekkert á borðinu hafi breyst.",
+            "objective": "Gera HTTP beiðni frá PC-Dev til intranet.example.org sem gengur.",
+            "hints": [
+                "Beiðnin frá PC-Dev komst aldrei fram hjá DNS-01 — nafnaleitunin mistekst þar sjálf.",
+                "DNS-01 hefur enga færslu sem varpar intranet.example.org yfir á heimilisfang, svo það getur ekki svarað fyrirspurninni.",
+                "Á DNS-01 skal bæta við A-færslu: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Vafring með nafni krefst þess að DNS þjónn geymir samsvarandi A-færslu. Án hennar á leysir ekkert til að skila og tenginging hefst aldrei, jafnvel þó að vefjón sjálf sé aðgengileg og gangi vel."
+        },
+        "ka": {
+            "title": "ინტრანეტის საიტი არ იტვირთება",
+            "story": "PC-Dev კომპიუტერის მომხმარებელი იუწყება, რომ ინტრანეტის საიტი დღიდან დილიდან მიუწვდომელი ხდება სახელით, მიუხედავად იმისა, რომ მაგიდაზე არაფერი შეცვლილა.",
+            "objective": "HTTP მოთხოვნა PC-Dev-დან intranet.example.org-ზე წარმატებით შესრულება.",
+            "hints": [
+                "მოთხოვნა PC-Dev-დან DNS-01-ის შორის არ გადის — სახელის ძიება თვითონ იქ ვერ ხერხდება.",
+                "DNS-01-ს არ აქვს ჩანაწერი, რომელიც intranet.example.org-ს გამოსახის მისამართზე, ამიტომ ის ვერ უპასუხებს მოთხოვნას.",
+                "DNS-01-ზე დაამატეთ A ჩანაწერი: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "სახელით დათვალიერება მოითხოვს DNS სერვერიდან შესაბამისი A ჩანაწერის არსებობას. მის გარეშე გადამწყვეტელს არ აქვს რა დაბრუნოს და კავშირი არასოდეს იწყება, მიუხედავად იმისა, რომ ვებ სერვერი თავისთავად მიუწვდომელი და კარგად მუშაობს."
+        },
+        "kk": {
+            "title": "Интранет сайты жүктелмейді",
+            "story": "PC-Dev компьютерінің пайдаланушысы бүгін таңнан интранет сайтына атау арқылы қол жетпей тұрғанын хабарлайды, бірінші есептегі ештеме өзгермесе де.",
+            "objective": "PC-Dev-тен intranet.example.org-ға HTTP сұрауы сәтті болуын қамтамасыз ету.",
+            "hints": [
+                "PC-Dev-тен келген сұрау DNS-01-ден өтпейді — атау ізденісі өзі сол жерде сәтсіз болады.",
+                "DNS-01-де intranet.example.org-ды мекенжайға салыстырар жазба жоқ, сондықтан ол сұрауға жауап бере алмайды.",
+                "DNS-01-де A жазба қосыңыз: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Атау бойынша шолу DNS сервері сәйкес A жазбасын ұстап тұруын талап етеді. Оданбез шешуші қайтарам нәрсеге ие емес және байланыс ешқашан басталмайды, веб сервер өзі қол жетімді және жақсы жұмыс істесе де."
+        },
+        "km": {
+            "title": "តំបន់បណ្ដាញក្នុងស្ថាបន្ទាប់ពីមិនដំណើរការ",
+            "story": "ឧបករណ៍នៅ PC-Dev ឌី ការនិយាយថាតំបន់បណ្ដាញក្នុងស្ថាបន្ទាប់ពីមិនអាចទាក់ទងបានដោយឈ្មោះចាប់ពីព្រឹក ទោះបីជាគ្មានអ្វីលើតុបានផ្លាស់ប្តូរក៏ដោយ។",
+            "objective": "ធានាថាសូចនាករ HTTP ពី PC-Dev ទៅ intranet.example.org ដំណើរការទទួលបាននូវលក្ខណៈឯកសារ។",
+            "hints": [
+                "ការស្វែងរក ពី PC-Dev មិនបានឆ្លងកាត់ DNS-01 ឡើយ — ការស្វែងរក ឈ្មោះដែលបង្ហាញនៅទីនោះ។",
+                "DNS-01 មិនមាន ឈ្មោះដែលផ្តល់ intranet.example.org សូលុះដែលលើកទឹក ដែលវាមិនបានឆ្លើយសម្រាយថាលើកទឹក។",
+                "នៅលើ DNS-01 ដែលបង្ហាញថា ឈ្មោះដែលលើក ដោយ intranet.example.org -> 10.0.18.1:"
+            ],
+            "explanation": "ការស្វែងរក ដោយឈ្មោះ ដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក សូលុះដែលលើកទឹក ។"
+        },
+        "kn": {
+            "title": "ಇನ್‌ಟ್ರಾನೆಟ್ ಸೈಟ್ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ",
+            "story": "PC-Dev ನಲ್ಲಿರುವ ಕರ್ಮಚಾರಿ ಇಂದು ಬೆಳಿಗ್ಗೆ ಇನ್‌ಟ್ರಾನೆಟ್ ಸೈಟ್ ಹೆಸರಿನಿಂದ ತಲುಪಲಾಗುವುದಿಲ್ಲ ಎಂದು ವರದಿ ಮಾಡುತ್ತಿದ್ದಾಳೆ, ಆದರೆ ಮೇಜಿನ ಮೇಲಿನ ಏನೂ ಬದಲಾಗಿಲ್ಲ.",
+            "objective": "PC-Dev ಇಂದ intranet.example.org ಗೆ HTTP ವಿನಂತಿ ಯಶಸ್ವಿಯಾಗಿ ಆಗಬೇಕು.",
+            "hints": [
+                "PC-Dev ಇಂದ ವಿನಂತಿ DNS-01 ಮೇಲೆ ಎಂದಿಗೂ ಸಾಗುವುದಿಲ್ಲ — ಹೆಸರಿನ ಹುಡುಕಾಟ ಸ್ವತಃ ಅಲ್ಲಿ ವಿಫಲವಾಗುತ್ತದೆ.",
+                "DNS-01 ಕ್ಕೆ intranet.example.org ಅನ್ನು ಒಂದು ವಿಳಾಸಕ್ಕೆ ಮ್ಯಾಪ್ ಮಾಡುವ ನಮೂದು ಇಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಲಿ ಸಾಧ್ಯವಿಲ್ಲ.",
+                "DNS-01 ಪರ ಒಂದು A ನಮೂದನ್ನು ಸೇರಿಸಿ: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "ಹೆಸರಿನಿಂದ ಬ್ರೌಜ್ ಮಾಡಲು DNS ಸರ್ವರ್ ಹೊಂದಾಣಿಕೆ ಮಾಡುವ A ನಮೂದನ್ನು ಹೊಂದಿರಬೇಕು. ಅದರ ಲೇ, ರೆಸಾಲ್ವರ್ ಹಿಂತಿರುಗಿಸಲು ಏನೂ ಹೊಂದಿಲ್ಲ ಮತ್ತು ನೆಟ್‌ವರ್ಕ್ ಸರ್ವರ್ ಸ್ವತಃ ತಲುಪಲಾಗುತ್ತಿದೆ ಮತ್ತು ಒಳ್ಳೆಯದಾಗಿದ್ದರೂ ಸಂಪರ್ಕ ಎಂದಿಗೂ ಪ್ರಾರಂಭವಾಗುವುದಿಲ್ಲ."
+        },
+        "ky": {
+            "title": "Интранет сайти жүктөлбөйт",
+            "story": "PC-Dev дагы иштеп жаткан адам бүгүн таңында интранет сайтын ат менен жеткилере албай калган экенин билдирет, бирок столдун üстүндө эч нерсе өзгөрүлбөй турганы аймакты.",
+            "objective": "PC-Dev дөн intranet.example.org га HTTP сурамдарын ийгиликтүү жүргүзүүсү керек.",
+            "hints": [
+                "PC-Dev дөн сурамдар DNS-01 ден өтпөйт — ат издөөсү өзүлөн өтпөйт.",
+                "DNS-01 дө intranet.example.org дү даректөөгө салыштыра турган жазуу жок, ошондуктан ал өндөмгө жооп бере албайт.",
+                "DNS-01 дө A жазуусун кошуу: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Ат менен серепчилик DNS сервери дал төө турган A жазуусу болсо керек. Анысыз, резолвер кайтара турган эч нерсе жок, жана кошумча сервер өзүлөрү жеткилере турса жана жакшы болсо дагы байланыш эч качан башталбайт."
+        },
+        "lo": {
+            "title": "ເວັບໄຊທ໌ Intranet ບໍ່ໂຫລດ",
+            "story": "ພະນັກງານຢູ່ PC-Dev ລາຍງານວ່າເວັບໄຊທ໌ intranet ບໍ່ສາມາດເຂົ້າເຖິງໄດ້ຕາມຊື່ນັບແຕ່ເຊົ້າວານີ້ ເຖິງວ່າບໍ່ມີຫຍັງທີ່ ເປ່ຽວແປງກັບແຕ່ງ.",
+            "objective": "ສົ່ງ HTTP ຄຳຂໍຈາກ PC-Dev ໄປຫາ intranet.example.org ໂດຍສຳເລັດ.",
+            "hints": [
+                "ຄຳຂໍຈາກ PC-Dev ບໍ່ເຄີຍຂ້າມ DNS-01 — ການຄົ້ນຫາຊື່ ຕົວມັນເອງລົ້ມເຫລວ.",
+                "DNS-01 ບໍ່ມີບົດບັນທຶກທີ່ແມ່ນ intranet.example.org ຕໍ່ທີ່ຢູ່ ດັ່ງນັ້ນ ມັນບໍ່ສາມາດຕອບຄຳຂໍໄດ້.",
+                "ໃນ DNS-01, ເພີ່ມ A ບົດບັນທຶກ: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "ການເຊິ່ງຫາບາງທີ່ໂດຍຊື່ຕ້ອງການ Domain Name ສະບັບແບບ A record ທີ່ກົງກັນ. ໂດຍບໍ່ມີ, ເຊີບເວີ resoler ບໍ່ມີຫຍັງທີ່ຈະກັບຄືນ ແລະການເຊື່ອມຕໍ່ຈະບໍ່ເລີ່ມຕົ້ນ ເຖິງວ່າ web ເຊີບເວີຕົວຂອງມັນສາມາດເຂົ້າເຖິງໄດ້ ແລະ ດີ."
+        },
+        "lt": {
+            "title": "Intranet svetainė neįkrauna",
+            "story": "Darbuotojas prie PC-Dev praneša, kad šią dieną ryte intranet svetainė buvo nepasiekiama pagal pavadinimą, nors nieko ant stalo nebuvo pakeista.",
+            "objective": "Iš PC-Dev padaryti HTTP užklausą į intranet.example.org sėkmingai.",
+            "hints": [
+                "Užklausa iš PC-Dev niekada neprasisilenkia DNS-01 — vardų žiedinimas pats čia nepavyksta.",
+                "DNS-01 neturi įrašo, kuris susietų intranet.example.org su adresu, todėl negali atsakyti į užklausą.",
+                "DNS-01, pridėti A įrašą: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Naršymas pagal vardą reikalauja DNS serverio turėti atitinkantį A įrašą. Be jo, skiriamasis serveris neturi ką grąžinti, o ryšys niekada neprasideda, nors pats web serveris yra pasiekiamas ir gerai dirba."
+        },
+        "lv": {
+            "title": "Intranet vietne nelādējas",
+            "story": "Darbinieks pie PC-Dev ziņo, ka intranet vietne šorīt nav pieejama pēc nosaukuma, lai arī pie galda nekas nav mainījies.",
+            "objective": "Veikt veiksmīgu HTTP pieprasījumu no PC-Dev uz intranet.example.org.",
+            "hints": [
+                "Pieprasījums no PC-Dev nekad nepāriet DNS-01 — vārdu meklēšana tur pati neizdodas.",
+                "DNS-01 nav ieraksta, kas kartētu intranet.example.org uz adresi, tāpēc tas nevar atbildēt uz pieprasījumu.",
+                "DNS-01 pievienot A ierakstu: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Pārlūkošana pēc nosaukuma prasa DNS serverim būt ar atbilstošu A ierakstu. Bez tā, rezolveris nav ko atgriezt un savienojums nekad nesākas, lai arī web serveris pats ir pieejams un darbojas labi."
+        },
+        "mk": {
+            "title": "Интранет сајтот нема да се вчита",
+            "story": "Вработен на PC-Dev пријави дека интранет сајтот е недостижен по име од утром, иако ништо на работната маса не се променило.",
+            "objective": "Направете HTTP барање од PC-Dev до intranet.example.org да успее.",
+            "hints": [
+                "Барањето од PC-Dev никогаш не го минува DNS-01 — самата пребарување на име неуспешно завршува таму.",
+                "DNS-01 нема влез кој го пресликува intranet.example.org на адреса, па не може да го одговори барањето.",
+                "На DNS-01, додајте A запис: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Прелистување по име бара DNS сервер да содржи совпаѓаща A запис. Без една, решавачот нема ничего да врати и врската никогаш не се започнува, иако веб серверот е достижен и функционален."
+        },
+        "ml": {
+            "title": "ഇൻട്രാനെറ്റ് സൈറ്റ് ലോഡ് ചെയ്യുന്നില്ല",
+            "story": "PC-Dev-ലെ ഒരു ജീവനക്കാരി ഇൻട്രാനെറ്റ് സൈറ്റ് ഈ പ്രഭാതം മുതൽ പേരിലൂടെ എത്തിച്ചേരാനാകാത്തതായി റിപ്പോർട്ട് ചെയ്തു, എന്നാൽ ഡെസ്കിലെ ഒന്നും മാറിയിട്ടില്ല.",
+            "objective": "PC-Dev-ൽ നിന്ന് intranet.example.org-ലേക്കുള്ള HTTP അഭ്യർത്ഥന വിജയകരമാക്കുക.",
+            "hints": [
+                "PC-Dev-ൽ നിന്നുള്ള അഭ്യർത്ഥന DNS-01-നെ കടന്നുപോകുന്നില്ല — പേരിന്റെ തന്നെ തിരയൽ അവിടെ പരാജയപ്പെടുന്നു.",
+                "DNS-01-ന് intranet.example.org-നെ ഒരു വിലാസത്തിലേക്ക് ബന്ധിപ്പിക്കുന്ന എൻട്രി ഇല്ല, അതിനാൽ അത് അഭ്യർത്ഥനയോട് പ്രതികരിക്കാൻ കഴിയില്ല.",
+                "DNS-01-ൽ, ഒരു A റെക്കോർഡ് ചേർക്കുക: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "പേരിലൂടെ ബ്രൗസ് ചെയ്യുന്നതിന് ഒരു മെച്ചപ്പെട്ട A റെക്കോർഡ് ഉണ്ട്. അതില്ലെങ്കിൽ, റെസോൾവർക്ക് വിതരണം ചെയ്യാൻ ഒന്നും ഇല്ല, കൂടാതെ കണക്ഷൻ എന്നിയും ആരംഭിക്കുന്നില്ല, വെബ് സെർവർ എത്തിച്ചേരാനാകുന്നതും നല്ലതുമാണെങ്കിൽപ്പോലും."
+        },
+        "mn": {
+            "title": "Интранет сайт ачилтгүй байна",
+            "story": "PC-Dev дээр ажилтан интранет сайт өнөө өглөө хойно нэрээр хүрэх боломжгүй болсон гэж мэдээллэлээ, гэсэн хэдий ч ширээн дээр ямар нь ч өөрчлөгдөөгүй.",
+            "objective": "PC-Dev-ээс intranet.example.org руу HTTP хүсэлт амжилттай болгоорой.",
+            "hints": [
+                "PC-Dev-ээс ирсэн хүсэлт DNS-01-ээс өлөөлтөл явдаггүй — нэрийн хайлт өөрөө тэнд бүтэлгүйтсэн.",
+                "DNS-01 intranet.example.org-ийг хаягруу сайтсуулсан оруулгатай байхгүй тул асуулт хариулж чадахгүй.",
+                "DNS-01 дээр A бүртгэл нэмэх: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Нэрээр ялгаваргүй үзэх DNS сервер нь таарах A бүртгэлийг агуулах шаардлагатай. Түүнгүйгээр шийдвэрлэгч буцаах зүйл байхгүй бөгөөд вэб сервер хүрэх боломжтой, эргэлзээгүй байсан ч хэлхээ хэзээ ч эхлэхгүй."
+        },
+        "mr": {
+            "title": "इंट्रानेट साइट लोड होत नाही",
+            "story": "PC-Dev वर एक कर्मचारी यांनी सांगितले की इंट्रानेट साइट आज सकाळपासून नाव आधारे अप्राप्य आहे, जरी डेस्कवर काहीही बदलले नाही.",
+            "objective": "PC-Dev वरून intranet.example.org वर HTTP विनंती यशस्वी करा.",
+            "hints": [
+                "PC-Dev वरून आलेली विनंती DNS-01 ला ओलांडत नाही — नावाचे शोध स्वतः तेथे अयशस्वी होतो.",
+                "DNS-01 कडे intranet.example.org ला पत्त्यामध्ये मॅप करणारी नोंद नाही, म्हणून ते विनंतीला उत्तर देऊ शकत नाही.",
+                "DNS-01 वर, A रेकॉर्ड जोडा: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "नावाने ब्राउজ करण्यासाठी DNS सर्व्हरला जुळणारी A नोंद ठेवणे आवश्यक आहे. त्याशिवाय, रिজोल्व्हरकडे परत करण्यासाठी काहीही नाही आणि संयोजन कधीही सुरू होत नाही, जरी वेब सर्व्हर प्राप्य आणि ठीक असला तरी."
+        },
+        "ms": {
+            "title": "Laman Intranet Tidak Memuatkan",
+            "story": "Seorang pekerja di PC-Dev melaporkan bahawa laman intranet tidak dapat dicapai mengikut nama sejak pagi ini, walaupun tiada yang berubah di meja.",
+            "objective": "Buat permintaan HTTP dari PC-Dev ke intranet.example.org berjaya.",
+            "hints": [
+                "Permintaan dari PC-Dev tidak pernah melampaui DNS-01 — pencarian nama itu sendiri gagal di sana.",
+                "DNS-01 tidak mempunyai entri yang memetakan intranet.example.org ke alamat, jadi ia tidak dapat menjawab pertanyaan.",
+                "Pada DNS-01, tambahkan rekod A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Melayari mengikut nama memerlukan DNS Server untuk memegang rekod A yang sepadan. Tanpanya, penyelesai tidak mempunyai apa yang perlu dikembalikan dan sambungan tidak pernah dimulai, walaupun pelayan web itu sendiri dapat dicapai dan berfungsi dengan baik."
+        },
+        "pa": {
+            "title": "ਇੰਟਰਨੈੱਟ ਸਾਈਟ ਲੋਡ ਨਹੀਂ ਹੋ ਰਹੀ",
+            "story": "PC-Dev ਤੇ ਇੱਕ ਕਰਮਚਾਰੀ ਨੂੰ ਰਿਪੋਰਟ ਮਿਲਦਾ ਹੈ ਕਿ ਇੰਟਰਨੈੱਟ ਸਾਈਟ ਅੱਜ ਸਵੇਰ ਤੋਂ ਨਾਮ ਦੁਆਰਾ ਅਣਪਹੁੰਚਣਯੋਗ ਹੈ, ਭਾਵੇਂ ਮੇਜ਼ ਤੇ ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਹੈ।",
+            "objective": "PC-Dev ਤੋਂ intranet.example.org ਨੂੰ HTTP ਰਿਕੁਏਸਟ ਸਫਲ ਬਣਾਓ।",
+            "hints": [
+                "PC-Dev ਤੋਂ ਰਿਕੁਏਸਟ DNS-01 ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ — ਨਾਮ ਲੁਕਅੱਪ ਉੱਥੇ ਫੇਲ ਹੋ ਜਾਂਦੀ ਹੈ।",
+                "DNS-01 ਕੋਲ intranet.example.org ਨੂੰ ਇੱਕ ਐਡਰੈਸ ਨਾਲ ਮੈਪ ਕਰਨ ਵਾਲੀ ਕੋਈ ਐਂਟਰੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਕੁਇਰੀ ਦਾ ਜਵਾਬ ਨਹੀਂ ਦੇ ਸਕਦਾ।",
+                "DNS-01 ਤੇ, ਇੱਕ A ਰਿਕਾਰਡ ਜੋੜੋ: intranet.example.org -> 10.0.18.1।"
+            ],
+            "explanation": "ਨਾਮ ਦੁਆਰਾ ਬਰਾਊਜ਼ ਕਰਨ ਲਈ DNS ਸਰਵਰ ਨੂੰ ਇੱਕ ਮੇਲ ਖਾਣ ਵਾਲਾ A ਰਿਕਾਰਡ ਰੱਖਣਾ ਜ਼ਰੂਰੀ ਹੈ। ਇਸ ਤੋਂ ਬਿਨਾ, ਰਿਜ਼ੋਲਵਰ ਕੋਲ ਕਪਾ ਦੇਣ ਲਈ ਕੁਝ ਨਹੀਂ ਹੈ ਅਤੇ ਕਨੈਕਸ਼ਨ ਕਦੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦਾ, ਭਾਵੇਂ ਵੈਬ ਸਰਵਰ ਆਪ ਪਹੁੰਚਣਯੋਗ ਅਤੇ ਠੀਕ ਹੋਵੇ।"
+        },
+        "pl": {
+            "title": "Witryna intranetowa nie ładuje się",
+            "story": "Pracownik z PC-Dev zgłasza, że witryna intranetowa jest niedostępna po nazwie od tego ranka, mimo że nic na biurku się nie zmieniło.",
+            "objective": "Sprawić, aby żądanie HTTP z PC-Dev do intranet.example.org powiodło się.",
+            "hints": [
+                "Żądanie z PC-Dev nigdy nie przechodzi poza DNS-01 — samo rozwiązanie nazwy zawodzi tam.",
+                "DNS-01 nie ma wpisu mapującego intranet.example.org na adres, dlatego nie może odpowiedzieć na zapytanie.",
+                "Na DNS-01 dodaj rekord A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Przeglądanie po nazwie wymaga, aby Serwer DNS przechowywał pasujący rekord A. Bez niego program rozpoznawczy nie ma nic do zwrócenia, a połączenie nigdy się nie rozpoczyna, chociaż sam serwer WWW jest dostępny i działa prawidłowo."
+        },
+        "pt-PT": {
+            "title": "O Site da Intranet Não Carrega",
+            "story": "Um funcionário em PC-Dev relata que o site da intranet está inacessível por nome desde esta manhã, apesar de nada na mesa ter mudado.",
+            "objective": "Fazer com que um pedido HTTP de PC-Dev para intranet.example.org seja bem-sucedido.",
+            "hints": [
+                "O pedido de PC-Dev nunca ultrapassa DNS-01 — a resolução de nome em si falha lá.",
+                "DNS-01 não possui uma entrada que mapeie intranet.example.org para um endereço, portanto não pode responder à consulta.",
+                "Em DNS-01, adicione um registo A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "A navegação por nome requer que um Servidor DNS mantenha um registo A correspondente. Sem um, o resolvedor não tem nada para retornar e a ligação nunca começa, embora o servidor web em si seja acessível e esteja funcionando bem."
+        },
+        "rm": {
+            "title": "La website da l'intranet na chargea betg",
+            "story": "In collavurader a PC-Dev rapporta che la website da l'intranet n'è betg ragiunibla per num dapi la matina, malgrà che nossatantshi na'bein cambiá nossatantshi a la scrivania.",
+            "objective": "Fa che ina dumonda HTTP da PC-Dev a intranet.example.org reuscha.",
+            "hints": [
+                "La dumonda da PC-Dev na fetscha nunquai daur da DNS-01 — la tschertga dal num fracassa là.",
+                "DNS-01 n'ha nagin input che mappa intranet.example.org ad ina adressa, perquai na pò betg respunder a la dumonda.",
+                "A DNS-01, agiunta in input A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Spetgar per num pretenda ch'in Server DNS tegna in input A che correspunda. Senza, il resolver n'ha nossatantshi da tornar e la connexiun na cumencha mai, malgrà che il web server è ragiunibel e funcziuna bein."
+        },
+        "ro": {
+            "title": "Site-ul intranet nu se încarcă",
+            "story": "Un angajat de la PC-Dev raportează că site-ul intranet este inaccesibil după nume din această dimineață, deși nimic de pe birou nu s-a schimbat.",
+            "objective": "Face ca o cerere HTTP de la PC-Dev la intranet.example.org să reușească.",
+            "hints": [
+                "Cererea de la PC-Dev nu trece niciodată de DNS-01 — rezolvarea numelor în sine eșuează acolo.",
+                "DNS-01 nu are nicio intrare care mapează intranet.example.org la o adresă, deci nu poate răspunde la interogare.",
+                "Pe DNS-01, adaugă un înregistrare A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Navigarea după nume necesită ca un Server DNS să dețină o înregistrare A potrivită. Fără una, rezolvatorul nu are nimic de returnat și conexiunea nu pornește niciodată, chiar dacă serverul web în sine este accesibil și funcționează bine."
+        },
+        "si": {
+            "title": "අන්තර්ජාල අඩවිය පිටුවිය නොදැක ඇත",
+            "story": "PC-Dev සිටින සේවයෝගිකයෙක් උද්ඝෝෂණ කරයි කි අන්තර්ජාල අඩවිය අද ලවින සිට නාමින් ළඟා නොවෙයි, නමුත් කර්මේ කිසිවක් වෙනස් නොවෙයි.",
+            "objective": "PC-Dev සිට intranet.example.org වෙත HTTP ඉල්ලීම සාර්ථක කරන්න.",
+            "hints": [
+                "PC-Dev සිට එම ඉල්ලීම DNS-01 ඉක්මවා නොගිය ඇත — නාම සොයාගැනීම එහි අසාර්ථක වෙයි.",
+                "DNS-01 ට intranet.example.org ලිපිනයකට සිතියම් කිරීම් නොමැත, එබැවින් එය විමසීමට පිළිතුරු දිය නොහැකිය.",
+                "DNS-01 හි A වාර්තාවක් එක් කරන්න: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "නාම ඉඩ ගිය බ්‍රවුසිං කිරීම DNS සර්වරයෙකු ගැලපෙන A වාර්තාවක් ගැනීම අවශ්‍ය කරයි. එක් එක් නොවිට, විසඳුම් ගිණුම සඳහා කිසිවක් නැත සහ සংයෝගය ආරම්භ නොවේ, නමුත් ජාල සේවකයා ළඟා වන බව හොඳය."
+        },
+        "sk": {
+            "title": "Intranetová stránka sa nenačíta",
+            "story": "Zamestnanec z PC-Dev hlási, že intranetová lokalita je od rána nedosiahnuteľná podľa názvu, hoci sa na stole nič nezmenilo.",
+            "objective": "Spravte HTTP požiadavku z PC-Dev na intranet.example.org úspešnou.",
+            "hints": [
+                "Žiadosť z PC-Dev sa nikdy nedostane ďalej ako DNS-01 — vyhľadávanie názvu tam zlyhá.",
+                "DNS-01 nemá záznam mapujúci intranet.example.org na adresu, takže na otázku nemôže odpovedať.",
+                "Na DNS-01 pridajte záznam A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Prehliadanie podľa názvu vyžaduje DNS Server, aby mal zodpovedajúci záznam A. Bez neho nemá rozhodca čo vrátiť a spojenie sa nikdy nezačne, aj keď je samotný webový Server dostupný a v poriadku."
+        },
+        "sl": {
+            "title": "Intranetna spletna stran se ne naloži",
+            "story": "Zaposleni pri PC-Dev poroča, da je intranetna spletna stran od jutra nedosegljiva po imenu, čeprav se na mizi nič ni spremenilo.",
+            "objective": "Uspešno izvedite HTTP zahtevo iz PC-Dev na intranet.example.org.",
+            "hints": [
+                "Zahteva iz PC-Dev se nikoli ne dobi mimo DNS-01 — ločevanje imena tam spodleti.",
+                "DNS-01 nima vpisa, ki bi preslikal intranet.example.org na naslov, zato ne more odgovoriti na poizvedbo.",
+                "Na DNS-01 dodajte A zapis: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Brskanje po imenu zahteva DNS Server, ki ima pravi A zapis. Brez njega razreševalnik nima kaj vrniti in povezava se nikoli ne začne, čeprav je sam spletni Server dosegljiv in v redu."
+        },
+        "sq": {
+            "title": "Sajti Intranet nuk ngarkohet",
+            "story": "Një punonjës në PC-Dev raporton se sajti intranet ka qenë i paarritshëm me emër që nga këtë mëngjes, edhe pse asgjë në zyrë nuk ka ndryshuar.",
+            "objective": "Bëni të rëndësishëm kërkesën HTTP nga PC-Dev tek intranet.example.org.",
+            "hints": [
+                "Kërkesa nga PC-Dev nuk kalon kurrë përtej DNS-01 — kërkimi i emrit dështon aty.",
+                "DNS-01 nuk ka asnjë hyrje që të hartoi intranet.example.org në një adresë, prandaj nuk mund të përgjigjet pyetjes.",
+                "Në DNS-01, shtoni një zapis A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Shfletimi sipas emrit kërkon një DNS Server që të mbajë një zapis A përputhës. Pa të, zgjidhësi nuk ka asgjë për të kthyer dhe lidhja nuk fillon kurrë, edhe pse vetë Server-i i uebit është i arritshëm dhe në rregull."
+        },
+        "sr": {
+            "title": "Intranetni sajt se ne učitava",
+            "story": "Zaposleni na PC-Dev izveštava da je intranetni sajt od jutros nedostupan po imenu, mada se ništa na stolu nije promenilo.",
+            "objective": "Uspešno izvršite HTTP zahtev sa PC-Dev na intranet.example.org.",
+            "hints": [
+                "Zahtev sa PC-Dev nikad ne prođe dalje od DNS-01 — pronalaženje imena tamo ne uspe.",
+                "DNS-01 nema unosa koji mapira intranet.example.org na adresu, pa ne može odgovoriti na upit.",
+                "Na DNS-01, dodajte A zapis: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Pretraživanje po imenu zahteva DNS Server da drži odgovarajući A zapis. Bez njega, rezolver nema šta da vraća i veza se nikad ne započinje, čak i ako je sam Web Server dostupan i u redu."
+        },
+        "sv": {
+            "title": "Intranätplatsen laddar inte",
+            "story": "En anställd på PC-Dev rapporterar att intranätplatsen inte går att nå med namn sedan i morse, även om ingenting på skrivbordet har ändrats.",
+            "objective": "Gör en HTTP-förfrågan från PC-Dev till intranet.example.org lyckad.",
+            "hints": [
+                "Förfrågan från PC-Dev kommer aldrig förbi DNS-01 — själva namnuppslagningen misslyckas där.",
+                "DNS-01 har ingen post som mappar intranet.example.org till en adress, så den kan inte besvara frågan.",
+                "Lägg till en A-post på DNS-01: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Surfning efter namn kräver att en DNS-server lagrar en matchande A-post. Utan en sådan har resolvern ingenting att returnera och anslutningen startar aldrig, även om själva webbservern är nåbar och fungerar fint."
+        },
+        "sw": {
+            "title": "Tovuti ya Intraneti Haisomi",
+            "story": "Mgani wa PC-Dev anajosoma kuwa tovuti ya intraneti haisikiki kwa jina tangu asubuhi, hata ingawa hakuna kitu kwenye meza kinachobadilika.",
+            "objective": "Fanya ombi la HTTP kutoka kwa PC-Dev hadi intranet.example.org kuwa linafanikia.",
+            "hints": [
+                "Ombi kutoka kwa PC-Dev haliwezi kupita DNS-01 — kutafuta jina yenyewe kunakosa huko.",
+                "DNS-01 haina kayd inayokamatia intranet.example.org kwa anwani, kwa hiyo haiwezi kujibu swali.",
+                "Kwenye DNS-01, ongeza kayd ya A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Kuvinjari kwa jina kunahitaji DNS Server kubaki kayd inayofanana. Bila moja, resolver haina kitu cha kurudi na unganisho haliwezi kuanza, hata ingawa seva ya wavuti yenyewe inaweza kufikika na inafanya kazi vizuri."
+        },
+        "ta": {
+            "title": "இன்ட்ரানெட் தளம் ஏற்றவில்லை",
+            "story": "PC-Dev இல் உள்ள ஒரு ஊழியர் இன்ட்ரानெட் தளத்தை பெயரால் அடைய முடியாது என்று இன்று காலை முதல் தெரிவித்துள்ளார், ஆனால் மேசையில் எதுவும் மாறவில்லை.",
+            "objective": "PC-Dev இலிருந்து intranet.example.org க்கு HTTP கோரிக்கை வெற்றிகரமாக செயல்பட வேண்டும்.",
+            "hints": [
+                "PC-Dev இலிருந்து வரும் கோரிக்கை DNS-01 ஐ கடந்து செல்லவில்லை — பெயர் தேடல் அங்கேயே தோல்வியடைகிறது.",
+                "DNS-01 க்கு intranet.example.org ஐ முகவரிக்கு மேப் செய்யும் நுழைவு இல்லை, எனவே இது வினாவுக்கு பதிலளிக்க முடியாது.",
+                "DNS-01 இல், A레கார்ட் சேர்க்கவும்: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "பெயரால் உலாவுவதற்கு DNS Server இல் பொருந்தக்கூடிய A레కార్డ் இருக்க வேண்டும். இல்லாமல் போனால், resolver க்கு திரும்பக் கொடுப்பதற்கு ஒன்றுமில்லை மற்றும் வலை சேவையகம் தன்னை நெறிப்படுத்தப்பட்டு நன்கு இருந்தாலும் இணைப்பு ஆரம்பமாகாது."
+        },
+        "te": {
+            "title": "ఇంట్రానెట్ సైట్ లోడ్ కాలేదు",
+            "story": "PC-Dev వద్ద ఉన్న ఒక ఉద్యోగం ఇంట్రానెట్ సైట్‌ను పేరుతో ఈ ఉదయం నుండి చేరుకోలేమని నివేదించారు, గాని డెస్క్ పై ఏమీ మారలేదు.",
+            "objective": "PC-Dev నుండి intranet.example.org కు HTTP వేధన విజయవంతంగా పనిచేయాలి.",
+            "hints": [
+                "PC-Dev నుండి వేధన DNS-01 ను దాటకుండా ఉంటుంది — పేరు శోధన అక్కడే విఫలమవుతుంది.",
+                "DNS-01 కు intranet.example.org ను చిరునామాకు మ్యాప్ చేసే ప్రవేశం లేదు, కాబట్టి ఇది వినియోగకు సమాధానం ఇవ్వలేదు.",
+                "DNS-01 పై, A రికార్డ్‌ను జోడించండి: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "పేరు ద్వారా ఏ ఆధారంపై ఉండటానికి DNS Server ఏ సరిపోయే A రికార్డ్‌ను కలిగి ఉంటుంది. ఎటువంటి సరిపోయే రికార్డ్ లేకుండా, రిజోల్వర్ తిరిగి ఇవ్వడానికి ఏమీ లేదు మరియు వెబ్ సర్వర్ నిజానికి చేరుకోగలిగినా మరియు సరిగా పనిచేసినా కనెక్షన్ ఎప్పుడూ ప్రారంభం కాదు."
+        },
+        "uk": {
+            "title": "Сайт інтранету не завантажується",
+            "story": "Співробітник на PC-Dev повідомляє, що інтранет-сайт недоступний за іменем з цього ранку, хоча на столі нічого не змінилось.",
+            "objective": "Зробити запит HTTP з PC-Dev на intranet.example.org успішним.",
+            "hints": [
+                "Запит з PC-Dev ніколи не проходить повз DNS-01 — сам пошук імені там не вдається.",
+                "На DNS-01 немає запису, який映射ує intranet.example.org на адресу, тому він не може дати відповідь на запит.",
+                "На DNS-01 додайте запис A: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Перегляд за іменем вимагає наявності на DNS Server відповідного запису A. Без нього преобразувач не має що повертати і з'єднання ніколи не почнеться, навіть якщо веб-сервер насправді доступний і працює нормально."
+        },
+        "ur": {
+            "title": "انٹرانیٹ سائٹ لوڈ نہیں ہو رہی",
+            "story": "PC-Dev پر ایک ملازم نے رپورٹ کیا ہے کہ انٹرانیٹ سائٹ نام سے رسائی حاصل نہیں کی جا سکی۔ یہ صبح سے ہو رہا ہے، حالانکہ ڈیسک پر کوئی تبدیلی نہیں ہوئی۔",
+            "objective": "PC-Dev سے intranet.example.org کے لیے HTTP درخواست کو کامیاب بنائیں۔",
+            "hints": [
+                "PC-Dev سے درخواست DNS-01 سے آگے نہیں جاتی — نام کی تلاش وہیں ناکام ہو جاتی ہے۔",
+                "DNS-01 کے پاس intranet.example.org کو ایک ایڈریس سے جوڑنے کا کوئی ریکارڈ نہیں ہے، اس لیے یہ استفسار کا جواب نہیں دے سکتا۔",
+                "DNS-01 پر، ایک A ریکارڈ شامل کریں: intranet.example.org -> 10.0.18.1۔"
+            ],
+            "explanation": "نام سے براؤز کرنے کے لیے ایک DNS Server کو ایک موافق A ریکارڈ رکھنا ضروری ہے۔ بغیر اس کے، resolver کے پاس واپس کرنے کے لیے کچھ نہیں ہے اور اتصال کبھی شروع نہیں ہوتا، حالانکہ ویب Server خود رسائی میں ہے اور بالکل ٹھیک ہے۔"
+        },
+        "zu": {
+            "title": "Isitelene se-Intranet Ayilowoshi",
+            "story": "Umsebenzi ku-PC-Dev ubika ukuthi isitelene se-intranet ayinafingelwa ngegama kusukela ngelanga lasheshe, noma kunjalo, akukho okushintshiwe kudesike.",
+            "objective": "Yenza umbulelo we-HTTP ovela ku-PC-Dev ukiye ku-intranet.example.org uphumelele.",
+            "hints": [
+                "Umbulelo ovela ku-PC-Dev ayukalepasi kuDNS-01 — ukubheka igama kulahlwa lapho.",
+                "I-DNS-01 ayinarecord ethwala intranet.example.org kuyi-address, ngakho ayikwazi ukuphendula ibuzwe.",
+                "Ku-DNS-01, engeza irekodiA: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Ukubuza igama kuyadinga iDNS Server ethwala irekodiA elengana. Ngaphandle kwalokhu, i-resolver ayinaokubuyisa futhi inxibelelwano ayiqali kodwa, noma ngabe iwebhisaevha iyafikeleleka futhi ifanele.izilungiselelo."
+        },
+        "my": {
+            "title": "အင်္တာနက်ဆိုက်ပြန်မဆင်းလာခြင်း",
+            "story": "PC-Dev တွင်အလုပ်သမားတစ်ဦးသည် ယနေ့မနက်ပိုင်းကတစ်ပိုင်းအနေဖြင့် အင်္တာနက်ဆိုက်ကို နာမည်ဖြင့်ရောက်မရှိသည်ဟုထင်သည်၊ သို့သော် စားပွဲအပေါ်တွင်ဘာမျှမပြောင်းလဲသည်မရှိ။",
+            "objective": "PC-Dev မှ intranet.example.org သို့သော်HTTP တောင်းခံမှုအောင်မြင်စေရန်။",
+            "hints": [
+                "PC-Dev မှ တောင်းခံမှုသည် DNS-01 ကို ဆက်လက်သွားမည်မဟုတ်ပါ — DNS နာမည်ရှာဖွေခြင်းသည်ထိုအရပ်တွင်ပျက်ကွက်သည်။",
+                "DNS-01 တွင် intranet.example.org ကို လိပ်စာသို့မြေပုံချထားသည့်အရာမရှိသည်၊ ထို့ကြောင့်တောင်းခံမှုအားအဆိုအပ်နိုင်သည်မရှိ။",
+                "DNS-01 တွင် A record ကို ထည့်သွင်းပါ: intranet.example.org -> 10.0.18.1။"
+            ],
+            "explanation": "နာမည်အားဖြင့်ကွန်ယက်ကြည့်ရှုရန်အတွက် DNS Server သည်ကိုက်ညီသည့် A record ကိုကျင်းပခြင်းသည်လိုအပ်သည်။ အဲဒီအပြင်တစ်ခုမကျင်းပပါက၊ resolver သည်ပြန်ထုတ်ပြန်အပ်နိုင်သည်မရှိသည်၊ အင်္တာနက်ဆာဗာကိုယ်တိုင်ရောက်ရှိနိုင်သည်ဖြစ်သည်ကိုမည်သည့်အခါမျှအစခြင်းခံရစည်သည်။"
+        },
+        "ne": {
+            "title": "इन्ट्रानेट साइट लोड हुन सक्दैन",
+            "story": "PC-Dev मा कर्मचारी एकजनाले रिपोर्ट गरेको छ कि आज बिहान यता इन्ट्रानेट साइट नाम बाट पहुंच गर्न सकिएको छैन, यद्यपि डेस्कमा कुनै पनि कुरा परिवर्तन भएको छैन।",
+            "objective": "PC-Dev बाट intranet.example.org मा HTTP अनुरोध सफल गराउनुहोस्।",
+            "hints": [
+                "PC-Dev बाट अनुरोध DNS-01 को आगामा कहिले नै जान सक्दैन — नाम खोज आफैंत्यहीं असफल हुन्छ।",
+                "DNS-01 सँग intranet.example.org लाई ठेगाना पत्ता लगाउने प्रविष्टि छैन, त्यसकारण यो क्वेरीको जवाफ दिन सक्दैन।",
+                "DNS-01 मा A record थप गर्नुहोस्: intranet.example.org -> 10.0.18.1।"
+            ],
+            "explanation": "नाम बाट ब्राउज गर्नको लागि DNS Server सँग मेल खाने A record हुनुपर्छ। बिना यसको, resolver को कुनै जवाफ दिने कुरा छैन र वेब सर्भर आफैंत: पहुंच गर्न सकिनु भएको र ठीक भए पनि जडान कहिले पनि सुरु हुन सक्दैन।"
+        },
+        "nl": {
+            "title": "De Intranetsite wordt niet geladen",
+            "story": "Een medewerker op PC-Dev meldt dat de intranetsite sinds vanochtend onbereikbaar is per naam, hoewel op het bureau niets is gewijzigd.",
+            "objective": "Een HTTP-verzoek van PC-Dev naar intranet.example.org laten slagen.",
+            "hints": [
+                "Het verzoek van PC-Dev gaat nooit voorbij DNS-01 — de naamsopzoeking mislukt daar zelf.",
+                "DNS-01 heeft geen invoer die intranet.example.org aan een adres toewijst, dus het kan de query niet beantwoorden.",
+                "Voeg op DNS-01 een A-record toe: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Bladeren op naam vereist een DNS Server met een overeenkomstig A-record. Zonder dit heeft de resolver niets om terug te sturen en wordt de verbinding nooit gestart, ook al is de webserver zelf bereikbaar en werkend."
+        },
+        "no": {
+            "title": "Intranettsiden lastes ikke",
+            "story": "En ansatt på PC-Dev rapporterer at intranettsiden har vært uoppnåelig ved navn siden i morges, selv om ingenting på pulten har endret seg.",
+            "objective": "Gjør en HTTP-forespørsel fra PC-Dev til intranet.example.org vellykket.",
+            "hints": [
+                "Forespørselen fra PC-Dev går aldri forbi DNS-01 — navnslookup mislykkes der.",
+                "DNS-01 har ingen oppføring som tilordner intranet.example.org til en adresse, så den kan ikke svare på spørringen.",
+                "Legg til en A-post på DNS-01: intranet.example.org -> 10.0.18.1."
+            ],
+            "explanation": "Å surfe etter navn krever en DNS Server med en tilsvarende A-post. Uten den har løseren ingenting å returnere og tilkoblingen starter aldri, selv om webserveren selv er oppnåelig og fungerer."
+        },
+        "or": {
+            "title": "ଇନ୍ଟ୍ରାନେଟ ସାଇଟ ଲୋଡ ହେଉନି",
+            "story": "PC-Dev ରେ ଜଣେ କର୍ମଚାରୀ ରିପୋର୍ଟ କରିଛନ୍ତି ଯେ ଆଜ ସକାଳ ଠାରୁ ଇନ୍ଟ୍ରାନେଟ ସାଇଟ ନାମ ଦ୍ୱାରା ପହଂଚିବା ଯାଇନି, ଯଦିଓ ଡେସ୍କରେ କିଛି ମଧ୍ୟ ପରିବର୍ତ୍ତନ ହୋଇନି।",
+            "objective": "PC-Dev ରୁ intranet.example.org କୁ HTTP ଅନୁରୋଧ ସଫଳ କର।",
+            "hints": [
+                "PC-Dev ରୁ ଅନୁରୋଧ DNS-01 ଅତିକ୍ରମ କରିନଥାଏ — ନାମ ଲୁକଅପ ତେଣୁ ବିଫଳ ହୁଏ।",
+                "DNS-01 ର intranet.example.org କୁ ଏକ ଠିକଣାରେ ମ୍ୟାପ କରିବାର କୌଣସି ନିବେଶ ନଆଛେ, ତେଣୁ ଏହା କୁୟେରିର ଉତ୍ତର ଦେଇପାରେ ନାହିଁ।",
+                "DNS-01 ରେ A record ଯୋଗ କରନ୍ତୁ: intranet.example.org -> 10.0.18.1।"
+            ],
+            "explanation": "ନାମ ଦ୍ୱାରା ବ୍ରାଉଜ କରିବାକୁ ଏକ DNS Server ର ମେଳଖାଉଛି A record ଥିବାର ଆବଶ୍ୟକ। ତାହା ବିନା, resolver ର ଫେରାଇବାକୁ କିଛି ନାହିଁ ଏବଂ ସଂଯୋଗ କଦେ ଖୋଲିନଥାଏ, ଯଦିଓ ୱେବ server ନିଜେ ପହଂଚିବା ଯୋଗ୍ୟ ଏବଂ ଠିକ ଅଛେ।"
+        }
+    }
+}
