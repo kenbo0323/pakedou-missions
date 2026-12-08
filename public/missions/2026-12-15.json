@@ -1,0 +1,1213 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-15",
+    "number": 86,
+    "difficulty": 2,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "dmz_web",
+    "faultIds": [
+        "acl_deny"
+    ],
+    "concepts": [
+        "firewall",
+        "acl"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.28.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.28.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.28.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "ipAddress": "10.0.16.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-firewall1": {
+                "id": "dev-firewall1",
+                "type": "FIREWALL",
+                "name": "FW-01",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-firewall1-p0",
+                        "index": 0,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p1",
+                        "index": 1,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p2",
+                        "index": 2,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p3",
+                        "index": 3,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [
+                        {
+                            "action": "DENY",
+                            "srcIp": "*",
+                            "dstIp": "10.0.16.1",
+                            "protocol": "HTTP"
+                        },
+                        {
+                            "action": "PERMIT",
+                            "srcIp": "*",
+                            "dstIp": "10.0.16.1",
+                            "dstPort": 80
+                        },
+                        {
+                            "action": "DENY",
+                            "srcIp": "*",
+                            "dstIp": "10.0.16.1"
+                        }
+                    ],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-waf1": {
+                "id": "dev-waf1",
+                "type": "WAF",
+                "name": "WAF-01",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-waf1-p0",
+                        "index": 0,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p1",
+                        "index": 1,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p2",
+                        "index": 2,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p3",
+                        "index": 3,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Portal-01",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.16.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.16.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-firewall1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-firewall1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-firewall1-p1",
+                "targetPortId": "dev-waf1-p0",
+                "sourceDeviceId": "dev-firewall1",
+                "targetDeviceId": "dev-waf1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-waf1-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-waf1",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        },
+        {
+            "id": "c2",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/api/users?id=1' OR '1'='1",
+                "body": ""
+            },
+            "expect": "blocked"
+        },
+        {
+            "id": "c3",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "icmp",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "blocked"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1",
+            "dev-waf1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Portal Unreachable",
+            "story": "The front-desk staff at Reception say the Portal-01 web page has refused to load all morning, even though it worked fine yesterday.",
+            "objective": "Restore web access so PC-Reception can successfully load Portal-01 over HTTP.",
+            "hints": [
+                "The request from PC-Reception never gets past FW-01 on its way to Portal-01 — check what happens to it there.",
+                "FW-01 has a rule that denies all HTTP traffic heading to Portal-01's address before the rule that would allow it is ever reached.",
+                "On FW-01, delete the ACL rule that denies HTTP to 10.0.16.1 so the lower permit rule for port 80 can take effect."
+            ],
+            "explanation": "Firewall ACLs are read top to bottom and the first match wins. A broad DENY HTTP rule placed above a PERMIT rule will always win, blocking legitimate traffic even though a working permit rule exists further down. Order and specificity matter when writing ACLs."
+        },
+        "ja": {
+            "title": "ポータルに接続できない",
+            "story": "受付のスタッフから、Portal-01のウェブページが今朝からずっと表示されないと報告がありました。昨日までは問題なく表示できていたそうです。",
+            "objective": "PC-ReceptionがHTTPでPortal-01に正常にアクセスできるよう、ウェブ接続を復旧させてください。",
+            "hints": [
+                "PC-ReceptionからPortal-01へ向かうリクエストは、FW-01を通過できていません。そこで何が起きているか確認しましょう。",
+                "FW-01には、Portal-01宛てのHTTP通信をすべて拒否するルールがあり、これが許可ルールに到達する前に適用されてしまっています。",
+                "FW-01上で、10.0.16.1へのHTTPを拒否しているACLルールを削除してください。これにより、下にあるポート80の許可ルールが有効になります。"
+            ],
+            "explanation": "ファイアウォールのACLルールは上から順に評価され、最初に一致したルールが適用されます。広い範囲を対象とするDENY(拒否)ルールがPERMIT(許可)ルールより上にあると、たとえ下に正しい許可ルールがあっても、常にそちらが優先されて通信がブロックされてしまいます。ACLルールを作成する際は、順序と条件の細かさに注意する必要があります。"
+        },
+        "zh-CN": {
+            "title": "Portal 无法访问",
+            "story": "前台接待处的员工说Portal-01网页整个上午都无法加载，尽管它昨天还能正常工作。",
+            "objective": "恢复Web访问权限，使PC-Reception能够通过HTTP成功加载Portal-01。",
+            "hints": [
+                "从PC-Reception发出的请求无法通过FW-01到达Portal-01——检查它在那里发生了什么。",
+                "FW-01有一条规则拒绝所有指向Portal-01地址的HTTP流量，它出现在允许该流量的规则之前。",
+                "在FW-01上，删除拒绝HTTP流量到10.0.16.1的ACL规则，以使下面允许80端口的规则生效。"
+            ],
+            "explanation": "防火墙ACL规则从上到下逐条读取，第一条匹配的规则获胜。如果将宽泛的DENY HTTP规则放在PERMIT规则之前，它将始终获胜，即使下面存在正确的许可规则，也会阻止合法流量。在编写ACL时，规则的顺序和特定性很重要。"
+        },
+        "zh-TW": {
+            "title": "Portal 無法訪問",
+            "story": "前台接待處的員工表示Portal-01網頁整個上午都無法載入，儘管它昨天還能正常工作。",
+            "objective": "恢復Web訪問，使PC-Reception能夠通過HTTP成功載入Portal-01。",
+            "hints": [
+                "來自PC-Reception的請求無法通過FW-01前往Portal-01——檢查它在那裡發生了什麼。",
+                "FW-01有一條規則拒絕所有指向Portal-01位址的HTTP流量，它出現在允許該流量的規則之前。",
+                "在FW-01上，刪除拒絕HTTP流量到10.0.16.1的ACL規則，以使下面允許80連接埠的規則生效。"
+            ],
+            "explanation": "防火牆ACL規則從上到下逐條讀取，第一條匹配的規則獲勝。如果將寬泛的DENY HTTP規則放在PERMIT規則之前，它將始終獲勝，即使下面存在正確的許可規則，也會阻止合法流量。在編寫ACL時，規則的順序和特定性很重要。"
+        },
+        "ko": {
+            "title": "Portal에 접근할 수 없음",
+            "story": "접수처 직원들이 Portal-01 웹 페이지가 아침 내내 로드되지 않는다고 말하고 있습니다. 어제는 잘 작동했는데도 말입니다.",
+            "objective": "Web 접근을 복구하여 PC-Reception이 HTTP를 통해 Portal-01을 성공적으로 로드할 수 있도록 하세요.",
+            "hints": [
+                "PC-Reception에서 보낸 요청이 Portal-01으로 가는 길에 FW-01을 통과하지 못합니다——그곳에서 어떤 일이 일어나는지 확인하세요.",
+                "FW-01에는 Portal-01 주소로 향하는 모든 HTTP 트래픽을 거부하는 규칙이 있으며, 이 규칙은 이를 허용하는 규칙보다 먼저 나타납니다.",
+                "FW-01에서 10.0.16.1로의 HTTP를 거부하는 ACL 규칙을 삭제하면 아래의 포트 80 허용 규칙이 적용됩니다."
+            ],
+            "explanation": "방화벽 ACL 규칙은 위에서 아래로 읽으며 첫 번째 일치 규칙이 우선합니다. 광범위한 DENY HTTP 규칙을 PERMIT 규칙 위에 배치하면, 아래에 올바른 허용 규칙이 있더라도 항상 우선하여 합법적인 트래픽을 차단합니다. ACL을 작성할 때는 규칙의 순서와 구체성이 중요합니다."
+        },
+        "es": {
+            "title": "Portal inaccesible",
+            "story": "El personal de Recepción dice que la página web Portal-01 se ha rehusado a cargar toda la mañana, aunque ayer funcionaba perfectamente.",
+            "objective": "Restaurar el acceso web para que PC-Reception pueda cargar exitosamente Portal-01 por HTTP.",
+            "hints": [
+                "La solicitud de PC-Reception nunca llega más allá de FW-01 en camino a Portal-01 — verifica qué le sucede allí.",
+                "FW-01 tiene una regla que deniega todo tráfico HTTP hacia la dirección de Portal-01 antes de que se alcance la regla que lo permitiría.",
+                "En FW-01, elimina la regla ACL que deniega HTTP a 10.0.16.1 para que la regla de permiso inferior para el puerto 80 pueda entrar en vigor."
+            ],
+            "explanation": "Los ACL del Firewall se leen de arriba hacia abajo y el primer criterio que coincide gana. Una regla DENY HTTP amplia colocada por encima de una regla PERMIT siempre ganará, bloqueando tráfico legítimo aunque exista una regla de permiso funcional más abajo. El orden y la especificidad importan al escribir ACL."
+        },
+        "pt-BR": {
+            "title": "Portal inacessível",
+            "story": "A equipe de Recepção relata que a página web Portal-01 não está carregando a manhã toda, apesar de ter funcionado perfeitamente ontem.",
+            "objective": "Restaure o acesso web para que PC-Reception possa carregar com sucesso Portal-01 sobre HTTP.",
+            "hints": [
+                "A solicitação de PC-Reception não passa por FW-01 a caminho de Portal-01 — verifique o que acontece com ela lá.",
+                "FW-01 possui uma regra que nega todo tráfego HTTP destinado ao endereço de Portal-01 antes da regra que o permitiria.",
+                "Em FW-01, delete a regra ACL que nega HTTP para 10.0.16.1 para que a regra de permissão inferior na porta 80 possa entrar em vigor."
+            ],
+            "explanation": "As ACLs do Firewall são lidas de cima para baixo e a primeira correspondência vence. Uma regra DENY HTTP ampla colocada acima de uma regra PERMIT sempre vencerá, bloqueando tráfego legítimo mesmo que uma regra de permissão funcional exista mais abaixo. Ordem e especificidade importam ao escrever ACLs."
+        },
+        "de": {
+            "title": "Portal nicht erreichbar",
+            "story": "Die Mitarbeiter an der Rezeption berichten, dass sich die Webseite von Portal-01 den ganzen Morgen nicht laden lässt, obwohl sie gestern noch einwandfrei funktioniert hat.",
+            "objective": "Stellen Sie den Webzugriff wieder her, damit PC-Reception Portal-01 erfolgreich über HTTP laden kann.",
+            "hints": [
+                "Die Anfrage von PC-Reception kommt nicht über FW-01 hinaus auf dem Weg zu Portal-01 – überprüfen Sie, was dort damit geschieht.",
+                "FW-01 hat eine Regel, die den gesamten HTTP-Verkehr zu Portal-01 blockiert, bevor die Regel, die ihn erlauben würde, jemals erreicht wird.",
+                "Löschen Sie auf FW-01 die ACL-Regel, die HTTP zu 10.0.16.1 verweigert, damit die untere Permit-Regel für Port 80 wirksam wird."
+            ],
+            "explanation": "Firewall-ACLs werden von oben nach unten verarbeitet und das erste Treffer-Ergebnis zählt. Eine umfassende DENY-HTTP-Regel oberhalb einer PERMIT-Regel gewinnt immer und blockiert legitimen Verkehr, auch wenn weiter unten eine funktionierende Permit-Regel existiert. Reihenfolge und Spezifität sind bei ACL-Regeln entscheidend."
+        },
+        "fr": {
+            "title": "Portail inaccessible",
+            "story": "Le personnel de la réception signale que la page web Portal-01 refuse de charger depuis ce matin, alors qu'elle fonctionnait parfaitement hier.",
+            "objective": "Rétablissez l'accès web pour que PC-Reception charge avec succès Portal-01 via HTTP.",
+            "hints": [
+                "La requête de PC-Reception n'arrive jamais à dépasser FW-01 en route vers Portal-01 – vérifiez ce qui lui arrive à cet endroit.",
+                "FW-01 possède une règle qui refuse tout le trafic HTTP destiné à Portal-01 avant que la règle qui l'autoriserait soit atteinte.",
+                "Sur FW-01, supprimez la règle ACL qui refuse HTTP vers 10.0.16.1 afin que la règle d'autorisation inférieure pour le port 80 prenne effet."
+            ],
+            "explanation": "Les ACL des pare-feu se lisent de haut en bas et le premier résultat correspondant l'emporte. Une règle DENY HTTP large placée au-dessus d'une règle PERMIT gagnera toujours et bloquera le trafic légitime même s'il existe une règle d'autorisation fonctionnelle plus bas. L'ordre et la précision des règles ACL sont essentiels."
+        },
+        "hi": {
+            "title": "पोर्टल अनुपलब्ध",
+            "story": "रिसेप्शन के कर्मचारी कहते हैं कि Portal-01 वेब पेज पूरी सुबह लोड नहीं हो रहा है, हालांकि यह कल ठीक काम कर रहा था।",
+            "objective": "वेब एक्सेस को बहाल करें ताकि PC-Reception HTTP के माध्यम से Portal-01 को सफलतापूर्वक लोड कर सके।",
+            "hints": [
+                "PC-Reception का अनुरोध Portal-01 की ओर जाते हुए FW-01 को पार नहीं कर पाता – जांचें कि वहां इसके साथ क्या होता है।",
+                "FW-01 के पास एक नियम है जो Portal-01 के पते पर जाने वाली सभी HTTP ट्रैफिक को उस नियम से पहले अवरुद्ध करता है जो इसे अनुमति देगा।",
+                "FW-01 पर, ACL नियम को हटाएं जो 10.0.16.1 को HTTP को अस्वीकार करता है ताकि पोर्ट 80 के लिए निचला अनुमति नियम प्रभावी हो सके।"
+            ],
+            "explanation": "फायरवॉल ACL को ऊपर से नीचे तक पढ़ा जाता है और पहला मिलान जीत जाता है। एक PERMIT नियम के ऊपर रखा गया व्यापक DENY HTTP नियम हमेशा जीतेगा और वैध ट्रैफिक को ब्लॉक करेगा, भले ही आगे एक काम करने वाला अनुमति नियम मौजूद हो। ACL नियम लिखते समय क्रम और विशिष्टता मायने रखती है।"
+        },
+        "id": {
+            "title": "Portal Tidak Dapat Diakses",
+            "story": "Staf resepsionis mengatakan halaman web Portal-01 tidak mau dimuat sepanjang pagi ini, padahal kemarin berfungsi dengan baik.",
+            "objective": "Pulihkan akses web sehingga PC-Reception dapat memuat Portal-01 melalui HTTP dengan sukses.",
+            "hints": [
+                "Permintaan dari PC-Reception tidak pernah melewati FW-01 menuju Portal-01 – periksa apa yang terjadi padanya di sana.",
+                "FW-01 memiliki aturan yang menolak semua lalu lintas HTTP menuju alamat Portal-01 sebelum aturan yang akan mengizinkannya tercapai.",
+                "Pada FW-01, hapus aturan ACL yang menolak HTTP ke 10.0.16.1 agar aturan izin yang lebih rendah untuk port 80 dapat berlaku."
+            ],
+            "explanation": "ACL Firewall dibaca dari atas ke bawah dan kecocokan pertama yang dimenangkan. Aturan DENY HTTP luas yang ditempatkan di atas aturan PERMIT akan selalu menang, memblokir lalu lintas sah meski ada aturan izin yang berfungsi lebih jauh ke bawah. Urutan dan spesifisitas penting saat menulis ACL."
+        },
+        "ru": {
+            "title": "Портал недоступен",
+            "story": "Персонал ресепшена сообщает, что веб-страница Portal-01 не загружается всё утро, хотя вчера она работала нормально.",
+            "objective": "Восстановите доступ в Интернет, чтобы PC-Reception смогла успешно загрузить Portal-01 по HTTP.",
+            "hints": [
+                "Запрос с PC-Reception не проходит дальше FW-01 на пути к Portal-01 – проверьте, что с ним происходит там.",
+                "На FW-01 есть правило, которое запрещает весь HTTP-трафик, направленный на адрес Portal-01, до того как будет достигнуто правило, разрешающее его.",
+                "На FW-01 удалите Правила ACL, которое отказывает в HTTP для 10.0.16.1, чтобы могло вступить в силу нижнее правило разрешения для порта 80."
+            ],
+            "explanation": "Правила ACL брандмауэра читаются сверху вниз, и первое совпадение побеждает. Широкое правило DENY HTTP, размещённое над правилом PERMIT, всегда победит и заблокирует легитимный трафик, даже если ниже существует рабочее правило разрешения. При написании ACL важны порядок и специфичность."
+        },
+        "it": {
+            "title": "Portal Irraggiungibile",
+            "story": "Il personale della reception dice che la pagina web Portal-01 si rifiuta di caricarsi tutta la mattina, anche se ieri funzionava perfettamente.",
+            "objective": "Ripristina l'accesso web affinché PC-Reception riesca a caricare Portal-01 su HTTP.",
+            "hints": [
+                "La richiesta da PC-Reception non passa mai FW-01 sulla strada verso Portal-01 — controlla cosa succede lì.",
+                "FW-01 ha una regola che nega tutto il traffico HTTP diretto all'indirizzo di Portal-01 prima che sia mai raggiunta la regola che lo permetterebbe.",
+                "Su FW-01, elimina la regola ACL che nega HTTP a 10.0.16.1 affinché la regola di autorizzazione inferiore per la porta 80 possa avere effetto."
+            ],
+            "explanation": "Le ACL del Firewall vengono lette dall'alto verso il basso e il primo risultato vince. Una regola DENY HTTP ampia posizionata sopra una regola PERMIT vincerà sempre, bloccando il traffico legittimo anche se esiste una regola di autorizzazione funzionante più in basso. L'ordine e la specificità sono importanti quando si scrivono le ACL."
+        },
+        "tr": {
+            "title": "Portal Erişilemez",
+            "story": "Resepsiyondaki personel, Portal-01 web sayfasının tüm sabah yüklenmeyi reddettiğini söylüyor, oysa dün mükemmel şekilde çalışıyordu.",
+            "objective": "PC-Reception'ın Portal-01'i HTTP üzerinden başarıyla yükleyebilmesi için web erişimini geri yükle.",
+            "hints": [
+                "PC-Reception'dan gelen istek Portal-01'e gidiş yolunda asla FW-01'i geçemiyor — orada ne olduğunu kontrol et.",
+                "FW-01, Portal-01'in adresine giden tüm HTTP trafiğini reddeden ve bunu yetkilendiren kuraldan önce yer alan bir kurala sahiptir.",
+                "FW-01'de, 10.0.16.1'e HTTP trafiğini reddeden ACL Kuralını sil, böylece port 80 için alt izin kuralı yürürlüğe gire."
+            ],
+            "explanation": "Firewall ACL Kuralları yukarıdan aşağıya doğru okunur ve ilk eşleşme kazanır. Bir PERMIT kuralının üzerine yerleştirilmiş geniş bir DENY HTTP kuralı her zaman kazanır, daha aşağıda çalışan bir izin kuralı mevcut olsa bile meşru trafiği engeller. ACL Kurallarını yazarken sıra ve özgüllük önemlidir."
+        },
+        "th": {
+            "title": "Portal ไม่สามารถเข้าถึงได้",
+            "story": "เจ้าหน้าที่บริการต้อนรับพูดว่าหน้าเว็บ Portal-01 ปฏิเสธที่จะโหลดตลอดเช้า แม้ว่าเมื่อวานทำงานได้ดี",
+            "objective": "คืนค่าการเข้าถึงเว็บเพื่อให้ PC-Reception สามารถโหลด Portal-01 ผ่าน HTTP ได้สำเร็จ",
+            "hints": [
+                "คำขอจาก PC-Reception ไม่เคยผ่าน FW-01 ไปยัง Portal-01 — ตรวจสอบว่าเกิดอะไรขึ้นที่นั่น",
+                "FW-01 มีกฎที่ปฏิเสธการรับส่งข้อมูล HTTP ทั้งหมดที่นำไปยังที่อยู่ของ Portal-01 ก่อนที่จะถึงกฎที่อนุญาต",
+                "บน FW-01 ให้ลบกฎ ACL ที่ปฏิเสธ HTTP ไปยัง 10.0.16.1 เพื่อให้กฎอนุญาตที่ต่ำกว่าสำหรับพอร์ต 80 มีผล"
+            ],
+            "explanation": "กฎ ACL ของ Firewall อ่านจากบนลงล่าง และการจับคู่ครั้งแรกชนะ กฎ DENY HTTP แบบกว้างที่วางไว้เหนือกฎ PERMIT จะชนะเสมอ โดยบล็อกการรับส่งข้อมูลที่ถูกต้องแม้ว่าจะมีกฎอนุญาตที่ใช้งานได้ในระดับที่ต่ำกว่า ลำดับและความเฉพาะเจาะจงมีความสำคัญเมื่อเขียนกฎ ACL"
+        },
+        "vi": {
+            "title": "Portal Không Thể Truy Cập",
+            "story": "Nhân viên tiếp tân ở Reception nói rằng trang web Portal-01 từ chối tải cả buổi sáng, mặc dù nó hoạt động tốt ngày hôm qua.",
+            "objective": "Khôi phục quyền truy cập web để PC-Reception có thể tải Portal-01 qua HTTP thành công.",
+            "hints": [
+                "Yêu cầu từ PC-Reception không bao giờ vượt qua FW-01 trên đường đến Portal-01 — kiểm tra xem điều gì xảy ra ở đó.",
+                "FW-01 có quy tắc từ chối tất cả lưu lượng HTTP được gửi đến địa chỉ của Portal-01 trước khi quy tắc cho phép nó được đạt tới.",
+                "Trên FW-01, xóa Quy tắc ACL từ chối HTTP đến 10.0.16.1 để quy tắc cho phép thấp hơn cho cổng 80 có thể có hiệu lực."
+            ],
+            "explanation": "Các Quy tắc ACL của Firewall được đọc từ trên xuống dưới và trận đấu đầu tiên sẽ chiến thắng. Quy tắc DENY HTTP rộng được đặt phía trên quy tắc PERMIT sẽ luôn thắng, chặn lưu lượng hợp pháp ngay cả khi có quy tắc cho phép hoạt động ở phía dưới. Thứ tự và tính cụ thể rất quan trọng khi viết các Quy tắc ACL."
+        },
+        "af": {
+            "title": "Portal Onbereikbaar",
+            "story": "Die personeel by die Resepsie sê dat die Portal-01-webblad die hele môre weier om te laai, alhoewel dit gister goed gewerk het.",
+            "objective": "Herstel webkoevers sodat PC-Reception Portal-01 oor HTTP suksesvol kan laai.",
+            "hints": [
+                "Die aanvraag van PC-Reception gaan nooit verby FW-01 op sy pad na Portal-01 — kyk wat daar gebeur.",
+                "FW-01 het 'n reël wat al die HTTP-verkeer na Portal-01 se adres weier voordat die reël wat dit toelaat ooit bereik word.",
+                "Op FW-01, skrap die ACL-reël wat HTTP na 10.0.16.1 weier sodat die laer-toelating-reël vir poort 80 kan werk."
+            ],
+            "explanation": "Firewall ACL-reëls word van bo na onder gelees en die eerste ooreenkoms wen. 'n Breë DENY HTTP-reël wat bo 'n PERMIT-reël geplaas word, sal altyd wen en wettige verkeer blokkeer, selfs al bestaan 'n werkende toelating-reël verder onder. Volgorde en spesifisiteit is belangrik wanneer ACL-reëls geskryf word."
+        },
+        "am": {
+            "title": "Portal-01 ወደ መድረሻ ተደርሶ የለም",
+            "story": "በReception ፊቅ ዴስክ ወንበዴ ላይ ያሉ ሰራተኞች Portal-01 ድረ-ገጽ ሙሉ ጠዋት ሊሸጋገር እንደሳካ ሳይሆን የሚቅበሉ ናቸው፣ ምንም እንኳን ትናንትና ጥሩ ሥራ ቢሆንም።",
+            "objective": "PC-Reception Portal-01 ወደ HTTP በተሳካ ሁኔታ ሊጫኑ እንዲችሉ ድረ-ገጽ መድረሻ ወደ ጀርባ ያሳሩ።",
+            "hints": [
+                "የPC-Reception ጥያቄ FW-01 በማለፊያ ላይ Portal-01 ወደ ምክንያታዊ ቦታ ወዲያውኑ ማድረሰ ታዛቢ ምን ያስከትላል እንደሆነ ይወቁ።",
+                "FW-01 ሁሉንም HTTP ትራቪክ ወደ Portal-01 ስተ ምስሉ መናገር ወደ ስቴሞ ሪሚት ሕግ አስወግድ ተማራጮ ሞደሩ ወደ ታበ ታቢያ።",
+                "FW-01 ላይ፣ HTTP ወደ 10.0.16.1 ያስቀምጣል ACL ደንብን ሚጣዳ ታላቅ ፐርሚት ሪሚት ፖርት 80 ምክንያት ወዳጅ ወስደ ያስቀምጡ።"
+            ],
+            "explanation": "Firewall ACLs በላይ ወደ ታች ይነበባሉ እና ሥጡ የመጀመሪያ ማሳወቂያ አመንጫ ያሸናግጣል። ሰፊ DENY HTTP ደንብ ታላቅ ፐርሚት ደንብ ዘልቆ ያልፃ ወደ ሥጡ የመጀመሪያ ምክንያተ ማሳወቂያ ኒወ ታላቅ ፐርሚት ሪሚት ታህት ማስወግድ፣ የገዝተ ትራቬክ ታዛቢ ሥጡ ሚክሮ ታላቅ ፐርሚት ሪሚት ምክንያቱ ዘልቆ ያልፃ ወደ አውታረ ማስወግድ። በACLs ጥራታ መተሳሰር ምና ደንብ ታህት ፐርሚት ሪሚት ታላቅ ፐርሚት ሪሜት ስእት ዘልቆ ያልፃ ወደ ታህት ሪሞት ሪሞት ምክንያተ ታላቅ ፐርሚት ሪሚት ታህት ሪሞተ ሪሚት ሪሚት ሪሚት ሪሚት ሪሚት ሪሚት ሪሚት ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ ሥጡ ሚኮ።"
+        },
+        "ar": {
+            "title": "Portal-01 غير قابل للوصول",
+            "story": "يقول الموظفون في مكتب الاستقبال في Reception أن صفحة Portal-01 ويب تم رفضها من التحميل طوال الصباح، على الرغم من أنها عملت بشكل جيد بالأمس.",
+            "objective": "استعيد وصول الويب بحيث يمكن لـ PC-Reception تحميل Portal-01 بنجاح عبر HTTP.",
+            "hints": [
+                "طلب PC-Reception لا يصل أبداً عبر FW-01 في طريقه إلى Portal-01 — تحقق مما يحدث له هناك.",
+                "لدى FW-01 قاعدة تحظر كل حركة HTTP الموجهة إلى عنوان Portal-01 قبل الوصول إلى القاعدة التي ستسمح به.",
+                "على FW-01، احذف قاعدة ACL التي تحظر HTTP إلى 10.0.16.1 بحيث تصبح قاعدة السماح السفلى للمنفذ 80 نافذة."
+            ],
+            "explanation": "يتم قراءة أسلحة الجدران النارية من الأعلى إلى الأسفل والمباراة الأولى تفوز. ستحظر قاعدة DENY HTTP واسعة الموضوعة فوق قاعدة PERMIT دائماً حركة المرور المشروعة حتى لو كانت توجد قاعدة PERMIT تعمل بشكل أعمق. يهم الترتيب والتفصيل عند كتابة ACL."
+        },
+        "az": {
+            "title": "Portal-01 Əriş Edilə Bilməz",
+            "story": "Reception-dəki qəbul vəzifəsində işləyən kadrlar Portal-01 veb səhifəsinin bütün səhər yüklənməyi qəbul etmədiyini, baxmayaraq ki, dünən yaxşı işləmişdir.",
+            "objective": "PC-Reception-ın HTTP üzərindən Portal-01-ə müvəffəqiyyətlə yüklə bilməsi üçün veb əriş bərpa edin.",
+            "hints": [
+                "PC-Reception-dan olan sorğu Portal-01-ə gədiş yolunda FW-01-dən heç vaxt keçmir — orada ona nə olduğunu yoxlayın.",
+                "FW-01-də Portal-01 ünvanına yönəlmiş bütün HTTP trafikini rədd edən bir qayda var, ona icazə verəcək qayda əvvəllər çatmamışdır.",
+                "FW-01-də, 10.0.16.1-ə HTTP-ı rədd edən ACL qaydasını silin ki, 80 portuna icazə verən aşağı qayda təsir edə biləsin."
+            ],
+            "explanation": "Firewall ACL-ləri yuxarıdan aşağıya oxunur və birinci matç qazanır. Geniş DENY HTTP qaydasının PERMIT qaydasının üstünə yerləşdirilməsi, aşağıda işləyən bir PERMIT qaydasının olmasına baxmayaraq, hər zaman qanuni trafikə mane olacaq. ACL yazarkən sıra və spesifiklik mühümdür."
+        },
+        "be": {
+            "title": "Portal-01 недасяжны",
+            "story": "Персанал рэцэпцыі Reception говорыць, што вэб-старонка Portal-01 адмавіла загрузку ўсё сакрэм, хаця вчора яна працавала добра.",
+            "objective": "Восстановіце дасяжнасць вэб-сайта так, каб PC-Reception мог вызвацца Portal-01 па HTTP.",
+            "hints": [
+                "Запрос ад PC-Reception ніколі не проходзіць праз FW-01 на пути да Portal-01 — праверце, што адбываецца там.",
+                "На FW-01 ёсць правіла, якое блакуе весь HTTP-трафік, накіраваны на адрас Portal-01, да правіла, якое яго дазволіла б.",
+                "На FW-01 выдаліце правіла ACL, якое блакуе HTTP да 10.0.16.1, каб правіла дазволу для порта 80 нізе змагло прыняцца."
+            ],
+            "explanation": "Firewall ACL чытаюцца адверху ўніз і першае супадзенне побеждает. Шырокае правіла DENY HTTP, размешчанае над правілам PERMIT, заўсёды заблокуе законны трафік, нават калі ніжэй існуе работаючае правіла PERMIT. Парадак і спецыфічнасць важны пры напісанні ACL."
+        },
+        "bg": {
+            "title": "Portal-01 недостъпен",
+            "story": "Служителите на рецепцията в Reception казват, че уеб страницата на Portal-01 отказа да се зареди през цялото утро, въпреки че вчера е работила отлично.",
+            "objective": "Възстановете достъпа до уеб, така че PC-Reception да може успешно да зареди Portal-01 през HTTP.",
+            "hints": [
+                "Заявката от PC-Reception никога не преминава FW-01 по пътя към Portal-01 — проверете какво се случва там.",
+                "FW-01 има правило, което отказва целия HTTP трафик, насочен към адреса на Portal-01, преди да бъде достигнато правилото, което го позволява.",
+                "На FW-01 изтрийте ACL правилото, което отказва HTTP към 10.0.16.1, така че долното разрешаващо правило за порт 80 да влезе в сила."
+            ],
+            "explanation": "Firewall ACL се четат отгоре надолу и първото съвпадение побеждава. Широко DENY HTTP правило, поставено над PERMIT правило, винаги ще блокира законния трафик, дори ако работещо PERMIT правило съществува по-долу. Редът и специфичността имат значение при писане на ACL."
+        },
+        "bn": {
+            "title": "Portal অ্যাক্সেসযোগ্য নয়",
+            "story": "রিসেপশনে ফ্রন্ট ডেস্ক স্টাফ বলছেন যে Portal-01 ওয়েব পেজ সারা সকাল লোড হতে অস্বীকার করছে, যদিও এটি গতকাল ঠিকঠাক কাজ করছিল।",
+            "objective": "ওয়েব অ্যাক্সেস পুনরুদ্ধার করুন যাতে PC-Reception সফলভাবে HTTP-এর মাধ্যমে Portal-01 লোড করতে পারে।",
+            "hints": [
+                "PC-Reception থেকে আসা অনুরোধ Portal-01-তে যাওয়ার পথে কখনও FW-01-এর বাইরে যায় না — সেখানে এটার সাথে কী ঘটে তা পরীক্ষা করুন।",
+                "FW-01-এর একটি নিয়ম রয়েছে যা Portal-01-এর ঠিকানায় যাওয়া সমস্ত HTTP ট্রাফিক অস্বীকার করে এমনকি এটিকে অনুমতি দেওয়ার নিয়মটি পৌঁছানোর আগেই।",
+                "FW-01-এ, 10.0.16.1-এ HTTP অস্বীকার করা ACL নিয়মটি মুছুন যাতে পোর্ট 80-এর জন্য নিম্নতর অনুমতি নিয়মটি কার্যকর হতে পারে।"
+            ],
+            "explanation": "ফায়ারওয়াল ACL গুলি উপর থেকে নিচ পর্যন্ত পড়া হয় এবং প্রথম ম্যাচ জয়ী হয়। একটি ব্যাপক DENY HTTP নিয়ম যা একটি PERMIT নিয়মের উপরে রাখা হয় সর্বদা জয়ী হবে, বৈধ ট্রাফিক অবরুদ্ধ করবে এমনকি যদিও একটি কার্যকর অনুমতি নিয়ম আরও নিচে বিদ্যমান রয়েছে। ACL লেখার সময় ক্রম এবং নির্দিষ্টতা গুরুত্বপূর্ণ।"
+        },
+        "ca": {
+            "title": "Portal no accessible",
+            "story": "El personal de la recepció diu que la pàgina web de Portal-01 s'ha negat a carregar tota la matinada, tot i que va funcionar correctament ahir.",
+            "objective": "Restaurar l'accés web perquè PC-Reception pugui carregar correctament Portal-01 per HTTP.",
+            "hints": [
+                "La sol·licitud de PC-Reception mai no surt de FW-01 en camí cap a Portal-01 — comprova què li passa allà.",
+                "FW-01 té una regla que denega tot el tràfic HTTP dirigit a l'adreça de Portal-01 abans que la regla que ho permetria arribi.",
+                "A FW-01, suprimeix la regla ACL que denega HTTP a 10.0.16.1 perquè la regla de permís inferior del port 80 pugui fer efecte."
+            ],
+            "explanation": "Les ACL del Firewall es llegeixen de dalt a baix i el primer match guanya. Una regla DENY HTTP ampla col·locada per sobre d'una regla PERMIT sempre guanyarà, bloquejant el tràfic legítim tot i que existeix una regla de permís vàlida més avall. L'ordre i l'especificitat són importants quan s'escriuen ACL."
+        },
+        "cs": {
+            "title": "Portál není dosažitelný",
+            "story": "Personál na recepcii říká, že webová stránka Portal-01 se celé dopoledne odmítala načíst, přestože včera fungovala správně.",
+            "objective": "Obnovte webový přístup tak, aby PC-Reception mohl úspěšně načíst Portal-01 přes HTTP.",
+            "hints": [
+                "Požadavek z PC-Reception se nikdy nedostane mimo FW-01 na cestě k Portal-01 — zkontrolujte, co se s ním tam stane.",
+                "FW-01 má pravidlo, které zamítá všechna data HTTP směřující na adresu Portal-01, než se vůbec dostane k pravidlu, které by to povolilo.",
+                "Na FW-01 odstraňte pravidlo ACL, které zamítá HTTP na adresu 10.0.16.1, aby mohlo fungovat nižší povolující pravidlo pro port 80."
+            ],
+            "explanation": "Pravidla ACL brány firewall se čtou od shora dolů a první shoda vyhrává. Široké pravidlo DENY HTTP umístěné nad pravidlem PERMIT vždy vyhraje a bude blokovat legitimní provoz, i když níže existuje funkční povolující pravidlo. Pořadí a specifičnost jsou důležité při psaní ACL."
+        },
+        "da": {
+            "title": "Portalen er ikke tilgængelig",
+            "story": "Personalet ved receptionen siger, at Portal-01-websiden har nægtet at indlæse hele formiddagen, selvom den fungerede fint i går.",
+            "objective": "Gendan wehadgang, så PC-Reception kan indlæse Portal-01 korrekt via HTTP.",
+            "hints": [
+                "Anmodningen fra PC-Reception kommer aldrig forbi FW-01 på vej til Portal-01 — kontroller hvad der sker med den der.",
+                "FW-01 har en regel, der nægter alt HTTP-trafik til Portal-01-adressen før reglen, der tillader det, nås.",
+                "Fjern ACL-reglen på FW-01, der nægter HTTP til 10.0.16.1, så den lavere tilladelsesregel for port 80 kan få effekt."
+            ],
+            "explanation": "Firewall ACL'er læses fra top til bund, og det første match vinder. En bred DENY HTTP-regel placeret over en PERMIT-regel vil altid vinde og blokere legitimt trafik, selvom der findes en fungerende tilladelsesregel længere nede. Rækkefølge og specificitet betyder noget, når ACL'er skrives."
+        },
+        "el": {
+            "title": "Ο Portal δεν είναι προσβάσιμος",
+            "story": "Το προσωπικό της Ρεσεψιόν λέει ότι η ιστοσελίδα Portal-01 αρνήθηκε να φορτωθεί όλο το πρωί, παρόλο που λειτούργησε σωστά χθες.",
+            "objective": "Επαναφέρετε τη διαθεσιμότητα ιστού ώστε το PC-Reception να μπορέσει να φορτώσει επιτυχώς το Portal-01 μέσω HTTP.",
+            "hints": [
+                "Το αίτημα από το PC-Reception δεν περνά ποτά τον FW-01 κατά τη διαδρομή προς το Portal-01 — ελέγξτε τι συμβαίνει εκεί.",
+                "Το FW-01 έχει κανόνα που αρνείται όλη την κίνηση HTTP που κατευθύνεται στη διεύθυνση Portal-01, πριν ακόμη φτάσει ο κανόνας που θα την επέτρεπε.",
+                "Στο FW-01, διαγράψτε τον κανόνα ACL που αρνείται HTTP στο 10.0.16.1 ώστε να ενεργοποιηθεί ο κατώτερος κανόνας άδειας για τη θύρα 80."
+            ],
+            "explanation": "Οι κανόνες ACL του τείχους προστασίας διαβάζονται από πάνω προς τα κάτω και το πρώτο ταίριασμα κερδίζει. Ένας ευρύς κανόνας DENY HTTP τοποθετημένος πάνω από έναν κανόνα PERMIT θα κερδίσει πάντα, αποκλείοντας το νόμιμο trafik παρόλο που υπάρχει ένας λειτουργικός κανόνας άδειας παρακάτω. Η σειρά και η ειδικότητα έχουν σημασία κατά τη σύνταξη κανόνων ACL."
+        },
+        "et": {
+            "title": "Portal pole ligipääsetav",
+            "story": "Vastuvõtuosakonna töötajad ütlevad, et Portal-01 veebileht on keeldunud laadimast kogu hommiku, kuigi eile töötas see hästi.",
+            "objective": "Taastage veebipääs, et PC-Reception saaks edukalt laadida Portal-01 üle HTTP.",
+            "hints": [
+                "Päring PC-Reception-ist ei jõua FW-01 juures kunagi edasi Portal-01 poole – kontrollige, mis selle juures toimub.",
+                "FW-01-l on reegel, mis keelustab kogu HTTP-liikluse, mis on suunatud Portal-01 aadressile, enne kui luba anddev reegel üldse saavutatakse.",
+                "FW-01-l kustutage ACL-reegel, mis keelustab HTTP-i juurdepääsu 10.0.16.1 juures, et madalam pordile 80 kehtiv luba saaks jõustuda."
+            ],
+            "explanation": "Firewall'i ACL-reegleid loetakse ülevalt alla ja esimene vaste võidab. Lai DENY HTTP reegel, mis on paigutatud PERMIT-reegli kohale, võidab alati, blokeerides seaduslikku liiklust, kuigi kehtiv permit-reegel eksisteerib kaugemal. ACL-ide kirjutamisel on järjekord ja spetsiifilisus olulised."
+        },
+        "eu": {
+            "title": "Portala ez dago eskuragarri",
+            "story": "Jasotzaile-bulegoko entzutegileak esaten dute Portal-01 web orria kargatzea ukatu duela goizean osoan, berriz apeztik ondo baitzen.",
+            "objective": "Berreskuratu webean sartzea, PC-Reception-ek Portal-01 HTTP bidez kargatu ahal izateko.",
+            "hints": [
+                "PC-Reception-etik egindako eskaera ez da inoiz FW-01 gainean pasatzen Portal-01 bidera — frogatzu zer gertatzen zaion bertan.",
+                "FW-01-ean dago arazo bat Portal-01-ren helbideari egindako HTTP trafikoa ukatzeko, baimena emateko araua iritsi baino lehen.",
+                "FW-01-ean, ezabatu Portal-01-ren helbideari (10.0.16.1) HTTP-a ukatzeko ACL araua, behetik agintzen duen 80 portuko arauak eragin dezan."
+            ],
+            "explanation": "Firewall-aren ACL arauak goitik behera irakurtzen dira eta lehenengo bat dator garaian. HTTP-a eragotzteko arazo zabala, agintzen duen aitz baten gainean jarrita, beti irabaziko du, legez baimendutako trafikoa blokeatuz nahiz baimena duen arazo egoki bat existitu behera. ACL arauak idazterakoan, hurrena eta zehaztasuna garrantzitsua dira."
+        },
+        "fa": {
+            "title": "درگاه دسترسی‌ناپذیر",
+            "story": "کارمندان پیشخوان بیان می‌کنند که صفحه وب Portal-01 تمام صبح بارگیری را رد کرده است، اگرچه دیروز خوب کار می‌کرد.",
+            "objective": "دسترسی وب را بازیابی کنید تا PC-Reception بتواند Portal-01 را از طریق HTTP بارگیری کند.",
+            "hints": [
+                "درخواست از PC-Reception هرگز از FW-01 به سمت Portal-01 عبور نمی‌کند — بررسی کنید چه اتفاقی برای آن در آنجا می‌افتد.",
+                "FW-01 قاعده‌ای دارد که تمام ترافیک HTTP به سمت آدرس Portal-01 را مسدود می‌کند، پیش از آن‌که قاعده‌ای که اجازه می‌دهد رسیده شود.",
+                "در FW-01، قانون ACL را که HTTP به 10.0.16.1 را رد می‌کند حذف کنید تا قانون اجازه کم‌تری برای پورت 80 بتواند لازم‌الاجرا شود."
+            ],
+            "explanation": "قوانین ACL Firewall از بالا به پایین خوانده می‌شوند و اولین تطابق برنده است. یک قانون DENY HTTP وسیع که بالای قانون PERMIT قرار گیرد، همیشه برنده خواهد شد و ترافیک مشروع را مسدود می‌کند، حتی اگر قانون اجازه کار‌کننده‌ای در پایین‌تر وجود داشته باشد. ترتیب و خصوصیت‌پذیری هنگام نوشتن ACL اهمیت دارند."
+        },
+        "fi": {
+            "title": "Portaali ei saavutettavissa",
+            "story": "Vastaanottoaseman henkilökunnan mukaan Portal-01-verkkosivua ei ole saatu ladattua koko aamupäivän ajan, vaikka se toimi hyvin eilen.",
+            "objective": "Palauta verkkoyhteys siten, että PC-Reception voi ladata Portal-01-portaalin onnistuneesti HTTP:n kautta.",
+            "hints": [
+                "Pyyntö PC-Reception-osoitteesta ei koskaan pääse FW-01:n ohi matkalla Portal-01-osoitteeseen — tarkista, mitä sille siellä tapahtuu.",
+                "FW-01:ssä on sääntö, joka kieltää kaiken HTTP-liikenteen, joka on suunnattu Portal-01-osoitteeseen, ennen kuin sääntö, joka sallisi sen, saavutetaan.",
+                "Poista FW-01:stä ACL-sääntö, joka kieltää HTTP-pääsyn osoitteeseen 10.0.16.1, jotta alempi salliva sääntö portille 80 voi astua voimaan."
+            ],
+            "explanation": "Palomuurin ACL-säännöt luetaan ylhäältä alas ja ensimmäinen osuma voittaa. Laaja DENY HTTP -sääntö, joka on sijoitettu PERMIT-säännön yläpuolelle, voittaa aina ja estää laillisen liikenteen, vaikka alemmas olisi toimiva salliva sääntö. Järjestys ja tarkkuus ovat tärkeitä ACL-sääntöjä kirjoitettaessa."
+        },
+        "fil": {
+            "title": "Ang Portal ay Hindi Maaabot",
+            "story": "Ang mga empleyado ng Reception ay nagsasabi na ang Portal-01 web page ay tumanggi na mag-load buong umaga, kahit na gumagana ito kahapon.",
+            "objective": "Ibalik ang web access upang ang PC-Reception ay matagumpay na mag-load ng Portal-01 sa HTTP.",
+            "hints": [
+                "Ang kahilingan mula sa PC-Reception ay hindi kailanman nakakadaan sa FW-01 tungo sa Portal-01 — suriin kung ano ang nangyari dito.",
+                "Ang FW-01 ay may panuntunan na tumutol sa lahat ng HTTP traffic na papunta sa Portal-01 bago makamit ang panuntunan na nagpapahintulot.",
+                "Sa FW-01, burahin ang ACL rule na tumutol sa HTTP sa 10.0.16.1 upang ang mas mababang allow rule para sa port 80 ay makaapekto."
+            ],
+            "explanation": "Ang Firewall ACLs ay binabasa mula itaas hanggang sa ibaba at ang unang tugma ay manalo. Ang malawak na DENY HTTP rule na nakalagay sa itaas ng PERMIT rule ay laging manalo, humihigpit sa tunay na traffic kahit na may gumaganang permit rule sa mas baba. Ang order at specificity ay mahalaga kapag sinusulat ang ACLs."
+        },
+        "gl": {
+            "title": "Portal non accesible",
+            "story": "O persoal da recepción dinos que a páxina web de Portal-01 negouse a cargar durante toda a mañá, aínda que onte funcionaba perfectamente.",
+            "objective": "Restaura o acceso web para que PC-Reception poida cargar Portal-01 sobre HTTP.",
+            "hints": [
+                "A solicitude de PC-Reception nunca pasa máis aló de FW-01 no seu camiño hacia Portal-01 — verifica que lle sucede alí.",
+                "FW-01 ten unha regra que nega todo o tráfico HTTP destinado ao enderezo de Portal-01 antes de que nunca se alcance a regra que o permitiría.",
+                "En FW-01, elimina a regra ACL que nega HTTP a 10.0.16.1 para que a regra de permiso inferior para o porto 80 poida entrar en vigor."
+            ],
+            "explanation": "Os ACL do Firewall léense de arriba a abaixo e a primeira coincidencia gaña. Unha regra DENY HTTP ampla colocada por riba dunha regra PERMIT sempre gañará, bloqueando tráfico lexítimo aínda que exista unha regra de permiso funcionando máis abaixo. A orde e a especificidade importan á hora de escribir ACLs."
+        },
+        "gu": {
+            "title": "પોર્ટલ પહોંચી શકાતું નથી",
+            "story": "રિસેપશન પર ફ્રન્ટ-ડેસ્ક સ્ટાફ કહે છે કે Portal-01 વેબ પેજ આખી સવાર લોડ થવાનો ઈનકાર કર્યો છે, તેમ છતાં તે ગઈ કાલ બરાબર કામ કર્યું હતું.",
+            "objective": "વેબ অ్যાક్સેસ પુનઃસ્થાપિત કરો જેથી PC-Reception HTTP પર Portal-01 સફળતાપૂર્વક લોડ કરી શકે.",
+            "hints": [
+                "PC-Reception પાસેથીનો વિનંતી Portal-01 તરફ જતા માર્ગમાં FW-01ને પસાર કર્યા વિના કોઈ પણ જગ્યાએ પહોંચતું નથી — તે ત્યાં શું થાય છે તે તપાસો.",
+                "FW-01 એ એક નિયમ ધરાવે છે જે Portal-01ના સરનામે જતી બધી HTTP ટ્રાફિક નકારી કાઢે છે તે નિયમ પહેલા જે તેને મંજૂર કરશે તે ક્યારેય પહોંચતું નથી.",
+                "FW-01 પર, ACL નિયમ કાઢો જે 10.0.16.1 ને HTTP નકારી કાઢે છે જેથી પોર્ટ 80 માટે નીચલા પરમિટ નિયમ અસર કરી શકે."
+            ],
+            "explanation": "ફાયરવોલ ACL ઉપરથી નીચે વાંચવામાં આવે છે અને પ્રથમ મેચ જીતી જાય છે. એક વ્યાપક DENY HTTP નિયમ પરમિટ નિયમની ઉપર મૂકવામાં આવે તો હંમેશા જીતી જશે, કાયદેસર ટ્રાફિક અવરોધ કરશે તેમ છતાં તેનીથી નીચે કામ કરતું પરમિટ નિયમ હોય. ACL લખતી વખતે ક્રમ અને વિશિષ્ટતા મહત્વપૂર્ણ છે."
+        },
+        "he": {
+            "title": "פורטל לא נגיש",
+            "story": "צוות ההקבלה במודעות אומרים שהעמוד Portal-01 סרב להטען כל הבוקר, למרות שזה עבד בצורה מושלמת אתמול.",
+            "objective": "שחזר גישה לאינטרנט כך ש-PC-Reception יוכל לטעון בהצלחה את Portal-01 ב-HTTP.",
+            "hints": [
+                "הבקשה מ-PC-Reception לא עוברת מעבר ל-FW-01 בדרכה אל Portal-01 — בדוק מה קורה לה שם.",
+                "ל-FW-01 יש כלל שדוחה את כל תעבורת ה-HTTP שעומדת לכתובת של Portal-01 לפני שהכלל שהיה מאפשר זאת מגיע אי-פעם.",
+                "ב-FW-01, מחק את כלל ACL שדוחה HTTP אל 10.0.16.1 כדי שהכלל הקטן יותר של האישור על יציאה 80 יוכל לעבור לתוקף."
+            ],
+            "explanation": "כללי ACL של חומת אש נקראים מלמעלה למטה והתאומה הראשונה מנצחת. כלל DENY HTTP רחב שהונח מעל כלל PERMIT תמיד ינצח, יחסום תעבורה לגיטימית גם אם כלל אישור עובד קיים לא מעבר. סדר וספציפיות חשובים בעת כתיבת ACLs."
+        },
+        "hr": {
+            "title": "Portal nedostupan",
+            "story": "Osoblje na recepciji kaže da se web stranica Portal-01 cijelo jutro nije mogla učitati, iako je jče radila savršeno.",
+            "objective": "Obnoviš pristup Internetu kako bi PC-Reception mogao uspješno učitati Portal-01 preko HTTP-a.",
+            "hints": [
+                "Zahtjev od PC-Reception-a nikada ne prođe dalje od FW-01 na putu prema Portal-01 — provjeri što se s njim tamo dešava.",
+                "FW-01 ima Правило koje odbija sav HTTP promet usmjeren na adresu Portal-01 prije nego što se ikada dosegne правilo koje bi ga dopustilo.",
+                "Na FW-01, obriši ACL Правило koje odbija HTTP na 10.0.16.1 kako bi Правило dozvole za port 80 moglo stupiti na snagu."
+            ],
+            "explanation": "Pravila ACL vatrozida čitaju se od vrha prema dnu i prvi pronađeni skok pobjeđuje. Široko DENY HTTP Правило postavljeno iznad PERMIT Правила uvijek će pobijediti, blokirajući legitimna prometa čak i ako dolje postoji radeće dozvole Правило. Redoslijed i specifičnost su važni pri pisanju ACL Правila."
+        },
+        "hu": {
+            "title": "Portal elérhetetlen",
+            "story": "A recepción dolgozó azt mondja, hogy a Portal-01 weboldal egész reggel nem töltött be, pedig tegnap tökéletesen működött.",
+            "objective": "Állítsd vissza a webes hozzáférést, hogy a PC-Reception sikeresen tudja betölteni a Portal-01-et HTTP-n keresztül.",
+            "hints": [
+                "A PC-Reception kérelme soha nem jut túl a FW-01 felett a Portal-01 felé vezető úton — ellenőrizd, mi történik vele ott.",
+                "A FW-01 olyan Szabály-t tartalmaz, amely megtagadja a Portal-01 címére irányuló összes HTTP-forgalmat, mielőtt az azt engedélyező Szabály-t elérne.",
+                "A FW-01 felett töröld az ACL Szabály-t, amely megtagadja a 10.0.16.1 felé irányuló HTTP-t, hogy a 80-as portra vonatkozó alsóbb engedélyezési Szabály-t aktiválni lehessen."
+            ],
+            "explanation": "A tűzfal ACL-szabályait felülről lefelé olvassák, és az első találat nyer. Az engedélyezési Szabály fölé helyezett széles körű DENY HTTP Szabály mindig nyerni fog, megblokkozva az érvényes forgalmat, még ha lent működő engedélyezési Szabály-t is van. A sorrend és a pontosság fontosak az ACL-szabályok írásakor."
+        },
+        "hy": {
+            "title": "Portal անհասանելի",
+            "story": "Ընկերության ընդունելության բաժինից փաստեղ են հայտնում, որ Portal-01 վեբ-էջը չի բացվել ամբողջ առավոտ, չնայած որ երեկ կատարյալ աշխատում էր:",
+            "objective": "Վերականգնեք վեբ-հասանելիությունը այնպես, որ PC-Reception-ը կարողանա Portal-01-ը հաջողությամբ բեռնել HTTP-ի միջոցով:",
+            "hints": [
+                "PC-Reception-ից ստացված հարցումը երբեք չի անցնում FW-01-ի միջով Portal-01-ի ճանապարհին — ստուգեք, թե ինչ տեղի է ունենում այստեղ:",
+                "FW-01-ում կա կանոն, որը մերժում է բոլոր HTTP տրաֆիկը, որը շարժվում է Portal-01-ի հասցեի վրա, մինչ այն կանոնից առաջ, որը այն թույլ կտար:",
+                "FW-01-ում ջնջեք ACL կանոնը, որը մերժում է HTTP-ը 10.0.16.1-ին, որպեսզի 80 պորտի ստորին թույլատրման կանոնը կարողանա գործի դրվել:"
+            ],
+            "explanation": "Firewall ACL-ները կարդացվում են վերևից ներքև և առաջին համընկումը հաղթում է: Լայն DENY HTTP կանոն, որը տեղադրված է PERMIT կանոնից վեր, միշտ կհաղթի, որն արգելափակում է합법 տրաֆիկը, չնայած որ ստորեւ գործող թույլատրման կանոն կա: Հերթականությունն ու հատկորոշականությունը կարևոր են ACL-ներ գրելիս:"
+        },
+        "is": {
+            "title": "Portal óaðgengilegt",
+            "story": "Starfsmenn við móttökuna fullyrta að Portal-01 vefsiðan hefur ekki hlaðist niður alla morguninn, þó að hún hafi virkað fullkomlega í gær.",
+            "objective": "Endurheimtið vefaðgang svo PC-Reception geti með góðum árangri hlaðið Portal-01 yfir HTTP.",
+            "hints": [
+                "Beiðnin frá PC-Reception gengur aldrei fram hjá FW-01 á leiðinni til Portal-01 — athugaðu hvað gerist henni þar.",
+                "FW-01 hefur reglu sem hafnar öllu HTTP-umferð til heimilisfangs Portal-01 áður en reglan sem myndi leyfa hana nær til skila.",
+                "Á FW-01, eyðið ACL-reglunni sem hafnar HTTP til 10.0.16.1 svo leyfilegarri reglunni fyrir 80. port geti tekið gildi."
+            ],
+            "explanation": "Firewall ACL-reglur eru lesnar ofan til og fyrri samsvörun vinnur. ACL-regla sem nær um allt og hafnar HTTP-umferð og er sett fyrir ofan reglu sem leyfir hana mun alltaf vinna, og hemja lögmæta umferð þó að virkri leyfilegri reglu sé til staðar lengra niðri. Röð og sérhæfing skiptir máli við ritun ACL-reglna."
+        },
+        "ka": {
+            "title": "Portal მიუწვდომელი",
+            "story": "მიმღები ფსკვნის თქმით, Portal-01 ვებგვერდი მთელი დილის განმავლობაში ვერ ტვირთდება, მიუხედავად იმისა, რომ გუშინ სრულყოფილად მუშაობდა.",
+            "objective": "აღადგინეთ ვებ-წვდომა ისე, რომ PC-Reception-ს შეძლოს Portal-01-ის დატვირთვა HTTP-ის მাშ TABლებით.",
+            "hints": [
+                "PC-Reception-იდან მომდინარე მოთხოვნა არასოდეს გადის FW-01-ს გარდა Portal-01-ის მიმართულებით — შეამოწმეთ, რა ხდება იქ.",
+                "FW-01-ს აქვს წესი, რომელიც უარყოფს ყველა HTTP ტრაფიკს Portal-01-ის მისამართამდე, სანამ წესი გამოჩნდება, რომელიც ამას დაშვებდა.",
+                "FW-01-ზე წაშალეთ ACL წესი, რომელიც უარყოფს HTTP-ს 10.0.16.1-მდე, ისე რომ 80 პორტის დაშვების ქვედა წესს შედეგი ჰქონდეს."
+            ],
+            "explanation": "Firewall ACL წესები იკითხება ზემოდან ქვემოთ და პირველი მთხვევა გამარჯვებულია. ფართო DENY HTTP წესი, რომელიც განთავსებულია PERMIT წესის ზემოთ, ყოველთვის გაიმარჯვებს, რითიც აკრძალავს ლეგიტიმურ ტრაფიკს, მიუხედავად იმისა, რომ უფრო დაბლა არის მომუშავე დაშვების წესი. რიგითობა და სპეციფიკა მნიშვნელოვანია ACL-ების ლაპარაკის დროს."
+        },
+        "kk": {
+            "title": "Portal қол жетпейді",
+            "story": "Қабылдау бөлімінің қызметкерлері айтады, Portal-01 веб-беті бүт таң ішінде жүктелмеді, бірақ кеше өте жақсы жұмыс істеді.",
+            "objective": "Веб-қолжетімділік қалпына келтіріңіз, сонда PC-Reception Portal-01-ді HTTP арқылы сәтті жүктей алса болады.",
+            "hints": [
+                "PC-Reception-дан келген сұраныс FW-01-ні Portal-01-ге қарай өтпейді — оның оршағында не болатынын тексеріңіз.",
+                "FW-01-де Portal-01-ің мекенжайына бағытталған барлық HTTP трафигін өтеуге арналған ереже бар, оған рұқсат беретін ереже алдында орындалмайды.",
+                "FW-01-де 10.0.16.1-ге HTTP-ті өтеуге арналған ACL ережесін өшіріңіз, сонда 80 портына арналған төменгі рұқсат беру ережесі іске асса болады."
+            ],
+            "explanation": "Firewall ACL ережелері жоғарыдан төмен ретімен оқылады және бірінші сәйкестік жеңіс алады. PERMIT ережесінің үстіне орналастырылған кең DENY HTTP ережесі әрқашан жеңіс алады және құқықты трафигін сөндіреді, мынаның төменде жұмыс істейтін рұқсат беру ережесі болғанына қарамастан. ACL ережелерін жазғанда ретсіздік пен арнайы ойын іс әрекеттері маңызды."
+        },
+        "km": {
+            "title": "Portal មិនអាចដល់ដំណើរការ",
+            "story": "បុគ្គលិកម៉ាសិនបត្របង្ហាញនៅ Reception និយាយថាលើកលែងលេខ ពេលម៉ោង គេហទំព័រ Portal-01 មិនបានផ្ទុកលើសពេលព្រឹក ទោះបីជាវាដំណើរការបានល្អឥលូវ។",
+            "objective": "ស្ដារលម្អិតលម្អូលការងារប្រើប្រាស់បណ្ដាញដែលផ្ទុកទៅ PC-Reception សូមបង្ហាញលើកលើសពេលផ្ទុក Portal-01 ដោយប្រើប្រាស់ HTTP។",
+            "hints": [
+                "សំណើដែលមកពី PC-Reception មិនដែលឆ្លងកាត់ FW-01 ឡើយនៅលើផ្លូវទៅ Portal-01 - ត្រូវពិនិត្យមើលថាតើមាន​អ្វីដែលកើតឡើងលើកលែងនៅទីនោះ។",
+                "FW-01 មាន ច្បាប់ដែលផ្ដាច់ការ ការចរាចរ HTTP ទាំងអស់ដែលផ្ទុកទៅលើកលើសលម្អិតលម្អូលលេខ Portal-01 មុនពេលច្បាប់ដែលនឹងអនុញ្ញាតឱ្យវាមិនដែលឈានដល់។",
+                "នៅលើ FW-01, លុបច្បាប់ ACL ដែលផ្ដាច់ការ HTTP ដែលផ្ទុកទៅលើកលើស 10.0.16.1 ដូច្នេះច្បាប់អនុញ្ញាតទាបនៃលេខ 80 អាចរួមបញ្ចូលលក្ខ្ណៈ។"
+            ],
+            "explanation": "ច្បាប់ ACL របស់ Firewall ត្រូវបានអានពីលើទៅក្រោម ហើយការប្រកួតប្រជែងលើកដំបូងឈានក្រោយ។ ច្បាប់ DENY HTTP ធំទូលាយដែលដាក់នៅលើច្បាប់ PERMIT នឹងលេចឡើងជានិច្ច ដែលការលុងលម្អិតលម្អូលការងារត្រូវការ ទោះបីជាច្បាប់អនុញ្ញាតដែលដំណើរការលើកលើសនៅខាងក្រោម។ លម្អិតលម្អូលលេខ ពិនិត្យមើល ហើយលក្ខណៈសម្បត្តិមាន​ជំងឺក្នុងការ​ដែល ដើម្បីរៀបចំច្បាប់ ACL។"
+        },
+        "ky": {
+            "title": "Portal жетпей калды",
+            "story": "Кабыл алуу бөлүмүндөгү алдыңкы иштеп жүрүүчүлөр Portal-01 веб-парагы бүтүнө эртең таанып калды, мындай эмес айтышса дүйшөмбү ишке ашыган.",
+            "objective": "Веб-доступту калыбына келтир, ошондо PC-Reception HTTP аркылуу Portal-01 ишке салынышы мүмкүн.",
+            "hints": [
+                "PC-Reception берген суроо FW-01 аркылуу Portal-01 багыты менен өтпөй калды — анда эмне болаткандыгын текшер.",
+                "FW-01 Portal-01 адресине багытталган бүтүнө HTTP трафигин четке кагуучу эрежеге ээ, ошу эрежени өтүнүүнү убаят кылуучу эрежеге чейин.",
+                "FW-01де 10.0.16.1ге HTTP четке кагуучу ACL эрежесин өчүрүп, төмөнкү портту 80 өндүрүүчү эрежеси иштеп калсын."
+            ],
+            "explanation": "Firewall ACLs өйдөн ылдыйга окулат жана биринчи дал келүүчү нерсе жеңишке жетет. PERMIT эрежесинин үстүндө жайгашкан кеңири DENY HTTP эрежеси дайма жеңишке жетип, мыйзамчыл трафигин четке кагат, андагы ылдыйда иштеп турган PERMIT эрежеси бар да. ACL жазууда тартип жана конкреттүүлүк маанилүү."
+        },
+        "lo": {
+            "title": "Portal ເຂົ້າເຖິງບໍ່ໄດ້",
+            "story": "ພະນັກງານຫ້ອງຮັບភ່ອມ Portal-01 ກ່າວວ່າໜ້າເວັບຂອງ Portal-01 ບໍ່ສາມາດໂຫລດໄດ້ຕໍ່ເນື່ອງທັງເຊົ້າ ແຕ່ມັນໄດ້ເຮັດວຽກໄດ້ດີເມື່ອວານ.",
+            "objective": "ກູ້ຄືນການເຂົ້າເຖິງເວັບເພື່ອໃຫ້ PC-Reception ສາມາດໂຫລດ Portal-01 ຜ່ານ HTTP ໄດ້ສຳເລັດ.",
+            "hints": [
+                "ການຮ້ອງຂໍຈາກ PC-Reception ບໍ່ເຄີຍຜ່ານ FW-01 ໄປໜ້າ Portal-01 — ກວດກາວ່າມີຫຍັງເກີດຂຶ້ນກັບມັນໃນນັ້ນ.",
+                "FW-01 ມີກົດຫມາຍທີ່ປະຕິເສດວ່າ HTTP ທັງໝົດທີ່ໄປຫາທີ່ຢູ່ຂອງ Portal-01 ກ່ອນກົດກົດຫມາຍອະນຸຍາດຈະຜ່ານ.",
+                "ຕໍ່ FW-01 ລົບກົດ ACL ທີ່ປະຕິເສດ HTTP ໃຫ້ 10.0.16.1 ເພື່ອໃຫ້ກົດອະນຸຍາດຕ່ໍາສຳລັບພອດ 80 ມີຜົນໃຊ້ໄດ້."
+            ],
+            "explanation": "Firewall ACLs ໄດ້ຖືກອ່ານຈາກເທິງລົງລຸ່ມ ແລະຈຳນວນທຳອິດທີ່ກົງກັນໄດ້ຊະນະ. ກົດ DENY HTTP ກ້ວາງໆທີ່ວາງໄວ້ຂ້າງເທິງກົດ PERMIT ຈະຊະນະສະເໝີ ປະຕິເສດເທຣັກໂຟກທີ່ຖືກຕ້ອງ ເຖິງວ່າມີກົດອະນຸຍາດທີ່ເຮັດວຽກໄດ້ຢູ່ກ່ອນ. ລຳດັບ ແລະ ຄວາມສະເພາະໂດຍກົວກົວກໍາຂາດກໍ່ຄົນ ACLs."
+        },
+        "lt": {
+            "title": "Prieiga prie Portal negrąžinta",
+            "story": "Priešakinės rūpybos personalas praneša, kad Portal-01 svetainė atsisako įsikelti visą dieną, nors vakar veikė puikiai.",
+            "objective": "Atkurk žiniatinklio prieigą, kad PC-Reception sėkmingai galėtų įkelti Portal-01 per HTTP.",
+            "hints": [
+                "Užklausa iš PC-Reception per FW-01 į Portal-01 niekada nepraėja — patikrink, kas vyksta jos kryptyje.",
+                "FW-01 turi taisyklę, kuri atmeta visą HTTP srautą į Portal-01 adresą prieš atitinkamą leidžiančią taisyklę.",
+                "FW-01 ištrink ACL taisyklę, kuri atmeta HTTP į 10.0.16.1, kad žemesnė leidžianti prievado 80 taisyklė veiktų."
+            ],
+            "explanation": "Firewall ACL nuskaitymas vyksta iš viršaus į apačią, ir pirma sutampanti taisyklė laimi. Plati DENY HTTP taisyklė, padėta aukščiau PERMIT taisyklės, visada pergali ir blokuoja teisėtą srautą, nors žemiau egzistuoja veikianti PERMIT taisyklė. Rašant ACL, tvarka ir specifika yra kritiški."
+        },
+        "lv": {
+            "title": "Portal nav pieejams",
+            "story": "Uzņemšanas vietas personāls paziņo, ka Portal-01 tīmekļa lapа nav varējusi ielādēties visu rītu, lai gan vakar tā darbojas lieliski.",
+            "objective": "Atjaunojiet tīmekļa piekļuvi, lai PC-Reception varētu sekmīgi ielādēt Portal-01 pāri HTTP.",
+            "hints": [
+                "Pieprasījums no PC-Reception nekad nepāriet FW-01 uz Portal-01 virzienā — pārbaudi, kas ar to notiek.",
+                "FW-01 ir noteikums, kas liedz visu HTTP trafiku uz Portal-01 adresi, pirms vēl tiek saskaņots atļaujošais noteikums.",
+                "FW-01 izdzēsiet ACL noteikumu, kas liedz HTTP uz 10.0.16.1, lai zemāk esošais prievada 80 atļaujošais noteikums darbinātos."
+            ],
+            "explanation": "Firewall ACL tiek nolasīti no augšas uz leju un pirmais atbilstošais noteikums uzvar. Plašs DENY HTTP noteikums, kas novietots virs PERMIT noteikuma, vienmēr uzvar un bloķē likumīgo trafiku, pat ja zemāk pastāv funkcionējošs PERMIT noteikums. Rakstot ACL, secība un specifika ir būtiski."
+        },
+        "mk": {
+            "title": "Портал недостижен",
+            "story": "Персоналот на пријавата во Приемната вели дека веб-страницата Portal-01 одбива да се вчита целото утро, иако работеше добро вчера.",
+            "objective": "Обновете ја веб-пристапот така што PC-Reception може успешно да ја вчита Portal-01 преку HTTP.",
+            "hints": [
+                "Барањето од PC-Reception никогаш не минува FW-01 на пат кон Portal-01 — проверете што се случува со него таму.",
+                "FW-01 има правило кое забранува сав HTTP сообраќај до адресата на Portal-01 пред правилото кое би го дозволило е икогаш достигнато.",
+                "На FW-01, избришете го ACL правилото кое забранува HTTP до 10.0.16.1 за да може дозволениот правилото за порт 80 да стане активен."
+            ],
+            "explanation": "Firewall ACLs се читаат од врв до дно и првото совпаѓање побеђува. Широко DENY HTTP правило поставено над PERMIT правило секогаш ќе победи, блокирајќи легитимен сообраќај иако работното дозволено правило постои подолу. Редоследот и специфичноста се важни кога пишувате ACLs."
+        },
+        "ml": {
+            "title": "പോർട്ടൽ എത്തിച്ചേരാനാകാത്തത്",
+            "story": "റിസെപ്ഷനിലെ ഫ്രണ്ട്-ഡെസ്ക് സ്റ്റാഫ് പറയുന്നത് Portal-01 വെബ്‌പേജ് വെച്ച് ന്റെ ഉറ്റെ കാലം ലോഡ് ചെയ്യാൻ കൂടാതെ, കഴിഞ്ഞ ദിവസം ഇത് നന്നായി പ്രവർത്തിച്ചിരുന്നെങ്കിലും.",
+            "objective": "വെബ് ആക്സസ് പുനഃസ്ഥാപിക്കുക ഇങ്ങനെ PC-Reception HTTP വഴി Portal-01 വിജയകരമായി ലോഡ് ചെയ്യാൻ കഴിയും.",
+            "hints": [
+                "PC-Reception ൽ നിന്നുള്ള അഭ്യർത്ഥന FW-01 വഴി Portal-01 നേക്കുള്ള പാതയിൽ എത്തിപ്പെടാതെ — അവിടെ എന്താണ് സംഭവിക്കുന്നെന്ന് പരിശോധിക്കുക.",
+                "FW-01 ന് Portal-01 ന്റെ വിലാസത്തിലേക്കുള്ള എല്ലാ HTTP ട്രാഫിക് നിരസിക്കുന്ന നിയമം ഉണ്ട്, അത് അനുവദിക്കുന്ന നിയമത്തിന് മുൻപായിരിക്കും.",
+                "FW-01 ൽ, 10.0.16.1 നേക്കുള്ള HTTP നിരസിക്കുന്ന ACL നിയമം ഇല്ലാതാക്കുക അങ്ങനെയെങ്കിലും പോർട്ട് 80 നെ അനുവദിക്കുന്ന നിയമം പ്രാബല്യത്തിൽ വരാൻ കഴിയും."
+            ],
+            "explanation": "ഫയർവാൾ ACLs മുകളിൽ നിന്ന് താഴേക്ക് വായിച്ചിരിക്കുന്നു, ആദ്യ പൊരുത്തം ജയിക്കുന്നു. PERMIT നിയമത്തിനു മുൻപായി വയ്ക്കുന്ന വിശാലമായ DENY HTTP നിയമം എപ്പോഴും വിജയിക്കും, കാരണം പ്രാബല്യത്തിലെ DENY നിയമം ജയിക്കും, അനുവദിച്ച നിയമം മുകളിൽ കിടന്നെങ്കിലും അനുവദിച്ച ട്രാഫിക് നിരോധിക്കുന്നു. ACLs എഴുതുമ്പോൾ ക്രമം കൂടാതെ വിശിഷ്ടത പ്രധാനപ്പെട്ടതാണ്."
+        },
+        "mn": {
+            "title": "Портал хүрэхгүй",
+            "story": "Дүүжээ орны урд талын ажилтнууд Portal-01 вэб хуудсыг бүхэл өглөө ачаалахаас татгалзаж байна гэж хэлэх ч өчигдөр сайн ажилласан байсан.",
+            "objective": "Вэб хандалтыг сэргээж PC-Reception HTTP-ээр Portal-01 ачаалах боломжтой болгоно.",
+            "hints": [
+                "PC-Reception-ээс ирсэн хүсэлт FW-01-ээс Portal-01 уруу явахдаа дайрч явахгүй байна — тэндээ юу болж байгааг шалгаарай.",
+                "FW-01 Portal-01-ийн хаягаас ирсэн HTTP урсгалыг эхэлж өгөх дүрмийн өмнө бүхэлдээ татгалзах дүрэмтэй.",
+                "FW-01 дээрээс 10.0.16.1 руу HTTP татгалзах ACL дүрмүүдийг устгаж портын 80 руу зөвшөөрөх доод дүрэм үйлчилж болохуйц болгоно."
+            ],
+            "explanation": "Firewall ACLs сүлжээгээс доошоо уруу унших ба эхний таарал ялна. PERMIT дүрмийн өмнө байрлуулсан өргөн DENY HTTP дүрэм үргэлж ялна, доошоо ажилтай зөвшөөрөх дүрэм байсан ч хууль ёсны урсгалыг хорьож дэлгэрүүлнэ. ACLs бичихэд дараалал ба тодорхойлолт чухал ач холбогдолтой."
+        },
+        "mr": {
+            "title": "पोर्टल अप्राप्य",
+            "story": "रिसेप्शनमधील फ्रंट-डेस्क कर्मचारी म्हणतात की Portal-01 वेब पेज आজच संपूर्ण सकाळ लोड होण्यास नकार दिला, जरी काल ते ठीक काम करत होते.",
+            "objective": "वेब प्रवेश पुनः स्थापित करा जेणेकरून PC-Reception HTTP वर Portal-01 यशस्वीरित्या लोड करू शकेल.",
+            "hints": [
+                "PC-Reception कडून अनुरोध FW-01 ला Portal-01 च्या मार्गावर कधीही जात नाही — तेथे त्याचे काय होते हे तपासा.",
+                "FW-01 ला Portal-01 च्या पत्त्यावर सर्व HTTP ट्रॅफिक नकार देणारा नियम आहे जो अनुमती देणार्‍या नियमापूर्वी पोहोचला आहे.",
+                "FW-01 वर, 10.0.16.1 वर HTTP नकार देणारा ACL नियम हटवा जेणेकरून पोर्ट 80 साठी अनुमती नियम प्रभावी होऊ शकेल."
+            ],
+            "explanation": "फायरवॉल ACLs वरून तळापर्यंत वाचले जातात आणि प्रथम जुळणी जिंकते. PERMIT नियमापूर्वी ठेवलेला व्यापक DENY HTTP नियम नेहमी जिंकेल, कारण वैध ट्रॅफिक अवरुद्ध करतो जरी खाली कार्यरत परवानगी नियम अस्तित्वात आहे. ACL लिहिताना क्रम आणि विशिष्टता महत्त्वपूर्ण आहे."
+        },
+        "ms": {
+            "title": "Portal Tidak Dapat Dicapai",
+            "story": "Staf meja depan di Resepsi mengatakan halaman web Portal-01 menolak untuk memuat sepanjang pagi, meskipun ia bekerja dengan baik kemarin.",
+            "objective": "Pulihkan akses web sehingga PC-Reception dapat memuat Portal-01 dengan berjaya melalui HTTP.",
+            "hints": [
+                "Permintaan dari PC-Reception tidak pernah melewati FW-01 dalam perjalanannya ke Portal-01 — periksa apa yang terjadi padanya di sana.",
+                "FW-01 mempunyai peraturan yang menolak semua lalu lintas HTTP yang menuju ke alamat Portal-01 sebelum peraturan yang membenarkannya tercapai.",
+                "Pada FW-01, padamkan peraturan ACL yang menolak HTTP ke 10.0.16.1 supaya peraturan benarkan untuk port 80 boleh berkuat kuasa."
+            ],
+            "explanation": "ACL Firewall dibaca dari atas ke bawah dan kecocokan pertama menang. Peraturan DENY HTTP yang luas ditempatkan di atas peraturan PERMIT akan selalu menang, menghalang lalu lintas yang sah walaupun peraturan benarkan yang berfungsi wujud lebih jauh ke bawah. Urutan dan kekhususan penting apabila menulis ACL."
+        },
+        "my": {
+            "title": "Portal မ ကျေးဇူး",
+            "story": "Reception မှ front-desk အလုပ်သမားများက Portal-01 ဝက်ဘ်စာမျက်နှာ ကနေ့မနက်ကစ၍ အားလုံး ဖွင့်လို့ မရခဲ့ပြီး မနေ့က ကောင်းက်ကောင်း အလုပ်လုပ်ခဲ့ပြီးပါ။",
+            "objective": "PC-Reception က HTTP ပေါ်တွင် Portal-01 ကို အောင်မြင်စွာ ဖွင့်နိုင်ရန်အတွက် ဝက်ဘ်အသုံးပြုမှု ပြန်လည်ရယူ။",
+            "hints": [
+                "PC-Reception မှ request သည် Portal-01 သို့ လွှဲပြောင်းသည့်အခါ FW-01 ကို လွှဲပြောင်းမည်မဟုတ်ပါ — အဲဒီမှာ ဘာအလုပ်လုပ်သည်ကို စစ်ဆေးပါ။",
+                "FW-01 တွင် Portal-01 လိပ်စာသို့ သွားသော HTTP လုံးဝကြီးက HTTP အပ်ချည်အား ငြင်းဆန်သည့်စည်းမျဉ်း ရှိပြီး ခွင့်ပြုမည့်စည်းမျဉ်းထက် အရင်ကြေးမကျေးရုံးသည်။",
+                "FW-01 တွင် 10.0.16.1 သို့ HTTP ငြင်းဆန်သည့် ACL စည်းမျဉ်း ဖျက်ပါ ထို့နောက် port 80 အတွက် အောက်ခြင်း permit စည်းမျဉ်း ကျဆင်းသည်။"
+            ],
+            "explanation": "Firewall ACLs များကို အပေါ်မှ အောက်သို့ ဖတ်ပြီး ပထမဆုံး ကိုက်ညီသည့်အရာသည် အနိုင်ရ ။ Broad DENY HTTP စည်းမျဉ်း၏ အပေါ်ပိုင်းတွင် permit စည်းမျဉ်း၏ အောက်ပိုင်းတွင် အနိုင်ရ ၊ အသုံးပြုမှု ပြည့်စုံသည့်သာ permit စည်းမျဉ်း ပျက်စီးစေသည်။ ACLs များ သည် ရေးသားမှု အမျိုးအစားမှာ ပါဝင်သည်။"
+        },
+        "ne": {
+            "title": "Portal पहुँच गर्न सकिन",
+            "story": "Reception मा अग्रभाग कर्मचारीहरू भन्छन् कि Portal-01 वेब पृष्ठ सबै बिहान लोड हुन अस्वीकार गरेको छ, यद्यपि यो कल सही काम गरेको थियो।",
+            "objective": "PC-Reception ले HTTP मा Portal-01 सफलतापूर्वक लोड गर्न सक्ने गरी वेब पहुँच पुनः स्थापन गर्नुहोस्।",
+            "hints": [
+                "PC-Reception बाट अनुरोध Portal-01 मा जाने क्रममा FW-01 पास गर्दैन — अहिले के हुन्छ हेर्नुहोस्।",
+                "FW-01 मा Portal-01 को ठेगानामा जाने सबै HTTP ट्राफिकलाई अस्वीकार गर्ने नियम छ जुन यसलाई अनुमति दिने नियमभन्दा अग्रिम छ।",
+                "FW-01 मा, 10.0.16.1 मा HTTP अस्वीकार गर्ने ACL नियम हटाउनुहोस् ताकि port 80 को लागि तल permit नियम प्रभावकारी हुन सकोस्।"
+            ],
+            "explanation": "Firewall ACLs माथिबाट तलसम्म पढिन्छन् र पहिलो म्याच जित्छ। एक विस्तृत DENY HTTP नियम एक permit नियमको माथि राखेमा सधैं जित्छ, वैध ट्राफिक अवरुद्ध गर्छ यद्यपि काम गर्ने permit नियम तल अवस्थित छ। ACLs लेख्दा क्रम र विशिष्टता महत्त्वपूर्ण हुन्छ।"
+        },
+        "nl": {
+            "title": "Portal onbereikbaar",
+            "story": "Het front-deskpersoneel van Reception zegt dat de webpagina Portal-01 de hele ochtend niet kon worden geladen, hoewel deze gisteren prima werkte.",
+            "objective": "Herstel webtoegang zodat PC-Reception Portal-01 via HTTP met succes kan laden.",
+            "hints": [
+                "Het verzoek van PC-Reception passeert FW-01 niet op weg naar Portal-01 — controleer wat daar gebeurt.",
+                "FW-01 heeft een regel die al het HTTP-verkeer naar het adres van Portal-01 weigert voordat de regel die het zou toestaan wordt bereikt.",
+                "Verwijder op FW-01 de ACL-regel die HTTP naar 10.0.16.1 weigert, zodat de lagere permitregel voor poort 80 van kracht wordt."
+            ],
+            "explanation": "Firewall ACLs worden van boven naar beneden gelezen en de eerste overeenkomst wint. Een brede DENY HTTP-regel boven een PERMIT-regel zal altijd winnen, legitiem verkeer blokkeren ondanks dat een werkende permitregel verder omlaag bestaat. Volgorde en specificiteit zijn van belang bij het schrijven van ACLs."
+        },
+        "no": {
+            "title": "Portal uoppnåelig",
+            "story": "Resepsjonspersonalet sier at Portal-01 nettside har nektet å lastes hele formiddagen, selv om det fungerte fint i går.",
+            "objective": "Gjenopprett nettilgang slik at PC-Reception kan laste Portal-01 via HTTP.",
+            "hints": [
+                "Forespørselen fra PC-Reception kommer aldri forbi FW-01 på vei til Portal-01 — sjekk hva som skjer der.",
+                "FW-01 har en regel som nekter all HTTP-trafikk til Portal-01s adresse før regelen som tillater det noen gang blir nådd.",
+                "Slett ACL-regelen på FW-01 som nekter HTTP til 10.0.16.1 slik at den lavere tillatsregelen for port 80 kan få effekt."
+            ],
+            "explanation": "Firewall ACLs leses fra topp til bunn og første treff vinner. En bred DENY HTTP-regel plassert over en PERMIT-regel vil alltid vinne, blokkere legitim trafikk selv om en fungerende tillatsregel finnes lenger ned. Rekkefølge og spesifisitet betyr noe når ACLs skrives."
+        },
+        "or": {
+            "title": "Portal ପହଞ୍ଚିବା ଯାଏ ନାହିଁ",
+            "story": "Reception ରେ ଫ୍ରଣ୍ଟ-ଡେସ୍କ କର୍ମଚାରୀମାନେ କହନ୍ତି ଯେ Portal-01 ୱେବ ପୃଷ୍ଠା ସମସ୍ତ ସକାଳ ଲୋଡ ହୋଇବାକୁ ମନା କରିଦେଇଛି, ଯଦିଓ ଏହା ଗତକାଲି ଭଲ କାମ କଲା।",
+            "objective": "ୱେବ ପ୍ରବେଶ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ଯାହାଦ୍ବାରା PC-Reception HTTP ମାଧ୍ୟମରେ Portal-01 ସଫଳତାର ସହ ଲୋଡ କରିପାରେ।",
+            "hints": [
+                "PC-Reception ରୁ ଅନୁରୋଧ Portal-01 ରେ ଯାଉଥିବା ବେଳେ FW-01 ଅତିକ୍ରମ କରିନଥାଏ — ସେଠାରେ ତାହା ମୋ କିପରି ଘଟେ ତାହା ଦେଖନ୍ତୁ।",
+                "FW-01 ରେ Portal-01 ର ଠିକଣାକୁ ଯାଇଥିବା ସମସ୍ତ HTTP ଟ୍ରାଫିକକୁ ମନା କରିବା ନିୟମ ରହିଛି ଯାହା ଏହାକୁ ଅନୁମତି ଦେବା ନିୟମ ପୂର୍ବରୁ ଉପସ୍ଥିତ।",
+                "FW-01 ରେ, 10.0.16.1 ରେ HTTP ମନା କରିବା ACL ନିୟମ ବିଲୋପ କରନ୍ତୁ ଯାହାଦ୍ବାରା port 80 ପାଇଁ ନିମ୍ନ permit ନିୟମ ପ୍ରଭାବଶାଳୀ ହୋଇପାରେ।"
+            ],
+            "explanation": "Firewall ACLs ଉପରୁ ନିମ୍ନ ଦିଗକୁ ପଢ଼ାଯାଏ ଏବଂ ପ୍ରଥମ ମେଳ ଜେତେ। ଏକ ବ୍ୟାପକ DENY HTTP ନିୟମ ଏକ PERMIT ନିୟମ ଉପରେ ରଖିଲେ ସର୍ବଦା ଜେତେ, ବ valid ଧ ଟ୍ରାଫିକ ବ୍ଲକ କରେ ଯଦିଓ ଏକ କାର୍ଯକାରୀ permit ନିୟମ ତଳେ ବିଦ୍ୟମାନ। ACLs ଲେଖିବାବେଳେ ଅନୁକ୍ରମ ଏବଂ ନିର୍ଦିଷ୍ଟତା ଗୁରୁତ୍ବପୂର୍ଣ।"
+        },
+        "pa": {
+            "title": "Portal ਪਹੁੰਚਯੋਗ ਨਹੀਂ ਹੈ",
+            "story": "ਰਿਸੈਪਸ਼ਨ ਵਿੱਚ ਫਰੰਟ-ਡੈਸਕ ਸਟਾਫ ਕਹਿੰਦਾ ਹੈ ਕਿ Portal-01 ਵੈੱਬ ਪੰਨਾ ਸਾਰੀ ਸਵੇਰ ਲੋਡ ਹੋਣ ਲਈ ਮਨਾ ਕਰ ਰਿਹਾ ਹੈ, ਭਾਵੇਂ ਇਹ ਕੱਲ ਠੀਕ ਕੰਮ ਕਰ ਰਿਹਾ ਸੀ।",
+            "objective": "ਵੈੱਬ ਐਕਸੈਸ ਨੂੰ ਬਹਾਲ ਕਰੋ ਤਾਂ ਜੋ PC-Reception HTTP ਤੋਂ ਵਾਧੂ Portal-01 ਨੂੰ ਸਫਲਤਾ ਨਾਲ ਲੋਡ ਕਰ ਸਕੇ।",
+            "hints": [
+                "PC-Reception ਤੋਂ ਲਈ ਜਾਣ ਵਾਲੀ ਬੇਨਤੀ FW-01 ਤੋਂ ਪਹਿਲਾਂ Portal-01 ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਦੀ — ਜਾਂਚ ਕਰੋ ਕਿ ਇੱਥੇ ਇਸ ਨੂੰ ਕੀ ਹੁੰਦਾ ਹੈ।",
+                "FW-01 ਕੋਲ ਇੱਕ ਨਿਯਮ ਹੈ ਜੋ Portal-01 ਦੇ ਪਤੇ ਵੱਲ ਜਾਣ ਵਾਲੀ ਸਾਰੀ HTTP ਟ੍ਰਾਫਿਕ ਨੂੰ ਰੋਕ ਦਿੰਦਾ ਹੈ ਅਤੇ ਇਹ ਨਿਯਮ ਤੋਂ ਪਹਿਲਾਂ ਜੋ ਇਸ ਨੂੰ ਮਨਜੂਰੀ ਦੇਵੇ।",
+                "FW-01 ਤੇ, ACL ਨਿਯਮ ਜੋ HTTP ਨੂੰ 10.0.16.1 ਤੱਕ ਰੋਕ ਦਿੰਦਾ ਹੈ ਨੂੰ ਮਿਟਾ ਦਿਓ ਤਾਂ ਜੋ ਹੇਠਲੇ ਪੋਰਟ 80 ਲਈ ਮਨਜੂਰੀ ਨਿਯਮ ਲਾਗੂ ਹੋ ਸਕੇ।"
+            ],
+            "explanation": "Firewall ACLs ਨੂੰ ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ ਵੱਲ ਪੜਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਪਹਿਲਾ ਮਿਲ ਜਾਣਾ ਜਿੱਤ ਜਾਂਦਾ ਹੈ। ਇੱਕ ਵਿਆਪਕ DENY HTTP ਨਿਯਮ ਜੋ PERMIT ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਰੱਖਿਆ ਜਾਣ ਵਾਲਾ ਹੈ ਹਮੇਸ਼ਾ ਜਿੱਤ ਜਾਂਦਾ ਹੈ, ਜਿਸ ਨਾਲ ਜਾਇਜ ਟ੍ਰਾਫਿਕ ਨੂੰ ਰੋਕਿਆ ਜਾਂਦਾ ਹੈ ਭਾਵੇਂ ਇੱਕ ਕੰਮ ਕਰ ਰਹੇ PERMIT ਨਿਯਮ ਹੇਠਾਂ ਮੌਜੂਦ ਹਨ। ਤਰਤੀਬ ਅਤੇ ਖਾਸਤਾ ਮਹੱਤਵਪੂਰਨ ਹਨ ACLs ਲਿਖਦੇ ਸਮੇਂ।"
+        },
+        "pl": {
+            "title": "Portal niedostępny",
+            "story": "Personel recepcji mówi, że strona internetowa Portal-01 odmawiała się ładować przez cały poranek, chociaż wczoraj działała prawidłowo.",
+            "objective": "Przywróć dostęp do sieci, aby PC-Reception mogł pomyślnie załadować Portal-01 przez HTTP.",
+            "hints": [
+                "Żądanie z PC-Reception nigdy nie przechodzi poza FW-01 w drodze do Portal-01 — sprawdź, co się tam z nim dzieje.",
+                "FW-01 ma regułę, która odmawia cały ruch HTTP kierowany na adres Portal-01, zanim osiągnięta zostanie reguła, która by go zezwoliła.",
+                "Na FW-01 usuń regułę ACL, która odmawia HTTP do 10.0.16.1, aby niższa reguła pozwalająca na port 80 mogła wejść w życie."
+            ],
+            "explanation": "Reguły ACL zapory sieciowej są odczytywane od góry do dołu i pierwsza zgodna reguła wygrywa. Szeroka reguła DENY HTTP umieszczona powyżej reguły PERMIT zawsze wygra, blokując uzasadniony ruch, nawet jeśli poniżej istnieje działająca reguła pozwalająca. Kolejność i specyfika mają znaczenie przy pisaniu reguł ACL."
+        },
+        "pt-PT": {
+            "title": "Portal inalcançável",
+            "story": "A equipa de receção diz que a página web Portal-01 recusou-se a carregar o dia todo, apesar de ter funcionado bem ontem.",
+            "objective": "Restaura o acesso web para que PC-Reception consiga carregar Portal-01 sobre HTTP com sucesso.",
+            "hints": [
+                "O pedido de PC-Reception nunca consegue ultrapassar FW-01 a caminho de Portal-01 — verifica o que lhe acontece ali.",
+                "FW-01 tem uma regra que nega todo o tráfego HTTP com destino ao endereço de Portal-01 antes de a regra que o permitiria ser alcançada.",
+                "Em FW-01, elimina a regra ACL que nega HTTP para 10.0.16.1 para que a regra de permissão inferior para a porta 80 possa entrar em vigor."
+            ],
+            "explanation": "As regras ACL da Firewall são lidas de cima para baixo e a primeira correspondência vence. Uma regra DENY HTTP ampla colocada acima de uma regra PERMIT sempre vencerá, bloqueando tráfego legítimo, mesmo que exista uma regra de permissão funcional mais abaixo. A ordem e a especificidade importam quando se escrevem regras ACL."
+        },
+        "rm": {
+            "title": "Portal betg accessibel",
+            "story": "La persunala da receziun di che la pagina Portal-01 refusava da chargiar tutga la matina, evengia che funcziunava bain ier.",
+            "objective": "Restaura l'access al web per che PC-Reception pos chargiar Portal-01 d'ussa per HTTP.",
+            "hints": [
+                "La dumonda dad PC-Reception mai na camaglina da FW-01 en via da Portal-01 — controllescha tge che i succeda là.",
+                "FW-01 ha ina regla che refusava tutg il traffic HTTP direcziun a l'adressa da Portal-01 avant che la regla che l'acceptass vegn aschievida.",
+                "Silla FW-01, stgriva la regla ACL che refusava HTTP a 10.0.16.1 per che la regla inferiura che permetta la port 80 pos vegnir activada."
+            ],
+            "explanation": "Las reglas ACL dal Firewall vegnan lias dal bab enfin a tschiel e la primra interacziun viescha. Ina regla DENY HTTP larga postada ensi da ina regla PERMIT sempre viescha, blocada il traffic legitim even che ina regla da permitir funcziunanta vegn sa sut. L'urdain e la spezifitad han impurtanza cun scriver reglas ACL."
+        },
+        "ro": {
+            "title": "Portal inaccesibil",
+            "story": "Personalul de recepție spune că pagina web Portal-01 a refuzat să se încarce toată dimineața, deși a funcționat bine ieri.",
+            "objective": "Restabilește accesul web pentru ca PC-Reception să poată încărca cu succes Portal-01 prin HTTP.",
+            "hints": [
+                "Cererea de la PC-Reception nu trece niciodată pe lângă FW-01 pe drumul către Portal-01 — verifică ce i se întâmplă acolo.",
+                "FW-01 are o regulă care neagă tot traficul HTTP către adresa Portal-01 înainte ca regula care l-ar permite să fie atinsă.",
+                "Pe FW-01, șterge regula ACL care neagă HTTP la 10.0.16.1 pentru ca regula de permisiune inferioară pentru portul 80 să intre în vigoare."
+            ],
+            "explanation": "Regulile ACL ale firewall-ului sunt citite de sus în jos și prima potrivire câștigă. O regulă DENY HTTP largă plasată deasupra unei reguli PERMIT va câștiga întotdeauna, blocând traficul legitim chiar dacă o regulă de permisiune funcțională există mai jos. Ordinea și specificitatea contează la scrierea regulilor ACL."
+        },
+        "sk": {
+            "title": "Portál nie je dostupný",
+            "story": "Personál na recepcii tvrdí, že webová stránka Portal-01 celé ráno odmietla načítať, hoci včera fungovala bez problémov.",
+            "objective": "Obnovte webový prístup tak, aby PC-Reception mohol úspešne načítať Portal-01 cez HTTP.",
+            "hints": [
+                "Požiadavka z PC-Reception nikdy neprejde cez FW-01 na ceste k Portal-01 — skontrolujte, čo sa s ňou tam stane.",
+                "FW-01 má pravidlo, ktoré zamieta všetky prenosy HTTP do adresy Portal-01 predtým, ako sa dosiahne pravidlo, ktoré by ho umožňovalo.",
+                "V FW-01 odstráňte pravidlo ACL, ktoré zamieta HTTP na 10.0.16.1, aby mohlo fungovať nižšie umiestnené pravidlo povolenia pre port 80."
+            ],
+            "explanation": "Firewall ACL sa čítajú zhora nadol a prvá zhoda vyhráva. Širšie pravidlo DENY HTTP umiestnené nad pravidlom PERMIT vždy vyhráva, čím blokuje oprávnený prenos, aj keď nižšie existuje funkčné pravidlo povolenia. Poradie a špecifickosť majú dôležitosť pri písaní ACL."
+        },
+        "sl": {
+            "title": "Portál ni dosegljiv",
+            "story": "Osebje na recepciji pravi, da se spletna stran Portal-01 vso jutro ni naložila, čeprav je včeraj delala brez težav.",
+            "objective": "Obnovite spletni dostop, da bo PC-Reception uspešno naložil Portal-01 prek HTTP.",
+            "hints": [
+                "Zahteva iz PC-Reception nikoli ne gre mimo FW-01 na poti do Portal-01 — preverite, kaj se z njo tam zgodi.",
+                "FW-01 ima pravilo, ki zavrne vso promet HTTP do naslova Portal-01 preden se doseže pravilo, ki bi ga dovolilo.",
+                "Na FW-01 izbrišite pravilo ACL, ki zavrne HTTP na 10.0.16.1, da bo nižje postavljeno pravilo dovoljenja za vrata 80 moglo delovati."
+            ],
+            "explanation": "Pravila Firewall ACL se berejo od zgoraj navzdol in prva ujemanja zmaga. Široko pravilo DENY HTTP, postavljeno nad pravilo PERMIT, vedno zmaga in blokira legitimna prometa, čeprav spodaj obstaja delujočo pravilo dovoljenja. Vrstni red in specifičnost sta pomembna pri pisanju ACL."
+        },
+        "sq": {
+            "title": "Portali nuk është i arritshëm",
+            "story": "Personeli në recepcион thotë se faqja e portalit Portal-01 ka refuzuar të ngarkohet gjithë matin, edhe pse ajo punoi mirë dje.",
+            "objective": "Riktheni qasjen në ueb në mënyrë që PC-Reception të mund të ngarkojë Portal-01 me sukses përmes HTTP.",
+            "hints": [
+                "Kërkesa nga PC-Reception nuk kalon kurrë përtej FW-01 në rrugën drejt Portal-01 — kontrolloni se çfarë i ndodh asaj atje.",
+                "FW-01 ka një rregull që refuzon të gjithë trafikun HTTP drejt adresës Portal-01 përpara se të arrihet rregulli që do ta lejonte.",
+                "Në FW-01, fshini rregullin ACL që refuzon HTTP në 10.0.16.1 në mënyrë që rregulli më i ulët i lejimit për portën 80 të mund të hyjë në fuqi."
+            ],
+            "explanation": "Firewali ACL lexohen nga lart poshtë dhe përputhja e parë fiton. Një rregull i gjerë DENY HTTP i vendosur mbi një rregull PERMIT gjithmonë fiton, duke bllokuar trafikun legjitime edhe pse një rregull funksional lejimi ekziston më poshtë. Rendi dhe specificiteti janë të rëndësishëm kur shkruhen ACL."
+        },
+        "sr": {
+            "title": "Портал је недостижан",
+            "story": "Особље на рецепцији каже да је веб-страница Portal-01 одбила да се учита током целог јутра, иако је јуче функционисала без проблема.",
+            "objective": "Обновите веб приступ како би PC-Reception успешно учитао Portal-01 преко HTTP.",
+            "hints": [
+                "Захтев из PC-Reception никада не прође кроз FW-01 на путу ка Portal-01 — проверите шта се њему тамо дешава.",
+                "FW-01 има правило које одбија сав HTTP саобраћај упутен адреси Portal-01 пре него што се достигне правило које би га дозволило.",
+                "На FW-01, обришите ACL правило које одбија HTTP на 10.0.16.1 како би нижее правило дозволе за порт 80 могло да делује."
+            ],
+            "explanation": "Firewall ACL правила се читају од врха prema дну и прво поклапање побеђује. Широко DENY HTTP правило постављено изнад PERMIT правила увек побеђује, блокирајући легитиман саобраћај иако нижи положај постоји радно правило дозволе. Редослед и специфичност су важни при писању ACL."
+        },
+        "sv": {
+            "title": "Portal nåbar",
+            "story": "Personalen vid receptionen säger att webbsidan Portal-01 inte har lästs in på hela morgonen, trots att den fungerade perfekt igår.",
+            "objective": "Återställ webåtkomst så att PC-Reception kan ladda Portal-01 över HTTP.",
+            "hints": [
+                "Förfrågan från PC-Reception kommer aldrig förbi FW-01 på vägen till Portal-01 — kontrollera vad som händer med den där.",
+                "FW-01 har en regel som nekar all HTTP-trafik till Portal-01:s adress innan regeln som skulle tillåta det når fram.",
+                "Ta bort ACL-regeln på FW-01 som nekar HTTP till 10.0.16.1 så att den lägre tillåtande regeln för portnummer 80 kan träda i kraft."
+            ],
+            "explanation": "Firewall ACL-regler läses från topp till botten och den första träffen vinner. En bred DENY HTTP-regel placerad över en PERMIT-regel vinner alltid och blockerar legitim trafik även om en fungerande tillåtande regel finns längre ned. Ordning och specificitet är viktiga när du skriver ACL-regler."
+        },
+        "sw": {
+            "title": "Portal Haiwezi Kufikia",
+            "story": "Wafanyikazi wa risepshoni wanasema ukurasa wa Portal-01 umekataaliwa kukamatia pangu lote, ingawa ulifanya kazi vizuri jana.",
+            "objective": "Rejesha ufikiaji wa wavuti ili PC-Reception iweze kupakia Portal-01 kupitia HTTP.",
+            "hints": [
+                "Ombi kutoka PC-Reception halina hata kwa FW-01 njiani kwenda Portal-01 — angalia kinachotokea nayo hapo.",
+                "FW-01 ina kanuni inayokataa trafiki yote ya HTTP inayoelekezwa kwa anwani ya Portal-01 kabla kanuni inayoruhusu kupokelewa.",
+                "Futa kanuni ya ACL kwenye FW-01 inayokataa HTTP kwa 10.0.16.1 ili kanuni ya chini ya ruhusa kwa nambari ya port 80 iweze kutumika."
+            ],
+            "explanation": "Kanuni za ACL za Firewall zinasomwa kutoka juu hadi chini na kibano cha kwanza kinashinda. Kanuni nzuri ya DENY HTTP iliyowekwa juu ya kanuni ya PERMIT daima inashinda na kubweka trafiki halali hata kama kanuni halisi ya ruhusa ipo chini. Utaratibu na specificity ni muhimu wakati wa kuandika kanuni za ACL."
+        },
+        "ta": {
+            "title": "Portal அடைய முடியாது",
+            "story": "ரிসெப்शன் பணியாளர்கள் Portal-01 வலைப்பக்கம் முழு காலையும் சுமைப்படுத்த மறுத்துவிட்டது, நேற்று நன்றாக செயல்பட்டது என்றாலும்.",
+            "objective": "வலை அணுகல் மீட்டமைக்கவும், PC-Reception HTTP மூலம் Portal-01 ஐ வெற்றிகரமாக சுமைப்படுத்த முடியும்.",
+            "hints": [
+                "PC-Reception இலிருந்து வரும் கோரிக்கை Portal-01 க்கு செல்லும் வழியில் FW-01 ஐ கடந்து செல்லாது — அங்கே அதற்கு என்ன நடக்கிறது என்பதை சரிபார்க்கவும்.",
+                "FW-01 Portal-01 இன் முகவரிக்கு செல்லும் அனைத்து HTTP ட்ராஃபிக்கைத் தடை செய்ய ஒரு விதி உள்ளது, இது அனுமதிக்கும் விதிக்கு முன்.",
+                "FW-01 இல் 10.0.16.1 க்கு HTTP தடை செய்யும் ACL விதி நீக்குக, இதனால் போர்ட் 80 க்கான கீழ் அனுமதி விதி செயல்பட முடியும்."
+            ],
+            "explanation": "ஃபயர்வால் ACL விதிகள் மேலிருந்து கீழே படிக்கப்படுகின்றன மற்றும் முதல் பொருத்தம் வெற்றிபெறுகிறது. PERMIT விதிக்கு மேலே வைக்கப்பட்ட பரந்த DENY HTTP விதி எப்போதும் வெற்றிபெறுகிறது மற்றும் நியாயமான ட்ராஃபிக்கைத் தடை செய்கிறது, கீழே ஒரு செயல்படும் அனுமதி விதி இருந்தாலும். ACL விதிகளை எழுதும் போது வரிசை மற்றும் நির்দிஷ்டতை என்பது முக்கியம்."
+        },
+        "te": {
+            "title": "పోర్టల్ చేరుకోలేనిది",
+            "story": "రిసెప్షన్ కార్మికులు Portal-01 వెబ్‌పేజీ సమస్త ఉదయం లోడ్ చేయడానికి నిరాకరించినట్లు చెప్పారు, నిన్న సరిగ్గా పనిచేసినప్పటికీ.",
+            "objective": "వెబ్ ప్రాప్తిని పునరుద్ధరించండి, తద్వారా PC-Reception HTTP ద్వారా Portal-01 ను విజయవంతంగా లోడ్ చేయగలదు.",
+            "hints": [
+                "PC-Reception నుండి అభ్యర్థన Portal-01 కి వెళ్ళే మార్గంలో FW-01 దాటి ఎక్కడైనా పొందలేదు — అక్కడ దానికి ఏమి జరుగుతుందో చెక్ చేయండి.",
+                "FW-01 కి Portal-01 నిరిక్షణకు వెళ్ళే సమస్త HTTP ట్రాఫిక్‌ను నిరాకరించే నియమం ఉంది, ఎలా కీ నిరీక్షణ నియమం ఎప్పుడూ చేరుకోదు.",
+                "FW-01 పై 10.0.16.1 కి HTTP ను నిరాకరించే ACL నియమాన్ని తొలగించండి, తద్వారా పోర్ట్ 80 కోసం దిగువ అనుమతి నియమం ప్రభావం చెలాయిస్తుంది."
+            ],
+            "explanation": "ఫైర్‌వాల్ ACL నియమాలు ఎగువ నుండి క్రిందికి చదవబడతాయి మరియు మొదటి సరిపోలిక జయితరుగా ఉంటుంది. PERMIT నియమం పైన ఉంచిన విస్తృత DENY HTTP నియమం ఎల్లప్పుడూ జయితరుగా ఉంటుంది మరియు చట్టసంగత ట్రాఫిక్‌ను నిరోధిస్తుంది, కీ క్రింద కార్యకరమైన అనుమతి నియమం ఉన్నప్పటికీ. ACL నియమాలను వ్రాసేటప్పుడు క్రమం మరియు నిర్దిష్టత ముఖ్యమైనవి."
+        },
+        "uk": {
+            "title": "Портал недосяжний",
+            "story": "Персонал ресепшену говорить, що веб-сторінка Portal-01 відмовляється завантажуватися весь ранок, хоча вчора вона працювала чудово.",
+            "objective": "Відновіть веб-доступ, щоб PC-Reception могла успішно завантажити Portal-01 через HTTP.",
+            "hints": [
+                "Запит від PC-Reception ніколи не проходить через FW-01 на шляху до Portal-01 — перевірте, що з ним там станеться.",
+                "FW-01 має правило, яке заборонює весь HTTP-трафік, спрямований на адресу Portal-01, перш ніж буде досягнуто правило, яке його дозволяє.",
+                "На FW-01 видаліть Правила ACL, яке забороняє HTTP на 10.0.16.1, щоб нижче розташоване правило дозволу для номер порту 80 могло вступити в силу."
+            ],
+            "explanation": "Правила ACL брандмауера читаються зверху вниз, і першим переслідуванням перемагає. Загальне правило DENY HTTP, розташоване над правилом PERMIT, завжди перемагає, блокуючи законний трафік, навіть якщо дальше вниз існує робоче правило дозволу. При написанні правил ACL важливі порядок і конкретність."
+        },
+        "ur": {
+            "title": "پورٹل ریچ نہیں ہو سکا",
+            "story": "Reception میں ڈیسک کے سٹاف کا کہنا ہے کہ Portal-01 کا ویب صفحہ پورے صبح لوڈ نہیں ہو سکا، اگرچہ یہ کل اچھی طرح کام کر رہا تھا۔",
+            "objective": "ویب رسائی بحال کریں تاکہ PC-Reception HTTP کے ذریعے Portal-01 کو کامیابی سے لوڈ کر سکے۔",
+            "hints": [
+                "PC-Reception کی درخواست FW-01 سے Portal-01 کی طرف کبھی آگے نہیں جاتی — یہاں اس کے ساتھ کیا ہوتا ہے اس کی جانچ کریں۔",
+                "FW-01پر ایک اصول ہے جو Portal-01 کے ایڈریس کی طرف جانے والی تمام HTTP ٹریفک کو مسترد کرتا ہے اس سے پہلے کہ اسے اجازت دینے والا اصول پہنچے۔",
+                "FW-01 پر، اس ACL اصول کو حذف کریں جو 10.0.16.1 کو HTTP سے مسترد کرتا ہے تاکہ پورٹ 80 کے لیے نچلا permit اصول کام کر سکے۔"
+            ],
+            "explanation": "Firewall ACLs اوپر سے نیچے تک پڑھے جاتے ہیں اور پہلا ملان جیتتا ہے۔ ایک وسیع DENY HTTP اصول جو PERMIT اصول سے اوپر رکھا گیا ہو ہمیشہ جیتے گا، جائز ٹریفک کو مسدود کرے گا اگرچہ ایک کارکردہ permit اصول مزید نیچے موجود ہے۔ ACLs لکھتے وقت ترتیب اور تفصیل اہم ہیں۔"
+        },
+        "zu": {
+            "title": "I-Portal Ayikakwazi Ukufinyelela",
+            "story": "Abasebenzi basefrontdesk ku-Reception bathethile ukuthi ikhasi liphakathi lika-Portal-01 lalwala ukukongeleza umuntu onke olwandle, noma ngabe walungile usuku olwandulele.",
+            "objective": "Buyisela ukufinyelela kwewebhu uphi PC-Reception ingakwazi ukulayitha I-Portal-01 ngaphezu kwe-HTTP.",
+            "hints": [
+                "Isicelo esisuka ku-PC-Reception asikaze sidlula kuFW-01 endleleni yayo iya ku-Portal-01 — hlola ukuthi kwenziwani kuyo lapho.",
+                "FW-01 inomthetho owumenyebile i-HTTP yonke iyondelela ku-akhawunthi ye-Portal-01 ngaphambi kokuba umthetho ozovumela ufike.",
+                "Ku-FW-01, susa umthetho we-ACL owuminya i-HTTP ku-10.0.16.1 uphi umthetho ovelele wephothi 80 ukwazi ukusebenza."
+            ],
+            "explanation": "I-Firewall ACLs ifundwa esigcwele ukuya phansi futhi ukufika kuqala kuyaphumelela. Umthetho obanzi we-DENY HTTP obekwe ngaphezulu komthetho we-PERMIT uzophakamisa njalo, uminya intrafiki elungile noma ngabe umthetho olusebenzayo we-permit ukhona phansi. Ukuhleleka nokungoti kubalulekile uma ubhala ama-ACLs."
+        },
+        "kn": {
+            "title": "ಪೋರ್ಟಲ್ ತಲುಪಲಾಗುತ್ತಿಲ್ಲ",
+            "story": "ರೆಸೆಪ್ಷನ್‌ನಲ್ಲಿ ಮುಂಭಾಗದ ಸಿಬ್ಬಂದಿ Portal-01 ವೆಬ್ ಪುಟವು ಎಲ್ಲೆ ಬೆಳಿಗ್ಗೆ ಲೋಡ್ ಆಗಲು ನಿರಾಕರಿಸಿದೆ ಎಂದು ಹೇಳುತ್ತಾರೆ, ಆದರೂ ಇದು ನಿನ್ನೆ ಸುಸ್ತವಾಗಿ ಕೆಲಸ ಮಾಡಿದೆ.",
+            "objective": "PC-Reception ವು HTTP ಮೂಲಕ Portal-01 ಅನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಲೋಡ್ ಮಾಡಬಹುದಾಗಿ ವೆಬ್ ಪ್ರವೇಶವನ್ನು ಪುನಃಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Reception ಇಂದ ಮಾಡಿದ ವಿನಂತಿ FW-01 ನ ಮೂಲಕ Portal-01 ಕಡೆಗೆ ಹೋಗುವಾಗ ಎಂದೂ ಮುಂದುವರೆಯುವುದಿಲ್ಲ — ಅಲ್ಲಿ ಅದಕ್ಕೆ ಏನಾಗುತ್ತದೆ ಎಂದು ನೋಡಿ.",
+                "FW-01 ಮೇಲೆ ಅದಕ್ಕೆ ಅನುಮತಿ ನೀಡುವ ನಿಯಮ ಎಂದೂ ತಲುಪುವುದಕ್ಕೂ ಮೊದಲು Portal-01 ನ ವಿಳಾಸಕ್ಕೆ ಹೆಚ್ಚಿನ HTTP ಟ್ರಾಫಿಕ್ ಅನ್ನು ನಿರಾಕರಿಸುವ ACL ನಿಯಮವಿದೆ.",
+                "FW-01 ರಲ್ಲಿ, 10.0.16.1 ಗೆ HTTP ಅನ್ನು ನಿರಾಕರಿಸುವ ACL ನಿಯಮವನ್ನು ಅಳಿಸಿ ಇದರಿಂದ ಪೋರ್ಟ್ 80 ರ ಕೆಳಗಿನ ಪರ್ಮಿಟ್ ನಿಯಮವು ಪರಿಣಾಮ ಬೀರಲು ಪಾರ್ಶ್ವವಾಗುತ್ತದೆ."
+            ],
+            "explanation": "Firewall ACL ಗಳು ಮೇಲೆಯಿಂದ ಕೆಳಕ್ಕೆ ಓದಲಾಗುತ್ತವೆ ಮತ್ತು ಮೊದಲ ಹೊಂದಾಣಿಕೆ ಗೆಲ್ಲುತ್ತದೆ. ವಿಶಾಲ DENY HTTP ನಿಯಮವನ್ನು PERMIT ನಿಯಮದ ಮೇಲೆ ಇರಿಸಿದರೆ ಅದು ಸಾಮಾನ್ಯವಾಗಿ ಗೆಲ್ಲುತ್ತದೆ, ಸಾಧುವಾದ ಟ್ರಾಫಿಕ್ ಅನ್ನು ನಿರ್ಬಂಧಿಸುತ್ತದೆ ಆದರೂ ಕೆಳಭಾಗದಲ್ಲಿ ಕೆಲಸ ಮಾಡುವ ಪರ್ಮಿಟ್ ನಿಯಮವಿದೆ. ಸರಿಸಾಲು ಮತ್ತು ನಿರ್ದಿಷ್ಟತೆ ACL ಅನ್ನು ಬರೆಯುವಾಗ ಮಹತ್ವವಾಗಿದೆ."
+        },
+        "si": {
+            "title": "පෙරමාණ ළඟා නොවිය",
+            "story": "ගෘහස්ථ ලබ්බිය දී මුස්ලිම් කාර්යාලය Portal-01 වෙබ් පිටුව සවස් පුරා පූරණය කිරීමට ප්‍රතික්ෂේප කර ඇති බව කියයි, එතරම් ඊයේ හොඳින් ක්‍රියා කර ඇත.",
+            "objective": "PC-Reception HTTP හරහා Portal-01 සාර්ථකව ලෙස පූරණය කිරීමට නැවතත් ඒක සවි කිරීම.",
+            "hints": [
+                "PC-Reception වෙතින් ඉල්ලීම FW-01 හරහා Portal-01 දෙසට යන අතරතුරු කිසිවෙකු ඉදිරිපත් නොවේ — එහිදී එයට කුමක් ඉටුවේ ගිය දෙසට බලන්න.",
+                "FW-01 හි Portal-01 ගේ ලිපිනට HTTP ටraffica ප්‍රතික්ෂේප කරන නීතියක් තිබේ එයට ඉඩ දෙන නීතිය කිසිවෙකු ළඟා නොවෙයි.",
+                "FW-01 හි 10.0.16.1 ට HTTP ප්‍රතික්ෂේප කරන ACL ප්‍රතිලේ සඳහා අයින් කරන්න එවිට පෝට් 80 වෙතින් පහළ ඉඩ නීතිය බලපාන්න."
+            ],
+            "explanation": "Firewall ACL නීති ඉහළ සිට පහළට කියවනු ලබන අතර පළමු ගැලපිම ජයග්‍රහණය කරයි. DENY HTTP බහු-පිටි නීතිය PERMIT නීතියට ඉහළින් තබා ඇත්නම් එය සාමාන්‍යයෙන් ජයග්‍රහණය කරනු ඇත, සාක්ෂ්‍ය ට්‍රැෆිక් බ්‍ලොක් කරනු ඇත, අගයෙන් පහළින් කර්ම නීතිය පවතින නමුත්."
+        }
+    }
+}
