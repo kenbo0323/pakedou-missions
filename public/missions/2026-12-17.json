@@ -1,0 +1,1316 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-17",
+    "number": 88,
+    "difficulty": 3,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "missing_route"
+    ],
+    "concepts": [
+        "static-route"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Design",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.13.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.13.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.13.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.18.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.24.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.18.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Branch",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.18.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.24.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Branch",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Portal-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.24.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.24.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "ja": {
+            "title": "支社からHQファイルにアクセスできない",
+            "story": "支社のスタッフから、Portal-01で本社の必要なファイルが読み込めないと報告がありました。PC-Designからのリクエストが、今日はずっと応答を得られていないようです。",
+            "objective": "PC-DesignからPortal-01へのHTTPアクセスを復旧させる。",
+            "hints": [
+                "Portal-01からPC-Designへ戻る応答が、Router-Branchを通過できていません。ハンドシェイクがそこで止まり、タイムアウトしています。",
+                "Router-Branchには、PC-Designのネットワーク(10.0.13.0/255.255.255.0)への経路情報がないため、戻りの通信を転送できずに破棄しています。",
+                "Router-Branchで、10.0.13.0/255.255.255.0 宛ての静的ルートを、ネクストホップ 10.0.18.1、ポート 0 で追加してください。"
+            ],
+            "explanation": "ルーターは、転送先となるすべてのリモートネットワークについて明示的なルート情報を持っている必要があります。Router-BranchはRouter-HQ側のリンクへの送り方は分かっていましたが、PC-Designのサブネットを示すルートがなかったため、Portal-01からの応答が黙って破棄され、TCPのハンドシェイクがタイムアウトしてしまいました。"
+        },
+        "zh-CN": {
+            "title": "分公司无法访问总部文件",
+            "story": "分公司员工报告说 Portal-01 无法加载他们需要的总部文件。今天来自 PC-Design 的请求似乎没有收到任何回复。",
+            "objective": "恢复 PC-Design 到 Portal-01 的 HTTP 访问。",
+            "hints": [
+                "Portal-01 的回复返回给 PC-Design 时在 Router-Branch 处中断 - 握手在那里停滞并超时。",
+                "Router-Branch 没有条目告诉它如何到达 PC-Design 的网络（10.0.13.0/255.255.255.0），因此它丢弃返回流量而不是转发。",
+                "在 Router-Branch 上，为 10.0.13.0/255.255.255.0 添加一条静态路由，下一跳为 10.0.18.1，端口号为 0。"
+            ],
+            "explanation": "路由器需要为它必须转发的每个远程网络都有一个明确的条目。Router-Branch 知道如何向 Router-HQ 链接发送数据包，但没有描述 PC-Design 子网的路由，所以来自 Portal-01 的回复被静默丢弃，导致 TCP 握手超时。"
+        },
+        "zh-TW": {
+            "title": "分公司無法存取總部檔案",
+            "story": "分公司員工回報 Portal-01 無法載入他們需要的總部檔案。今天來自 PC-Design 的請求似乎沒有收到任何回應。",
+            "objective": "恢復 PC-Design 到 Portal-01 的 HTTP 存取。",
+            "hints": [
+                "Portal-01 的回覆返回給 PC-Design 時在 Router-Branch 處中斷 - 握手在那裡停滯並逾時。",
+                "Router-Branch 沒有項目告訴它如何到達 PC-Design 的網路（10.0.13.0/255.255.255.0），因此它捨棄返回流量而不是轉發。",
+                "在 Router-Branch 上，為 10.0.13.0/255.255.255.0 新增一條靜態路由，下一跳為 10.0.18.1，連接埠號為 0。"
+            ],
+            "explanation": "路由器需要為它必須轉發的每個遠端網路都有一個明確的項目。Router-Branch 知道如何向 Router-HQ 連結傳送封包，但沒有描述 PC-Design 子網的路由，所以來自 Portal-01 的回覆被無聲捨棄，導致 TCP 握手逾時。"
+        },
+        "ko": {
+            "title": "분공소가 본사 파일에 액세스할 수 없음",
+            "story": "분공소 직원들이 Portal-01이 본사에서 필요한 파일을 로드할 수 없다고 보고했습니다. 오늘 PC-Design에서 보낸 요청에 응답이 오지 않는 것 같습니다.",
+            "objective": "PC-Design에서 Portal-01로의 HTTP 액세스를 복구합니다.",
+            "hints": [
+                "Portal-01의 응답이 PC-Design으로 돌아가면서 Router-Branch를 지나가지 못합니다 - 핸드셰이크가 그곳에서 멈추고 시간 초과됩니다.",
+                "Router-Branch에는 PC-Design의 네트워크(10.0.13.0/255.255.255.0)에 도달하는 방법을 알려주는 항목이 없으므로, 반환 트래픽을 전달하는 대신 삭제합니다.",
+                "Router-Branch에서 10.0.13.0/255.255.255.0에 대한 정적 경로를 추가합니다. 다음 홉은 10.0.18.1, 포트 번호는 0입니다."
+            ],
+            "explanation": "라우터는 전달해야 하는 모든 원격 네트워크에 대해 명시적 항목이 필요합니다. Router-Branch는 Router-HQ 링크로 패킷을 보내는 방법을 알았지만 PC-Design 서브넷을 설명하는 경로가 없어서 Portal-01의 응답이 자동으로 삭제되어 TCP 핸드셰이크가 시간 초과되었습니다."
+        },
+        "es": {
+            "title": "La sucursal no puede acceder a los archivos de la matriz",
+            "story": "El personal de la sucursal reporta que Portal-01 no carga los archivos que necesitan desde la matriz. La solicitud desde PC-Design hoy no parece obtener respuesta.",
+            "objective": "Restaurar el acceso HTTP desde PC-Design a Portal-01.",
+            "hints": [
+                "La respuesta de Portal-01 que regresa a PC-Design nunca pasa Router-Branch - el handshake se detiene y vence allí.",
+                "Router-Branch no tiene una entrada que le indique cómo llegar a la red de PC-Design (10.0.13.0/255.255.255.0), por lo que descarta el tráfico de retorno en lugar de reenviarlo.",
+                "En Router-Branch, agregue una ruta estática para 10.0.13.0/255.255.255.0 con siguiente salto 10.0.18.1 en el número de puerto 0."
+            ],
+            "explanation": "Los routers necesitan una entrada explícita para cada red remota a la que deben reenviar. Router-Branch sabía cómo enviar paquetes al enlace de Router-HQ pero no tenía una ruta que describiera la subred de PC-Design, por lo que las respuestas de Portal-01 se descartaban silenciosamente, lo que causa que el handshake TCP agote el tiempo de espera."
+        },
+        "pt-BR": {
+            "title": "Filial não consegue acessar arquivos da matriz",
+            "story": "Funcionários da filial relatam que Portal-01 não carrega os arquivos necessários da matriz. O pedido de PC-Design hoje não parece estar recebendo resposta.",
+            "objective": "Restaurar o acesso HTTP de PC-Design para Portal-01.",
+            "hints": [
+                "A resposta de Portal-01 voltando para PC-Design nunca passa Router-Branch - o handshake trava e expira lá.",
+                "Router-Branch não tem uma entrada que indique como alcançar a rede de PC-Design (10.0.13.0/255.255.255.0), por isso descarta o tráfego de retorno em vez de encaminhá-lo.",
+                "Em Router-Branch, adicione uma rota estática para 10.0.13.0/255.255.255.0 via próximo salto 10.0.18.1 na porta número 0."
+            ],
+            "explanation": "Os routers precisam de uma entrada explícita para cada rede remota para a qual devem encaminhar. Router-Branch sabia como enviar pacotes para o link de Router-HQ, mas não tinha uma rota descrevendo a sub-rede de PC-Design, então as respostas de Portal-01 foram silenciosamente descartadas, causando o handshake TCP expirar."
+        },
+        "de": {
+            "title": "Zweigstelle kann HQ-Dateien nicht erreichen",
+            "story": "Mitarbeiter der Zweigstelle berichten, dass Portal-01 die benötigten Dateien von der Zentrale nicht lädt. Die Anfrage von PC-Design scheint heute keine Antwort zu bekommen.",
+            "objective": "HTTP-Zugriff von PC-Design auf Portal-01 wiederherstellen.",
+            "hints": [
+                "Die Antwort von Portal-01 zurück an PC-Design kommt nicht über Router-Branch hinaus – der Handshake bleibt dort stecken und läuft ab.",
+                "Router-Branch hat keinen Eintrag, um das Netzwerk von PC-Design (10.0.13.0/255.255.255.0) zu erreichen, daher verwirft es den Rückverkehr, anstatt ihn weiterzuleiten.",
+                "Fügen Sie auf Router-Branch eine statische Route für 10.0.13.0/255.255.255.0 über Nächster Hop 10.0.18.1 auf Portnummer 0 hinzu."
+            ],
+            "explanation": "Router benötigen einen expliziten Eintrag für jedes entfernte Netzwerk, das sie weiterleiten müssen. Router-Branch wusste, wie man Pakete an die Verbindung von Router-HQ sendet, hatte aber keine Route für das Subnetz von PC-Design, daher wurden Antworten von Portal-01 stillschweigend verworfen, was zum Timeout des TCP-Handshake führte."
+        },
+        "fr": {
+            "title": "La succursale ne peut pas accéder aux fichiers du siège",
+            "story": "Le personnel de la succursale signale que Portal-01 ne charge pas les fichiers dont il a besoin du siège. La demande de PC-Design ne semble pas obtenir de réponse aujourd'hui.",
+            "objective": "Restaurer l'accès HTTP de PC-Design vers Portal-01.",
+            "hints": [
+                "La réponse de Portal-01 retournant à PC-Design ne franchit jamais Router-Branch - la négociation s'arrête et expire à cet endroit.",
+                "Router-Branch n'a pas d'entrée indiquant comment atteindre le réseau de PC-Design (10.0.13.0/255.255.255.0), il abandonne donc le trafic retour au lieu de le transférer.",
+                "Sur Router-Branch, ajoutez une route statique pour 10.0.13.0/255.255.255.0 via saut suivant 10.0.18.1 sur numéro de port 0."
+            ],
+            "explanation": "Les routeurs ont besoin d'une entrée explicite pour chaque réseau distant qu'ils doivent transférer. Router-Branch savait comment envoyer des paquets vers le lien de Router-HQ mais n'avait pas de route décrivant le sous-réseau de PC-Design, donc les réponses de Portal-01 ont été silencieusement abandonnées, causant l'expiration de la négociation TCP."
+        },
+        "hi": {
+            "title": "शाखा कार्यालय HQ फ़ाइलों तक नहीं पहुंच सकता",
+            "story": "शाखा कार्यालय के कर्मचारी रिपोर्ट करते हैं कि Portal-01 मुख्यालय से आवश्यक फ़ाइलें लोड नहीं कर रहा है। PC-Design से अनुरोध आज कोई जवाब नहीं मिल रहा है।",
+            "objective": "PC-Design से Portal-01 तक HTTP एक्सेस पुनः स्थापित करें।",
+            "hints": [
+                "Portal-01 का जवाब PC-Design को वापस Router-Branch से आगे नहीं निकल पाता - हैंडशेक वहीं रुक जाता है और समय समाप्त हो जाता है।",
+                "Router-Branch के पास PC-Design के नेटवर्क (10.0.13.0/255.255.255.0) तक पहुंचने का कोई प्रविष्टि नहीं है, इसलिए यह रिटर्न ट्रैफिक को आगे भेजने के बजाय छोड़ देता है।",
+                "Router-Branch पर, 10.0.13.0/255.255.255.0 के लिए एक स्टैटिक रूट जोड़ें अगला हॉप 10.0.18.1, पोर्ट नंबर 0 पर।"
+            ],
+            "explanation": "राउटर को हर रिमोट नेटवर्क के लिए एक स्पष्ट प्रविष्टि की आवश्यकता होती है जिसे उन्हें आगे भेजना होता है। Router-Branch को Router-HQ के लिंक को पैकेट भेजने का तरीका पता था लेकिन PC-Design की सबनेट का वर्णन करने के लिए कोई रूट नहीं था, इसलिए Portal-01 के जवाब को चुपचाप छोड़ दिया गया, जिससे TCP हैंडशेक समय समाप्त हो गया।"
+        },
+        "id": {
+            "title": "Kantor Cabang Tidak Dapat Menjangkau File HQ",
+            "story": "Staf kantor cabang melaporkan bahwa Portal-01 tidak memuat file yang mereka butuhkan dari kantor pusat. Permintaan dari PC-Design tampaknya tidak mendapat respons hari ini.",
+            "objective": "Pulihkan akses HTTP dari PC-Design ke Portal-01.",
+            "hints": [
+                "Balasan Portal-01 kembali ke PC-Design tidak pernah melewati Router-Branch - jabat tangan macet dan habis waktu di sana.",
+                "Router-Branch tidak memiliki entri yang memberi tahu cara menjangkau jaringan PC-Design (10.0.13.0/255.255.255.0), jadi ia menghapus lalu lintas balik alih-alih meneruskannya.",
+                "Di Router-Branch, tambahkan rute statis untuk 10.0.13.0/255.255.255.0 melalui hop berikutnya 10.0.18.1 pada nomor port 0."
+            ],
+            "explanation": "Router memerlukan entri eksplisit untuk setiap jaringan jarak jauh yang harus mereka teruskan. Router-Branch tahu cara mengirim paket ke tautan Router-HQ tetapi tidak memiliki rute yang menggambarkan subnet PC-Design, jadi balasan dari Portal-01 dihapus diam-diam, menyebabkan jabat tangan TCP habis waktu."
+        },
+        "ru": {
+            "title": "Филиал не может получить доступ к файлам HQ",
+            "story": "Сотрудники филиала сообщают, что Portal-01 не загружает необходимые им файлы из штаб-квартиры. Запрос от PC-Design не получает ответа.",
+            "objective": "Восстановить HTTP-доступ от PC-Design к Portal-01.",
+            "hints": [
+                "Ответ Portal-01, возвращаемый к PC-Design, не проходит дальше Router-Branch - рукопожатие зависает и истекает прямо там.",
+                "Router-Branch не имеет записи о том, как достичь сети PC-Design (10.0.13.0/255.255.255.0), поэтому он отбрасывает обратный трафик вместо его пересылки.",
+                "На Router-Branch добавьте статический маршрут для 10.0.13.0/255.255.255.0 через следующий узел 10.0.18.1 на номер порта 0."
+            ],
+            "explanation": "Маршрутизаторам требуется явная запись для каждой удаленной сети, которую они должны пересылать. Router-Branch знал, как отправлять пакеты на канал Router-HQ, но не имел маршрута, описывающего подсеть PC-Design, поэтому ответы от Portal-01 молча отбрасывались, что приводило к истечению времени TCP-рукопожатия."
+        },
+        "it": {
+            "title": "Ufficio distaccato non riesce a raggiungere i file della sede",
+            "story": "Il personale dell'ufficio distaccato segnala che Portal-01 non carica i file necessari dalla sede principale. La richiesta da PC-Design non sembra ricevere risposta oggi.",
+            "objective": "Ripristinare l'accesso HTTP da PC-Design a Portal-01.",
+            "hints": [
+                "La risposta di Portal-01 che ritorna a PC-Design non riesce a passare oltre Router-Branch - l'handshake si blocca e scade lì.",
+                "Router-Branch non ha un'entry che gli dica come raggiungere la rete di PC-Design (10.0.13.0/255.255.255.0), quindi elimina il traffico di ritorno invece di inoltrarlo.",
+                "Su Router-Branch, aggiungi una static route per 10.0.13.0/255.255.255.0 con next hop 10.0.18.1 sulla porta 0."
+            ],
+            "explanation": "I Router necessitano di un'entry esplicita per ogni rete remota a cui devono inoltrare. Router-Branch sapeva come inviare pacchetti al collegamento di Router-HQ ma non aveva una route che descrivesse la subnet di PC-Design, quindi le risposte da Portal-01 venivano silenziosamente eliminate, causando il timeout dell'handshake TCP."
+        },
+        "tr": {
+            "title": "Şube Ofisi HQ Dosyalarına Ulaşamıyor",
+            "story": "Şube ofisi personeli, Portal-01'in merkez ofisten ihtiyaç duydukları dosyaları yükleyemediğini bildiriyor. PC-Design'den gelen istek bugün yanıt almıyor.",
+            "objective": "PC-Design'den Portal-01'e HTTP erişimini yeniden sağlayın.",
+            "hints": [
+                "Portal-01'in PC-Design'e geri gönderdiği yanıt Router-Branch'i geçemiyor - el sıkışması orada durmuş ve zaman aşımına uğramış.",
+                "Router-Branch, PC-Design'in ağına (10.0.13.0/255.255.255.0) nasıl ulaşacağını söyleyen bir entry'ye sahip değildir, bu nedenle dönüş trafiğini iletme yerine bırakır.",
+                "Router-Branch'te, 10.0.13.0/255.255.255.0 için Sonraki sıçrama 10.0.18.1 ve Port numarası 0 olacak şekilde static route ekleyin."
+            ],
+            "explanation": "Router'lar iletmeleri gereken her uzak ağ için açık bir entry'ye ihtiyaç duyar. Router-Branch, Router-HQ'nun bağlantısına nasıl paket göndereceğini biliyordu ancak PC-Design'in alt ağını tanımlayan bir route'u yoktu, bu nedenle Portal-01'den gelen yanıtlar sessizce bırakıldı ve TCP el sıkışması zaman aşımına uğradı."
+        },
+        "th": {
+            "title": "สำนักงานสาขาไม่สามารถเข้าถึงไฟล์ที่สำนักงานใหญ่",
+            "story": "เจ้าหน้าที่สำนักงานสาขาแจ้งว่า Portal-01 ไม่สามารถโหลดไฟล์ที่จำเป็นจากสำนักงานใหญ่ได้ คำขอจาก PC-Design ดูเหมือนจะไม่ได้รับการตอบสนองในวันนี้",
+            "objective": "เรียกคืนการเข้าถึง HTTP จาก PC-Design ไปยัง Portal-01",
+            "hints": [
+                "การตอบกลับจาก Portal-01 ไปยัง PC-Design ไม่สามารถผ่าน Router-Branch - การจับมือหยุดชั่วคราวและหมดเวลาที่นั่น",
+                "Router-Branch ไม่มีรายการบอกว่าจะเข้าถึงเครือข่ายของ PC-Design (10.0.13.0/255.255.255.0) ได้อย่างไร ดังนั้นจึงทิ้งการรับส่งข้อมูลกลับแทนที่จะส่งต่อ",
+                "บน Router-Branch เพิ่มเส้นทางคงที่สำหรับ 10.0.13.0/255.255.255.0 ที่มี ฮ็อปถัดไป 10.0.18.1 บนหมายเลขพอร์ต 0"
+            ],
+            "explanation": "Router ต้องการรายการที่ชัดเจนสำหรับเครือข่ายระยะไกลทุกเครือข่ายที่พวกเขาต้องส่งต่อ Router-Branch รู้วิธีส่งแพ็กเก็ตไปยังลิงก์ของ Router-HQ แต่ไม่มีเส้นทางที่อธิบายซับเน็ตของ PC-Design ดังนั้นการตอบกลับจาก Portal-01 จึงถูกทิ้งอย่างเงียบ ๆ ทำให้การจับมือ TCP หมดเวลา"
+        },
+        "vi": {
+            "title": "Văn phòng chi nhánh không thể truy cập tệp của VP chính",
+            "story": "Nhân viên văn phòng chi nhánh báo cáo rằng Portal-01 không thể tải các tệp cần thiết từ VP chính. Yêu cầu từ PC-Design dường như không nhận được phản hồi hôm nay.",
+            "objective": "Khôi phục quyền truy cập HTTP từ PC-Design đến Portal-01.",
+            "hints": [
+                "Phản hồi từ Portal-01 quay lại PC-Design không thể vượt quá Router-Branch - bắt tay dừng lại và hết thời gian ngay tại đó.",
+                "Router-Branch không có mục nào cho biết cách tiếp cận mạng của PC-Design (10.0.13.0/255.255.255.0), vì vậy nó loại bỏ lưu lượng trở lại thay vì chuyển tiếp.",
+                "Trên Router-Branch, hãy thêm tuyến tĩnh cho 10.0.13.0/255.255.255.0 với Hop tiếp theo 10.0.18.1 trên Số cổng 0."
+            ],
+            "explanation": "Router cần một mục rõ ràng cho mỗi mạng từ xa mà chúng phải chuyển tiếp. Router-Branch biết cách gửi gói tin đến liên kết của Router-HQ nhưng không có tuyến mô tả mạng con của PC-Design, vì vậy các phản hồi từ Portal-01 bị xóa một cách im lặng, gây ra hết thời gian bắt tay TCP."
+        },
+        "af": {
+            "title": "Takanskantoor kan HK-lêers nie bereik nie",
+            "story": "Personeel van die takanskantoor rapporteer dat Portal-01 nie die lêers wat hulle vanuit die hoofkwartier nodig het, kan laai nie. Die versoek van PC-Design ontvang vandag geen antwoord.",
+            "objective": "Herstel HTTP-toegang van PC-Design na Portal-01.",
+            "hints": [
+                "Portal-01 se antwoord wat terug na PC-Design gaan, kom nie verby Router-Branch nie - die handskuif bly staan en loop tyd af presies daar.",
+                "Router-Branch het geen inskrywing wat dit vertel hoe om PC-Design se netwerk (10.0.13.0/255.255.255.0) te bereik nie, dus los dit terugverkeer in plaas daarvan.",
+                "Op Router-Branch, voeg 'n statiese roete vir 10.0.13.0/255.255.255.0 by met volgende hop 10.0.18.1 op poortnommer 0."
+            ],
+            "explanation": "Roeteerders het 'n uitdruklike inskrywing nodig vir elke afgeleë netwerk waarheen hulle moet stuur. Router-Branch het geweet hoe om pakkette na Router-HQ se skakel te stuur, maar het geen roete gehad wat PC-Design se subnette beskryf nie, dus is antwoorde van Portal-01 stilweg verwerp, wat die TCP-handskuif laat tyd loop."
+        },
+        "am": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "ar": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "az": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "be": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "bg": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "bn": {
+            "title": "শাখা অফিস HQ ফাইল অ্যাক্সেস করতে পারছে না",
+            "story": "শাখা অফিসের কর্মীরা জানাচ্ছেন যে Portal-01 সদর দপ্তর থেকে প্রয়োজনীয় ফাইল লোড করছে না। আজ PC-Design থেকে পাঠানো অনুরোধ কোনো উত্তর পাচ্ছে না।",
+            "objective": "PC-Design থেকে Portal-01-এ HTTP অ্যাক্সেস পুনরুদ্ধার করুন।",
+            "hints": [
+                "Portal-01-এর PC-Design-এ ফিরে যাওয়ার উত্তর Router-Branch-এর বাইরে যায় না - হ্যান্ডশেক সেখানেই থেমে যায় এবং সময় শেষ হয়।",
+                "Router-Branch-এর কাছে PC-Design-এর নেটওয়ার্ক (10.0.13.0/255.255.255.0) কীভাবে পৌঁছাতে হয় তা বলার জন্য কোনো এন্ট্রি নেই, তাই এটি ফরওয়ার্ড করার পরিবর্তে রিটার্ন ট্রাফিক ড্রপ করে।",
+                "Router-Branch-এ 10.0.13.0/255.255.255.0 এর জন্য একটি স্ট্যাটিক রুট যোগ করুন, নেক্সট হপ 10.0.18.1 এবং পোর্ট 0-এ।"
+            ],
+            "explanation": "রাউটারদের প্রতিটি রিমোট নেটওয়ার্কের জন্য একটি স্পষ্ট এন্ট্রি প্রয়োজন যেখানে তারা ফরওয়ার্ড করবে। Router-Branch জানতো কীভাবে Router-HQ-এর লিঙ্কে প্যাকেট পাঠাতে হয় কিন্তু PC-Design-এর সাবনেট বর্ণনা করে এমন কোনো রুট ছিল না, তাই Portal-01 থেকে আসা উত্তর নীরবে ড্রপ হয়েছিল, যার ফলে TCP হ্যান্ডশেক সময় শেষ হয়ে গেছে।"
+        },
+        "ca": {
+            "title": "L'oficina sucursal no pot accedir als fitxers de la seu",
+            "story": "El personal de l'oficina sucursal reporta que Portal-01 no carrega els fitxers que necessiten de la seu central. La sol·licitud de PC-Design no sembla rebre cap resposta avui.",
+            "objective": "Restaurar l'accés HTTP de PC-Design a Portal-01.",
+            "hints": [
+                "La resposta de Portal-01 que torna a PC-Design no supera Router-Branch - l'establiment de connexió s'atura allà i expira.",
+                "Router-Branch no té cap entrada que li indiqui com arribar a la xarxa de PC-Design (10.0.13.0/255.255.255.0), així que descarta el tràfic de retorn en lloc de redirigir-lo.",
+                "A Router-Branch, afegiu una ruta estàtica per a 10.0.13.0/255.255.255.0 via salt següent 10.0.18.1 al port 0."
+            ],
+            "explanation": "Els encaminadors necessiten una entrada explícita per a cada xarxa remota a la qual han de redirigir. Router-Branch sabia com enviar paquets a l'enllaç de Router-HQ però no tenia cap ruta que descrivís la subxarxa de PC-Design, així que les respostes de Portal-01 es descartaven silenciosament, causant que l'establiment de connexió TCP expirés."
+        },
+        "cs": {
+            "title": "Pobočka nemůže dosáhnout soubory v HQ",
+            "story": "Zaměstnanci pobočky hlásí, že Portal-01 nenačítá potřebné soubory z centrály. Požadavek z PC-Design dnes zřejmě nedostává odpověď.",
+            "objective": "Obnovit HTTP přístup z PC-Design do Portal-01.",
+            "hints": [
+                "Odpověď Portal-01 vracející se k PC-Design neprojde Router-Branch - handshake se tam zasekne a vyprší časový limit.",
+                "Router-Branch nemá položku, která by mu řekla, jak dosáhnout sítě PC-Design (10.0.13.0/255.255.255.0), takže zahodí návratový provoz místo jeho přeposílání.",
+                "Na Router-Branch přidejte statickou trasu pro 10.0.13.0/255.255.255.0 s dalším skokem 10.0.18.1 na portu 0."
+            ],
+            "explanation": "Směrovače vyžadují explicitní položku pro každou vzdálenou síť, na kterou mají přeposílat. Router-Branch věděl, jak posílat pakety na propojení Router-HQ, ale neměl trasu popisující podsíť PC-Design, takže odpovědi z Portal-01 byly tiše zahozeny, což způsobilo vypršení časového limitu handshake TCP."
+        },
+        "da": {
+            "title": "Filialkontoret kan ikke nå HQ-filerne",
+            "story": "Medarbejdere på filialkontoret rapporterer, at Portal-01 ikke indlæser de filer, de har brug for fra hovedkvarteret. Anmodningen fra PC-Design ser ikke ud til at få svar i dag.",
+            "objective": "Gendan HTTP-adgang fra PC-Design til Portal-01.",
+            "hints": [
+                "Portal-01's svar tilbage til PC-Design kommer ikke forbi Router-Branch - handshakee stopper og udløber der.",
+                "Router-Branch har ingen post, der fortæller den, hvordan den når PC-Design-netværket (10.0.13.0/255.255.255.0), så den kasserer returtrafikken i stedet for at videresende den.",
+                "Tilføj en statisk rute for 10.0.13.0/255.255.255.0 på Router-Branch via næste hop 10.0.18.1 på port 0."
+            ],
+            "explanation": "Routere har brug for en eksplicit post for hver fjernnetværk, de skal videresende til. Router-Branch vidste, hvordan den skulle sende pakker til Router-HQ's link, men havde ingen rute, der beskrev PC-Design-undernettet, så svar fra Portal-01 blev stiltiende kasseret, hvilket fik TCP-handshakeen til at udløbe."
+        },
+        "el": {
+            "title": "Το υποκατάστημα δεν μπορεί να φτάσει τα αρχεία της έδρας",
+            "story": "Το προσωπικό του υποκαταστήματος αναφέρει ότι το Portal-01 δεν φορτώνει τα αρχεία που χρειάζονται από την έδρα. Το αίτημα από PC-Design φαίνεται ότι δεν λαμβάνει απάντηση σήμερα.",
+            "objective": "Επαναφορά της πρόσβασης HTTP από PC-Design σε Portal-01.",
+            "hints": [
+                "Η απάντηση του Portal-01 που επιστρέφει στο PC-Design δεν περνά από το Router-Branch - το handshake σταματά εκεί και λήγει.",
+                "Το Router-Branch δεν έχει καμία καταχώρηση που να του λέει πώς να φτάσει στο δίκτυο του PC-Design (10.0.13.0/255.255.255.0), οπότε απορρίπτει την κίνηση επιστροφής αντί να την προωθήσει.",
+                "Στο Router-Branch, προσθέστε μια στατική διαδρομή για 10.0.13.0/255.255.255.0 μέσω επόμενου βήματος 10.0.18.1 στη θύρα 0."
+            ],
+            "explanation": "Τα δρομολογητές χρειάζονται μια ρητή καταχώρηση για κάθε απομακρυσμένο δίκτυο στο οποίο πρέπει να προωθούν. Το Router-Branch ήξερε πώς να στέλνει πακέτα στη σύνδεση του Router-HQ αλλά δεν είχε διαδρομή που να περιγράφει το υποδίκτυο του PC-Design, επομένως οι απαντήσεις από το Portal-01 απορρίφθηκαν σιωπηρά, προκαλώντας το TCP handshake να λήξει."
+        },
+        "et": {
+            "title": "Filiaalkontor ei jõua HQ failidele",
+            "story": "Filiaalkontoris teatavad töötajad, et Portal-01 ei laadi neile vajalikke faile peaasutusest. PC-Design'i päring ei saa täna vastust.",
+            "objective": "Taastage HTTP-juurdepääs PC-Design'ist Portal-01-le.",
+            "hints": [
+                "Portal-01 vastus PC-Design-ile ei jõua Router-Branch'ist kaugemale - kätlus seisub ja aegub täpselt seal.",
+                "Router-Branch'il puudub kirje, mis näitaks, kuidas jõuda PC-Design'i võrkuni (10.0.13.0/255.255.255.0), seega langeb see tagasiliiklus asemel edastamise asemel.",
+                "Lisage Router-Branch'i staatilise marsruudi 10.0.13.0/255.255.255.0 järgmise hüppe 10.0.18.1 juurde pordinumbrile 0."
+            ],
+            "explanation": "Ruuteritel peab olema otsene kirje iga kaugvõrgu jaoks, kuhu nad peaksid pakette edastama. Router-Branch teadis, kuidas saata pakette Router-HQ'i lingi juurde, kuid tal puudus marsruut, mis kirjeldaks PC-Design'i alamvõrku, nii et Portal-01'st pärit vastused jäeti varsti ära ja TCP kätlus aegus."
+        },
+        "eu": {
+            "title": "Filialeko bulegoa ezin ditu HQko fitxategiak atxiki",
+            "story": "Filialeko bulegoko enplegutuak esaten dute Portal-01 ez duela behar dituzten fitxategiak kargatu nagusitik. PC-Design'etik datorren eskaera ez du erantzunik gaur.",
+            "objective": "Berreskuratu HTTP sarrera PC-Design'etik Portal-01-rako.",
+            "hints": [
+                "Portal-01'eko erantzuna PC-Design-era ez da Router-Branch'etik aurrera egiten - esteka geldituta eta agortuta geratzen da bertan.",
+                "Router-Branch'ek ez du sarrera PC-Design'eko sarera (10.0.13.0/255.255.255.0) nola iritsi ahal izateko, beraz itzuli trafikoa ehundu egiten du biderkatzea baino.",
+                "Gehitu Router-Branch-en bideratze-taula sarera 10.0.13.0/255.255.255.0 hurrengo jauzia 10.0.18.1-ra ataka-zenbakia 0-an."
+            ],
+            "explanation": "Bideratzaileek sarrera esplizitua izan behar dute urruneko sare bakoitzarentzat trafikoa biderkatu behar duten. Router-Branch'ek jakin zuen Router-HQ'eko esteka-zenbakira paketeak bidali ahal izateko, baina ez zuen ruta PC-Design'eko azpissarea deskribatzeko, beraz Portal-01'etik itzulitako erantzunak hila utzi ziren eta TCP esteka agortua zen."
+        },
+        "fa": {
+            "title": "دفتر شعبه نمی‌تواند به فایل‌های مرکز دسترسی پیدا کند",
+            "story": "کارکنان دفتر شعبه گزارش می‌دهند که Portal-01 نمی‌تواند فایل‌های مورد نیاز خود را از مرکز بارگذاری کند. درخواست از PC-Design امروز هیچ پاسخی دریافت نمی‌کند.",
+            "objective": "دسترسی HTTP را از PC-Design به Portal-01 بازیابی کنید.",
+            "hints": [
+                "پاسخ Portal-01 برگشتی به PC-Design هرگز از Router-Branch فراتر نمی‌رود - دست‌دادن در آنجا متوقف شده و زمان‌بر می‌شود.",
+                "Router-Branch هیچ ورودی برای دسترسی به شبکه PC-Design (10.0.13.0/255.255.255.0) ندارد، بنابراین ترافیک بازگشتی را حذف می‌کند.",
+                "در Router-Branch، یک مسیر ثابت برای 10.0.13.0/255.255.255.0 با هاپ بعدی 10.0.18.1 روی شماره پورت 0 اضافه کنید."
+            ],
+            "explanation": "روترها باید برای هر شبکه دور‌دستی که باید ترافیک را جلو بفرستند، یک ورودی صریح داشته باشند. Router-Branch می‌دانست چگونه بسته‌ها را به پیوند Router-HQ بفرستد، اما هیچ مسیری برای توصیف زیرشبکه PC-Design نداشت، بنابراین پاسخ‌های Portal-01 بدون سرو ریخته شدند و دست‌دادن TCP زمان‌بر شد."
+        },
+        "fi": {
+            "title": "Sivukonttori ei pääse HQ-tiedostoihin",
+            "story": "Sivukonttorin työntekijät raportoivat, että Portal-01 ei lataa heille tarvittavia tiedostoja pääkonttorilta. PC-Design'iltä lähetetty pyyntö ei saa vastausta tänään.",
+            "objective": "Palauta HTTP-pääsy PC-Design'ista Portal-01-een.",
+            "hints": [
+                "Portal-01'n vastaus takaisin PC-Design'ille ei pääse Router-Branch'in yli - kättelö jumittuu ja aikakatkaisu tapahtuu juuri siellä.",
+                "Router-Branch'illa ei ole merkintää, joka kertoo, kuinka saavuttaa PC-Design'in verkko (10.0.13.0/255.255.255.0), joten se pudottaa paluuliikenteen edistämisen sijaan.",
+                "Lisää Router-Branch'iin staatinen reitti kohteelle 10.0.13.0/255.255.255.0 seuraavalla hypyllä 10.0.18.1 porttinumerolla 0."
+            ],
+            "explanation": "Reitittimet tarvitsevat eksplisiittisen merkinnän jokaiselle etäisille verkoille, joille niiden on toimitettava paketit. Router-Branch tiesi, kuinka lähettää paketteja Router-HQ'n linkkiin, mutta sillä ei ollut reittiä, joka kuvailisi PC-Design'in aliverkkoa, joten Portal-01'sta paluulaiset pudotettiin hiljaa ja TCP-kättelö aikakatkaistiin."
+        },
+        "fil": {
+            "title": "Ang Branch Office ay Hindi Maaabot ang HQ Files",
+            "story": "Ang mga empleyado ng branch office ay nag-uulat na ang Portal-01 ay hindi nakakabigay ng mga file na kailangan nila mula sa pangunahing opisina. Ang kahilingan mula sa PC-Design ay hindi nakakakuha ng sagot ngayong araw.",
+            "objective": "Ibalik ang HTTP access mula PC-Design patungo Portal-01.",
+            "hints": [
+                "Ang tugon ng Portal-01 bumabalik sa PC-Design ay hindi dumadaan sa Router-Branch - ang pagkakasundo ay humihinto at nag-timeout doon.",
+                "Ang Router-Branch ay walang entry na nagsasabi kung paano maabot ang network ng PC-Design (10.0.13.0/255.255.255.0), kaya't inilalagay nito ang return traffic sa halip na i-forward ito.",
+                "Sa Router-Branch, magdagdag ng static route para sa 10.0.13.0/255.255.255.0 sa pamamagitan ng next hop 10.0.18.1 sa port number 0."
+            ],
+            "explanation": "Ang mga Router ay kailangan ng explicit entry para sa bawat remote network na dapat nilang i-forward. Ang Router-Branch ay alam kung paano magpadala ng packets sa link ng Router-HQ pero walang route na naglalarawan ng subnet ng PC-Design, kaya ang mga tugon mula Portal-01 ay tahimik na isinagawa at ang TCP handshake ay nag-timeout."
+        },
+        "gu": {
+            "title": "શાખા કાર્યાલય હેતુસ્થાન ફાઇલો સુધી પહોંચી શકતું નથી",
+            "story": "શાખા કાર્યાલયના કર્મચારીઓ અહેવાલ આપે છે કે Portal-01 તેમને હેતુસ્થાનમાંથી જરૂરી ફાઇલો લોડ કરતું નથી. PC-Design માંથી વિનંતી આજે કોઈ જવાબ પામતી જણાતી નથી.",
+            "objective": "PC-Design થી Portal-01 સુધી HTTP ઍક્સેસ પુનઃસ્થાપિત કરો.",
+            "hints": [
+                "Portal-01 નું જવાબ PC-Design તરફ પાછું જવાતું હોય તો Router-Branch ને આગળ જતું નથી - હ્યાં ખોટું બંધ પડી જાય છે અને સમય સમાપ્ત થાય છે.",
+                "Router-Branch પાસે PC-Design ના નેટવર્ક (10.0.13.0/255.255.255.0) સુધી પહોંચવાનું કહેતી કોઈ નોંધ નથી, તેથી તે ટ્રાફિક આગળ કરવાને બદલે તેને છોડી દે છે.",
+                "Router-Branch પર, ગંતવ્ય નેટવર્ક 10.0.13.0/255.255.255.0 માટે સ્થિર માર્ગ જોડો નેક્સ્ટ હોપ 10.0.18.1 સાથે પોર્ટ નંબર 0 પર."
+            ],
+            "explanation": "રાઉટર્સને દરેક દૂરસ્થ નેટવર્ક માટે સ્પષ્ટ નોંધ જોઈતી છે કે જેને આગળ કરવું હોય. Router-Branch જાણતું હતું કે Router-HQ ની લિંક તરફ પેકેટો કેવી રીતે મોકલવા પર, પણ PC-Design ના સબનેટનું વર્ણન કરનો કોઈ માર્ગ ન હતો, તેથી Portal-01 ના જવાબો ચૂપચાપ છોડી દેવામાં આવ્યા, જે TCP હ્યાન્ડશેક સમય સમાપ્તિ તરફ ગયો."
+        },
+        "he": {
+            "title": "משרד הסניף לא יכול להגיע לקבצי המטה",
+            "story": "כוח האדם במשרד הסניף מדווח כי Portal-01 לא טוען את הקבצים שהם זקוקים להם מהמטה. הבקשה מ-PC-Design כנראה שלא מקבלת תשובה היום.",
+            "objective": "שחזר גישת HTTP מ-PC-Design ל-Portal-01.",
+            "hints": [
+                "התשובה של Portal-01 החוזרת ל-PC-Design לעולם לא עוברת Router-Branch - לחיצת היד נעצרת וזמן הסתיים שם.",
+                "ל-Router-Branch אין ערך שאומר לו איך להגיע לרשת של PC-Design (10.0.13.0/255.255.255.0), ולכן הוא משליך את תנועת ההחזרה במקום להעביר אותה.",
+                "ב-Router-Branch, הוסף מסלול סטטי עבור רשת יעד 10.0.13.0/255.255.255.0 דרך הקפיצה הבאה 10.0.18.1 במספר יציאה 0."
+            ],
+            "explanation": "נתבים צריכים ערך מפורש לכל רשת מרוחקת שעליהם להעביר אליה. Router-Branch ידע איך לשלוח חבילות לקישור של Router-HQ אך לא היה לו מסלול המתאר את תת-הרשת של PC-Design, לכן התשובות מ-Portal-01 הושלכו בשקט, מה שגרם לחיצת יד TCP לפוג בזמן."
+        },
+        "hr": {
+            "title": "Ured Grane Ne Može Pristupiti Datotekama Sjedišta",
+            "story": "Osoblje ureda grane izvještava da Portal-01 ne učitava datoteke koje trebaju iz sjedišta. Zahtjev od PC-Design čini se da nema odgovora danas.",
+            "objective": "Obnoviti HTTP pristup od PC-Design do Portal-01.",
+            "hints": [
+                "Odgovor Portal-01 koji se vraća PC-Design nikada ne prelazi Router-Branch - rukovanje stane i istekne upravo tamo.",
+                "Router-Branch nema stavke koja mu govori kako dosegnuti mrežu PC-Design (10.0.13.0/255.255.255.0), pa odbacuje povratni promet umjesto da ga proslijedi.",
+                "Na Router-Branch, dodajte statičku rutu za odredišnu mrežu 10.0.13.0/255.255.255.0 s sljedećim skokom 10.0.18.1 na broju porta 0."
+            ],
+            "explanation": "Rutiri trebaju eksplicitan unos za svaku udaljenu mrežu koju trebaju proslijediti. Router-Branch je znao kako slati pakete na vezu Router-HQ, ali nije imao rutu koja opisuje podstisku PC-Design, pa su odgovori od Portal-01 tiho odbačeni, što je uzrokovalo vremenski ograničeno rukovanje TCP-om."
+        },
+        "hu": {
+            "title": "Fiók Irodája Nem Éri El a Központ Fájljait",
+            "story": "A fiók irodájának személyzete azt jelenti, hogy a Portal-01 nem tölti be a központból szükséges fájlokat. A PC-Design-ből érkező kérés úgy tűnik, hogy ma nem kap választ.",
+            "objective": "A HTTP-hozzáférés helyreállítása PC-Design-ből Portal-01-be.",
+            "hints": [
+                "A Portal-01 visszatérő válasza PC-Design-hez sosem jutott túl a Router-Branch-en - a kézfogás megáll és időtúllépés történik ott.",
+                "A Router-Branch-en nincs olyan bejegyzés, amely megmondaná, hogyan lehet elérni a PC-Design hálózatát (10.0.13.0/255.255.255.0), ezért eldobja a visszatérő forgalmat ahelyett, hogy továbbítaná.",
+                "A Router-Branch-en adjon hozzá egy statikus útvonalat a célhálózat 10.0.13.0/255.255.255.0 számára a következő ugrás 10.0.18.1 segítségével a portszám 0 alatt."
+            ],
+            "explanation": "Az útválasztók explicit bejegyzésre van szükségük minden olyan távoli hálózathoz, amelyhez továbbítaniuk kell. A Router-Branch tudta, hogyan kell csomagokat küldeni a Router-HQ linkjéhez, de nem volt olyan útvonala, amely leírná a PC-Design alhálózatát, ezért a Portal-01-ből származó válaszok nyíltan voltak eldobva, ami a TCP kézfogás időtúllépéséhez vezetett."
+        },
+        "hy": {
+            "title": "Ճյուղային գրասենյակ չի կարողանում հասնել HQ ֆայլերին",
+            "story": "Ճյուղային գրասենյակի անձնակազմը հաղորդում է, որ Portal-01 չի բեռնում այն ֆայլերը, որոնք անհրաժեշտ են գլխավոր վարչականից: PC-Design-ից ստացված հարցումը այսօր չի ստանում պատասխան:",
+            "objective": "Վերականգնել HTTP հասանելիությունը PC-Design-ից Portal-01 հասնելու համար:",
+            "hints": [
+                "Portal-01-ի պատասխանը PC-Design-ի վերադարձն անցնում է Router-Branch-ի միջով - ձեռքբերումը կանգ է առնում և այնտեղ ժամանակ է անցկացնում:",
+                "Router-Branch-ին առկա չէ տեղեկություն, թե ինչպես հասնել PC-Design-ի ցանցին (10.0.13.0/255.255.255.0), այն փլուզում է հետադարձ տրաֆիկ փոխանցելու փոխարեն:",
+                "Router-Branch-ում ավելացրեք ստատիկ երթուղ 10.0.13.0/255.255.255.0-ի համար հաջորդ հանգույց 10.0.18.1-ով պորտ 0-ում:"
+            ],
+            "explanation": "Երթուղիչներին անհրաժեշտ է հստակ գրառում յուրաքանչյուր հեռավոր ցանցի համար, որոնք նրանք պետք է փոխանցեն: Router-Branch-ը գիտեր, թե ինչպես ուղարկել փաթեթներ Router-HQ-ի հղումին, սակայն չուներ երթուղ, որը նկարագրեր PC-Design-ի ենթացանցը, ուստի Portal-01-ից պատասխանները լուռ են բաց թողնվել, ինչը հանգեցրել է TCP ձեռքբերման ժամանակի անցմանը:"
+        },
+        "is": {
+            "title": "Útibúið nær ekki til skjala HQ",
+            "story": "Starfsmenn útibúsins segja að Portal-01 hlaðist ekki skjölum sem þeir þurfa frá höfuðstöðvum. Beiðnin frá PC-Design virðist ekki fá svar í dag.",
+            "objective": "Endurheimta HTTP aðgang frá PC-Design til Portal-01.",
+            "hints": [
+                "Svar Portal-01 til baka til PC-Design kemst ekki framhjá Router-Branch - tenging stöðvast og þjófast þar.",
+                "Router-Branch hefur enga færslu sem segir því hvernig á að ná til netkerfis PC-Design (10.0.13.0/255.255.255.0), svo það kastar endurkomunni umferð í stað þess að senda hana áfram.",
+                "Á Router-Branch skaltu bæta við kyrrstöðuferðum fyrir 10.0.13.0/255.255.255.0 með næsta hopp 10.0.18.1 á portnúmer 0."
+            ],
+            "explanation": "Beinitöflur þurfa skýra færslu fyrir hvert fjarlægt net sem þeir verða að senda frá sér. Router-Branch vissi hvernig á að senda pakka til Router-HQ tengisins en hafði enga leið sem lýsti undirneti PC-Design, svo svör frá Portal-01 voru felld þögult og TCP tengistofnun var sett í biðstöðu."
+        },
+        "ka": {
+            "title": "ფილიალური ოფისი ვერ აღწვდება HQ ფაილებს",
+            "story": "ფილიალური ოფისის თანამშრომლებმა აცნობეს, რომ Portal-01 ვერ ჩამოტვირთავს ფაილებს, რომლებიც მათ გამტარ ოფისიდან სჭირდება. PC-Design-იდან მიღებული მოთხოვნა დღეს პასუხს ვერ ღებულობს.",
+            "objective": "აღეკვილოთ HTTP წვდომა PC-Design-იდან Portal-01-ის სერვერამდე.",
+            "hints": [
+                "Portal-01-ის პასუხი PC-Design-ის მიმართულებით Router-Branch-ს მიღმა არ გავლულა - სამპასუხო ხელშეკრულება აქ ჩერდება და ვადა გავიდა.",
+                "Router-Branch-ს არ აქვს ჩანაწერი, რომელიც ეუბნება თუ როგორ მოიძებნოს PC-Design-ის ქსელი (10.0.13.0/255.255.255.0), ამიტომ ის ბეჭდავს დაბრუნებულ ტრაფიკს გადაგზავნის ნაცვლად.",
+                "Router-Branch-ზე დაამატეთ სტატიკური მარშრუტი 10.0.13.0/255.255.255.0-ისთვის შემდეგი ჰოპი 10.0.18.1-ით პორტ 0-ზე."
+            ],
+            "explanation": "მარშრუტიზატორებს სჭირდებათ ცალკე ჩანაწერი თითოეული დაშორებული ქსელისთვის, რომელიც მათ უნდა გადაუგზავნონ. Router-Branch იცოდა, როგორ გაეგზავნა პაკეტები Router-HQ-ის ბმულს, მაგრამ არ ჰქონდა მარშრუტი, რომელიც აღწერდა PC-Design-ის ქვესაფსკს, ამიტომ Portal-01-იდან პასუხები ჩუმად ჩამოაგდეს, რაც TCP ხელშეკრულების ვადის გამოწვევას მივყავართ."
+        },
+        "kk": {
+            "title": "Филиал ғимараты HQ файлдарына жете алмайды",
+            "story": "Филиал ғимаратының қызметкерлері Portal-01 орталық офистегі өндіктерінің қажетті файлдарын жүктемейді деп хабарлайды. PC-Design-тен келген сұрау бүгін жауап алмайды.",
+            "objective": "PC-Design-тен Portal-01-ге HTTP қол жеткізуін қалпына келтіріңіз.",
+            "hints": [
+                "Portal-01-дің PC-Design-қа қайтарған жауабы Router-Branch-тен өтпейді - қосылыс ордасында ұзаған және уақыты өтінді.",
+                "Router-Branch-та PC-Design желісіне (10.0.13.0/255.255.255.0) қалай барғанын айтар жазба жоқ, сондықтан ол қайтарым трафигін өндіктемей тастап салады.",
+                "Router-Branch-та 10.0.13.0/255.255.255.0 үшін келесі хоп 10.0.18.1 және порт 0 арқылы статикалық маршрут қосыңыз."
+            ],
+            "explanation": "Маршрутизаторлар өндіктеп жіберуі керек болған әр қашықтағы желі үшін анық жазбасы болуы қажет. Router-Branch Router-HQ сілтемесіне пакеттерді жіберуді білсе де, PC-Design ішкі желісін сипаттайтын маршруты болмағандықтан, Portal-01-ден келген жауаптар шыдап тасталып, TCP сөйлесімінің уақыты шықты."
+        },
+        "km": {
+            "title": "សាលាខាងលេចមិនអាចដល់ឯកសារ HQ បានទេ",
+            "story": "មន្ត្រីនៃឌីផ្នែកខាងលេច របាយការណ៍ថា Portal-01 មិនបង្ហាញឯកសារដែលពួកគេត្រូវការពីការិយាល័យមូលដ្ឋាននោះទេ។ ការស្នើសុំពី PC-Design ហាក់ដូចជាមិនបានទទួលលទ្ធផលថ្ងៃនេះ។",
+            "objective": "ស្ដារលទ្ធភាព HTTP ពី PC-Design ទៅ Portal-01 ឡើងវិញ។",
+            "hints": [
+                "ការឆ្លើយឆ្លងលម្អិតរបស់ Portal-01 ត្រឡប់ទៅ PC-Design មិនឆ្លងកាត់ Router-Branch បានទេ - ការចាប់ផ្តើមស្ថិតក្នុងស្ថានភាពផ្អាក ហើយអស់ឱកាសនៅទីនោះ។",
+                "Router-Branch គ្មានធាតុណាដែលប្រាប់វាថាដូចម្តេចដែលឈានដល់បណ្ដាញរបស់ PC-Design (10.0.13.0/255.255.255.0) ដូច្នេះវាបោះចង្អុលទៅ ចរាចរណ៍ត្រឡប់មកវិញ ជំនួសឱ្យការបញ្ជូនវា។",
+                "នៅលើ Router-Branch បន្ថែមផ្លូវស្ថានីយ៍សម្រាប់ 10.0.13.0/255.255.255.0 តាមរយៈ ឃ្លាំង 10.0.18.1 ដែលមាននៅលេខច្រក 0។"
+            ],
+            "explanation": "រ៉ោយទ័រ ត្រូវការ ធាតុច្បាស់លាស់ សម្រាប់បណ្ដាញពីរដៃដែលពួកគេត្រូវតែបញ្ជូនទៅ។ Router-Branch ដឹងពីរបៀបផ្ញើកញ្ចប់ទៅតំណភ្ជាប់ Router-HQ ប៉ុន្តែគ្មានផ្លូវដែលពិពណ៌នាប្រព័ន្ធរងរបស់ PC-Design ដូច្នេះការឆ្លើយឆ្លងលម្អិតពី Portal-01 ត្រូវបានលុបដោយស្ងាត់ដែលបណ្តាលឱ្យការចាប់ផ្តើម TCP អស់ឱកាស។"
+        },
+        "kn": {
+            "title": "ಶಾಖೆ ಕಛೇರಿ HQ ಫೈಲ್‌ಗಳನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಿಲ್ಲ",
+            "story": "ಶಾಖೆ ಕಛೇರಿ ಸಿಬ್ಬಂದಿ ವರದಿ ಮಾಡುತ್ತಾರೆ ಮಿಸುಕುಲೆ ಪ್ರಧಾನ ಕಛೇರಿಯಿಂದ ಫೈಲ್‌ಗಳು ತನ್ನಿದೆಯೆ, ಅದನ್ನು Portal-01 ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ. PC-Design ನಿಂದ ಮಾತ್ರ ಅನುರೋಧ ಇಂದು ಯಾವುದೇ ಸಮಾಧಾನ ಪಡೆಯುತ್ತಿಲ್ಲ.",
+            "objective": "PC-Design ನಿಂದ Portal-01 ಗೆ HTTP ಪ್ರವೇಶವನ್ನು ಪುನಃಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "Portal-01 ನ ಪ್ರತ್ಯುತ್ತರವು PC-Design ಗೆ ಹಿಂತಿರುಗಿ Router-Branch ನನ್ನು ದಾಟಿ ಹೋಗುತ್ತಿಲ್ಲ - ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಅಲ್ಲೇ ನಿಲುಮುಗಿ ಸಮಯ ಮುಗಿಯುತ್ತದೆ.",
+                "Router-Branch ನಲ್ಲಿ PC-Design ನ ನೆಟ್‌ವರ್ಕ್ (10.0.13.0/255.255.255.0) ನನ್ನು ತಲುಪಲು ಹೇಗೆ ಎಂದು ಹೇಳುವ ನಿರ್ಗಮನ ನಿಲ್ಲೆಯಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದು ಮರುಲಾಭ ಟ್ರಾಫಿಕ್ ಅನ್ನು ಮುಂದೆ ನಿಲ್ಲಿಸಿದೆ.",
+                "Router-Branch ನಲ್ಲಿ, 10.0.13.0/255.255.255.0 ಗಾಗಿ ಸ್ಥಿರ ರೂಟ್ ಸೇರಿಸಿ, ನೆಕ್ಸ್ಟ್ ಹಾಪ್ 10.0.18.1 ಮತ್ತು ಪೋರ್ಟ್ ಸಂಖ್ಯೆ 0 ಮೂಲಕ."
+            ],
+            "explanation": "Router ಗಳು ಅವುಗಳು ಮುಂದೆ ನಿಲ್ಲಬೇಕಾದ ಪ್ರತಿಟಿ ದೂರದ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸ್ಪಷ್ಟವಾದ ನಿರ್ಗಮನ ಬೇಕು. Router-Branch ಗೆ Router-HQ ನ ಲಿಂಕ್‌ನಲ್ಲಿ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಕಳುಹಿಸಲು ತಿಳಿದಿತ್ತು ಆದರೆ PC-Design ನ ಸಬ್‌ನೆಟ್‌ನನ್ನು ವರ್ಣಿಸುವ ರೂಟ್ ಅದರಲ್ಲಿದೆ ಅಲ್ಲ. ಅದಕ್ಕೆ Portal-01 ನ ಪ್ರತ್ಯುತ್ತರ ನಿಲುಮುಗಿ ಹೋದವು, TCP ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಸಮಯ ಮುಗಿಯಲು ಕಾರಣವಾಯಿತು."
+        },
+        "ky": {
+            "title": "Филиал HQ файлдарына жетишпейт",
+            "story": "Филиал кызматкерлери Portal-01 борулоого масыл эмес деп билдирет. Башкы болгону PC-Design бир жооп дагы алынбайтын сыяктуу.",
+            "objective": "PC-Design ден Portal-01 га HTTP киришин калыбына келтир.",
+            "hints": [
+                "Portal-01 дин жооп PC-Design га кайта Router-Branch өткөн эмес - кол карым-каташы толтурулаа жана ок жерге туруп калат.",
+                "Router-Branch де PC-Design тармагына (10.0.13.0/255.255.255.0) кантип жетүүнү айтуучу жазуу жок, ошондуктан ал кайта кирүүчү трафикти өткөрүүнүн ордуна таштап жиберет.",
+                "Router-Branch де 10.0.13.0/255.255.255.0 үчүн статикалык маршрут кош, кийинки түйүн 10.0.18.1 жана порт 0 аркылуу."
+            ],
+            "explanation": "Router лерге алар өткөрүшү керек болгон ар бир алыс тармак үчүн так жазуу керек. Router-Branch Router-HQ барагына пакеттерди жөнөтүүнү билген, бирок PC-Design подсетин сыпаттаган маршрут жок болгон. Натыйжада Portal-01 кайта жообу автоматтык түрдө жок кылынып, TCP кол карым-каташынын убакыты аяктап калды."
+        },
+        "lo": {
+            "title": "ສາຂາບໍ່ສາມາດຊອກຫາຟາຍ HQ",
+            "story": "ພະນັກງານສາຂາລາຍງານວ່າ Portal-01 ບໍ່ສາມາດໂຫລດຟາຍທີ່ຕ້ອງການຈາກສະຫນັກງານບໍ່ລະຫວ່າງ. ການຮ້ອງຂໍຈາກ PC-Design ເບິ່ງຄືວ່າບໍ່ໄດ້ຮັບຄໍາຕອບວັນນີ້.",
+            "objective": "ກູ້ຄືນການເຂົ້າເຖິງ HTTP ຈາກ PC-Design ເຖິງ Portal-01.",
+            "hints": [
+                "ການຕອບກັບຂອງ Portal-01 ກັບໄປ PC-Design ບໍ່ຜ່ານ Router-Branch - ການສົນທະນາຢຸດຊະງັກ ແລະ ຫມົດເວລາ ແຕ່ທີ່ນັ້ນ.",
+                "Router-Branch ບໍ່ມີບົດລາຍການບອກວິທີຫາເຖິງເຄືອຂ່າຍ PC-Design (10.0.13.0/255.255.255.0) ດັ່ງນັ້ນ ມັນຈຶ່ງລຸດຊະຂະຫນາດ ກຸ່ມທະຫລາຍກັບບໍ່ປະຕິເສດ.",
+                "ກ່ຽວກັບ Router-Branch ເພີ່ມເສັ້ນທາງຄົງທີ່ສໍາລັບ 10.0.13.0/255.255.255.0 ໂດຍຜ່ານໃກ້ເຄົ້າງ 10.0.18.1 ໃນພອດ 0."
+            ],
+            "explanation": "Router ຕ້ອງມີບົດລາຍການທີ່ຊັດເຊີນສໍາລັບເຄືອຂ່າຍໄກໄປທຸກອັນທີ່ມັນຕ້ອງປະຕິເສດ. Router-Branch ຮູ້ວິທີສົ່ງແພັກເກັດໄປຍັງລິ້ງ Router-HQ ແຕ່ບໍ່ມີເສັ້ນທາງທີ່ອະທິບາຍ subnet ຂອງ PC-Design, ດັ່ງນັ້ນຄໍາຕອບຈາກ Portal-01 ຖືກລຸດຊະຫລືລາຍການປະຕິເສດ, ເຮັດໃຫ້ TCP handshake ຫມົດເວລາ."
+        },
+        "lt": {
+            "title": "Filialui nepavyksta pasiekti HQ failus",
+            "story": "Filialo darbuotojai praneša, kad Portal-01 neįkelia jiems reikalingų failų iš būstinės. Prašymas iš PC-Design šiandien atrodo, kad negauna jokio atsakymo.",
+            "objective": "Atkurti HTTP prieigą iš PC-Design į Portal-01.",
+            "hints": [
+                "Portal-01 atsakymas grįžtant į PC-Design niekada neprasiverža per Router-Branch - rankų paspaudimas trukdomas ir jame išsibaigia.",
+                "Router-Branch neturi įrašo, skirtą PC-Design tinklui (10.0.13.0/255.255.255.0) pasiekti, todėl jis atitolina grįžtantį srautą, jo neperkelia.",
+                "Į Router-Branch pridėkite statinį maršrutą tinklui 10.0.13.0/255.255.255.0 per kito šuolio 10.0.18.1 prievad 0."
+            ],
+            "explanation": "Maršrutizatoriai turi turėti aiškią įrašą kiekvienam nuotoliniam tinklui, kuriuo jie turi persiųsti. Router-Branch žinojo, kaip siųsti paketus į Router-HQ nuorodą, bet neturėjo maršruto, apibūdinančio PC-Design podseriją, todėl atsakymai iš Portal-01 buvo tyliai atmesti, dėl ko TCP handshake baigės."
+        },
+        "lv": {
+            "title": "Filiāle nevar sasniegt HQ failus",
+            "story": "Filiāles personāls ziņo, ka Portal-01 nevar ielādēt failus, kas viņiem nepieciešami no galvenā biroja. Pieprasījums no PC-Design šodien, šķiet, negaida nekādu atbildi.",
+            "objective": "Atjaunot HTTP piekļuvi no PC-Design uz Portal-01.",
+            "hints": [
+                "Portal-01 atbilde, kas atgriežas uz PC-Design, nekad nepāriet caur Router-Branch - spiede apstājas un noilgst tieši tur.",
+                "Router-Branch nav ieraksta, kas norādītu, kā sasniegt PC-Design tīklu (10.0.13.0/255.255.255.0), tāpēc tā atmest atgriešanās trafiku umjāu to pārsūtīt.",
+                "Router-Branch pievienojiet statiskā maršruta tīklam 10.0.13.0/255.255.255.0 caur nākamo lēcienu 10.0.18.1 uz portu 0."
+            ],
+            "explanation": "Maršrutētājiem jābūt skaidram ierakstam katram attālajam tīklam, uz kuru viņiem jāpārsūta. Router-Branch zināja, kā sūtīt paketes uz Router-HQ saiti, bet bez maršruta PC-Design apakštīklam, Portal-01 atbildes tika bez klusuma atmestas, izraisot TCP spiedes noilgšanu."
+        },
+        "my": {
+            "title": "Branch Office မှ HQ Files များ ရောက်ရှိမည်",
+            "story": "Branch office အလုပ်သမားများက Portal-01 သည် ကုမ္ပဏီ본부 မှ လိုအပ်သည့် ဖိုင်များ မload ဖြစ်ပြီး၊ PC-Design မှ အသုံးပြုမှု request သည် ယနေ့ အဖြေ မရရှိသည်ဟု အစီရင်ခံပြီးသည်။",
+            "objective": "PC-Design မှ Portal-01 သို့ HTTP အသုံးပြုမှု ပြန်လည်ရယူအောင် ပြုလုပ်ပါ။",
+            "hints": [
+                "Portal-01 ၏ အဖြေ သည် PC-Design သို့ ပြန်လည်ပေးပြီး Router-Branch ကို လွန်းသွားမည် မဟုတ်ပြီး handshake ကျဆင်းသွားပြီး ထိုမှာ အချိန်ကုန်သည်။",
+                "Router-Branch သည် PC-Design ၏ ကွန်ရက် (10.0.13.0/255.255.255.0) သို့ ရောက်ရှိမည်အား ပြောကြားပေးသည့် entry မရှိသောကြောင့် ၎င်းသည် ပြန်လည်ပို့ဆောင်မှု အစား traffic ကို ချုံ့ထုပ်သည်။",
+                "Router-Branch တွင် 10.0.13.0/255.255.255.0 အတွက် static route ကို next hop 10.0.18.1၊ port 0 တွင် ထည့်သွင်းပါ။"
+            ],
+            "explanation": "ရူတာများသည် ၎င်းတို့သည် အဆင့်မြင့် ကွန်ရက်များသို့ ပို့ဆောင်ရမည့် အဆင့်တစ်ခုစီအတွက် explicit entry သည် လိုအပ်သည်။ Router-Branch သည် Router-HQ ၏ link သို့ packet များ ပို့ဆောင်မည်ကို သိသော်လည်း PC-Design ၏ subnet ကို ဖော်ပြသည့် route မရှိသောကြောင့်၊ Portal-01 မှ ပြန်လည်ပေးသည့် အဖြေများ တစ်သိမ့်သိမ့်ချုံ့ထုပ်သွားသောကြောင့် TCP handshake အချိန်ကုန်သည်။"
+        },
+        "ne": {
+            "title": "शाखा कार्यालय HQ फाइलहरू सम्म पहुँच गर्न सक्दैन",
+            "story": "शाखा कार्यालयका कर्मचारीहरूले रिपोर्ट गरेका छन् कि Portal-01 ले मुख्यालयबाट आवश्यक पर्ने फाइलहरू लोड गर्न सक्दैन। PC-Design बाट आइरहेको अनुरोध आज कुनै जवाफ पाइरहेको छैन।",
+            "objective": "PC-Design बाट Portal-01 सम्म HTTP पहुँच पुनः स्थापित गर्नुहोस्।",
+            "hints": [
+                "Portal-01 को जवाफ PC-Design फिर्ता जान Router-Branch पछाड़ि हराउँछ — ह्यान्डशेक त्यहीँ ठप्प हुन्छ र समय सकिन्छ।",
+                "Router-Branch सँग PC-Design को नेटवर्क (10.0.13.0/255.255.255.0) कसरी पहुँच गर्ने भनेर बताउने entry छैन, त्यसैले यसले रिटर्न ट्राफिक अग्रसर गर्दैको सट्टा फेलाउँछ।",
+                "Router-Branch मा, 10.0.13.0/255.255.255.0 को लागि static route नेक्स्ट हप 10.0.18.1, port 0 मा थप्नुहोस्।"
+            ],
+            "explanation": "राउटरहरूलाई प्रत्येक दूरस्थ नेटवर्कको लागि अग्रसर गर्न आवश्यक प्रत्येक entry स्पष्ट रूपमा चाहिन्छ। Router-Branch लाई Router-HQ को लिङ्कमा प्याकेट पठाउन थाहा थियो तर PC-Design को subnet वर्णन गर्ने कुनै route थिएन, त्यसैले Portal-01 बाट जवाफहरू मौन रूपमा फेलाइयो, जसले TCP ह्यान्डशेक समय सकाइदियो।"
+        },
+        "nl": {
+            "title": "Filiaal kan HQ-bestanden niet bereiken",
+            "story": "Personeel van het filiaal meldt dat Portal-01 niet de benodigde bestanden van het hoofdkwartier laadt. Het verzoek van PC-Design krijgt vandaag geen antwoord.",
+            "objective": "Herstel HTTP-toegang van PC-Design naar Portal-01.",
+            "hints": [
+                "Het antwoord van Portal-01 terug naar PC-Design komt niet voorbij Router-Branch — de handshake stopt daar en verloopt.",
+                "Router-Branch heeft geen entry waarmee het het netwerk van PC-Design (10.0.13.0/255.255.255.0) kan bereiken, dus het verwijdert het retourverkeer in plaats van het door te sturen.",
+                "Voeg op Router-Branch een statische route toe voor 10.0.13.0/255.255.255.0 via nächste hop 10.0.18.1 op port 0."
+            ],
+            "explanation": "Routers hebben een expliciete entry nodig voor elk afgelegen netwerk waarnaar ze verkeer moeten doorsturen. Router-Branch wist hoe het pakketten naar Router-HQ moest sturen, maar had geen route die het subnet van PC-Design beschreef. Het gevolg was dat antwoorden van Portal-01 geruisloos werden verwijderd, wat de TCP-handshake deed time-outen."
+        },
+        "no": {
+            "title": "Filialkontor kan ikke nå HQ-filer",
+            "story": "Ansatte på filialkontoret rapporterer at Portal-01 ikke laster filene de trenger fra hovedkontoret. Forespørselen fra PC-Design får ikke svar i dag.",
+            "objective": "Gjenopprett HTTP-tilgang fra PC-Design til Portal-01.",
+            "hints": [
+                "Portal-01s svar tilbake til PC-Design kommer ikke forbi Router-Branch — handshaken stopper der og går ut på tid.",
+                "Router-Branch har ingen oppføring som forteller den hvordan den skal nå PC-Designs nettverk (10.0.13.0/255.255.255.0), så den forkaster returtrafikken i stedet for å videresende den.",
+                "På Router-Branch legger du til en statisk rute for 10.0.13.0/255.255.255.0 via neste hopp 10.0.18.1 på port 0."
+            ],
+            "explanation": "Rutere trenger en eksplisitt oppføring for hvert eksternt nettverk de må videresende til. Router-Branch visste hvordan den skulle sende pakker til Router-HQs lenke, men hadde ingen rute som beskrev PC-Designs subnett. Som resultat ble svar fra Portal-01 stille forkastet, noe som forårsaket at TCP-handshaken gikk ut på tid."
+        },
+        "or": {
+            "title": "ଶାଖା ଅଫିସ୍ HQ ଫାଇଲଗୁଡ଼ିକ ପର୍ଯ୍ୟନ୍ତ ପହଂଚିପାରେ ନାହିଁ",
+            "story": "ଶାଖା ଅଫିସ୍‍ର କର୍ମଚାରୀମାନେ ରିପୋର୍ଟ କରିଅଛନ୍ତି ଯେ Portal-01 ସେମାନେ ମୁଖ୍ୟ କାର୍ଯ୍ୟାଳୟରୁ ଆବଶ୍ୟକ ଫାଇଲଗୁଡ଼ିକ ଲୋଡ ନକରିବ। PC-Design ରୁ ଆସିଥିବା ଅନୁରୋଧ ଆଜ କୌଣସି ଉତ୍ତର ପାଇବାକୁ ମିଶୁନି।",
+            "objective": "PC-Design ରୁ Portal-01 ପର୍ଯ୍ୟନ୍ତ HTTP ପ୍ରବେଶାଧିକାର ପୁନଃସ୍ଥାପନ କରନ୍ତୁ।",
+            "hints": [
+                "Portal-01 ର ଉତ୍ତର PC-Design ରେ ଫେରିବା Router-Branch ଅତିକ୍ରମ କରିନଥାଏ — ହ୍ୟାଣ୍ଡଶେକ୍ ସେଠାରେ ଅଟକିଯାଏ ଏବଂ ସମୟ ସରିଯାଏ।",
+                "Router-Branch ରେ PC-Design ର ନେଟୱର୍କ (10.0.13.0/255.255.255.0) କିପରି ପହଂଚାଯିବ ତାହା କହୁଥିବା କୌଣସି ନୀଶ୍ଚୟ ନାହିଁ, ତେଣୁ ଏହା ରିଟର୍ନ ଟ୍ରାଫିକ୍ ଅଗ୍ରସର କରିବାର ପରିବର୍ତ୍ତେ ତାହାକୁ ଛାଡ଼ିଦିଏ।",
+                "Router-Branch ରେ, 10.0.13.0/255.255.255.0 ପାଇଁ ଏକ ସ୍ଥିର ମାର୍ଗ ନେକ୍ସଟ ହପ୍ 10.0.18.1, ପୋର୍ଟ 0 ରେ ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ରାଉଟରଗୁଡ଼ିକୁ ପ୍ରତ୍ୟେକ ଦୂରବର୍ତ୍ତୀ ନେଟୱର୍କ ପାଇଁ ଏକ ସ୍ପଷ୍ଟ ନୀଶ୍ଚୟ ଅଙ୍କନ କରିବାକୁ ଆବଶ୍ୟକ ଯାହା ସେମାନେ ଅଗ୍ରସର କରିବାକୁ ଅଛନ୍ତି। Router-Branch ଜାଣିଥିଲା ଯେ Router-HQ ର ଲିଙ୍କକୁ ପ୍ୟାକେଟ୍ ଗୁଡ଼ିକୁ ନିଏ ମାତ୍ର PC-Design ର ସବନେଟ୍ ବର୍ଣ୍ଣନା କରୁଥିବା କୌଣସି ମାର୍ଗ ଥିଲା ନାହିଁ, ତେଣୁ Portal-01 ରୁ ଉତ୍ତରଗୁଡ଼ିକ ନିରବିଚ୍ଛିନ୍ନ ଭାବରେ ଛାଡ଼ିଦିଆଗଲା, ଯାହାଦ୍ୱାରା TCP ହ୍ୟାଣ୍ଡଶେକ୍ ସମୟ ସରିଗଲା।"
+        },
+        "pa": {
+            "title": "ਸ਼ਾਖਾ ਦਫ਼ਤਰ HQ ਫਾਈਲਾਂ ਤਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦਾ",
+            "story": "ਸ਼ਾਖਾ ਦਫ਼ਤਰ ਦੀ ਸਟਾਫ ਨੇ ਰਿਪੋਰਟ ਕੀਤਾ ਕਿ Portal-01 ਮੁਖ ਦਫ਼ਤਰ ਤੋਂ ਜ਼ਰੂਰੀ ਫਾਈਲਾਂ ਨੂੰ ਲੋਡ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ। PC-Design ਤੋਂ ਭੇਜੀ ਗਈ ਬੇਨਤੀ ਨੂੰ ਅੱਜ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਮਿਲ ਰਿਹਾ।",
+            "objective": "PC-Design ਤੋਂ Portal-01 ਤਕ HTTP ਪਹੁੰਚ ਮੁੜ ਸਥਾਪਿਤ ਕਰੋ।",
+            "hints": [
+                "Portal-01 ਦਾ ਜਵਾਬ PC-Design ਨੂੰ ਵਾਪਸ ਜਾਣਾ Router-Branch ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾ ਰਿਹਾ - ਹ್ਯਾਂਡਸ਼ੇਕ ਮੋੜਾ ਖਾ ਜਾਂਦਾ ਹੈ।",
+                "Router-Branch ਕੋਲ PC-Design ਦੇ ਨੈੱਟਵਰਕ (10.0.13.0/255.255.255.0) ਤਕ ਪਹੁੰਚਣ ਦਾ ਕੋਈ ਪ੍ਰਵੇਸ਼ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਵਾਪਸੀ ਟ੍ਰੈਫਿਕ ਨੂੰ ਅੱਗੇ ਭੇਜਣ ਦੀ ਬਜਾਏ ਛੱਡ ਦਿੰਦਾ ਹੈ।",
+                "Router-Branch 'ਤੇ, 10.0.13.0/255.255.255.0 ਲਈ ਸਥਿਰ ਮਾਰਗ ਜੋੜੋ ਜਿਸ ਦਾ ਨੈਕਸਟ ਹੌਪ 10.0.18.1 ਪੋਰਟ 0 'ਤੇ ਹੈ।"
+            ],
+            "explanation": "ਰਾਊਟਰ ਨੂੰ ਹਰ ਦੂਰ ਦੇ ਨੈੱਟਵਰਕ ਲਈ ਇੱਕ ਸਪਸ਼ਟ ਪ੍ਰਵੇਸ਼ ਦੀ ਜ਼ਰੂਰਤ ਹੁੰਦੀ ਹੈ ਜਿਸ ਨੂੰ ਅੱਗੇ ਭੇਜਣਾ ਹੋ। Router-Branch ਨੂੰ Router-HQ ਦੀ ਲਿੰਕ ਨੂੰ ਪੈਕੇਟ ਭੇਜਣਾ ਪਤਾ ਸੀ ਪਰ ਇਸ ਕੋਲ PC-Design ਦੇ ਸਬਨੈੱਟ ਨੂੰ ਦਰਸਾਉਣ ਵਾਲਾ ਮਾਰਗ ਨਹੀਂ ਸੀ, ਇਸ ਲਈ Portal-01 ਤੋਂ ਜਵਾਬ ਖਾਮੋਸ਼ੀ ਨਾਲ ਛੱਡ ਦਿੱਤੇ ਗਏ ਸਨ ਜਿਸ ਨਾਲ TCP ਹ੍ਯਾਂਡਸ਼ੇਕ ਸਮਾਂ ਖਤਮ ਹੋ ਗਈ।"
+        },
+        "pl": {
+            "title": "Oddział nie może dotrzeć do plików HQ",
+            "story": "Pracownicy oddziału zgłaszają, że Portal-01 nie ładuje potrzebnych im plików z siedziby głównej. Żądanie z PC-Design zdaje się dzisiaj nie uzyskać odpowiedzi.",
+            "objective": "Przywróć dostęp HTTP z PC-Design do Portal-01.",
+            "hints": [
+                "Odpowiedź Portal-01 wracająca do PC-Design nigdy nie przechodzi przez Router-Branch - sesja urywa się i kończą się limity czasu tam.",
+                "Router-Branch nie ma wpisów mówiących mu, jak dotrzeć do sieci PC-Design (10.0.13.0/255.255.255.0), więc odrzuca ruch powrotny zamiast go przesyłać.",
+                "Na Router-Branch dodaj trasę statyczną dla 10.0.13.0/255.255.255.0 z następnym skokiem 10.0.18.1 na porcie 0."
+            ],
+            "explanation": "Routery potrzebują jawnego wpisu dla każdej sieci zdalnej, do której muszą przesyłać pakiety. Router-Branch wiedział, jak wysyłać pakiety do łącza Router-HQ, ale nie miał trasy opisującej podsieć PC-Design, dlatego odpowiedzi z Portal-01 zostały dyskretnie odrzucone, powodując przekroczenie limitu czasu sesji TCP."
+        },
+        "pt-PT": {
+            "title": "Escritório Filial Não Consegue Aceder aos Ficheiros da Sede",
+            "story": "Funcionários do escritório filial relatam que Portal-01 não carrega os ficheiros de que necessitam da sede. O pedido de PC-Design parece não estar a receber resposta hoje.",
+            "objective": "Restaure o acesso HTTP de PC-Design para Portal-01.",
+            "hints": [
+                "A resposta de Portal-01 que regressa a PC-Design nunca atravessa Router-Branch - o handshake fica suspenso e expira aí mesmo.",
+                "Router-Branch não tem entrada dizendo como chegar à rede de PC-Design (10.0.13.0/255.255.255.0), por isso abandona o tráfego de retorno em vez de o encaminhar.",
+                "Em Router-Branch, adicione uma rota estática para 10.0.13.0/255.255.255.0 via próximo salto 10.0.18.1 na porta 0."
+            ],
+            "explanation": "Os routers necessitam de uma entrada explícita para todas as redes remotas para as quais devem encaminhar. Router-Branch sabia como enviar pacotes para a ligação de Router-HQ, mas não tinha rota descrevendo a sub-rede de PC-Design, pelo que as respostas de Portal-01 foram silenciosamente abandonadas, causando o expirar do handshake TCP."
+        },
+        "rm": {
+            "title": "Brancha n'arriva pas als datas dal HQ",
+            "story": "L'personal da la brancha rapporta che Portal-01 na charga ils datas necessaris da la sia. La dumanda da PC-Design n'ha stuond ingün sonda ingüina.",
+            "objective": "Restaura l'access HTTP da PC-Design a Portal-01.",
+            "hints": [
+                "La resposta da Portal-01 che turna a PC-Design n'arriva mai part da Router-Branch - la sesida stagna e trimer là.",
+                "Router-Branch n'ha nagina intrada che mussa co cumbatir la rait da PC-Design (10.0.13.0/255.255.255.0), per quai che buta via il traffic da turnaida.",
+                "Sün Router-Branch, agionda ina rota statica per 10.0.13.0/255.255.255.0 cun il proxim salt 10.0.18.1 sin il port 0."
+            ],
+            "explanation": "Il routers basegn ina intrada explicita per ogni rait dalla distanza che pon trasmetter. Router-Branch saveva trametter packets da la ligiaziun da Router-HQ, ma n'aveva nagina rota che descrives la subnet da PC-Design, per quai che las responsas da Portal-01 èn vegnidas butadas ziradas, provocond che la TCP sesida scada."
+        },
+        "ro": {
+            "title": "Filiala nu poate accesa fișierele din HQ",
+            "story": "Personalul filialei raportează că Portal-01 nu încarcă fișierele necesare din sediul principal. Cererea de la PC-Design nu pare să primească nici o răspuns astazi.",
+            "objective": "Restaurează accesul HTTP de la PC-Design la Portal-01.",
+            "hints": [
+                "Răspunsul Portal-01 care se întoarce la PC-Design nu trece niciodată prin Router-Branch - legătura se blochează și expirează acolo.",
+                "Router-Branch nu are intrare care să îi spună cum să ajungă la rețeaua PC-Design (10.0.13.0/255.255.255.0), deci aruncă traficul de întoarcere în loc să-l redirecționeze.",
+                "Pe Router-Branch, adaugă o rută statică pentru 10.0.13.0/255.255.255.0 prin următorul salt 10.0.18.1 pe portul 0."
+            ],
+            "explanation": "Rutele au nevoie de o intrare explicită pentru fiecare rețea la distanță pe care trebuie să o redirecționeze. Router-Branch știa cum să trimită pachete către legătura Router-HQ, dar nu avea rută care să descrie subnet-ul PC-Design, deci răspunsurile de la Portal-01 au fost tăcutu aruncate, determinând expirarea legăturii TCP."
+        },
+        "si": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "sk": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "sl": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "sq": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "sr": {
+            "title": "Branch Office Can't Reach HQ Files",
+            "story": "Branch office staff report that Portal-01 won't load the files they need from headquarters. The request from PC-Design never seems to get an answer today.",
+            "objective": "Restore HTTP access from PC-Design to Portal-01.",
+            "hints": [
+                "Portal-01's reply going back to PC-Design never makes it past Router-Branch - the handshake stalls and times out right there.",
+                "Router-Branch has no entry telling it how to reach PC-Design's network (10.0.13.0/255.255.255.0), so it drops the return traffic instead of forwarding it.",
+                "On Router-Branch, add a static route for 10.0.13.0/255.255.255.0 via next hop 10.0.18.1 on port 0."
+            ],
+            "explanation": "Routers need an explicit entry for every remote network they must forward to. Router-Branch knew how to send packets to Router-HQ's link but had no route describing PC-Design's subnet, so replies from Portal-01 were silently dropped, causing the TCP handshake to time out."
+        },
+        "sv": {
+            "title": "Filialkontoret kan inte nå HQ-filerna",
+            "story": "Personal på filialkontoret rapporterar att Portal-01 inte laddar de filer de behöver från huvudkontoret. Begäran från PC-Design verkar inte få något svar idag.",
+            "objective": "Återställ HTTP-åtkomst från PC-Design till Portal-01.",
+            "hints": [
+                "Portal-01:s svar tillbaka till PC-Design kommer aldrig förbi Router-Branch – handskakingen stannar och time out just där.",
+                "Router-Branch har ingen post som talar om hur den ska nå PC-Design:s nätverk (10.0.13.0/255.255.255.0), så den släpper returntrafiken istället för att vidarebefordra den.",
+                "På Router-Branch lägger du till en statisk rutt för 10.0.13.0/255.255.255.0 via nästa hopp 10.0.18.1 på portnummer 0."
+            ],
+            "explanation": "Routrar behöver en explicit post för varje fjärrnätverk de måste vidarebefordra till. Router-Branch visste hur man skickar paket till Router-HQ:s länk men hade ingen rutt som beskrev PC-Design:s subnät, så svar från Portal-01 släpptes tyst, vilket orsakade att TCP-handskakingen time out."
+        },
+        "sw": {
+            "title": "Ofisi ya Tawi Haiwezi Kufikia Faili za HQ",
+            "story": "Wafanyakazi wa ofisi ya tawi wanaridhia kwamba Portal-01 haitaji faili wanayohitaji kutoka kwenye makao makuu. Ombi kutoka kwa PC-Design linaweza hakuna jibu leo.",
+            "objective": "Rejesha ufikaji wa HTTP kutoka PC-Design hadi Portal-01.",
+            "hints": [
+                "Jibu la Portal-01 linalorudi kwa PC-Design halipati kamwe kupita Router-Branch – handshake inasimama na time out huko.",
+                "Router-Branch haina ingizo linaloeleza jinsi ya kufikia mtandao wa PC-Design (10.0.13.0/255.255.255.0), kwa hivyo inaangusha trafiki inayorudi badala ya kuisumanisha.",
+                "Kwenye Router-Branch, ongeza ruta tuli kwa ajili ya 10.0.13.0/255.255.255.0 kupitia hop inayofuata 10.0.18.1 kwenye nambari ya port 0."
+            ],
+            "explanation": "Routers zinahitaji ingizo sawa kwa kila mtandao wa mbali ambao lazima zisumanishe. Router-Branch ilijua jinsi ya kutuma pakiti kwa uhusiano wa Router-HQ lakini haikuwa na ruta inayoeleza subnet ya PC-Design, kwa hivyo majibu kutoka Portal-01 yaliangusha kimya, na kusababisha handshake ya TCP kutime out."
+        },
+        "ta": {
+            "title": "கிளை அலுவலகம் HQ ஃபைல்களை அடைய முடியவில்லை",
+            "story": "கிளை அலுவலக ஊழியர்கள் Portal-01 தலைமையகத்திலிருந்து தேவையான ஃபைல்களை ஏற்ற முடியவில்லை என்று தெரிவிக்கின்றனர். PC-Design இலிருந்து அனுப்பிய வேண்டுகோள் இன்று எந்த பதிலும் பெறாமல் இருப்பதாக தோன்றுகிறது.",
+            "objective": "PC-Design இலிருந்து Portal-01 க்கு HTTP அணுகல் மீட்டெடுக்கவும்.",
+            "hints": [
+                "Portal-01 இன் பதில் PC-Design க்கு திரும்பி வருவது Router-Branch ஐ கடக்கவே முடியவில்லை – கைக்குலுக்கல் அங்கேயே நின்று நேரம் வெளியேறி விடுகிறது.",
+                "Router-Branch இல் PC-Design இன் நெட்வொர்க் (10.0.13.0/255.255.255.0) ஐ எவ்வாறு அடைய வேண்டும் என்பதை சொல்லும் உள்ளீடு இல்லை, எனவே அது திரும்பும் ட்ராஃபிக்கை முன்னகர்த்துவதற்கு பதிலாக நீக்கி விடுகிறது.",
+                "Router-Branch இல், அடுத்த ஹாப் 10.0.18.1 க்கு போர்ட் 0 ல் 10.0.13.0/255.255.255.0 க்கான ஒரு நிலையான ரூட்டை சேர்க்கவும்."
+            ],
+            "explanation": "ரூட்டர்களுக்கு தொலைதூர நெட்வொர்க்குக்கு முன்னகர்த்த வேண்டிய ஒவ்வொரு நெட்வொர்க்குக்கும் வெளிப்படையான உள்ளீடு தேவை. Router-Branch ஆனது Router-HQ இன் இணைப்புக்கு பாக்கெட்களை அனுப்பும் வழியை அறிந்திருந்தது ஆனால் PC-Design இன் சப்நெட்டை விவரிக்கும் ரூட்டு இல்லாமல் இருந்தது, எனவே Portal-01 இலிருந்து பதிலுகள் மெளனமாக நீக்கப்பட்டு TCP கைக்குலுக்கல் நேரம் வெளியேறும் வரை காரணமாகிற்று."
+        },
+        "te": {
+            "title": "శాఖ కార్యాలయం HQ ఫైల్‌లను చేరుకోలేనిది",
+            "story": "శాఖ కార్యాలయ సిబ్బంది Portal-01 ప్రధాన కార్యాలయం నుండి అవసరమైన ఫైల్‌లను లోడ్ చేయలేదని నివేదించారు. PC-Design నుండి అభ్యర్థన ఈ రోజు ఎటువంటి ప్రతిస్పందనను పొందనట్లు అనిపిస్తుంది.",
+            "objective": "PC-Design నుండి Portal-01 కు HTTP ప్రాప్యతను పునరుద్ధరించండి.",
+            "hints": [
+                "Portal-01 నుండి PC-Design కు తిరిగి వచ్చే ప్రతిస్పందన Router-Branch ను కూడా దాటకుండా ఆగిపోయింది – హ్యాండ్‌షేక్ అక్కడికి ఆగిపోయి సమయం ముగిసిపోయింది.",
+                "Router-Branch కు PC-Design నెట్‌వర్క్ (10.0.13.0/255.255.255.0) ను చేరుకోవడం ఎలా చేయాలో చెప్పే ఎంట్రీ లేదు, కాబట్టి అది రిటర్న్ ట్రాఫిక్‌ను ఫార్‌వార్డ్ చేయకుండా వదులుకుంటుంది.",
+                "Router-Branch పై, నెక్స్ట్ హాప్ 10.0.18.1 ద్వారా పోర్ట్ 0 కు 10.0.13.0/255.255.255.0 కోసం స్టాటిక్ రూట్‌ను జోడించండి."
+            ],
+            "explanation": "రూటర్‌లకు ఫార్‌వార్డ్ చేయాల్సిన ప్రతి రిమోట్ నెట్‌వర్క్ కోసం స్పష్టమైన ఎంట్రీ అవసరం. Router-Branch కు Router-HQ లింక్‌కు ప్యాకెట్‌లను పంపే విధానం తెలిసిన కానీ PC-Design సబ్‌నెట్‌ను వివరించే రూట్ లేనందున, Portal-01 నుండి ప్రతిస్పందనలు నిశ్శబ్దంగా వదులుకోబడ్డాయి, దీని ఫలితంగా TCP హ్యాండ్‌షేక్ సమయం ముగిసిపోయింది."
+        },
+        "uk": {
+            "title": "Філіальний офіс не може отримати доступ до файлів штаб-квартири",
+            "story": "Персонал філіального офісу повідомляє, що Portal-01 не завантажує потрібні їм файли з головного офісу. Запит від PC-Design, схоже, сьогодні не отримує відповіді.",
+            "objective": "Відновіть HTTP доступ від PC-Design до Portal-01.",
+            "hints": [
+                "Відповідь Portal-01, яка повертається до PC-Design, ніколи не проходить повз Router-Branch – рукостискання зупиняється і закінчується таймаут прямо там.",
+                "Router-Branch не має запису про те, як досягти мережі PC-Design (10.0.13.0/255.255.255.0), тому вона скидає зворотний трафік замість його передачі.",
+                "На Router-Branch додайте статичний маршрут для 10.0.13.0/255.255.255.0 через наступний перехід 10.0.18.1 на порту 0."
+            ],
+            "explanation": "Маршрутизаторам потрібна явна запис для кожної віддаленої мережі, до якої вони повинні передавати дані. Router-Branch знала, як надсилати пакети до каналу Router-HQ, але не мала маршруту, що описує підмережу PC-Design, тому відповіді від Portal-01 були мовчки скинуті, що призвело до закінчення таймауту рукостискання TCP."
+        },
+        "ur": {
+            "title": "ہیڈ کوارٹرز فائلوں تک شاخ دفتر رسائی نہیں",
+            "story": "شاخ دفتر کے عملے نے رپورٹ کیا کہ Portal-01 انہیں ہیڈ کوارٹرز سے فائلیں لوڈ نہیں کر سکا۔ PC-Design کی طرف سے بھیجی گئی درخواست کو آج کوئی جواب نہیں ملا۔",
+            "objective": "PC-Design سے Portal-01 تک HTTP رسائی بحال کریں۔",
+            "hints": [
+                "Portal-01 کا جواب PC-Design کو واپس جاتے ہوئے Router-Branch سے آگے نہیں جا پاتا - ہینڈ شیک وہیں رک کر ختم ہو جاتا ہے۔",
+                "Router-Branch کے پاس PC-Design کے نیٹ ورک (10.0.13.0/255.255.255.0) تک رسائی کا کوئی راستہ نہیں ہے، اس لیے یہ ریٹرن ٹریفک کو ڈراپ کر دیتا ہے۔",
+                "Router-Branch پر، 10.0.13.0/255.255.255.0 کے لیے ایک اسٹیٹک روٹ شامل کریں نیکسٹ ہاپ 10.0.18.1 اور پورٹ نمبر 0 کے ذریعے۔"
+            ],
+            "explanation": "روٹرز کو ہر دور رہے نیٹ ورک کے لیے جو انہیں فارورڈ کرنا ہو، ایک واضح اندراج کی ضرورت ہے۔ Router-Branch کو Router-HQ کے لنک تک پیکٹ بھیجنا معلوم تھا لیکن اس کے پاس PC-Design کے سب نیٹ کی تفصیل دینے والا روٹ نہیں تھا، اس لیے Portal-01 کے جوابات خاموشی سے ڈراپ ہوئے، جس سے TCP ہینڈ شیک ختم ہو گیا۔"
+        },
+        "zu": {
+            "title": "Isivunguvungu Se-Branch Lingakwazi Ukufinyelela Amafayela E-HQ",
+            "story": "Abasebenzi basesivunguvungung se-branch bakubalula ukuthi i-Portal-01 ayikwazi ukulayisha amafayela abayadinga esibhedlela esisekela. Isicelo esivela ku-PC-Design asikwazi ukuthola impendulo namhla.",
+            "objective": "Buyisela ukunikezelwa kwe-HTTP kusuka ku-PC-Design kuye ku-Portal-01.",
+            "hints": [
+                "Impendulo ye-Portal-01 nebuyela ku-PC-Design ayikwazi ukudlula i-Router-Branch - umcwecwe ume nansi futhi uphakamisele isikhathi.",
+                "I-Router-Branch ayinabufakazi obude budlula okuchazela ukuthi kuthoni ukunikezelwa kwe-PC-Design (10.0.13.0/255.255.255.0), ngakho ithutha kabusha ithrafiki kuphakathi.",
+                "Ku-Router-Branch, engeza umzila osisekela 10.0.13.0/255.255.255.0 nge-next hop 10.0.18.1 kunombolo yephothi 0."
+            ],
+            "explanation": "Ama-Router adinga okuchazela kwanoma yuphi umuntu okusehlukile kwenethiwekhi okumele ayilungise. I-Router-Branch yayazi ukucweshwa amakhasi ezicelo e-Router-HQ elayini kodwa ayinabufakazi abude budlula okuchazela isigaba se-PC-Design, ngakho impendulo ye-Portal-01 ithutha kabusha ngokukhululekile, okukhiphile umcwecwe womtshakelo."
+        },
+        "gl": {
+            "title": "A Sucursal Non Pode Acceder aos Ficheiros da Sede",
+            "story": "O persoal da sucursal informa que Portal-01 non carga os ficheiros que necesitan da sede. A solicitude desde PC-Design nunca parece obter resposta hoxe.",
+            "objective": "Restaurar o acceso HTTP desde PC-Design a Portal-01.",
+            "hints": [
+                "A resposta de Portal-01 que volta cara a PC-Design nunca pasa máis alá de Router-Branch - o apretón de mans detense e caduca xusto alí.",
+                "Router-Branch non ten ningunha entrada que lle diga cómo chegar á rede de PC-Design (10.0.13.0/255.255.255.0), polo que descarta o tráfico de retorno en lugar de reenvialo.",
+                "En Router-Branch, engade unha ruta estática para 10.0.13.0/255.255.255.0 a través do seguinte salto 10.0.18.1 no porto 0."
+            ],
+            "explanation": "Os Router necesitan dunha entrada explícita para cada rede remota á que teñan que reenviar. Router-Branch sabía cómo enviar paquetes á ligazón de Router-HQ pero non tiña ningunha ruta que descrevera a subred de PC-Design, polo que as respostas de Portal-01 foram descartadas en silencio, ocasionando que o apretón de mans TCP caducara."
+        },
+        "mk": {
+            "title": "Филијалата не може да стигне до датотеките на седиштето",
+            "story": "Персоналот на филијалата извештува дека Portal-01 не вчитува датотеки што им се потребни од седиштето. Барањето од PC-Design никогаш не добива одговор денес.",
+            "objective": "Врати го HTTP пристапот од PC-Design до Portal-01.",
+            "hints": [
+                "Одговорот на Portal-01 што се враќа кон PC-Design никогаш не минува покрај Router-Branch - рукување стопира и истекува точно таму.",
+                "Router-Branch нема запис што му покажува како да стигне до мрежата на PC-Design (10.0.13.0/255.255.255.0), затоа го отфрла повратниот сообраќај наместо да го проследи.",
+                "На Router-Branch, додај статична рута за 10.0.13.0/255.255.255.0 преку следен скок 10.0.18.1 на порт 0."
+            ],
+            "explanation": "Рутерите му требаат експлицитен запис за секоја далечна мрежа на која мораат да ја проследат трафикот. Router-Branch знаеше како да испрати пакети кон врската на Router-HQ но немаше рута што ја опишува подмрежата на PC-Design, затоа одговорите од Portal-01 беа молче отфрлени, што доведе до истекување на TCP рукување."
+        },
+        "ml": {
+            "title": "ബ്രാഞ്ച് ഓഫീസിന് HQ ഫയലുകളിലേക്ക് എത്താൻ കഴിയുന്നില്ല",
+            "story": "ബ്രാഞ്ച് ഓഫീസ് സ്റ്റാഫ് റിപോർട്ട് ചെയ്യുന്നത് Portal-01 ആസ്ഥാനത്ത് നിന്ന് ആവശ്യമായ ഫയലുകൾ ലോഡ് ചെയ്യുന്നില്ല എന്നാണ്. PC-Design ൽ നിന്നുള്ള അഭ്യർത്ഥന ഇന്ന് ഒരു ഉത്തരവും ലഭിക്കുന്നില്ല.",
+            "objective": "PC-Design ൽ നിന്ന് Portal-01 ലേക്കുള്ള HTTP ആക്സസ് പുനഃസ്ഥാപിക്കുക.",
+            "hints": [
+                "Portal-01 ന്റെ പ്രതികരണം PC-Design ലേക്ക് തിരികെ പോകുമ്പോൾ Router-Branch കഴിഞ്ഞ് പോകാൻ കഴിയുന്നില്ല - ഹാൻഡ്‌ഷേക്ക് അവിടെ തന്നെ നിലയ്ക്കുകയും സമയം കഴിയുകയും ചെയ്യുന്നു.",
+                "Router-Branch ന് PC-Design ന്റെ നെറ്റ്‌വർക്കിലേക്ക് (10.0.13.0/255.255.255.0) എത്തുന്നത് എങ്ങനെ എന്ന് പറയുന്ന കുറിപ്പ് ഇല്ല, അതിനാൽ ഇത് വിതരണം ചെയ്യാതെ പ്രത്യാഘാത ട്രാഫിക് ഉപേക്ഷിക്കുന്നു.",
+                "Router-Branch ൽ, നെക്സ്റ്റ് ഹോപ്പ് 10.0.18.1 ൽ പോർട്ട് 0 ൽ 10.0.13.0/255.255.255.0 ന് ഒരു സ്റ്റാറ്റിക് റൂട്ട് ചേർക്കുക."
+            ],
+            "explanation": "റൂട്ടർ കൾക്ക് അവർ ഫോർവേർഡ് ചെയ്യേണ്ട ഓരോ റിമോട്ട് നെറ്റ്‌വർക്കിനും വ്യക്തമായ എൻട്രി ആവശ്യമാണ്. Router-Branch ന് Router-HQ ന്റെ ലിങ്കിലേക്ക് പാക്കറ്റുകൾ അയയ്ക്കാൻ അറിയാമായിരുന്നു എന്നാൽ PC-Design ന്റെ സബ്നെറ്റ് വിവരിക്കുന്ന റൂട്ട് ഇല്ലായിരുന്നു, അതിനാൽ Portal-01 ൽ നിന്നുള്ള പ്രതികരണങ്ങൾ നിശബ്ദമായി ഉപേക്ഷിക്കപ്പെട്ടു, ഇത് TCP ഹാൻഡ്‌ഷേക്ക് സമയബാധ്യത ഉണ്ടാക്കി."
+        },
+        "mn": {
+            "title": "Салбаа HQ ын файлуудад хүрч чадахгүй байна",
+            "story": "Салбааны ажилтнууд Portal-01 ставаас шаардлагатай файлуудыг ачих боломжгүй гэж мэдээлэв. PC-Design ээс хийсэн хүсэлт өнөөдөр хариу авдаггүй байна.",
+            "objective": "PC-Design ээс Portal-01 рүү HTTP хандалт сэргээж ав.",
+            "hints": [
+                "Portal-01 ээс PC-Design рүү буцаж ирэх хариу Router-Branch ыг даван гарч чадахгүй байна - гарын урилгалт тэр үед зогсоод хугацаа дуусна.",
+                "Router-Branch д PC-Design ын сүлжээд (10.0.13.0/255.255.255.0) хэрхэн хүрэхийг зааж өгөх оруулга байхгүй тул буцаж ирэх трафикийг шилжүүлэхийн оронд хаяна.",
+                "Router-Branch д 10.0.13.0/255.255.255.0 сүлжээний статик маршрут нэмэх, дараагийн скок 10.0.18.1, порт 0 дээр."
+            ],
+            "explanation": "Чиглүүлэгчид дамжуулах ёстой бүх алсын сүлжээний хувьд тодорхой оруулга хэрэгтэй. Router-Branch Router-HQ ын холбоос руу пакет илгээхийг мэддэг байсан боловч PC-Design ын дэд сүлжээг тайлбарлаж байгаа маршрут байхгүй байсан тул Portal-01 ээс ирэх хариу чимээгүй байдлаар устгагдаж, TCP гарын урилгалтын хугацаа дуусав."
+        },
+        "mr": {
+            "title": "शाखा कार्यालय HQ फाइलींवर पोहोचू शकत नाही",
+            "story": "शाखा कार्यालयातील कर्मचारी अहवाल देतात की Portal-01 मुख्यालयातून आवश्यक असलेल्या फाइलींना लोड करत नाही. आज PC-Design कडून केलेली विनंती कधीही उत्तर मिळत नाही.",
+            "objective": "PC-Design वरून Portal-01 पर्यंत HTTP प्रवेश पुनः स्थापित करा.",
+            "hints": [
+                "Portal-01 चा उत्तर PC-Design कडे परत जाताना Router-Branch ला ओलांडून जाऊ शकत नाही - हँडशेक तिथे अडकून टाइमआउट होते.",
+                "Router-Branch कडे PC-Design च्या नेटवर्क (10.0.13.0/255.255.255.0) पर्यंत पोहोचण्याचे मार्ग सांगणारी नोंद नाही, म्हणून ते परत येणारे ट्रॅफिक फॉरवर्ड करण्याऐवजी वगळते.",
+                "Router-Branch वर, नेक्स्ट हॉप 10.0.18.1 वर पोर्ट 0 साठी 10.0.13.0/255.255.255.0 साठी स्टॅटिक राउट जोडा."
+            ],
+            "explanation": "राउटरना त्यांनी फॉरवर्ड केल्या पाहिजे अशा प्रत्येक दूरस्थ नेटवर्कसाठी स्पष्ट नोंद आवश्यक आहे. Router-Branch ला Router-HQ च्या लिंकला पॅकेट पाठवण्याचा मार्ग माहिती होता परंतु PC-Design च्या सबनेटचे वर्णन करणारा राउट नव्हता, त्यामुळे Portal-01 कडून मिळणारे उत्तर शांतपणे वगळल्या गेले, ज्यामुळे TCP हँडशेक टाइमआउट झाला."
+        },
+        "ms": {
+            "title": "Pejabat Cawangan Tidak Dapat Menjangkau Fail HQ",
+            "story": "Kakitangan pejabat cawangan melaporkan bahawa Portal-01 tidak dapat memuatkan fail yang mereka perlukan dari ibu pejabat. Permintaan daripada PC-Design nampaknya tidak mendapat jawapan hari ini.",
+            "objective": "Pulihkan akses HTTP daripada PC-Design ke Portal-01.",
+            "hints": [
+                "Jawapan Portal-01 yang kembali ke PC-Design tidak pernah melepasi Router-Branch — jabat tangan tergantung dan habis masa di sana.",
+                "Router-Branch tidak mempunyai entri yang memberitahu cara mencapai rangkaian PC-Design (10.0.13.0/255.255.255.0), jadi ia membuang trafik pulang dan bukannya memajukannya.",
+                "Di Router-Branch, tambahkan satu lagi laluan statik untuk 10.0.13.0/255.255.255.0 dengan lompatan seterusnya 10.0.18.1 pada port 0."
+            ],
+            "explanation": "Penolak (Router) memerlukan entri eksplisit untuk setiap rangkaian jauh yang perlu dimajukan. Router-Branch mengetahui cara menghantar paket ke sambungan Router-HQ tetapi tidak mempunyai laluan yang menerangkan subnet PC-Design, jadi jawapan daripada Portal-01 senyap-senyap dibuang, menyebabkan jabat tangan TCP habis masa."
+        }
+    }
+}
