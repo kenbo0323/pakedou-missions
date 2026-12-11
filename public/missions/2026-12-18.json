@@ -1,0 +1,1324 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-18",
+    "number": 89,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "wrong_next_hop"
+    ],
+    "concepts": [
+        "static-route",
+        "next-hop"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Admin",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.12.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.12.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Tokyo",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Tokyo",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.12.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.25.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.28.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.25.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Osaka",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.25.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.28.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.12.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.25.1",
+                            "portIndex": 5
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Osaka",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Intranet-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.28.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.28.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "Lost Replies from the Osaka Depot",
+            "story": "PC-Admin in Tokyo tries to pull order records from Intranet-01 at the Osaka depot, but the page never loads. The logistics team says this has been failing since this morning, no matter how many times they retry.",
+            "objective": "Get an HTTP GET from PC-Admin to Intranet-01 to succeed.",
+            "hints": [
+                "The request reaches Intranet-01, but the reply never makes it back past Router-Osaka, so the connection never completes.",
+                "Router-Osaka holds a route back to PC-Admin's network pointing at a next hop that leads nowhere, so the router has no valid path for the return traffic.",
+                "On Router-Osaka, delete the route to 10.0.12.0/255.255.255.0, then add a static route for 10.0.12.0/255.255.255.0 via next hop 10.0.25.1 on port 0."
+            ],
+            "explanation": "A static route's next hop must actually be reachable from the port it is bound to. Router-Osaka's route back to the PC-Admin network pointed at a next hop that could not be resolved, so Intranet-01's replies had nowhere valid to go, stalling the TCP handshake. Correcting the route restores the return path."
+        },
+        "ja": {
+            "title": "大阪拠点からの応答が届かない",
+            "story": "東京のPC-Adminが大阪拠点のIntranet-01から注文記録を取得しようとしていますが、ページが読み込まれません。物流チームによると、今朝から何度再試行しても失敗し続けているとのことです。",
+            "objective": "PC-AdminからIntranet-01へのHTTP GETを成功させる。",
+            "hints": [
+                "リクエストはIntranet-01まで届きますが、応答がRouter-Osakaを越えて戻ってこないため、接続が完了しません。",
+                "Router-Osakaには、PC-Adminのネットワーク宛てのルートがありますが、その中継先(ネクストホップ)がどこにもつながっておらず、戻りの通信に使える経路がありません。",
+                "Router-Osakaで10.0.12.0/255.255.255.0へのルートを削除し、その後10.0.12.0/255.255.255.0への静的ルートを、中継先(ネクストホップ)10.0.25.1、ポート0で追加してください。"
+            ],
+            "explanation": "静的ルートの中継先(ネクストホップ)は、そのルートが結び付けられたポートから実際に到達できる必要があります。Router-OsakaのPC-Adminネットワーク宛てのルートは、解決できない中継先を指していたため、Intranet-01からの応答が行き場を失い、TCPのハンドシェイクが完了しませんでした。ルートを正しく設定し直すことで、戻りの経路が復旧します。"
+        },
+        "zh-CN": {
+            "title": "来自大阪仓库的丢失回复",
+            "story": "东京的 PC-Admin 尝试从大阪仓库的 Intranet-01 获取订单记录，但网页一直无法加载。物流团队说从今早开始就一直失败，无论重试多少次都是如此。",
+            "objective": "使 PC-Admin 对 Intranet-01 的 HTTP GET 请求成功。",
+            "hints": [
+                "请求到达 Intranet-01，但回复无法通过 Router-Osaka 返回，导致连接无法完成。",
+                "Router-Osaka 有一条返回 PC-Admin 网络的路由，其下一跳指向无效地址，所以路由器没有有效的返回流量路径。",
+                "在 Router-Osaka 上，删除指向 10.0.12.0/255.255.255.0 的路由，然后添加一条静态路由：目标网络 10.0.12.0/255.255.255.0，下一跳 10.0.25.1，端口 0。"
+            ],
+            "explanation": "静态路由的下一跳必须从其绑定的端口可达。Router-Osaka 返回 PC-Admin 网络的路由指向一个无法解析的下一跳，所以 Intranet-01 的回复无处可去，导致 TCP 握手停滞。修正路由后，返回路径恢复。"
+        },
+        "zh-TW": {
+            "title": "来自大阪倉庫的遗失回覆",
+            "story": "東京的 PC-Admin 嘗試從大阪倉庫的 Intranet-01 取得訂單記錄，但網頁一直無法載入。物流團隊表示從今早開始就持續失敗，無論重試多少次都無法成功。",
+            "objective": "讓 PC-Admin 對 Intranet-01 的 HTTP GET 請求成功。",
+            "hints": [
+                "要求到達 Intranet-01，但回覆無法通過 Router-Osaka 返回，導致連線無法完成。",
+                "Router-Osaka 有一條返回 PC-Admin 網路的路由，其下一跳指向無效位址，所以路由器沒有有效的返回流量路徑。",
+                "在 Router-Osaka 上，刪除指向 10.0.12.0/255.255.255.0 的路由，然後新增一條靜態路由：目的網路 10.0.12.0/255.255.255.0，下一跳 10.0.25.1，連接埠 0。"
+            ],
+            "explanation": "靜態路由的下一跳必須從其繫結的連接埠可達。Router-Osaka 返回 PC-Admin 網路的路由指向一個無法解析的下一跳，所以 Intranet-01 的回覆無處可去，導致 TCP 握手停滯。修正路由後，返回路徑恢復。"
+        },
+        "ko": {
+            "title": "오사카 창고의 손실된 응답",
+            "story": "도쿄의 PC-Admin이 오사카 창고의 Intranet-01에서 주문 기록을 가져오려고 하지만 페이지가 로드되지 않습니다. 물류 팀은 이 문제가 오늘 아침부터 발생했으며 아무리 재시도해도 실패한다고 말합니다.",
+            "objective": "PC-Admin에서 Intranet-01로의 HTTP GET이 성공하도록 합니다.",
+            "hints": [
+                "요청이 Intranet-01에 도달하지만 응답이 Router-Osaka를 통과하지 못해 연결이 완료되지 않습니다.",
+                "Router-Osaka는 PC-Admin 네트워크로 돌아가는 경로를 가지고 있지만 그 다음 홉이 존재하지 않는 위치를 가리키므로 라우터에 반환 트래픽의 유효한 경로가 없습니다.",
+                "Router-Osaka에서 10.0.12.0/255.255.255.0으로의 경로를 삭제한 다음, 목적지 네트워크 10.0.12.0/255.255.255.0, 다음 홉 10.0.25.1, 포트 0으로 정적 경로를 추가합니다."
+            ],
+            "explanation": "정적 경로의 다음 홉은 바인딩된 포트에서 실제로 도달 가능해야 합니다. Router-Osaka의 PC-Admin 네트워크로 돌아가는 경로가 해석할 수 없는 다음 홉을 가리켰기 때문에 Intranet-01의 응답이 유효한 목적지를 찾을 수 없어 TCP 핸드셰이크가 중단되었습니다. 경로를 수정하면 반환 경로가 복구됩니다."
+        },
+        "es": {
+            "title": "Respuestas Perdidas del Almacén Osaka",
+            "story": "PC-Admin en Tokio intenta obtener registros de pedidos de Intranet-01 en el almacén de Osaka, pero la página nunca carga. El equipo de logística dice que esto ha fallado desde esta mañana, sin importar cuántas veces lo reintentan.",
+            "objective": "Hacer que una solicitud HTTP GET de PC-Admin a Intranet-01 tenga éxito.",
+            "hints": [
+                "La solicitud llega a Intranet-01, pero la respuesta nunca regresa más allá de Router-Osaka, por lo que la conexión nunca se completa.",
+                "Router-Osaka tiene una ruta de vuelta a la red de PC-Admin que apunta a un siguiente salto que no existe, así que el router no tiene una ruta válida para el tráfico de retorno.",
+                "En Router-Osaka, elimina la ruta a 10.0.12.0/255.255.255.0, luego añade una ruta estática para red destino 10.0.12.0/255.255.255.0 con siguiente salto 10.0.25.1 en puerto 0."
+            ],
+            "explanation": "El siguiente salto de una ruta estática debe ser realmente accesible desde el puerto al que está vinculado. La ruta de vuelta de Router-Osaka a la red de PC-Admin apuntaba a un siguiente salto que no podía resolverse, por lo que las respuestas de Intranet-01 no tenían un destino válido, deteniendo el protocolo de enlace TCP. Corregir la ruta restaura la ruta de retorno."
+        },
+        "pt-BR": {
+            "title": "Respostas Perdidas do Depósito Osaka",
+            "story": "PC-Admin em Tóquio tenta obter registros de pedidos de Intranet-01 no depósito de Osaka, mas a página nunca carrega. A equipe de logística diz que isso tem falhado desde esta manhã, não importa quantas vezes tentam novamente.",
+            "objective": "Fazer com que uma solicitação HTTP GET de PC-Admin para Intranet-01 tenha sucesso.",
+            "hints": [
+                "A solicitação chega a Intranet-01, mas a resposta nunca volta além de Router-Osaka, então a conexão nunca se completa.",
+                "Router-Osaka possui uma rota de volta para a rede de PC-Admin apontando para um próximo salto que não leva a lugar algum, então o roteador não possui um caminho válido para o tráfego de retorno.",
+                "Em Router-Osaka, delete a rota para 10.0.12.0/255.255.255.0, depois adicione uma rota estática para rede destino 10.0.12.0/255.255.255.0 com próximo salto 10.0.25.1 na porta 0."
+            ],
+            "explanation": "O próximo salto de uma rota estática deve ser realmente alcançável a partir da porta à qual está vinculado. A rota de retorno de Router-Osaka para a rede de PC-Admin apontava para um próximo salto que não podia ser resolvido, então as respostas de Intranet-01 não tinham um destino válido, paralisando o protocolo de handshake TCP. Corrigir a rota restaura o caminho de retorno."
+        },
+        "fr": {
+            "title": "Réponses perdues du dépôt d'Osaka",
+            "story": "PC-Admin à Tokyo essaie de récupérer les enregistrements de commande depuis Intranet-01 au dépôt d'Osaka, mais la page ne se charge jamais. L'équipe logistique dit que cela échoue depuis ce matin, peu importe le nombre de tentatives.",
+            "objective": "Un HTTP GET de PC-Admin vers Intranet-01 doit réussir.",
+            "hints": [
+                "La demande atteint Intranet-01, mais la réponse ne revient jamais au-delà de Router-Osaka, donc la connexion ne se termine jamais.",
+                "Router-Osaka a une route vers le réseau de PC-Admin pointant vers un Saut suivant qui ne mène nulle part, donc le routeur n'a pas de chemin valide pour le trafic retour.",
+                "Sur Router-Osaka, supprimez la route vers 10.0.12.0/255.255.255.0, puis ajoutez une route statique pour 10.0.12.0/255.255.255.0 via Saut suivant 10.0.25.1 sur le Numéro de port 0."
+            ],
+            "explanation": "Un Saut suivant d'une route statique doit être effectivement accessible depuis le Numéro de port auquel il est lié. La route de Router-Osaka vers le réseau de PC-Admin pointait vers un Saut suivant qui ne pouvait pas être résolu, donc les réponses d'Intranet-01 n'avaient nulle part où aller, figant la négociation TCP. Corriger la route rétablit le chemin de retour."
+        },
+        "hi": {
+            "title": "ओसाका डिपो से खोए हुए उत्तर",
+            "story": "टोक्यो में PC-Admin ओसाका डिपो में Intranet-01 से ऑर्डर रिकॉर्ड खींचने की कोशिश कर रहा है, लेकिन पेज कभी लोड नहीं होता। लॉजिस्टिक्स टीम कहती है कि यह आज सुबह से विफल है, चाहे कितनी भी बार वे दोबारा कोशिश करें।",
+            "objective": "PC-Admin से Intranet-01 तक एक HTTP GET सफल होनी चाहिए।",
+            "hints": [
+                "अनुरोध Intranet-01 तक पहुंचता है, लेकिन उत्तर कभी Router-Osaka के पास वापस नहीं आता, इसलिए कनेक्शन कभी पूरा नहीं होता।",
+                "Router-Osaka के पास PC-Admin के नेटवर्क तक एक रूट है जो अगला हॉप की ओर इशारा करता है जो कहीं नहीं जाता, इसलिए राउटर के पास रिटर्न ट्रैफिक के लिए कोई वैध पथ नहीं है।",
+                "Router-Osaka पर, 10.0.12.0/255.255.255.0 का रूट हटाएं, फिर अगला हॉप 10.0.25.1 पर पोर्ट नंबर 0 के साथ 10.0.12.0/255.255.255.0 के लिए एक स्थैतिक रूट जोड़ें।"
+            ],
+            "explanation": "एक स्थैतिक रूट का अगला हॉप वास्तव में उस पोर्ट नंबर से पहुंचने योग्य होना चाहिए जिससे वह जुड़ा है। Router-Osaka का PC-Admin के नेटवर्क के लिए रूट एक अगला हॉप की ओर इशारा करता था जिसे हल नहीं किया जा सका, इसलिए Intranet-01 के उत्तर के पास कहीं जाने के लिए कोई वैध रास्ता नहीं था, जिससे TCP हैंडशेक अवरुद्ध हो गया। रूट को सही करने से रिटर्न पथ बहाल होता है।"
+        },
+        "id": {
+            "title": "Balasan Hilang dari Depot Osaka",
+            "story": "PC-Admin di Tokyo mencoba menarik rekam jejak pesanan dari Intranet-01 di depot Osaka, tetapi halaman tidak pernah dimuat. Tim logistik mengatakan ini telah gagal sejak pagi ini, berapa pun banyaknya mereka mencoba lagi.",
+            "objective": "Sebuah HTTP GET dari PC-Admin ke Intranet-01 harus berhasil.",
+            "hints": [
+                "Permintaan mencapai Intranet-01, tetapi balasan tidak pernah kembali melewati Router-Osaka, jadi koneksi tidak pernah selesai.",
+                "Router-Osaka memiliki rute kembali ke jaringan PC-Admin yang menunjuk ke Hop berikutnya yang tidak menuju ke mana-mana, jadi router tidak memiliki jalur valid untuk lalu lintas kembali.",
+                "Di Router-Osaka, hapus rute ke 10.0.12.0/255.255.255.0, lalu tambahkan rute statis untuk 10.0.12.0/255.255.255.0 melalui Hop berikutnya 10.0.25.1 pada Nomor port 0."
+            ],
+            "explanation": "Hop berikutnya dari rute statis harus benar-benar dapat dijangkau dari Nomor port tempat ia terikat. Rute Router-Osaka kembali ke jaringan PC-Admin menunjuk ke Hop berikutnya yang tidak dapat diselesaikan, jadi balasan Intranet-01 tidak memiliki jalur yang valid untuk pergi, menghentikan jabat tangan TCP. Memperbaiki rute memulihkan jalur kembali."
+        },
+        "ru": {
+            "title": "Потерянные ответы из склада Осака",
+            "story": "PC-Admin в Токио пытается получить записи заказов из Intranet-01 на складе Осака, но страница никогда не загружается. Команда логистики говорит, что это не работает с этого утра, независимо от того, сколько раз они переделывают попытку.",
+            "objective": "HTTP GET от PC-Admin к Intranet-01 должен успешно завершиться.",
+            "hints": [
+                "Запрос достигает Intranet-01, но ответ никогда не возвращается обратно через Router-Osaka, поэтому соединение никогда не завершается.",
+                "Router-Osaka имеет маршрут обратно в сеть PC-Admin, указывающий на Следующий узел, который не ведет никуда, поэтому маршрутизатор не имеет действительного пути для обратного трафика.",
+                "На Router-Osaka удалите маршрут к 10.0.12.0/255.255.255.0, затем добавьте статический маршрут для 10.0.12.0/255.255.255.0 через Следующий узел 10.0.25.1 на Номер порта 0."
+            ],
+            "explanation": "Следующий узел статического маршрута должен быть действительно доступен с Номера порта, к которому он привязан. Маршрут Router-Osaka обратно в сеть PC-Admin указывал на Следующий узел, который не удалось разрешить, поэтому ответы Intranet-01 не имели действительного пути, зависая при рукопожатии TCP. Исправление маршрута восстанавливает обратный путь."
+        },
+        "it": {
+            "title": "Risposte Perse dal Deposito di Osaka",
+            "story": "PC-Admin a Tokyo tenta di scaricare i record degli ordini da Intranet-01 presso il deposito di Osaka, ma la pagina non si carica mai. Il team della logistica dice che questo fallisce da questa mattina, indipendentemente da quanti tentativi fanno.",
+            "objective": "Ottenere un HTTP GET da PC-Admin a Intranet-01 con successo.",
+            "hints": [
+                "La richiesta raggiunge Intranet-01, ma la risposta non riesce a tornare indietro passando Router-Osaka, quindi la connessione non si completa mai.",
+                "Router-Osaka contiene un percorso di ritorno verso la rete di PC-Admin che punta a un next hop che non porta da nessuna parte, quindi il router non ha un percorso valido per il traffico di ritorno.",
+                "Su Router-Osaka, elimina il percorso a 10.0.12.0/255.255.255.0, quindi aggiungi un percorso statico per 10.0.12.0/255.255.255.0 via next hop 10.0.25.1 sulla porta 0."
+            ],
+            "explanation": "Il next hop di un percorso statico deve essere effettivamente raggiungibile dalla porta a cui è collegato. Il percorso di Router-Osaka di ritorno verso la rete di PC-Admin puntava a un next hop che non poteva essere risolto, quindi le risposte di Intranet-01 non avevano un percorso valido dove andare, bloccando l'handshake TCP. Correggere il percorso ripristina il percorso di ritorno."
+        },
+        "tr": {
+            "title": "Osaka Deposu'ndan Kayıp Yanıtlar",
+            "story": "Tokyo'daki PC-Admin, Osaka deposundaki Intranet-01'den sipariş kayıtlarını çekmeye çalışır, ancak sayfa asla yüklenmez. Lojistik ekibi, bu sabahtan beri başarısız olduğunu ve kaç kez denese de sonuç değişmediğini söylüyor.",
+            "objective": "PC-Admin'den Intranet-01'e HTTP GET başarıyla gerçekleştirmeyi sağla.",
+            "hints": [
+                "İstek Intranet-01'e ulaşır, ancak yanıt Router-Osaka'yı geçerek geri dönüş sağlayamaz, bu nedenle bağlantı hiçbir zaman tamamlanmaz.",
+                "Router-Osaka'nın PC-Admin ağına geri dönüş rotası, hiçbir yere gitmeyen bir sonraki sıçramaya işaret eder ve yönlendirici dönüş trafiği için geçerli bir yol bulamaz.",
+                "Router-Osaka'da 10.0.12.0/255.255.255.0 rotasını sil, sonra 10.0.12.0/255.255.255.0 için port 0'da sonraki sıçrama 10.0.25.1 ile statik bir rota ekle."
+            ],
+            "explanation": "Statik bir rotanın sonraki sıçraması bağlı olduğu porttan gerçekten ulaşılabilir olmalıdır. Router-Osaka'nın PC-Admin ağına geri dönüş rotası, çözümlenemeyen bir sonraki sıçramaya işaret ediyordu, bu nedenle Intranet-01'in yanıtlarının gidebileceği geçerli bir yol yoktu ve TCP el sıkışmasını engelliyordu. Rotayı düzeltmek dönüş yolunu geri yükler."
+        },
+        "th": {
+            "title": "การตอบสนองที่หายไปจากคลังสินค้า Osaka",
+            "story": "PC-Admin ในโตเกียวพยายามดึงข้อมูลรายการสั่งซื้อจาก Intranet-01 ที่คลังสินค้า Osaka แต่หน้าไม่เคยโหลด ทีมลอจิสติกส์บอกว่าเรื่องนี้ล้มเหลวตั้งแต่เช้านี้ ไม่ว่าจะลองกี่ครั้ง",
+            "objective": "ทำให้ HTTP GET จาก PC-Admin ไป Intranet-01 สำเร็จ",
+            "hints": [
+                "คำขอไปถึง Intranet-01 แต่การตอบสนองไม่สามารถกลับมาผ่าน Router-Osaka ได้ ดังนั้นการเชื่อมต่อจึงไม่สมบูรณ์",
+                "Router-Osaka มีเส้นทางกลับไปยังเครือข่าย PC-Admin ที่ชี้ไปยังฮ็อปถัดไปที่ไม่ไปไหนได้ ดังนั้นเราเตอร์จึงไม่มีเส้นทางที่ถูกต้องสำหรับการตอบกลับ",
+                "บน Router-Osaka ให้ลบเส้นทางไปยัง 10.0.12.0/255.255.255.0 จากนั้นเพิ่มเส้นทางคงที่สำหรับ 10.0.12.0/255.255.255.0 โดยผ่านฮ็อปถัดไป 10.0.25.1 บนพอร์ต 0"
+            ],
+            "explanation": "ฮ็อปถัดไปของเส้นทางคงที่จะต้องเข้าถึงได้จากพอร์ตที่ผูกไว้ เส้นทางกลับของ Router-Osaka ไปยังเครือข่าย PC-Admin ชี้ไปยังฮ็อปถัดไปที่ไม่สามารถแก้ไขได้ ดังนั้นการตอบสนองของ Intranet-01 จึงไม่มีเส้นทางที่ถูกต้องที่จะไป ทำให้ TCP handshake ค้างไว้ การแก้ไขเส้นทางจะคืนเส้นทางการตอบกลับ"
+        },
+        "vi": {
+            "title": "Những Phản Hồi Mất Tích từ Kho Osaka",
+            "story": "PC-Admin ở Tokyo cố gắng tải xuống bản ghi đơn hàng từ Intranet-01 tại kho Osaka, nhưng trang không bao giờ tải. Đội hậu cần nói rằng điều này đã thất bại kể từ sáng nay, dù cố gắng bao nhiêu lần.",
+            "objective": "Làm cho HTTP GET từ PC-Admin tới Intranet-01 thành công.",
+            "hints": [
+                "Yêu cầu đến Intranet-01, nhưng phản hồi không thể quay lại qua Router-Osaka, vì vậy kết nối không bao giờ hoàn thành.",
+                "Router-Osaka giữ một tuyến đường quay lại mạng của PC-Admin chỉ đến một hop tiếp theo không dẫn đến đâu, vì vậy bộ định tuyến không có đường dẫn hợp lệ cho lưu lượng trả lời.",
+                "Trên Router-Osaka, hãy xóa tuyến đường tới 10.0.12.0/255.255.255.0, sau đó thêm tuyến đường tĩnh cho 10.0.12.0/255.255.255.0 qua hop tiếp theo 10.0.25.1 trên cổng 0."
+            ],
+            "explanation": "Hop tiếp theo của một tuyến đường tĩnh phải thực sự có thể tiếp cận được từ cổng mà nó được liên kết. Tuyến đường quay lại của Router-Osaka tới mạng PC-Admin chỉ đến một hop tiếp theo không thể phân giải, vì vậy phản hồi của Intranet-01 không có đường dẫn hợp lệ để đi, làm treo bắt tay TCP. Sửa tuyến đường sẽ khôi phục đường dẫn trả lời."
+        },
+        "af": {
+            "title": "Verlore Antwoorde van die Osaka-Depot",
+            "story": "PC-Admin in Tokio probeer orderrekords van Intranet-01 by die Osaka-depot ophaal, maar die bladsy laai nooit. Die logistieke span sê dit het vanôre al gefaal, ongeag hoeveel keer hulle opnuut probeer.",
+            "objective": "Sorgen dat 'n HTTP GET van PC-Admin na Intranet-01 suksesvol is.",
+            "hints": [
+                "Die versoek bereik Intranet-01, maar die antwoord kom nie terug verby Router-Osaka nie, dus die konneksie voltooi nooit.",
+                "Router-Osaka hou 'n roete terug na PC-Admin se netwerk wat wys na 'n volgende hop wat nêrens heen lei nie, dus die router het geen geldige pad vir die terugverkeer nie.",
+                "Op Router-Osaka, skrap die roete na 10.0.12.0/255.255.255.0, en voeg dan 'n statiese roete vir 10.0.12.0/255.255.255.0 by via volgende hop 10.0.25.1 op poort 0."
+            ],
+            "explanation": "Die volgende hop van 'n statiese roete moet werklik bereikbaar wees van die poort waaraan dit gekoppel is. Router-Osaka se roete terug na PC-Admin se netwerk het na 'n volgende hop gewys wat nie opgelos kon word nie, dus Intranet-01 se antwoorde het geen geldige pad gehad om te gaan nie, wat die TCP-handdruk stremde. Deur die roete reg te stel, word die terugpad herstel."
+        },
+        "am": {
+            "title": "ከኦሳካ ወደቦ잃われた返信",
+            "story": "ቶክዮ ውስጥ ያለው PC-Admin ከኦሳካ ወደቦ ውስጥ ከ Intranet-01 ትዕዛዝ ፍነወዎችን ለመውሰድ ሞክሮ ነው፣ ነገር ግን ገጹ በጭራሽ አይጫናም። የሎጂስቲክስ ቡድኑ ይህ ከዛሬ ጰሞ ወዲህ ቢያንስ ምክንያትቢሞክሩም በራሳቸው ነጋ ቆይታ ነው በማለት ተናገሩ።",
+            "objective": "HTTP GET ከ PC-Admin ወደ Intranet-01 ለመወዳደር።",
+            "hints": [
+                "ጥያቄው ወደ Intranet-01 ይደርሳል ነገር ግን ምላሹ Router-Osaka ተዳዋ ወደላይ የሚሄደው ነው ስለዚህ ግንኙነቱ ወደ ሙላት አይደርስም።",
+                "Router-Osaka ወደ PC-Admin ራሳ ምህንድስናጀርቤ ወደሚመለሰው መንገድ ይዞ ነው ይህም ወደ ያልሆነ ቦታ ይጠቅሳል ስለዚህ ሐውጅ ንቢብ ምላስ ትራፊክ ምንም ሚዛን አገናኝ የላቸውም።",
+                "Router-Osaka ላይ ወደ 10.0.12.0/255.255.255.0 መንገድ ሰርዝ ከዚያ ሐውጅ መጣር ወደ 10.0.12.0/255.255.255.0 ቀጣይ ሆፕ 10.0.25.1 ፖርት 0 ላይ አክል።"
+            ],
+            "explanation": "ሐውጅ መጣር ቀጣይ ሆፕ በእውነቱ ከፖርቱ ሊደርስበት የሚችል መሆን አለበት። Router-Osaka ወደ PC-Admin ምህንድስናጀርቤ ሚመለሰው መንገድ ወደ ያሳትፖ ለሚደረግ ሆፕ ወደ ሚመለሰው ምህንድስናጀርቤ ተጠቅሷል ስለዚህ Intranet-01 ምላስ ፍቅደ-ደምሥት ያሉ ሚስጥራዊ ስዋቦች በተጠሪነት ታኅሌታታ ተዘርናግዋል። ሐውጅ መጣር መውጫ ወደ ሚመለሰው ፍቅደ-ደምሥት ወደ ሚመለሰው መንገድ።"
+        },
+        "ar": {
+            "title": "الردود المفقودة من مستودع أوساكا",
+            "story": "يحاول PC-Admin في طوكيو سحب سجلات الطلبات من Intranet-01 في مستودع أوساكا، لكن الصفحة لا تحمل أبداً. تقول فريق الخدمات اللوجستية أن هذا فشل منذ هذا الصباح، بغض النظر عن عدد مرات إعادة المحاولة.",
+            "objective": "جعل HTTP GET من PC-Admin إلى Intranet-01 ينجح.",
+            "hints": [
+                "الطلب يصل إلى Intranet-01، لكن الرد لا يعود أبداً عبر Router-Osaka، لذا الاتصال لم يكتمل.",
+                "Router-Osaka يحتفظ بمسار يعود إلى شبكة PC-Admin يشير إلى القفزة التالية التي لا تقود إلى أي مكان، لذا الموجه ليس لديه مسار صحيح لحركة الرجوع.",
+                "على Router-Osaka، احذف المسار إلى 10.0.12.0/255.255.255.0، ثم أضف مسار ثابت لـ 10.0.12.0/255.255.255.0 عبر القفزة التالية 10.0.25.1 على المنفذ 0."
+            ],
+            "explanation": "القفزة التالية للمسار الثابت يجب أن تكون قابلة للوصول فعلياً من المنفذ المرتبط بها. المسار في Router-Osaka يعود إلى شبكة PC-Admin يشير إلى القفزة التالية التي لا يمكن حلها، لذا ردود Intranet-01 ليس لديها مكان صحيح للذهاب، مما يوقف مصافحة TCP. تصحيح المسار يستعيد مسار الرجوع."
+        },
+        "az": {
+            "title": "Osaka anbarından itirilmiş cavablar",
+            "story": "Tokio'da PC-Admin Osaka anbarında Intranet-01'den sipariş qeydlərini çəkməyə cəhd edir, lakin səhifə heç vaxt yüklənmir. Logistika komandası bunun bu sabahdan bəri uğursuz olduğunu, neçə dəfə yenidən cəhd etsəniz də, deyir.",
+            "objective": "PC-Admin'dən Intranet-01'ə HTTP GET'in başarılı olmasını sağlayın.",
+            "hints": [
+                "Sorğu Intranet-01'ə çatır, lakin cavab Router-Osaka üzərindən heç vaxt geri qayıtmır, buna görə də bağlantı tamamlanmır.",
+                "Router-Osaka PC-Admin'in şəbəkəsinə geri döndüren marşrutda bir Növbəti keçid saxlayır ki, bu da heç yerə aparmır, buna görə de royter geri trafik üçün etibarlı yola malik deyil.",
+                "Router-Osaka üzərində 10.0.12.0/255.255.255.0'ya marşrutunu silin, sonra 10.0.12.0/255.255.255.0 üçün Növbəti keçid 10.0.25.1 ilə Port 0 üzərində statik marşrut əlavə edin."
+            ],
+            "explanation": "Statik marşrutun Növbəti keçidi, bağlanmış olduğu portdan faktiki olaraq əlçatan olmalıdır. Router-Osaka'nın PC-Admin şəbəkəsinə geri dönən marşrutu həll edilə biləməyən bir Növbəti keçidə işarə edirdi, buna görə Intranet-01'in cavablarının getmələri üçün etibarlı bir yeri yoxdur, bu da TCP əl sıxışmasını dayandırır. Marşrutun düzəldilməsi geri dönüş yolunu bərpa edir."
+        },
+        "be": {
+            "title": "Страчаныя адказы з склада Осака",
+            "story": "PC-Admin ў Токіё спрабуе атрымаць запісы замовленняў з Intranet-01 на складзе Осака, але старонка ніколі не загружаецца. Каманда логістыкі говорит, што гэта не вяшается з этага ранку, незалежна ад того, колькі разоў яны спрабуюць.",
+            "objective": "Забяспечыць, каб HTTP GET z PC-Admin да Intranet-01 быў удаўны.",
+            "hints": [
+                "Запыт дасягае Intranet-01, але адказ ніколі не вяртаецца праз Router-Osaka, таму злучэнне не завершаецца.",
+                "Router-Osaka утрымлівае маршрут назад да сеткі PC-Admin, які паказвае на Наступны пераход, што не прыводзіць ніданіго, таму маршрутызатар не мае правільнага пути для зваротнага трафіку.",
+                "На Router-Osaka выдаліце маршрут да 10.0.12.0/255.255.255.0, а затым дадайце статычны маршрут да 10.0.12.0/255.255.255.0 з Наступным переходом 10.0.25.1 на порт 0."
+            ],
+            "explanation": "Наступны пераход статычнага маршруту павінен быць дасягальным з порта, да якога ён прывязаны. Маршрут маршрутызатара Router-Osaka назад да сеткі PC-Admin паказваў на Наступны пераход, які не мог быць распрацаваны, таму адказы Intranet-01 не мелі дзе ісці, што зупіняла TCP-ручнічак. Выпраўленне маршруту аднаўляе зваротны шлях."
+        },
+        "bg": {
+            "title": "Загубени отговори от склада Осака",
+            "story": "PC-Admin в Токио опитва да получи записи на поръчки от Intranet-01 в склада Осака, но страницата никога не се зарежда. Логистичният екип казва, че това не работи от сутринта, независимо колко пъти опитват.",
+            "objective": "Направете HTTP GET от PC-Admin към Intranet-01 да успее.",
+            "hints": [
+                "Заявката достига до Intranet-01, но отговорът никога не се връща назад през Router-Osaka, така че връзката не се завершава.",
+                "Router-Osaka има маршрут назад към мрежата на PC-Admin, който сочи към Следващ преход, който не води никъде, така че маршрутизаторът няма валиден път за обратния трафик.",
+                "На Router-Osaka изтрийте маршрута към 10.0.12.0/255.255.255.0, след това добавете статичен маршрут за 10.0.12.0/255.255.255.0 през Следващ преход 10.0.25.1 на портов номер 0."
+            ],
+            "explanation": "Следващия преход на статичния маршрут трябва да е действително достъпен от портът, към който е свързан. Маршрутът на Router-Osaka, който връща трафика към мрежата на PC-Admin, сочи към Следващ преход, който не може да бъде разрешен, така че отговорите на Intranet-01 нямат валиден пътя за разпространение, което замразява TCP трийтосъка. Коригирането на маршрута възстановява обратния път."
+        },
+        "bn": {
+            "title": "ওসাকা ডিপো থেকে হারানো উত্তর",
+            "story": "টোকিওর PC-Admin ওসাকা ডিপোতে Intranet-01 থেকে অর্ডার রেকর্ড পুল করার চেষ্টা করে, কিন্তু পৃষ্ঠা কখনো লোড হয় না। লজিস্টিকস টিম বলে এটি এই সকাল থেকে ব্যর্থ হচ্ছে, যত বারই তারা পুনরায় চেষ্টা করুক না কেন।",
+            "objective": "PC-Admin থেকে Intranet-01 এ HTTP GET সফল করুন।",
+            "hints": [
+                "অনুরোধ Intranet-01 এ পৌঁছায়, কিন্তু উত্তর কখনো Router-Osaka এর পাশ কেটে ফিরে আসে না, তাই সংযোগ সম্পূর্ণ হয় না।",
+                "Router-Osaka এ PC-Admin এর নেটওয়ার্কে ফিরে যাওয়ার একটি রুট রয়েছে যা একটি নেক্সট হপ দেখায় যা কোথাও নিয়ে যায় না, তাই রাউটারের রিটার্ন ট্রাফিকের জন্য কোনো বৈধ পথ নেই।",
+                "Router-Osaka এ, 10.0.12.0/255.255.255.0 এর রুট মুছুন, তারপর পোর্ট 0 এ নেক্সট হপ 10.0.25.1 এর মাধ্যমে 10.0.12.0/255.255.255.0 এর জন্য একটি স্ট্যাটিক রুট যোগ করুন।"
+            ],
+            "explanation": "একটি স্ট্যাটিক রুটের নেক্সট হপ অবশ্যই এটি যে পোর্টে বাঁধা তার থেকে সত্যিই পৌঁছানো যায়। Router-Osaka এর PC-Admin নেটওয়ার্কে ফিরে যাওয়ার রুট একটি নেক্সট হপ দেখিয়েছিল যা সমাধান করা যায় না, তাই Intranet-01 এর উত্তরগুলির জন্য কোনো বৈধ গন্তব্য ছিল না, TCP হ্যান্ডশেক থেমে গিয়েছিল। রুট সংশোধন করে রিটার্ন পথ পুনরুদ্ধার করে।"
+        },
+        "ca": {
+            "title": "Respostes perdudes del dipòsit d'Osaka",
+            "story": "PC-Admin a Tòquio intenta descarregar registres de comandes de Intranet-01 al dipòsit d'Osaka, però la pàgina mai es carrega. L'equip de logística diu que ha estat fallant des d'aquesta matinada, per molts intents que facin.",
+            "objective": "Aconseguir que una sol·licitud HTTP GET de PC-Admin a Intranet-01 tingui èxit.",
+            "hints": [
+                "La sol·licitud arriba a Intranet-01, però la resposta mai no torna a través de Router-Osaka, així que la connexió mai no es completa.",
+                "Router-Osaka té una ruta de retorn a la xarxa de PC-Admin apuntant a un salt següent que no porta a cap lloc, de manera que el router no té cap ruta vàlida per al tràfic de retorn.",
+                "A Router-Osaka, suprimiu la ruta a 10.0.12.0/255.255.255.0, després afegiu una ruta estàtica per a 10.0.12.0/255.255.255.0 via salt següent 10.0.25.1 al port 0."
+            ],
+            "explanation": "El salt següent d'una ruta estàtica ha de ser realment accessible des del port al qual està vinculada. La ruta de Router-Osaka de retorn a la xarxa de PC-Admin apuntava a un salt següent que no es podia resoldre, de manera que les respostes de Intranet-01 no tenien cap lloc vàlid on anar, causant que l'handshake TCP s'estancés. Corregint la ruta es restaura el camí de retorn."
+        },
+        "cs": {
+            "title": "Ztracené odpovědi z skladu Osaka",
+            "story": "PC-Admin v Tokiu se pokouší stáhnout záznamy objednávek z Intranet-01 v skladu Osaka, ale stránka se nikdy nenačte. Logistický tým říká, že to od rána selhává, bez ohledu na to, kolikrát to zkusí znovu.",
+            "objective": "Zajistit, aby byl HTTP GET od PC-Admin na Intranet-01 úspěšný.",
+            "hints": [
+                "Požadavek dosáhne Intranet-01, ale odpověď se nikdy nevrátí přes Router-Osaka, takže se připojení nikdy nedokončí.",
+                "Router-Osaka má trasu zpět do sítě PC-Admin směřující na další skok, který nikam nevede, takže směrovač nemá žádnou platnou cestu pro návratní provoz.",
+                "Na Router-Osaka odstraňte trasu na 10.0.12.0/255.255.255.0, poté přidejte statickou trasu pro 10.0.12.0/255.255.255.0 přes další skok 10.0.25.1 na portu 0."
+            ],
+            "explanation": "Další skok statické trasy musí být skutečně dosažitelný z portu, ke kterému je vázán. Trasa Router-Osaka zpět do sítě PC-Admin směřovala na další skok, který se nepodařilo vyřešit, takže odpovědi Intranet-01 neměly kam jít, což uvázlo TCP handshake. Opravením trasy se obnoví zpáteční cesta."
+        },
+        "da": {
+            "title": "Tabte svar fra Osaka-depotet",
+            "story": "PC-Admin i Tokyo forsøger at hente ordrehistorikker fra Intranet-01 på Osaka-depotet, men siden indlæses aldrig. Logistikteamet siger, at dette er gået galt siden i morges, uanset hvor mange gange de forsøger igen.",
+            "objective": "Få en HTTP GET fra PC-Admin til Intranet-01 til at lykkes.",
+            "hints": [
+                "Forespørgslen når Intranet-01, men svaret kommer aldrig tilbage forbi Router-Osaka, så forbindelsen bliver aldrig fuldført.",
+                "Router-Osaka har en rute tilbage til PC-Admin's netværk pegende på et hop, der ikke fører nogen vegne, så routeren har ingen gyldig sti til returtrafikken.",
+                "På Router-Osaka skal du slette ruten til 10.0.12.0/255.255.255.0 og derefter tilføje en statisk rute for 10.0.12.0/255.255.255.0 via næste hop 10.0.25.1 på port 0."
+            ],
+            "explanation": "Et næste hop i en statisk rute skal faktisk kunne nås fra den port, det er bundet til. Router-Osaka's rute tilbage til PC-Admin's netværk pegede på et hop, der ikke kunne løses, så Intranet-01's svar havde ingen gyldig destination at gå til, hvilket fik TCP-handshake til at gå i stå. Ved at korrigere ruten gendannes returstien."
+        },
+        "el": {
+            "title": "Χαμένες απαντήσεις από το αποθήκευμα Osaka",
+            "story": "Το PC-Admin στο Τόκιο προσπαθεί να ανακτήσει αρχεία παραggελιών από το Intranet-01 στο αποθήκευμα Osaka, αλλά η σελίδα δεν φορτώνεται ποτέ. Η ομάδα logistics λέει ότι αυτό έχει αποτύχει από το πρωί, ανεξάρτητα από το πόσες φορές ξαναπροσπαθούν.",
+            "objective": "Να ολοκληρωθεί επιτυχώς ένα HTTP GET από το PC-Admin στο Intranet-01.",
+            "hints": [
+                "Το αίτημα φτάνει στο Intranet-01, αλλά η απάντηση δεν επιστρέφει ποτέ πέρα από το Router-Osaka, οπότε η σύνδεση δεν ολοκληρώνεται ποτέ.",
+                "Το Router-Osaka διαθέτει μια διαδρομή προς το δίκτυο του PC-Admin που δείχνει σε ένα επόμενο βήμα που δεν οδηγεί πουθενά, επομένως το δρομολόγιο δεν έχει έγκυρη διαδρομή για την κίνηση επιστροφής.",
+                "Στο Router-Osaka, διαγράψτε τη διαδρομή προς 10.0.12.0/255.255.255.0 και στη συνέχεια προσθέστε μια στατική διαδρομή για 10.0.12.0/255.255.255.0 μέσω επόμενου βήματος 10.0.25.1 στη θύρα 0."
+            ],
+            "explanation": "Το επόμενο βήμα (next hop) μιας στατικής διαδρομής πρέπει να είναι πραγματικά προσβάσιμο από τη θύρα στην οποία είναι δεμένο. Η διαδρομή επιστροφής του Router-Osaka προς το δίκτυο του PC-Admin ήταν δεμένη σε ένα επόμενο βήμα που δεν μπορούσε να επιλυθεί, επομένως οι απαντήσεις του Intranet-01 δεν είχαν έγκυρο προορισμό, με αποτέλεσμα το TCP handshake να παραμείνει σταθερό. Η διόρθωση της διαδρομής επαναφέρει τη διαδρομή επιστροφής."
+        },
+        "et": {
+            "title": "Osaka laduksest kadunud vastused",
+            "story": "PC-Admin Tokyos püüab Intranet-01-st Osaka ladusse kuuluvaid tellimuste kirjeid välja tõmmata, kuid leht ei lae kunagi. Logistikameeskond ütleb, et see on juba hommikust viltu, olenemata sellest, kui palju nad proovivad.",
+            "objective": "HTTP GET-päring PC-Admin-ilt Intranet-01-le peab õnnestuma.",
+            "hints": [
+                "Päring jõuab Intranet-01-ni, kuid vastus ei julge kunagi Router-Osaka üle, nii et ühendus ei valmis kunagi.",
+                "Router-Osaka omab marsruuti PC-Admin võrgu tagasi, mis osutab järgmisele hüppele, mis viib kusagile, kuhu pole võimalik jõuda, nii et ruuterile pole kehtiv tee tagasiliikluse jaoks.",
+                "Router-Osaka-l kustuta marsruut 10.0.12.0/255.255.255.0 jaoks, seejärel lisa staatilise marsruudi 10.0.12.0/255.255.255.0 järgmise hüppe 10.0.25.1 juurde pordinumbril 0."
+            ],
+            "explanation": "Staatilise marsruudi järgmine hüpe peab olema jõutav portist, millele see on seotud. Router-Osaka marsruut PC-Admin võrgule tagasi osutas järgmisele hüppele, mida ei saanud lahendada, seega Intranet-01 vastusei ei olnud kuhugi kehtivale minna, TCP käigitus seiskus. Marsruudi korrigeerimine taastab tagasitee."
+        },
+        "eu": {
+            "title": "Osaka-ko biltegiaren galdutako erantzunak",
+            "story": "PC-Admin Tokioan Intranet-01-etik Osaka biltegia dagoen aginduen erregistroak deskargatzen saiatzen da, baina orria ez da inoiz kargatzen. Logistikako taldeak esaten du honek goizean hasi dela huts egiten, zenbat aldiz berriro saiatu arren.",
+            "objective": "HTTP GET-eskaera PC-Admin-etik Intranet-01-era arrakasta izan behar du.",
+            "hints": [
+                "Eskaera Intranet-01-eraino heltzen da, baina erantzunak inoiz ez du Router-Osaka gainditzen, beraz konexioa inoiz ez da osatzen.",
+                "Router-Osaka-k PC-Admin sarean itzulerako bide bat dauka, hurrengo jauzia batean seinalatzen duena, inguruan ez dagoen tokira. Horrela, bideratzaileak ez dauka bide baliorik itzuli trafikoarentzat.",
+                "Router-Osaka-n, ezabatu 10.0.12.0/255.255.255.0-ren bidea, gero gehitu estatiko bide bat 10.0.12.0/255.255.255.0-rentzat hurrengo jauzian 10.0.25.1 ataka-zenbakian 0."
+            ],
+            "explanation": "Statiko bide batean hurrengo jauziak benetan eskuraerraza izan behar du, bideratzen duen atakarekin. Router-Osaka-k PC-Admin sarean itzulerako bidea hurrengo jauzia baten gainean seinalatzen zuen, ezin zuena konpondu, beraz Intranet-01-eko erantzunak ez zeukan tokiririk baliorik joateko, TCP eskuetza etenaldi egin zuten. Bidea zuzentzeak itzuli bidea berreskuratzen du."
+        },
+        "fa": {
+            "title": "پاسخ‌های گمشده از انبار اسکا",
+            "story": "PC-Admin در توکیو سعی می‌کند رکوردهای سفارش‌ها را از Intranet-01 در انبار اسکا بارگیری کند، اما صفحه هرگز بارگیری نمی‌شود. تیم لجستیک می‌گوید این مشکل از صبح امروز شروع شده است، مهم نیست که چند بار دوباره تلاش کنند.",
+            "objective": "درخواست HTTP GET از PC-Admin به Intranet-01 باید موفق باشد.",
+            "hints": [
+                "درخواست به Intranet-01 می‌رسد، اما پاسخ هرگز از Router-Osaka عبور نمی‌کند، پس اتصال هرگز تکمیل نمی‌شود.",
+                "Router-Osaka یک مسیر بازگشتی به شبکه PC-Admin دارد که به هاپ بعدی اشاره می‌کند که به جایی غیرقابل دسترس منتهی می‌شود، پس روتر مسیر معتبری برای ترافیک بازگشتی ندارد.",
+                "در Router-Osaka، مسیر 10.0.12.0/255.255.255.0 را حذف کنید، سپس یک مسیر ایستا برای 10.0.12.0/255.255.255.0 را از طریق هاپ بعدی 10.0.25.1 در شماره پورت 0 اضافه کنید."
+            ],
+            "explanation": "هاپ بعدی یک مسیر ایستا باید واقعاً از درگاهی که به آن متصل است قابل دسترسی باشد. مسیر بازگشتی Router-Osaka به شبکه PC-Admin به هاپ بعدی اشاره می‌کرد که قابل حل نبود، بنابراین پاسخ‌های Intranet-01 هیچ جای معتبری برای رفتن نداشتند، دست‌دهی TCP را متوقف کردند. تصحیح مسیر مسیر بازگشتی را بازیافت می‌کند."
+        },
+        "fi": {
+            "title": "Kadoneet vastaukset Osakan varastosta",
+            "story": "PC-Admin Tokiossa yrittää hakea tilauskirjeitä Intranet-01-stä Osakan varastosta, mutta sivu ei koskaan lataudu. Logistiikkatiimi kertoo, että tämä on epäonnistuneet aamusta lähtien, riippumatta siitä, kuinka monta kertaa he yrittävät uudelleen.",
+            "objective": "HTTP GET -pyyntö PC-Admin:ista Intranet-01:een tulee onnistua.",
+            "hints": [
+                "Pyyntö saavuttaa Intranet-01:n, mutta vastaus ei koskaan pääse Router-Osaka:n yli, joten yhteys ei koskaan valmistuu.",
+                "Router-Osaka:lla on reitti takaisin PC-Admin:in verkkoon, joka osoittaa seuraavaan hyppyyn, joka johtaa jonnekin, mihin ei voi päästä, joten reitittimellä ei ole kelpoista polkua paluuliikenteelle.",
+                "Router-Osaka:ssa poista reitti 10.0.12.0/255.255.255.0 varten, lisää sitten staattinen reitti 10.0.12.0/255.255.255.0 varten seuraavassa hyppyssä 10.0.25.1 porttinumerolla 0."
+            ],
+            "explanation": "Staattisen reitin seuraavaan hyppyyn on oltava saavutettavissa portista, johon se on sidottu. Router-Osaka:n reitti takaisin PC-Admin:in verkkoon osoitti seuraavaan hyppyyn, jota ei voitu ratkaista, joten Intranet-01:n vastausten paikalle ei ollut kelvollinen kohde, mikä pysäytti TCP-kättelyä. Reitin korjaaminen palauttaa paluupolun."
+        },
+        "fil": {
+            "title": "Mga Sagot na Nawala mula sa Osaka Depot",
+            "story": "PC-Admin sa Tokio ay sinisikap na kunin ang mga order record mula sa Intranet-01 sa Osaka depot, ngunit ang pahina ay hindi kailanman nag-load. Ang logistics team ay nagsasabi na ito ay nabigo mula pa noong umaga, gaano man kalimit nila itong subukan ulit.",
+            "objective": "Ang HTTP GET mula sa PC-Admin tungo sa Intranet-01 ay dapat magtagumpay.",
+            "hints": [
+                "Ang request ay umaabot sa Intranet-01, ngunit ang sagot ay hindi kailanman nakakaabot sa likod ng Router-Osaka, kaya ang koneksyon ay hindi kailanman makakatapos.",
+                "Ang Router-Osaka ay may ruta tungo sa PC-Admin network na nakatutok sa susunod na hop na hindi makakaabot, kaya ang router ay walang valid na daan para sa return traffic.",
+                "Sa Router-Osaka, burahin ang ruta para sa 10.0.12.0/255.255.255.0, pagkatapos ay magdagdag ng static route para sa 10.0.12.0/255.255.255.0 sa pamamagitan ng next hop 10.0.25.1 sa port 0."
+            ],
+            "explanation": "Ang next hop ng static route ay dapat tunay na maaabot mula sa port kung saan ito nakabit. Ang ruta ng Router-Osaka tungo sa PC-Admin network ay nakatutok sa next hop na hindi masosolusyunan, kaya ang mga sagot ng Intranet-01 ay walang valid na lugar mapunta, na humigpit sa TCP handshake. Ang pagsasaayos ng ruta ay nagpabalik ng return path."
+        },
+        "gl": {
+            "title": "Respostas Perdidas do Depósito de Osaka",
+            "story": "PC-Admin en Toquio intenta obter os rexistros de pedidos de Intranet-01 no depósito de Osaka, pero a páxina nunca carga. O equipo de xestión da lóxistica di que isto falla desde esta mañá, non importa cantas veces reintentan.",
+            "objective": "Facer que un HTTP GET desde PC-Admin a Intranet-01 teña éxito.",
+            "hints": [
+                "A solicitude chega a Intranet-01, pero a resposta nunca consegue pasar de Router-Osaka, así que a conexión nunca se completa.",
+                "Router-Osaka ten unha ruta cara a rede de PC-Admin apuntando a un seguinte salto que non leva a ningures, así que o router non ten un camiño válido para o tráfico de retorno.",
+                "En Router-Osaka, elimina a ruta a 10.0.12.0/255.255.255.0, despois engade unha ruta estática para 10.0.12.0/255.255.255.0 vía seguinte salto 10.0.25.1 no porto 0."
+            ],
+            "explanation": "O seguinte salto dunha ruta estática debe ser realmente alcanzable desde o porto ao que está ligado. A ruta de Router-Osaka cara a rede de PC-Admin apuntaba a un seguinte salto que non se podía resolver, así que as respostas de Intranet-01 non tiñan lugar válido aonde ir, estancando o apretón de mans TCP. Corrixir a ruta restaura o camiño de retorno."
+        },
+        "gu": {
+            "title": "ઓસાકા ડેપોમાંથી হারાયેલા જવાબો",
+            "story": "PC-Admin ટોક્યોમાં ઓસાકા ડેપો પર Intranet-01 માંથી ઓર્ડર રેકોર્ડ્સ લેવાનો પ્રયાસ કરે છે, પરંતુ પૃષ્ઠ ક્યારેય લોડ થતું નથી. લોજિસ્ટિક્સ ટીમ કહે છે કે આ આ સવારથી નિષ્ફળ થઈ રહ્યું છે, પછી ભલે તેઓ કેટલી વખત પુનઃપ્રયાસ કરે.",
+            "objective": "PC-Admin થી Intranet-01 સુધી HTTP GET સફળ કરો.",
+            "hints": [
+                "વિનંતી Intranet-01 સુધી પહોંચે છે, પરંતુ જવાબ Router-Osaka પાસે પરત ફરતું નથી, તેથી જોડાણ ક્યારેય પૂર્ણ થતું નથી.",
+                "Router-Osaka PC-Admin ના નેટવર્ક તરફ એક માર્ગ ધરાવે છે જે નેક્સ્ટ હોપ તરફ નિર્દેશ કરે છે જે ક્યાંય નથી જાય, તેથી રાઉટર પાસે રીટર્ન ટ્રાફિક માટે કોઈ માન્ય પાથ નથી.",
+                "Router-Osaka પર, 10.0.12.0/255.255.255.0 ના માર્ગને કાઢી નાખો, પછી નેક્સ્ટ હોપ 10.0.25.1 પર પોર્ટ 0 પર 10.0.12.0/255.255.255.0 માટે સ્થિર માર્ગ ઉમેરો."
+            ],
+            "explanation": "સ્થિર માર્ગનો નેક્સ્ટ હોપ ખરેખર તેના પર બંધાયેલ પોર્ટ પર પહોંચી શકાય તેવો હોવો જોઈએ. Router-Osaka નો PC-Admin નેટવર્ક તરફનો માર્ગ એક નેક્સ્ટ હોપ તરફ નિર્દેશ કરતો હતો જે હલ કરી શકાતો નથી, તેથી Intranet-01 ના જવાબોને કોઈ માન્ય સ્થાન નથી હતું, TCP હ્যાન્ડશેક વધી ગઈ. માર્ગ સુધારવું રીટર્ન પાથ પુનઃસ્થાપિત કરે છે."
+        },
+        "he": {
+            "title": "תשובות אבודות ממחסן אוסקה",
+            "story": "PC-Admin בטוקיו מנסה למשוך רשומות הזמנות מ-Intranet-01 במחסן אוסקה, אך הדף לא נטען לעולם. קבוצת הלוגיסטיקה אומרת שזה נכשל מאז הבוקר, לא משנה כמה פעמים הם מנסים שוב.",
+            "objective": "הצליח HTTP GET מ-PC-Admin ל-Intranet-01.",
+            "hints": [
+                "הבקשה מגיעה ל-Intranet-01, אך התשובה לעולם לא חוזרת דרך Router-Osaka, כך שהחיבור לעולם לא מושלם.",
+                "Router-Osaka מחזיק מסלול חזרה לרשת של PC-Admin המצביע על הקפיצה הבאה שלא מובילה לשום מקום, ולכן לנתב אין נתיב חוקי לתעבורת החזרה.",
+                "ב-Router-Osaka, מחק את המסלול ל-10.0.12.0/255.255.255.0, ואז הוסף מסלול סטטי ל-10.0.12.0/255.255.255.0 דרך הקפיצה הבאה 10.0.25.1 על יציאה 0."
+            ],
+            "explanation": "הקפיצה הבאה של מסלול סטטי חייבת להיות בעצם ניתנת להשגה מהיציאה אליה היא קשורה. מסלול Router-Osaka חזרה לרשת PC-Admin הצביע על הקפיצה הבאה שלא יכלה להיפתר, כך שתשובות Intranet-01 לא היה להן מקום תקף ללכת אליו, מה שגרם לחיבור TCP לעמוד. תיקון המסלול משחזר את נתיב החזרה."
+        },
+        "hr": {
+            "title": "Izgubljeni odgovori iz Osaka skladišta",
+            "story": "PC-Admin u Tokiju pokušava preuzeti zapise narudžbi iz Intranet-01 na Osaka skladištu, ali stranica se nikad ne učitava. Logistički tim kaže da se ovo ne uspijeva od ovog jutra, bez obzira koliko puta ponove pokušaj.",
+            "objective": "Uspješite HTTP GET sa PC-Admin-a na Intranet-01.",
+            "hints": [
+                "Zahtjev stigne do Intranet-01, ali odgovor nikad ne prođe kroz Router-Osaka, pa se veza nikad ne dovršava.",
+                "Router-Osaka drži rutu natrag do mreže PC-Admin-a koja pokazuje na sljedeći skok koji nigdje ne vodi, pa usmjerivač nema valjanu putanju za povratni promet.",
+                "Na Router-Osaka-u, obrišite rutu do 10.0.12.0/255.255.255.0, zatim dodajte statičku rutu za 10.0.12.0/255.255.255.0 preko sljedećeg skoka 10.0.25.1 na priključku 0."
+            ],
+            "explanation": "Sljedeći skok statičke rute mora biti stvarno dostižan s priključka na koji je vezan. Ruta Router-Osaka-a natrag do mreže PC-Admin-a pokazala je na sljedeći skok koji se nije mogao razriješiti, pa odgovori Intranet-01 nisu imali valjanog mjesta za odlazak, što je zaustavilo TCP rukovanje. Ispravka rute vraća povratnu putanju."
+        },
+        "hu": {
+            "title": "Elveszett válaszok az Osaka raktárból",
+            "story": "PC-Admin Tokióban megpróbál rendelési rekordokat lehívni az Osaka raktárcsomagból az Intranet-01-ből, de az oldal sosem töltődik be. A logisztikai csapat azt mondja, hogy ez reggel óta nem működik, függetlenül attól, hogy hányszor próbálják újra.",
+            "objective": "Sikeres HTTP GET legyekeztetése PC-Admin-tól Intranet-01-ig.",
+            "hints": [
+                "A kérés eléri az Intranet-01-et, de a válasz sosem jut vissza a Router-Osaka-n, így a kapcsolat sosem jön létre.",
+                "Router-Osaka-nak van egy útvonala a PC-Admin hálózatához, amely egy olyan következő ugráshop mutat, amely sehova nem vezet, ezért az útválasztónak nincs érvényes elérési útja a visszatérő forgalomhoz.",
+                "Router-Osaka-n törölje a 10.0.12.0/255.255.255.0 útvonalát, majd adjon hozzá egy statikus útvonalat a 10.0.12.0/255.255.255.0-hoz a 10.0.25.1 következő ugrásig a 0-s porton."
+            ],
+            "explanation": "Az statikus útvonal következő ugrásának valóban elérhetőnek kell lennie abból a portból, amelyhez kötve van. Router-Osaka útvonala a PC-Admin hálózatához egy olyan következő ugrásra mutatott, amely nem volt feloldható, ezért az Intranet-01 válaszainak nem volt érvényes helye, amely lefagyasztotta a TCP kézfogást. Az útvonal korrigálása helyreállítja a visszatérési útvonalat."
+        },
+        "hy": {
+            "title": "Կորցրած պատասխանները Osaka շարասյունից",
+            "story": "PC-Admin-ը Տոկիոյից փորձում է պետք է հանել պատվերների գրառումները Intranet-01-ից Osaka շարասյունում, բայց էջը երբեք չի բեռնվում: Լոգիստիկայի թիմը ասում է, որ դա ձախողվել է այս առավոտից, անկախ նրանից, թե քանի անգամ են նրանք նորից փորձել:",
+            "objective": "Ստացեք հաջողակ HTTP GET-ը PC-Admin-ից Intranet-01-ին:",
+            "hints": [
+                "Հարցումը հասնում է Intranet-01-ին, բայց պատասխանը երբեք չի անցնում Router-Osaka-ի միջով, ուստի կապը երբեք չի ավարտվում:",
+                "Router-Osaka-ն ունի երթուղ՝ ետ PC-Admin-ի ցանցին, որը ցույց է տալիս հաջորդ հանգույց, որը մեկուսացված է, ուստի երթուղիչը վերադարձի տրաֆիկի համար վավեր ճանապարհ չունի:",
+                "Router-Osaka-ի վրա ջնջեք երթուղը 10.0.12.0/255.255.255.0-ի համար, այնուհետև ավելացրեք ստատիկ երթուղ 10.0.12.0/255.255.255.0-ի համար հաջորդ հանգույց 10.0.25.1 միջոցով 0 պորտի վրա:"
+            ],
+            "explanation": "Ստատիկ երթուղի հաջորդ հանգույցը պետք է իրականում հասանելի լինի այն պորտից, որին այն կապված է: Router-Osaka-ի երթուղը PC-Admin-ի ցանցին վերադառնալու համար ցույց էր տալիս հաջորդ հանգույց, որը չէր կարող լուծվել, ուստի Intranet-01-ի պատասխանները վավեր տեղ չունեին գնալու համար, դանդաղեցնելով TCP կր握շակ: Երթուղը շտկելը վերականգնում է վերադարձի ճանապարհ:"
+        },
+        "is": {
+            "title": "Týnd svör frá Osaka geymslu",
+            "story": "PC-Admin í Tókió reynir að sækja pantanaskrár frá Intranet-01 í Osaka geymslu, en síðan hlaðist aldrei. Flutningalið segir að þetta hafi mistekist frá þessu morgni, sama hversu oft þeir reyna aftur.",
+            "objective": "Fáðu farsælan HTTP GET frá PC-Admin til Intranet-01.",
+            "hints": [
+                "Beiðnin nær Intranet-01, en svarið kemur aldrei fram hjá Router-Osaka, svo tengingin er aldrei lokið.",
+                "Router-Osaka er með Beinitöfu sem benda aftur á netkerfi PC-Admin sem benda á næsta hopp sem er ekki aðgengilegt, svo router hefur engan gildan leið fyrir endurgjafarumferð.",
+                "Á Router-Osaka, eyddu Beinitöflunni til 10.0.12.0/255.255.255.0, bættu síðan við kyrrstæðri Beinitöflu fyrir 10.0.12.0/255.255.255.0 í gegnum næsta hopp 10.0.25.1 á tengja 0."
+            ],
+            "explanation": "Kyrrstæð Beinitöfla næsta hopp verður raunverulega að vera aðgengilegt frá tenginum sem hún er bundin við. Router-Osaka Beinitöfla aftur til PC-Admin netsins benti á næsta hopp sem ekki var hægt að leysa, svo svörin frá Intranet-01 höfðu engan gildan stað að fara, sem truflaði TCP handabandið. Leiðréttingu Beinitöflunnar endurkemst aftur ávöxtun leiðina."
+        },
+        "ka": {
+            "title": "დაკარგული პასუხები Osaka ს განყოფილებიდან",
+            "story": "PC-Admin ტოკიოში ცდილობს შეკვეთის ჩანაწერების ამოღებას Intranet-01-დან Osaka ს განყოფილებაში, მაგრამ გვერდი არასოდეს იტვირტება. ლოჯისტიკის გუნდი აცხადებს, რომ ეს დღე დილიდან ხელმოუწერელი რჩება, რამდენი ჯერიც არ უნდა სცადეთ.",
+            "objective": "მიაღწიეთ წარმატებული HTTP GET-ს PC-Admin-დან Intranet-01-ისკენ.",
+            "hints": [
+                "მოთხოვნა მივა Intranet-01-მდე, მაგრამ პასუხი არასოდეს დაბრუნდება Router-Osaka-ის მიღმა, შესაბამისად კავშირი არასოდეს დასრულდება.",
+                "Router-Osaka-ს აქვს მარშრუტი PC-Admin-ის ქსელისკენ დაბრუნებული, რომელიც მიუთითებს შემდეგი ჰოპზე, რომელიც უკმაყოფილო, შესაბამისად მარშრუტიზატორს არ გააჩნია სამართლიანი მისასვლელი დაბრუნების ტრაფიკისთვის.",
+                "Router-Osaka-ზე, წაშალეთ მარშრუტი 10.0.12.0/255.255.255.0-ისთვის, შემდეგ დაამატეთ სტატიკური მარშრუტი 10.0.12.0/255.255.255.0-სთვის შემდეგი ჰოპი 10.0.25.1-ის მეშვეობით პორტ 0-ზე."
+            ],
+            "explanation": "სტატიკური მარშრუტის შემდეგი ჰოპი უნდა იყოს ნამდვილი მიღწევადი პორტიდან, რომელზეც ის მიბმული. Router-Osaka-ის მარშრუტი PC-Admin-ის ქსელისკენ დაბრუნებული მიუთითებდა შემდეგი ჰოპზე, რომელიც არ შეიძლება გადაწყდეს, ამიტომ Intranet-01-ის პასუხებს არ ჰქონდათ სამართლიანი მისასვლელი, რითაც დაკავდა TCP ხელშეკრულება. მარშრუტის შესწორება აღადგენს დაბრუნების ტრაფიკის ბილიკს."
+        },
+        "kk": {
+            "title": "Osaka ғимаратынан жоғалған жауаптар",
+            "story": "PC-Admin Токиодан Osaka ғимаратындағы Intranet-01-ден тапсырыс жазбаларын алуға тырысады, бірақ бет ешқашан жүктелмейді. Логистика команды түнегі бұл бүгін таңертең істелмегенін, қанша рет қайта тырыса да айтады.",
+            "objective": "PC-Admin-ден Intranet-01-ге сәтті HTTP GET алу.",
+            "hints": [
+                "Сұрау Intranet-01-ге жетеді, бірақ жауап Router-Osaka-дан өтпейді, сондықтан байланыс ешқашан аяқталмайды.",
+                "Router-Osaka-да PC-Admin желісіне қайта қарай Маршруттау кестесі бар, ол өндіктеме дұрыс болмайтын келесі хопқа сілтейді, сондықтан маршруттағышта қайтарым трафигі үшін жарамды жол жоқ.",
+                "Router-Osaka-да 10.0.12.0/255.255.255.0 үшін Маршруттау кестесін өшіріңіз, содан кейін 10.0.12.0/255.255.255.0 үшін статикалық маршрут қосыңыз келесі хоп 10.0.25.1 арқылы 0 портысында."
+            ],
+            "explanation": "Статикалық маршруттың келесі хопы оның бекітілген портынан шынайы жетімді болуы керек. Router-Osaka-ның PC-Admin желісіне қайта қарай Маршруттау кестесі шешуге болмайтын келесі хопқа сілтегенінде, Intranet-01-дің жауаптарының жарамды жері болмады, сондықтан TCP қолсалтауын ұстатты. Маршруттау кестесін түзету қайтарым жолын қалпына келтіреді."
+        },
+        "kn": {
+            "title": "ಓಸಾಕಾ ಡಿಪೋದಿಂದ ಕಳೆದುಹೋದ ಪ್ರತ್ಯುತ್ತರಗಳು",
+            "story": "ಟೋಕಿಯೋದಿನ PC-Admin ಓಸಾಕಾ ಡಿಪೋದಿನ Intranet-01 ರಿಂದ ಆರ್ಡರ್ ರೆಕಾರ್ಡ್‌ಗಳನ್ನು ಎಳೆಯಲು ಪ್ರಯತ್ನ ಮಾಡುತ್ತಾಳೆ, ಆದರೆ ಪುಟವು ಎಂದಿಗೂ ಲೋಡ್ ಆಗುವುದಿಲ್ಲ. ಲಾಜಿಸ್ಟಿಕ್ಸ್ ಟೀಮ್ ಹೇಳುತ್ತಾಳೆ ಇದು ಈ ಬೆಳಿಗ್ಗೆ ಅಸಫಲ ಆಗುತ್ತಿದೆ, ಎಷ್ಟೇ ಬಾರಿ ಮರುಪ್ರಯತ್ನ ಮಾಡಿದರೂ.",
+            "objective": "PC-Admin ನಿಂದ Intranet-01 ಗೆ HTTP GET ಯನ್ನು ಯಶಸ್ವಿ ಮಾಡಿ.",
+            "hints": [
+                "ವಿನಂತಿ Intranet-01 ವರೆಗೆ ತಲುಪುತ್ತದೆ, ಆದರೆ ಪ್ರತ್ಯುತ್ತರವು Router-Osaka ಲಿ ಹಿಂತಿರುಗಿ ಹೋಗಲು ಸಾಧ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಸಂಪರ್ಕ ಪೂರ್ಣವಾಗುವುದಿಲ್ಲ.",
+                "Router-Osaka ನಲ್ಲಿ PC-Admin ಆಲ್ಪ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಮರಳುವ ಮಾರ್ಗ ನಿರ್ದೇಶಿಸುತ್ತದೆ, ಇದು ಎಲ್ಲೂ ಅಸ್ತಿತ್ವದಲ್ಲಿರದ ನೆಕ್ಸ್ಟ್ ಹಾಪ್‌ಗೆ ಪಾಯಿಂಟ್ ಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ರೂಟರ್‌ನಿಂದ ಮರುಬರಿ ಟ್ರಾಫಿಕ್‌ಗೆ ಕೋಣೆ ಪಥ ಕಂಡುಬರುವುದಿಲ್ಲ.",
+                "Router-Osaka ಮೇಲೆ, 10.0.12.0/255.255.255.0 ಗೆ ಮಾರ್ಗ ಅಳಿಸಿ, ನಂತರ ಪೋರ್ಟ್ 0 ಮೇಲೆ ನೆಕ್ಸ್ಟ್ ಹಾಪ್ 10.0.25.1 ಹೊಂದಿಸಿ 10.0.12.0/255.255.255.0 ಗೆ ಸ್ಥಿರ ಮಾರ್ಗ ಸೇರಿಸಿ."
+            ],
+            "explanation": "ಸ್ಥಿರ ಮಾರ್ಗದ ನೆಕ್ಸ್ಟ್ ಹಾಪ್ ಸತ್ಯವಾಗಿ ಸಂಪರ್ಕಿತ ಪೋರ್ಟ್‌ನಿಂದ ತಲುಪಿಸಬೇಕು. Router-Osaka ನ ಮೆಲ್ಲೆ PC-Admin ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಮರಳುವ ಮಾರ್ಗ ಸಾಧ್ಯವಾಗದ ನೆಕ್ಸ್ಟ್ ಹಾಪ್‌ಗೆ ಸೂಚಿಸುತ್ತಿತ್ತು, ಆದ್ದರಿಂದ Intranet-01 ಪ್ರತ್ಯುತ್ತರಗಳು ಎಲ್ಲೂ ಮಾನ್ಯವಾದ ಸ್ಥಳದಿಂದ ಅಲೆದುಹೋದವು, TCP ಕ್ಷಮೆಯನ್ನು ನಿಲ್ಲಿಸಿದವು. ಮಾರ್ಗ ಸುಧಾರಿಸುವುದರಿಂದ ಮರುಬರಿ ಪಥವನ್ನು ಪುನಃಸ್ಥಾಪಿತ ಮಾಡುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "Осака Депосунан Жоголгон Жооптор",
+            "story": "Токиодогу PC-Admin Осака депосундагы Intranet-01 ден буйруту катталарын алууга аракет кылат, бирок баракчасы эч качан жүктөлбөйт. Логистика тими мындай деп айтты бул таңы менен ишке ашпай жатат, канча жолу кайта аракет кылсалар да.",
+            "objective": "PC-Admin ден Intranet-01 ге HTTP GET ийгиликтүү болсун.",
+            "hints": [
+                "Сураныч Intranet-01 ге жетет, бирок жооп Router-Osaka артынан кайтып чыга албайт, андыктан туташуу бүтүнбөйт.",
+                "Router-Osaka де PC-Admin тармагына кайтуучу маршруту бар, ал эч жерге ведүүчү кийинки түйүнгө көрсөтөт, андыктан маршруткер кайтуучу трафик үчүн жарактуу жолду таба албайт.",
+                "Router-Osaka де 10.0.12.0/255.255.255.0 маршрутун өчүрүп, портто 0 кийинки түйүн 10.0.25.1 менен 10.0.12.0/255.255.255.0 үчүн статикалык маршруту кошуңуз."
+            ],
+            "explanation": "Статикалык маршруттун кийинки түйүнү анын байланышкан портунан чыныгы болуп жетишпелүүдөй болушу керек. Router-Osaka нын PC-Admin тармагына кайтуучу маршрути жетишпелүүчү кийинки түйүнгө көрсөтүп турду, ошондуктан Intranet-01 жооптору жарактуу жерге barc болуп, TCP collar кол сала берүүнү токтотту. Маршрутту оңдоо кайтуучу жолду калыбына келтирет."
+        },
+        "lt": {
+            "title": "Prarastos atsakymo žinutės iš Osaka sandėlio",
+            "story": "PC-Admin iš Tokijo bando gauti užsakymų įrašus iš Intranet-01 Osaka sandėlyje, tačiau puslapis niekada neužsikrauna. Logistikos komanda sako, kad tai nuo šios ryto nepavyksta, nepaisant kiek kartų jie bandytų iš naujo.",
+            "objective": "Užtikrinkite, kad HTTP GET iš PC-Admin į Intranet-01 būtų sėkmingas.",
+            "hints": [
+                "Užklausa pasiekia Intranet-01, tačiau atsakymas negrįžta per Router-Osaka, todėl ryšys niekada neužbaigiamas.",
+                "Router-Osaka turi grįžtamąjį maršrutą PC-Admin tinkle, kuris rodo į kito šuolio adresą, kurio nėra, todėl maršrutizatorius negali rasti grąžinamo eismo kelio.",
+                "Router-Osaka nutrinkite maršrutą į 10.0.12.0/255.255.255.0, tada pridėkite statinį maršrutą 10.0.12.0/255.255.255.0 naudodami kitą šuolį 10.0.25.1 prievade 0."
+            ],
+            "explanation": "Statinio maršruto kito šuolio adresas turi būti pasiekiamas iš prievado, prie kurio jis susietas. Router-Osaka grįžtamasis maršrutas PC-Admin tinklui rodė į nepasiekiamą kito šuolio adresą, todėl Intranet-01 atsakymai neturėjo galiojančio kelio ir TCP rankos purtimas užstrigo. Ištaisęs maršrutą, atkuriate grąžinto kelio funkcionalumą."
+        },
+        "lv": {
+            "title": "Pazaudētas atbildes no Osaka noliktavas",
+            "story": "PC-Admin Tokijā mēģina iegūt pasūtījuma ierakstus no Intranet-01 Osaka noliktavā, bet lapa nekad neielādes. Loģistikas komanda saka, ka tas ir bijis neizdevies kopš šī rīta, neatkarīgi no tā, cik reižu viņi mēģina atkārtoti.",
+            "objective": "Panākiet, lai HTTP GET no PC-Admin uz Intranet-01 būtu sekmīgs.",
+            "hints": [
+                "Pieprasījums sasniedz Intranet-01, bet atbilde neatgriežas caur Router-Osaka, tāpēc savienojums nekad netiek pabeigts.",
+                "Router-Osaka satur atgriešanās maršrutu uz PC-Admin tīklu, kas norāda uz nākamo lēcienu, kas neeksistē, tāpēc maršrutētājs nevar atrast derīgu ceļu atgriešanas satiksmeļu.",
+                "Router-Osaka dzēsiet maršrutu uz 10.0.12.0/255.255.255.0, pēc tam pievienojiet statisko maršrutu 10.0.12.0/255.255.255.0 ar nākamo lēcienu 10.0.25.1 portā 0."
+            ],
+            "explanation": "Statiskā maršruta nākamajam lēcienim jābūt faktiskam sasniedzamam no porta, uz kuru tas ir piesaistīts. Router-Osaka atgriešanās maršruts uz PC-Admin tīklu norādīja uz nākamo lēcienu, kuru nevarēja atrisināt, tāpēc Intranet-01 atbildes bija nekam derīgam, bloķējot TCP skaņošanu. Labojot maršrutu, jūs atjaunoat atgriešanās ceļa funkcionalitāti."
+        },
+        "mk": {
+            "title": "Загубени одговори од Осака депо",
+            "story": "PC-Admin во Токио се обидува да превлече наследни записи од Intranet-01 на Осака депо, но страната никогаш не се вчитува. Логистичкиот тим вели дека ова е неуспешно откако утро, без разлика колку пати повторуваат.",
+            "objective": "Добијте HTTP GET од PC-Admin до Intranet-01 да успее.",
+            "hints": [
+                "Барањето го достигнува Intranet-01, но одговорот никогаш не минува назад по Router-Osaka, така што врската никогаш не се завршува.",
+                "Router-Osaka содржи маршрута назад до мрежата на PC-Admin што покажува на следен скок што не води никаде, па рутерот нема валидна патека за враќањето на сообраќајот.",
+                "На Router-Osaka, избришите ја маршрутата до 10.0.12.0/255.255.255.0, потом додајте статичка маршрута за 10.0.12.0/255.255.255.0 преку следен скок 10.0.25.1 на портата 0."
+            ],
+            "explanation": "Next hop на статичка маршрута мора навистина да биде достапна од портата на која е поврзана. Маршрутата на Router-Osaka назад до мрежата на PC-Admin беше насочена на следен скок што не можеше да се реши, па одговорите на Intranet-01 немаа валидна патека каде да одат, чинејќи го TCP рукувањето. Коригирањето на маршрутата го враќа патеката за враќање."
+        },
+        "ml": {
+            "title": "ഓസാക്ക ഡിപോയിൽ നിന്ന് നഷ്ടപ്പെട്ട മറുപടികൾ",
+            "story": "PC-Admin ടോക്കിയോയിൽ നിന്ന് ഓസാക്ക ഡിപോയിലെ Intranet-01 നിന്ന് ഓർഡർ റെക്കോർഡുകൾ പിൻവലിക്കാൻ ശ്രമിക്കുന്നു, എന്നാൽ പേജ് ഒരിക്കലും ലോഡ് ആകാത്തതാണ്. ലജിസ്റ്റിക്സ് ടീം പറയുന്നതനുസരിച്ച് ഇത് ഉഭയകാലത്ത് നിന്നുതന്നെ ব്യর്ഥമാണ്, അവർ എത്ര തവണ പുനരാവൃത്തി ചെയ്താലും.",
+            "objective": "PC-Admin നിന്ന് Intranet-01 വരെയുള്ള HTTP GET വിജയകരമാകുക.",
+            "hints": [
+                "അപേക്ഷ Intranet-01 ൽ എത്തുന്നു, പക്ഷേ മറുപടി Router-Osaka ന്റെ കൈകൽ കടന്നുപോകാത്തതാണ്, അതിനാൽ കണക്ഷൻ ഒരിക്കലും തീരാത്തതാണ്.",
+                "Router-Osaka PC-Admin ന്റെ നെറ്റ്‌വർക്കിലേക്കുള്ള നെക്സ്റ്റ് ഹോപ്പ് കൈകോർത്തിരിക്കുന്നു, അത് നിലനിൽക്കാത്ത നിലയിലേക്ക് സൂചിപ്പിക്കുന്നു, അതിനാൽ റൂട്ടർ റിട്ടൺ ട്രാഫികിന് വളരെയേറെ പാത ഇല്ല.",
+                "Router-Osaka ൽ, 10.0.12.0/255.255.255.0 വരെയുള്ള പാത ഉത്സാഹവും അതിനുശേഷം പോർട്ട് 0 ൽ നെക്സ്റ്റ് ഹോപ്പ് 10.0.25.1 വഴി 10.0.12.0/255.255.255.0 വരെയുള്ള സ്റ്റാറ്റിക് റൂട്ട് ചേർക്കുകയും ചെയ്യുക."
+            ],
+            "explanation": "ഒരു സ്റ്റാറ്റിക് റൂട്ടിന്റെ നെക്സ്റ്റ് ഹോപ്പ് വാസ്തവത്തിൽ അത് ബന്ധിപ്പിച്ച പോർട്ടിൽ നിന്ന് എത്തെണ്ടതാണ്. Router-Osaka പാത PC-Admin നെറ്റ്‌വർക്കിലേക്ക് തിരിഞ്ഞിരുന്നത് ഒരു നെക്സ്റ്റ് ഹോപ്പിലേക്ക് സൂചിപ്പിച്ചത് സമാധാനം ചെയ്യാൻ കഴിയാത്തതാണ്, അതിനാൽ Intranet-01 ന്റെ മറുപടികൾ സമൂഹം പോകാൻ വളരെയേറെ നിലയില്ലാത്തതാണ്, TCP കൈകോർത്ത് നിർത്തിയത്. പാത ശരിയാക്കലാണ് റിട്ടർൺ പാത പുനഃസ്ഥാപിക്കാൻ."
+        },
+        "mn": {
+            "title": "Осака агуулахаас алдсан хариулт",
+            "story": "PC-Admin Токиогаас Осака агуулахын Intranet-01 дээр байгаа захиалгын бичлэгүүдийг сөрөх гэж оролдож байгаа боловч хуудас хэзээ ч ачаллагдахгүй. Логистикийн баг энэ нь өнөө өглөөдөс хойш бүтэлгүйтсэн хэдэн удаа оролдолсон ч гэсэн гэж хэлэв.",
+            "objective": "PC-Admin-аас Intranet-01 хүрэх HTTP GET амжилттай болно.",
+            "hints": [
+                "Хүсэлт Intranet-01 дээр ирдэг боловч хариулт Router-Osaka-аас буцаж өнгөрөхгүй, ингэснээр холболт хэзээ ч сүүлдэхгүй.",
+                "Router-Osaka-д PC-Admin-ийн сүлжээ рүү буцах маршрут байдаг бөгөөд энэ нь хаашаа ч явдаггүй дараагийн хумимцыг заана, тиймээс чиглүүлэгч буцан ирэх хөдөлгөөний хүчинтэй зам байхгүй.",
+                "Router-Osaka дээр 10.0.12.0/255.255.255.0 хүрэх маршрутыг устгаж, дараа нь портын 0 дээр 10.0.25.1 дараагийн хумимц байлан 10.0.12.0/255.255.255.0 хүрэх статик маршрут нэмнэ."
+            ],
+            "explanation": "Статик маршрутын дараагийн хумимц үнэндээ түүнтэй холбогдсон портоос бүхэлдээ хүрч байх ёстой. Router-Osaka-ийн PC-Admin сүлжээ рүүх маршрут хаашаа ч шийдвэрлэх боломжгүй дараагийн хумимцыг заажээ, тиймээс Intranet-01-ийн хариулт хүчинтэй зам байхгүй, TCP гарын үлэмжээ зогсоож байв. Маршрутыг засснаар буцан ирэх зам сэргээгдэнэ."
+        },
+        "mr": {
+            "title": "ओसाका डिपोमधून हरलेले उत्तर",
+            "story": "PC-Admin टोकिओमधून ओसाका डिपोमधील Intranet-01 कडून ऑर्डर रेकॉर्ड खेचण्याचा प्रयत्न करत आहे, परंतु पृष्ठ कधीही लोड होत नाही. लॉजिस्टिक्स टीम म्हणते की हे आज सकाळपासून अयशस्वी होत आहे, कितीही वेळा पुनरावृत्ती केली तरी.",
+            "objective": "PC-Admin कडून Intranet-01 पर्यंत HTTP GET यशस्वी व्हा.",
+            "hints": [
+                "विनंती Intranet-01 पर्यंत पोहोचते, परंतु उत्तर Router-Osaka पार करून परत येत नाही, म्हणून जोडणी कधीही पूर्ण होत नाही.",
+                "Router-Osaka मध्ये PC-Admin च्या नेटवर्कला परत येणारा मार्ग आहे जो एका नेक्स्ट हॉपकडे निर्देशित करतो जो कुठेही नाहीत, म्हणून राउटरकडे रिटर्न ट्रॅफिकसाठी वैध मार्ग नाही.",
+                "Router-Osaka वर, 10.0.12.0/255.255.255.0 चा मार्ग हटवा, नंतर पोर्ट 0 वर नेक्स्ट हॉप 10.0.25.1 साठी 10.0.12.0/255.255.255.0 साठी स्टेटिक मार्ग जोडा."
+            ],
+            "explanation": "स्टेटिक मार्गचा नेक्स्ट हॉप तो जोडलेला पोर्ट कडून वास्तविक पोहोचायला हवा. Router-Osaka चा PC-Admin च्या नेटवर्कला परत येणारा मार्ग एका नेक्स्ट हॉपकडे निर्देशित होता जो सोडवला जाऊ शकत नाही, म्हणून Intranet-01 च्या उत्तरांना वैध मार्ग नाही, TCP हॅन्डशेक अडकवते. मार्ग सुधारल्याने रिटर्न पाथ पुनः स्थापित होतो."
+        },
+        "ms": {
+            "title": "Jawapan Hilang Dari Gudang Osaka",
+            "story": "PC-Admin di Tokyo cuba mengambil rekod pesanan dari Intranet-01 di gudang Osaka, tetapi halaman tidak pernah dimuat. Pasukan logistik mengatakan ini telah gagal sejak pagi ini, tidak kira berapa kali mereka coba.",
+            "objective": "Dapatkan HTTP GET dari PC-Admin ke Intranet-01 berjaya.",
+            "hints": [
+                "Permintaan mencapai Intranet-01, tetapi balasan tidak pernah kembali melewati Router-Osaka, jadi sambungan tidak pernah selesai.",
+                "Router-Osaka memegang rute kembali ke rangkaian PC-Admin yang menunjuk pada lompatan seterusnya yang tidak membawa ke mana-mana, jadi router tidak mempunyai laluan sah untuk lalu lintas kembali.",
+                "Di Router-Osaka, padamkan rute ke 10.0.12.0/255.255.255.0, kemudian tambahkan rute statik untuk 10.0.12.0/255.255.255.0 melalui lompatan seterusnya 10.0.25.1 pada port 0."
+            ],
+            "explanation": "Lompatan seterusnya rute statik mesti benar-benar dapat dicapai dari port yang terikat padanya. Rute balik Router-Osaka ke rangkaian PC-Admin menunjuk pada lompatan seterusnya yang tidak dapat diselesaikan, jadi balasan Intranet-01 tidak mempunyai laluan sah untuk pergi, menghentikan jabat tangan TCP. Membetulkan rute memulihkan laluan pulang."
+        },
+        "ne": {
+            "title": "Osaka डिपोबाट गुमेको प्रतिक्रियाहरू",
+            "story": "Tokyo मा PC-Admin ले Osaka डिपोमा Intranet-01 बाट अर्डर रेकर्डहरू खिच्न प्रयास गर्छ, तर पृष्ठ कहिले पनि लोड हुँदैन। लजिस्टिक्स टीमले भन्छ कि यह आज बिहान देखि असफल भएको छ, चाहे तिनीहरूले कति पटक दोहोर्याएनौ।",
+            "objective": "PC-Admin बाट Intranet-01 सम्मको HTTP GET सफल गर्नुहोस्।",
+            "hints": [
+                "अनुरोध Intranet-01 सम्म पुग्छ, तर Router-Osaka बाहिर प्रतिक्रिया कहिले पनि आउँदैन, त्यसैले जडान पूरा हुँदैन।",
+                "Router-Osaka मा PC-Admin को नेटवर्कमा फिरिने ने क्स्ट हप अप्ठ्यारो छ, त्यसैले राउटरसँग रिटर्न ट्राफिकको वैध पथ छैन।",
+                "Router-Osaka मा 10.0.12.0/255.255.255.0 को लागि मार्ग मेटाउनुहोस्, त्यसपछी नेक्स्ट हप 10.0.25.1 मार्फत 10.0.12.0/255.255.255.0 को लागि स्ट्याटिक मार्ग पोर्ट 0 मा थप्नुहोस्।"
+            ],
+            "explanation": "स्ट्याटिक मार्गको ने क्स्ट हप वास्तवमा यो बाँधिएको पोर्टबाट पहुँचयोग्य हुनुपर्छ। Router-Osaka को PC-Admin नेटवर्कमा फिरिने मार्ग अप्ठ्यारो ने क्स्ट हपमा निर्दिष्ट गरेको छ, त्यसैले Intranet-01 को प्रतिक्रिया वैध गन्तव्यमा जान सकेन, TCP ह्यान्डशेक अवरुद्ध भयो। मार्ग सुधारेर रिटर्न पथ पुनर्स्थापन हुन्छ।"
+        },
+        "nl": {
+            "title": "Vermiste antwoorden uit het Osaka-depot",
+            "story": "PC-Admin in Tokio probeert ordergegevens op te halen van Intranet-01 in het Osaka-depot, maar de pagina laadt nooit. Het logistieke team zegt dat dit sinds vanochtend niet werkt, hoe vaak ze ook opnieuw proberen.",
+            "objective": "Een HTTP GET van PC-Admin naar Intranet-01 laten slagen.",
+            "hints": [
+                "Het verzoek bereikt Intranet-01, maar het antwoord komt nooit terug voorbij Router-Osaka, dus de verbinding is nooit voltooid.",
+                "Router-Osaka heeft een route terug naar het netwerk van PC-Admin met een Neste hopp die nergens heen leidt, dus de router heeft geen geldig pad voor het retourverkeer.",
+                "Verwijder op Router-Osaka de route naar 10.0.12.0/255.255.255.0, en voeg vervolgens een statische route toe voor 10.0.12.0/255.255.255.0 via neste hopp 10.0.25.1 op poort 0."
+            ],
+            "explanation": "De neste hopp van een statische route moet werkelijk bereikbaar zijn vanaf de poort waaraan deze is gebonden. De route van Router-Osaka terug naar het netwerk van PC-Admin wees naar een neste hopp die niet kon worden opgelost, dus de antwoorden van Intranet-01 hadden geen geldige bestemming, waardoor de TCP-handshake vastliep. Het corrigeren van de route herstelt het retourpad."
+        },
+        "no": {
+            "title": "Tapte svar fra Osaka-depotet",
+            "story": "PC-Admin i Tokyo forsøker å hente ordreoppføringer fra Intranet-01 på Osaka-depotet, men siden laster aldri. Logistikkteamet sier at dette har mislyktes siden i morges, uansett hvor mange ganger de prøver igjen.",
+            "objective": "Få en HTTP GET fra PC-Admin til Intranet-01 til å lykkes.",
+            "hints": [
+                "Forespørselen når frem til Intranet-01, men svaret kommer aldri tilbake forbi Router-Osaka, så tilkoblingen fullføres aldri.",
+                "Router-Osaka har en rute tilbake til PC-Admins nettverk som peker til et Neste hopp som ikke går noe sted, så routeren har ingen gyldig bane for returtrafikken.",
+                "Slett ruten til 10.0.12.0/255.255.255.0 på Router-Osaka, og legg deretter til en statisk rute for 10.0.12.0/255.255.255.0 via Neste hopp 10.0.25.1 på port 0."
+            ],
+            "explanation": "Neste hopp i en statisk rute må faktisk være nåbar fra porten den er bundet til. Router-Osakas rute tilbake til PC-Admins nettverk pekte til et Neste hopp som ikke kunne oppløses, så svarene fra Intranet-01 hadde ingen gyldig destinasjon, noe som lammet TCP-handshaken. Å korrigere ruten gjenoppretter returstien."
+        },
+        "or": {
+            "title": "Osaka ଡିପୋରୁ ହଜିଥିବା ଉତ୍ତରଗୁଡିକ",
+            "story": "Tokyo ରେ PC-Admin, Osaka ଡିପୋରେ Intranet-01 ରୁ ଅର୍ଡର ରେକର୍ଡଗୁଡିକ ଟାଣିବାକୁ ଚେଷ୍ଟା କରେ, କିନ୍ତୁ ପୃଷ୍ଠାଟି କଦାପି ଲୋଡ ହୁଏ ନାହିଁ। ଲଜିସ୍ଟିକ୍ସ ଦଳ କହେ ଯେ ଏହା ଆଜ ସକାଳ ଠାରୁ ବିଫଳ ହୋଇଛି, ଯେତେ ବାର ସେମାନେ ପୁନଃପ୍ରଚେଷ୍ଟା କରନ୍ତୁ ନା କାହିଁକି।",
+            "objective": "PC-Admin ରୁ Intranet-01 ଏ HTTP GET ସଫଳ କରନ୍ତୁ।",
+            "hints": [
+                "ଅନୁରୋଧ Intranet-01 ରେ ପହଂଚିଯାଏ, କିନ୍ତୁ Router-Osaka ଦିଗରୁ ଉତ୍ତର କଦାପି ଫେରିନଆସେ ନାହିଁ, ତେଣୁ ସଂଯୋଗ ସମ୍ପୂର୍ଣ୍ଣ ହୁଏ ନାହିଁ।",
+                "Router-Osaka ରେ PC-Admin ର ନେଟୱର୍କକୁ ଫେରିବାର ରୁଟ ରହିଛି ଯାହା ନେକ୍ସଟ ହପ୍ ଆଡକୁ ନିର୍ଦେଶ କରେ ଯାହା କୌଣସି ସ୍ଥାନକୁ ଯାଏ ନାହିଁ, ତେଣୁ ରାଉଟରର ରିଟର୍ନ ଟ୍ରାଫିକ ପାଇଁ ବୈଧ ପାଥ ନେଇ।",
+                "Router-Osaka ରେ 10.0.12.0/255.255.255.0 ର ରୁଟ ଡିଲିଟ କରନ୍ତୁ, ତାପରେ ନେକ୍ସଟ ହପ୍ 10.0.25.1 ମାଧ୍ୟମରେ 10.0.12.0/255.255.255.0 ର ଏକ ସ୍ଟାଟିକ ରୁଟ ପୋର୍ଟ 0 ରେ ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ ସ୍ଟାଟିକ ରୁଟର ନେକ୍ସଟ ହପ୍ ଏହା ବନ୍ଧିତ ପୋର୍ଟରୁ ବାସ୍ତବରେ ପହଂଚଯୋଗ୍ୟ ହେବା ଆବଶ୍ୟକ। Router-Osaka ର ନେକ୍ସଟ ହପ୍ ଏ PC-Admin ନେଟୱର୍କକୁ ଫେରିବାର ରୁଟ ଯାହା ସମାଧାନ ନିଆ ଯାଉ ନ ଥିବା ନେକ୍ସଟ ହପ୍ କୁ ନିର୍ଦେଶ କରେ, ତେଣୁ Intranet-01 ର ଉତ୍ତରଗୁଡିକର ବୈଧ ଗନ୍ତବ୍ୟ ନେଇ, TCP ହ୍যାଣ୍ଡଶେକକୁ ବନ୍ଦ କରିଦେଏ। ରୁଟ ସଂସ୍କାର ରିଟର୍ନ ପାଥ ପୁନରୁଦ୍ଧାର କରେ।"
+        },
+        "pa": {
+            "title": "Osaka Depot ਤੋਂ ਗੁਆਚੇ ਜਵਾਬ",
+            "story": "Tokyo ਵਿੱਚ PC-Admin, Osaka depot ਵਿੱਚ Intranet-01 ਤੋਂ ਆਰਡਰ ਰਿਕਾਰਡ ਲੈਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਿਹਾ ਹੈ, ਪਰ ਪੰਨਾ ਕਦੇ ਲੋਡ ਨਹੀਂ ਹੁੰਦਾ। ਲੋਜਿਸਟਿਕਸ ਟੀਮ ਕਹਿ ਰਹੀ ਹੈ ਕਿ ਇਹ ਅੱਜ ਸਵੇਰੇ ਤੋਂ ਫੇਲ ਹੋ ਰਿਹਾ ਹੈ, ਭਾਵੇਂ ਕਿੰਨੀ ਵਾਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+            "objective": "PC-Admin ਤੋਂ Intranet-01 ਤੱਕ HTTP GET ਸਫਲ ਕਰੋ।",
+            "hints": [
+                "ਬੇਨਤੀ Intranet-01 ਤੱਕ ਪਹੁੰਚ ਜਾਂਦੀ ਹੈ, ਪਰ ਜਵਾਬ Router-Osaka ਤੋਂ ਵਾਪਸ ਨਹੀਂ ਜਾਂਦਾ, ਇਸ ਲਈ ਕਨੈਕਸ਼ਨ ਪੂਰਾ ਨਹੀਂ ਹੁੰਦਾ।",
+                "Router-Osaka ਕੋਲ PC-Admin ਦੇ ਨੈਟਵਰਕ ਵਿੱਚ ਵਾਪਸ ਜਾਣ ਵਾਲਾ ਰੂਟ ਹੈ ਜੋ ਕਿ ਕਿਸੇ ਨੂੰ ਨਹੀਂ ਲੱਭਦਾ, ਇਸ ਲਈ ਰਾਊਟਰ ਕੋਲ ਵਾਪਸੀ ਟ੍ਰੈਫਿਕ ਲਈ ਕੋਈ ਪ੍ਰਮਾਣਿਕ ਮਾਰਗ ਨਹੀਂ ਹੈ।",
+                "Router-Osaka ਤੇ, 10.0.12.0/255.255.255.0 ਲਈ ਰੂਟ ਹਟਾਓ, ਫਿਰ 10.0.12.0/255.255.255.0 ਲਈ ਸਥਿਰ ਮਾਰਗ ਜੋੜੋ, ਨੈਕਸਟ ਹੌਪ 10.0.25.1 ਪੋਰਟ 0 ਤੇ।"
+            ],
+            "explanation": "ਸਥਿਰ ਮਾਰਗ ਦਾ ਨੈਕਸਟ ਹੌਪ ਪਰਮਾਣਿਕ ਢੰਗ ਨਾਲ ਪਹੁੰਚ ਯੋਗ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਪੋਰਟ ਤੇ ਇਹ ਜੁੜਿਆ ਹੋਵੇ। Router-Osaka ਦਾ PC-Admin ਨੈਟਵਰਕ ਵਿੱਚ ਵਾਪਸ ਜਾਣ ਵਾਲਾ ਮਾਰਗ ਇੱਕ ਨੈਕਸਟ ਹੌਪ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਸੀ ਜਿਸ ਨੂੰ ਹੱਲ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ, ਇਸ ਲਈ Intranet-01 ਦੇ ਜਵਾਬਾਂ ਦੇ ਲਈ ਕੋਈ ਪ੍ਰਮਾਣਿਕ ਮਾਰਗ ਨਹੀਂ ਸੀ, TCP ਹ੍ਰੰਦਯੁਕਤ ਵਿੱਚ ਰੁਕਾਵਟ ਪਾਦੀ। ਮਾਰਗ ਠੀਕ ਕਰਨਾ ਵਾਪਸੀ ਮਾਰਗ ਨੂੰ ਬਹਾਲ ਕਰਦਾ ਹੈ।"
+        },
+        "pl": {
+            "title": "Zagubione odpowiedzi z magazynu Osaka",
+            "story": "PC-Admin w Tokio próbuje pobrać rekordy zamówień z Intranet-01 w magazynie Osaka, ale strona nigdy się nie ładuje. Zespół logistyki mówi, że to nie działa od tego ranka, bez względu na liczbę prób.",
+            "objective": "Uzyskaj HTTP GET z PC-Admin do Intranet-01, aby się powiódł.",
+            "hints": [
+                "Żądanie dociera do Intranet-01, ale odpowiedź nigdy nie wracająca poza Router-Osaka, więc połączenie nigdy się nie kompletuje.",
+                "Router-Osaka ma trasę z powrotem do sieci PC-Admin wskazującą na następny skok, który prowadzi donikąd, więc router nie ma ważnej ścieżki dla ruchu zwrotnego.",
+                "Na Router-Osaka usuń trasę do 10.0.12.0/255.255.255.0, następnie dodaj trasę statyczną dla 10.0.12.0/255.255.255.0 za pośrednictwem następnego skoku 10.0.25.1 na porcie 0."
+            ],
+            "explanation": "Następny skok trasy statycznej musi być rzeczywiście osiągalny z portu, do którego jest powiązany. Trasa Router-Osaka z powrotem do sieci PC-Admin wskazywała na następny skok, którego nie można było rozwiązać, więc odpowiedzi Intranet-01 nie miały ważnej ścieżki, utrudniając nawiązanie połączenia TCP. Poprawienie trasy przywraca ścieżkę zwrotną."
+        },
+        "pt-PT": {
+            "title": "Respostas perdidas do depósito de Osaka",
+            "story": "PC-Admin em Tóquio tenta obter registos de encomendas de Intranet-01 no depósito de Osaka, mas a página nunca carrega. A equipa de logística diz que isto está a falhar desde esta manhã, não importa quantas vezes tentem novamente.",
+            "objective": "Obtenha um HTTP GET de PC-Admin para Intranet-01 com sucesso.",
+            "hints": [
+                "O pedido chega a Intranet-01, mas a resposta nunca volta para além de Router-Osaka, portanto a ligação nunca se completa.",
+                "Router-Osaka tem uma rota de regresso para a rede de PC-Admin apontando para um próximo salto que não leva a lado nenhum, portanto o router não tem um caminho válido para o tráfego de retorno.",
+                "Em Router-Osaka, elimine a rota para 10.0.12.0/255.255.255.0, depois adicione uma rota estática para 10.0.12.0/255.255.255.0 através do próximo salto 10.0.25.1 na porta 0."
+            ],
+            "explanation": "O próximo salto de uma rota estática deve ser efetivamente alcançável a partir da porta a que está vinculado. A rota de regresso de Router-Osaka para a rede de PC-Admin apontava para um próximo salto que não podia ser resolvido, portanto as respostas de Intranet-01 não tinham um caminho válido, travando o intercâmbio de TCP. Corrigir a rota restaura o caminho de regresso."
+        },
+        "rm": {
+            "title": "Rispunstas perdidas dal deposit da Osaka",
+            "story": "PC-Admin a Tokio emprova da chargiar registras da ordinaziuns da Intranet-01 al deposit da Osaka, ma la pagina na carga mai. L'equipa da logistica di che quai na funcziuna pia dals sia mattina, intant che sa preschdra da giada.",
+            "objective": "Obtin in HTTP GET da PC-Admin a Intranet-01 cun success.",
+            "hints": [
+                "La dumonda arriva a Intranet-01, ma la rispunsta na turna mai enavos tras Router-Osaka, forsa la connexiun na s'cumpletta mai.",
+                "Router-Osaka ha ina rota enavos a la rait da PC-Admin che mussa a in next hop che na porta a nada, forsa il router na ha nagina via valida per il traffic da returna.",
+                "Sils Router-Osaka, stgisa la rota a 10.0.12.0/255.255.255.0, e lura agiunsch ina rota statica per 10.0.12.0/255.255.255.0 cun next hop 10.0.25.1 al port 0."
+            ],
+            "explanation": "In next hop da ina rota statica ston vegnir a ragiunz en il bod ord il port tras quel el eston collià. La rota da returna da Router-Osaka a la rait da PC-Admin mussa a in next hop che na pudeva betg vegnir schlumbrà, forsa las rispunstas da Intranet-01 na havavain nagina via valida, blocant l'cumplettaziun da TCP. Curregir la rota restaura la via da returna."
+        },
+        "ro": {
+            "title": "Răspunsuri pierdute din depozitul Osaka",
+            "story": "PC-Admin din Tokyo încearcă să prelucreze înregistrări de comenzi de la Intranet-01 în depozitul Osaka, dar pagina nu se încarcă niciodată. Echipa de logistică spune că aceasta nu funcționează din această dimineață, indiferent de câte ori încearcă din nou.",
+            "objective": "Obțineți un HTTP GET de la PC-Admin la Intranet-01 cu succes.",
+            "hints": [
+                "Cererea ajunge la Intranet-01, dar răspunsul nu se întoarce niciodată dincolo de Router-Osaka, deci conexiunea nu se completează niciodată.",
+                "Router-Osaka conține o cale de întoarcere la rețeaua PC-Admin care indică un salt următor care nu duce nicăieri, deci routerul nu are o cale validă pentru traficul de întoarcere.",
+                "Pe Router-Osaka, ștergeți ruta către 10.0.12.0/255.255.255.0, apoi adăugați o rută statică pentru 10.0.12.0/255.255.255.0 prin salto următor 10.0.25.1 pe portul 0."
+            ],
+            "explanation": "Saltul următor al unei rute statice trebuie să fie cu adevărat accesibil din portul la care este legat. Ruta de întoarcere a Router-Osaka către rețeaua PC-Admin indica un salt următor care nu putea fi rezolvat, deci răspunsurile Intranet-01 nu aveau o cale validă, blocând completarea TCP. Corectarea rutei restabilește calea de întoarcere."
+        },
+        "si": {
+            "title": "ඕසකා ගබඩාවෙන්잃은 replies",
+            "story": "ටෝකියෝවෙන් PC-Admin Osaka ගබඩාවේ Intranet-01 වෙතින් ඇණවුම් වාර්තා ඇබ්බැහි කිරීමට උත්සාහ කරන්නේ නමුත් පිටුව කිසිවිට පූරණය නොවේ. සැපයුම් දල් කණ්ඩායම මෙම උදෑසන සිට එය අසफල වී ඇති බව පවසන්නේ, ඔවුන් කොපමණ වාරයක් නැවත උත්සාහ කළත්ය.",
+            "objective": "PC-Admin වෙතින් Intranet-01 වෙත HTTP GET සාර්ථක කරන්න.",
+            "hints": [
+                "ඉල්ලීම Intranet-01 ට ළඟා වන නමුත් ප්‍රතිපිටපත් කිසිවිට Router-Osaka ඉන් අනතුරුවෙත් ආපසු නොයන, එබැවින් සংযોගය කිසිවිට සම්පූර්ණ නොවේ.",
+                "Router-Osaka PC-Admin ගේ ජාලයට ඊළඟ හොප් එක දෙයක් දෙසට යොමු කරන ඊතල ලබා ගනී, එබැවින් යන්ත්‍රයට ප්‍රතිලාභ ගමනාවලිය සඳහා වලංගු මාර්ගයක් නැත.",
+                "Router-Osaka මත, 10.0.12.0/255.255.255.0 වෙත ඊතල මකා ඉවත් කරන්න, එවිට පෝට් 0 මත ඊළඟ හොප් 10.0.25.1 හරහා 10.0.12.0/255.255.255.0 සඳහා ස්ථිතික ඊතල එක් කරන්න."
+            ],
+            "explanation": "ස්ථිතික ඊතල ඊළඟ හොප් එක එය බන්ධනය කර ඇති පෝට්ටුවෙන් ඇත්ත වශයෙන්ම ළඟා කළ හැකි විය යුතුය. Router-Osaka ගේ ඊතල PC-Admin ජාලයට ගිය ඊළඟ හොප් එකක් දෙසට යොමු කර ඇති අතර එය විසඳිය නොහැකි විය, එබැවින් Intranet-01 ගේ ප්‍රතිපිටපත් කිසිවිට වලංගු ස්ථානයකට නොගිය, TCP handshake තබා ගිය. ඊතල නිවැරදි කිරීම ප්‍රතිලාභ මාර්ගය යথා සම්මතයි කරයි."
+        },
+        "sk": {
+            "title": "Chýbajúce odpovede z Osaka skladu",
+            "story": "PC-Admin v Tokiu sa pokúša naťahovať záznamy objednávok z Intranet-01 v Osaka sklade, ale stránka sa nikdy nenačíta. Tím logistiky hovorí, že to zlyháva od tohto rána, bez ohľadu na to, koľkokrát sa pokúsia znova.",
+            "objective": "Spravte, aby sa HTTP GET z PC-Admin na Intranet-01 podaril.",
+            "hints": [
+                "Požiadavka sa dostane na Intranet-01, ale odpoveď sa nikdy nevracia za Router-Osaka, takže sa pripojenie nikdy neskončí.",
+                "Router-Osaka má trasu späť na sieť PC-Admin smerujúcu na ďalší skok, ktorý nikam nevedie, takže smerovač nemá platnú cestu pre spätný prenos.",
+                "Na Router-Osaka odstráňte trasu na 10.0.12.0/255.255.255.0, potom pridajte statickú trasu pre 10.0.12.0/255.255.255.0 cez ďalší skok 10.0.25.1 na porte 0."
+            ],
+            "explanation": "Ďalší skok statickej trasy musí byť skutočne dosiahniteľný z portu, na ktorý je viazaný. Trasa Router-Osaka späť na sieť PC-Admin smerovala na ďalší skok, ktorý sa nedal vyriešiť, takže odpovede Intranet-01 nemali nejakú platnú cestu, čím sa zastavilo TCP handshake. Oprava trasy obnoví spätný prenos."
+        },
+        "sl": {
+            "title": "Izgubljeni odgovori iz Osaka skladišča",
+            "story": "PC-Admin v Tokiu skuša pridobiti zapise naročil iz Intranet-01 v Osaka skladišču, vendar se stran nikoli ne naloži. Logistična ekipa pravi, da je to od tega jutra spodletelo, ne glede na to, kolikokrat poskusijo znova.",
+            "objective": "Poskrbite, da se HTTP GET z PC-Admin na Intranet-01 uspešno izvede.",
+            "hints": [
+                "Zahtevek doseže Intranet-01, vendar se odgovor nikoli ne vrne čez Router-Osaka, zato se povezava nikoli ne zaključi.",
+                "Router-Osaka ima маршрут nazaj na omrežje PC-Admin, ki kaže na naslednji skok, ki nikamor ne vede, zato usmerjevalnik nima veljavne poti za povratni promet.",
+                "Na Router-Osaka izbrišite маршрут do 10.0.12.0/255.255.255.0, nato dodajte statični маршрут za 10.0.12.0/255.255.255.0 preko naslednjega skoka 10.0.25.1 na vratih 0."
+            ],
+            "explanation": "Naslednji skok statičnega маршрута mora biti res dosegljiv z vrat, na katere je vezan. Router-Osaka-jev маршрут nazaj na omrežje PC-Admin je kazal na naslednji skok, ki se ni mogel razrešiti, zato odgovori Intranet-01 niso imeli nobene veljavne poti in so zaustavili TCP rokovanje. Popravka маршрута obnovi povratno pot."
+        },
+        "sq": {
+            "title": "Përgjigjet e humbura nga Osaka magazina",
+            "story": "PC-Admin në Tokio përpiqet të tërheqë të dhëna për porosinë nga Intranet-01 në magazinën e Osaka-s, por faqja nuk ngarkohet kurrë. Ekipi i logjistikës thotë se kjo ka dështuar që këtë mëngjes, pavarësisht sa herë që ata kërkojnë përsëri.",
+            "objective": "Bëje që HTTP GET nga PC-Admin në Intranet-01 të jetë i suksesshëm.",
+            "hints": [
+                "Kërkesa arrin Intranet-01, por përgjigja nuk kthehet kurrë në anën tjetër të Router-Osaka, kështu që lidhja nuk përfundon kurrë.",
+                "Router-Osaka posedon një rrugë prapa në rrjetin e PC-Admin duke treguar tek një hapi tjetër që nuk çon diku, kështu që rutari nuk ka një rrugë të vlefshme për trafikun e kthimit.",
+                "Në Router-Osaka, fshi rrugën në 10.0.12.0/255.255.255.0, pastaj shto një rrugë statike për 10.0.12.0/255.255.255.0 përmes hapit tjetër 10.0.25.1 në portin 0."
+            ],
+            "explanation": "Hapi tjetër i një rruge statike duhet të jetë vërtet i arritshëm nga porti në të cilin është i lidhur. Rruga e Router-Osaka prapa në rrjetin e PC-Admin tregonte në një hap tjetër që nuk mund të zgjidhet, kështu që përgjigjet e Intranet-01 nuk kishin rrugë të vlefshme, duke ndaluar shtrëngimin e TCP-së. Korrigjimi i rrugës rivendos shtegun e kthimit."
+        },
+        "sr": {
+            "title": "Изгубљени одговори из Osaka складишта",
+            "story": "PC-Admin у Токиу покушава да преузме записе налога из Intranet-01 у Osaka складишту, али страна се никад не учитава. Логистички тим каже да је ово отказало од јутрос, без обзира колико пута покушају поново.",
+            "objective": "Учините да HTTP GET са PC-Admin на Intranet-01 буде успешан.",
+            "hints": [
+                "Захтев стигне до Intranet-01, али одговор никад не стигне назад кроз Router-Osaka, па се веза никад не завршава.",
+                "Router-Osaka има руту назад на мрежу PC-Admin која показује на следећи скок који не води негде, па рутер нема валидну путању за повратни саобраћај.",
+                "На Router-Osaka, обришите руту до 10.0.12.0/255.255.255.0, затим додајте статичку руту за 10.0.12.0/255.255.255.0 преко следећег скока 10.0.25.1 на порту 0."
+            ],
+            "explanation": "Следећи скок статичке руте мора бити стварно достижан са порта на који је везан. Ruta Router-Osaka назад на мрежу PC-Admin је показивала на следећи скок који се није могао разрешити, па одговори Intranet-01 нису имали валидну путању, зауставивши TCP рукување. Исправљање руте враћа повратну путању."
+        },
+        "sv": {
+            "title": "Försvunna svar från Osaka-depån",
+            "story": "PC-Admin i Tokyo försöker hämta orderregister från Intranet-01 på Osaka-depån, men sidan läses aldrig in. Logistikteamet säger att detta har misslyckats sedan i morse, oavsett hur många gånger de försöker igen.",
+            "objective": "Få ett HTTP GET från PC-Admin till Intranet-01 att lyckas.",
+            "hints": [
+                "Förfrågan når Intranet-01, men svaret kommer aldrig tillbaka förbi Router-Osaka, så anslutningen slutförs aldrig.",
+                "Router-Osaka har en väg tillbaka till PC-Admins nätverk som pekar på en nästa hopp som inte leder någonstans, så routern har ingen giltig väg för returtrafikken.",
+                "På Router-Osaka, ta bort vägen till 10.0.12.0/255.255.255.0, lägg sedan till en statisk väg för 10.0.12.0/255.255.255.0 via nästa hopp 10.0.25.1 på portnummer 0."
+            ],
+            "explanation": "En statisk vägs nästa hopp måste faktiskt kunna nås från porten den är bunden till. Router-Osaka's väg tillbaka till PC-Admin-nätverket pekade på en nästa hopp som inte kunde matchas, så Intranet-01's svar hade ingen giltig destination att gå till, vilket stoppade TCP-handskakningen. Genom att korrigera vägen återställs returvägen."
+        },
+        "sw": {
+            "title": "Majibu Yaliyopotea kutoka Hifadhi ya Osaka",
+            "story": "PC-Admin huko Tokyo inajaribu kuchimba rekodi za amri kutoka Intranet-01 katika hifadhi ya Osaka, lakini ukurasa haupakiliki kamwe. Timu ya mitaji ina sema kuwa hii imekuwa na matatizo tangu asubuhi, haijalipuka kila wakati wanapojaribu tena.",
+            "objective": "Fanya HTTP GET kutoka PC-Admin kwenda Intranet-01 ilikal.",
+            "hints": [
+                "Ombi linakuja Intranet-01, lakini jibu halirudi kamwe nyuma ya Router-Osaka, kwa hivyo muunganisho haujakamilika.",
+                "Router-Osaka ina hop inayofuata nzuri inayorejea kwenye mtandao wa PC-Admin ikielekeza hop inayofuata isiyoenda mahali, kwa hiyo ruta haina njia sahihi ya trafiki inayorejea.",
+                "Kwenye Router-Osaka, futa ruta hadi 10.0.12.0/255.255.255.0, kisha ongeza ruta tuli kwa 10.0.12.0/255.255.255.0 kupitia hop inayofuata 10.0.25.1 kwenye nambari ya port 0."
+            ],
+            "explanation": "Hop inayofuata ya ruta tuli lazima kufikika kwa kweli kutoka kwenye port ambayo iko. Ruta ya Router-Osaka inayorejea mtandao wa PC-Admin ilikuwa ikielekezea hop inayofuata ambayo haikuweza kutatuliwa, kwa hiyo majibu ya Intranet-01 hayakuwa na mahali halali kusambaza, kuingeza mkutaniano wa TCP. Kusahihisha ruta kunairejesha njia ya kurejea."
+        },
+        "ta": {
+            "title": "ஓசாகா சேமிப்பிலிருந்து தொலைந்த பதில்கள்",
+            "story": "டோக்கியோவில் உள்ள PC-Admin ஓசாகா சேமிப்பிலிருந்து Intranet-01 இலிருந்து ஆண்டர் பதிவுகளை இழுக்க முயற்சி செய்கிறது, ஆனால் பக்கம் எப்போதும் ஏற்றப்படாது. லாஜிஸ்டிக்ஸ குழு சொல்கிறது இது இன்று காலையிலிருந்து தோல்வியுற்றுள்ளது, எத்தனை முறை மீண்டும் முயற்சி செய்தாலும்.",
+            "objective": "PC-Admin இலிருந்து Intranet-01 க்கு HTTP GET வெற்றிபெறவைக்க.",
+            "hints": [
+                "கோரிக்கை Intranet-01 ஐ எட்டுகிறது, ஆனால் பதில் Router-Osaka ஐ கடந்து திரும்பி வராது, எனவே இணைப்பு ஒருபோதும் முடிவடையாது.",
+                "Router-Osaka PC-Admin இன் நெட்வொர்க்கிற்கு ஒரு அடுத்த ஹாப் வைத்துள்ளது, இது எங்கும் செல்லாது, எனவே ரூட்டறுக்கு திரும்பிய போக்குவரத்திற்கு எந்த செல்லுபடி ஆகும் பாதையும் இல்லை.",
+                "Router-Osaka இல், 10.0.12.0/255.255.255.0 க்கு பாதையை நீக்கவும், பின்னர் அடுத்த ஹாப் 10.0.25.1 வழியாக போர்ட் 0 இல் 10.0.12.0/255.255.255.0 க்கு நிலையான ரூட்டை சேர்க்கவும்."
+            ],
+            "explanation": "நிலையான ரூட்டின் அடுத்த ஹாப் உண்மையில் அது பிணைக்கப்பட்ட போர்ட்டிலிருந்து அடையாளம் காணக்கூடியதாக இருக்க வேண்டும். Router-Osaka இன் PC-Admin நெட்வொர்க்கிற்கு பாதை ஒரு அடுத்த ஹாப்பை சுட்டிக்காட்டியது, இது தீர்க்க முடியாது, எனவே Intranet-01 இன் பதில்களுக்கு செல்ல சரியான இடம் இல்லை, TCP கைக்குலுக்கலை நிறுத்திவிட்டது. பாதையை சரிசெய்வது திரும்பி வரும் பாதையை புনரুদ್ధாரம் செய்கிறது."
+        },
+        "te": {
+            "title": "ఓసాకా డిపో నుండి కోల్పోయిన సమాధానాలు",
+            "story": "టోక్యోలో PC-Admin ఓసాకా డిపోలో Intranet-01 నుండి ఆర్డర్ రికార్డ్‌లను తీయడానికి ప్రయత్నిస్తుంది, కానీ పేజీ ఎప్పుడూ లోడ్ కాదు. లాజిస్టిక్ బృందం ఈ ఉదయం నుండి ఇది విఫలమైందని చెప్పింది, ఎంత సార్లు తిరిగి ప్రయత్నించినా.",
+            "objective": "PC-Admin నుండి Intranet-01 కు HTTP GET విజయవంతమయ్యేలా చేయండి.",
+            "hints": [
+                "అభ్యర్థన Intranet-01కు చేరుకుంటుంది, కానీ సమాధానం Router-Osaka ద్వారా తిరిగి రాదు, కాబట్టి కనెక్షన్ ఎప్పుడూ పూర్తిగా ఉండదు.",
+                "Router-Osaka PC-Admin నెట్‌వర్క్ నుండి తిరిగి వచ్చే మార్గాన్ని కలిగి ఉంది, ఇది ఎక్కడికీ దారితీయని నెక్స్ట్ హాప్ వద్దకు సూచిస్తుంది, కాబట్టి రూటర్‌కు రిటర్న్ ట్రాఫిక్‌కు చెల్లుబాటు అయ్యే మార్గం లేదు.",
+                "Router-Osaka పై, 10.0.12.0/255.255.255.0 కు మార్గాన్ని తీసివేయండి, తర్వాత నెక్స్ట్ హాప్ 10.0.25.1 ద్వారా పోర్ట్ 0 పై 10.0.12.0/255.255.255.0 కు నిలువుగా మార్గాన్ని జోడించండి."
+            ],
+            "explanation": "స్థిర మార్గం యొక్క నెక్స్ట్ హాప్ ఆ పోర్ట్ నుండి నిజమైన ఆధారాన్ని కలిగి ఉండాలి. Router-Osaka యొక్క PC-Admin నెట్‌వర్క్‌కు తిరిగి వచ్చే మార్గం ఒక నెక్స్ట్ హాప్ వద్దకు సూచించినది, ఇది పరిష్కరించబడలేదు, కాబట్టి Intranet-01 యొక్క సమాధానాలకు చెల్లుబాటు ఉండే చోట లేదు, TCP హ్యాండ్‌షేక్ నిలిపివేస్తుంది. మార్గాన్ని సరిచేయడం రిటర్న్ పాథ్‌ను పునరుద్ధరిస్తుంది."
+        },
+        "uk": {
+            "title": "Втрачені відповіді з депо Осака",
+            "story": "PC-Admin у Токіо намагається отримати записи замовлень з Intranet-01 на складі Осака, але сторінка ніколи не завантажується. Логістична команда каже, що це не вдається з ранку, незалежно від того, скільки разів вони повторюють спробу.",
+            "objective": "Забезпечити успіх HTTP GET від PC-Admin до Intranet-01.",
+            "hints": [
+                "Запит досягає Intranet-01, але відповідь ніколи не повертається повз Router-Osaka, тому з'єднання ніколи не завершується.",
+                "Router-Osaka має маршрут назад до мережи PC-Admin, який вказує на наступний перехід, що не веде нікуди, тому маршрутизатор немає дійсного шляху для зворотного трафіку.",
+                "На Router-Osaka видаліть маршрут до 10.0.12.0/255.255.255.0, потім додайте статичний маршрут для 10.0.12.0/255.255.255.0 через наступний перехід 10.0.25.1 на порту 0."
+            ],
+            "explanation": "Наступний перехід статичного маршруту повинен бути насправді досяжним з порту, до якого він прив'язаний. Маршрут Router-Osaka назад до мережи PC-Admin вказував на наступний перехід, який не можна було розвʼязати, тому відповіді Intranet-01 мали ніде йти, блокуючи TCP handshake. Виправлення маршруту відновлює зворотний шлях."
+        },
+        "ur": {
+            "title": "اوساکا ڈپو سے کھوئے ہوئے جوابات",
+            "story": "ٹوکیو میں PC-Admin نے اوساکا ڈپو کے Intranet-01 سے آرڈر ریکارڈ لینے کی کوشش کی، لیکن صفحہ کبھی لوڈ نہیں ہوتا۔ لاجسٹکس ٹیم کہتی ہے کہ یہ آج صبح سے ناکام ہو رہا ہے، چاہے کتنی بار دوبارہ کوشش کریں۔",
+            "objective": "PC-Admin سے Intranet-01 تک HTTP GET کو کامیاب بنائیں۔",
+            "hints": [
+                "درخواست Intranet-01 تک پہنچتی ہے، لیکن جواب Router-Osaka سے واپس نہیں آتا، اس لیے اتصال مکمل نہیں ہوتا۔",
+                "Router-Osaka کے پاس PC-Admin کے نیٹ ورک تک واپس جانے والا ایک روٹ ہے جو ایک نیکسٹ ہاپ کی طرف اشارہ کرتا ہے جو کہیں نہیں جاتا، اس لیے راؤٹر کے پاس واپسی ٹریفک کے لیے کوئی درست راستہ نہیں ہے۔",
+                "Router-Osaka پر، 10.0.12.0/255.255.255.0 کے لیے روٹ کو حذف کریں، پھر نیکسٹ ہاپ 10.0.25.1 کے ذریعے 10.0.12.0/255.255.255.0 کے لیے ایک جامد روٹ شامل کریں پورٹ نمبر 0 پر۔"
+            ],
+            "explanation": "ایک جامد روٹ کا نیکسٹ ہاپ درست میں اس پورٹ سے قابل رسائی ہونا چاہیے جس سے وہ منسلک ہے۔ Router-Osaka کا PC-Admin نیٹ ورک تک واپسی روٹ ایک نیکسٹ ہاپ کی طرف اشارہ کر رہا تھا جو حل نہیں ہو سکا، اس لیے Intranet-01 کے جوابات کے پاس کوئی درست جگہ نہیں تھی، جس سے TCP ہینڈ شیک رک گیا۔ روٹ کو درست کرنے سے واپسی کا راستہ بحال ہوتا ہے۔"
+        },
+        "zu": {
+            "title": "Izimpendulo Ezilahlekilile Ezivela e-Osaka Depot",
+            "story": "I-PC-Admin eTokyō izama ukumo-pull amarekhodi e-oda evela e-Intranet-01 e-Osaka depot, kodwa ikhasi likhuluma angeke liloade. Ithimela lemikhakha yesiko lithi lokhu kuhluleka kusukela ngekuseni, noma zingaki izinzamuko zokuphinda.",
+            "objective": "Yenza ukuthi i-HTTP GET evela ku-PC-Admin iye ku-Intranet-01 ibe nempumelelo.",
+            "hints": [
+                "Isicelo sifinyelela ku-Intranet-01, kodwa impendulo ayikakwazi ukubuyela ngaphandle kwe-Router-Osaka, ngakho ukuxhumana akukwazanga kuqeda.",
+                "I-Router-Osaka iyinethiwekhi yekhwalithi iye ekumbulweni ka-PC-Admin enobwelana olufika ngakuye obwelana obungalingani, ngakho i-router ayinayo indlela evumelekile yobukhosi benethiwekhi yokubuya.",
+                "Ku-Router-Osaka, susa inethiwekhi ye-10.0.12.0/255.255.255.0, bese wengeza inethiwekhi yesithathu ye-10.0.12.0/255.255.255.0 nge-next hop 10.0.25.1 kulungu lokugcina 0."
+            ],
+            "explanation": "I-next hop yenethiwekhi yesithathu kufanele ukuthi iwenzeke ku-lutho linodutho lolungu lapho lithakanyiswe kuwo. I-Router-Osaka ibuye enethiwekhi ka-PC-Admin ibhekele ekubonweni okuthi akukwazanga ukusikela kule, ngakho izimpendulo ezivela ku-Intranet-01 zazingenayo indawo evumelekile, ezagcwalisa isikhwele se-TCP. Ukulungisa inethiwekhi kubuye indlela yokubuya."
+        },
+        "de": {
+            "title": "Verlorene Antworten aus dem Osaka-Depot",
+            "story": "PC-Admin in Tokio versucht, Bestellunterlagen von Intranet-01 im Osaka-Depot abzurufen, aber die Seite wird nie geladen. Das Logistik-Team sagt, das funktioniert seit heute Morgen nicht mehr, egal wie oft sie es versuchen.",
+            "objective": "Einen HTTP GET von PC-Admin zu Intranet-01 erfolgreich durchführen.",
+            "hints": [
+                "Die Anfrage erreicht Intranet-01, aber die Antwort kommt nie über Router-Osaka zurück, daher wird die Verbindung nie hergestellt.",
+                "Router-Osaka besitzt eine Route zurück zu PC-Admin's Netzwerk mit einem Nächster Hop, der ins Leere führt, daher hat der Router keinen gültigen Pfad für den Rückverkehr.",
+                "Löschen Sie auf Router-Osaka die Route zu 10.0.12.0/255.255.255.0, und fügen Sie dann eine statische Route für 10.0.12.0/255.255.255.0 über Nächster Hop 10.0.25.1 auf Portnummer 0 hinzu."
+            ],
+            "explanation": "Der Nächster Hop einer statischen Route muss von der Portnummer, an die er gebunden ist, tatsächlich erreichbar sein. Router-Osaka's Route zurück zum PC-Admin-Netzwerk wies auf einen Nächster Hop, der nicht aufgelöst werden konnte, daher hatten die Antworten von Intranet-01 nirgends hingehen, wo sie gültig wären, und steckten im TCP-Handshake fest. Das Korrigieren der Route stellt den Rückpfad wieder her."
+        },
+        "km": {
+            "title": "ការឆ្លើយឆ្លងដែលបាត់ពីឃ្លាំងទុក Osaka",
+            "story": "PC-Admin នៅក្នុងទីក្រុង Tokyo ព្យាយាមទាញយកកំណត់ហេតុលម្អិតលម្អិតពី Intranet-01 នៅឃ្លាំងទុក Osaka ប៉ុន្តែ ទំព័រមិនដែលផ្ទុកទេ។ ក្រុមសមរភូមិបាននិយាយថា នេះបានបរាជ័យចាប់តាំងពីព្រឹក ដោយមិនគិតពីចំនួនដងដែលពួកគេព្យាយាម។",
+            "objective": "ឲ្យ HTTP GET ពី PC-Admin ទៅ Intranet-01 ដំណើរការបានជោគជ័យ។",
+            "hints": [
+                "សំណើទៅដល់ Intranet-01 ប៉ុន្តែចម្លើយមិនដែលឆ្លងលើ Router-Osaka ក្រោយ ដូច្នេះការតភ្ជាប់មិនដែលបញ្ចប់ទេ។",
+                "Router-Osaka មានលម្អិតលម្អិតត្រឡប់ទៅបណ្ដាញ PC-Admin ដែលចង្អុលបង្ហាញលម្អិតលម្អិតដែលនាំទៅកាន់គ្មានកន្លែង ដូច្នេះ Router មិនមានផ្លូវត្រឹមត្រូវសម្រាប់ចរាចរត្រឡប់ទេ។",
+                "នៅលើ Router-Osaka សូមលុបទម្រង់ទៅ 10.0.12.0/255.255.255.0 រួចបន្ថែមទម្រង់ដែលស្ថិតថេរសម្រាប់ 10.0.12.0/255.255.255.0 ដែលមាន 네크스트 ហ៉ प 10.0.25.1 នៅលើលេខច្រក 0។"
+            ],
+            "explanation": "ល៉ក់ដែលរចនាខ្លួនឯងនៃលម្អិតលម្អិតត្រូវតែអាចឈានដល់បានពិតប្រាកដពីលេខច្រកដែលវាត្រូវបានភ្ជាប់។ ទម្រង់ត្រឡប់របស់ Router-Osaka ទៅបណ្ដាញ PC-Admin បានចង្អុលបង្ហាញលម្អិតលម្អិតដែលមិនអាចដោះស្រាយបាន ដូច្នេះចម្លើយពី Intranet-01 មិនមានកន្លែងត្រឹមត្រូវដែលនឹងទៅ ដែលបានផ្អាក TCP handshake។ ការកែលម្អិតលម្អិតនឹងស្ដារឡើងវិញនូវផ្លូវត្រឡប់។"
+        },
+        "lo": {
+            "title": "ការឆ្លើយឆ្លងដែលបាត់ពីឃ្លាំងទុក Osaka",
+            "story": "PC-Admin នៅក្នុងទីក្រុង Tokyo ព្យាយាមទាញយកកំណត់ហេតុលម្អិតលម្អិតពី Intranet-01 នៅឃ្លាំងទុក Osaka ប៉ុន្តែ ទំព័រមិនដែលផ្ទុកទេ។ ក្រុមសមរភូមិបាននិយាយថា នេះបានបរាជ័យចាប់តាំងពីព្រឹក ដោយមិនគិតពីចំនួនដងដែលពួកគេព្យាយាម។",
+            "objective": "ឲ្យ HTTP GET ពី PC-Admin ទៅ Intranet-01 ដំណើរការបានជោគជ័យ។",
+            "hints": [
+                "សំណើទៅដល់ Intranet-01 ប៉ុន្តែចម្លើយមិនដែលឆ្លងលើ Router-Osaka ក្រោយ ដូច្នេះការតភ្ជាប់មិនដែលបញ្ចប់ទេ។",
+                "Router-Osaka មានលម្អិតលម្អិតត្រឡប់ទៅបណ្ដាញ PC-Admin ដែលចង្អុលបង្ហាញលម្អិតលម្អិតដែលនាំទៅកាន់គ្មានកន្លែង ដូច្នេះ Router មិនមានផ្លូវត្រឹមត្រូវសម្រាប់ចរាចរត្រឡប់ទេ។",
+                "នៅលើ Router-Osaka សូមលុបទម្រង់ទៅ 10.0.12.0/255.255.255.0 រួចបន្ថែមទម្រង់ដែលស្ថិតថេរសម្រាប់ 10.0.12.0/255.255.255.0 ដែលមាន ネクストホップ 10.0.25.1 នៅលើលេខច្រក 0។"
+            ],
+            "explanation": "ល៉ក់ដែលរចនាខ្លួនឯងនៃលម្អិតលម្អិតត្រូវតែអាចឈានដល់បានពិតប្រាកដពីលេខច្រកដែលវាត្រូវបានភ្ជាប់។ ទម្រង់ត្រឡប់របស់ Router-Osaka ទៅបណ្ដាញ PC-Admin បានចង្អុលបង្ហាញលម្អិតលម្អិតដែលមិនអាចដោះស្រាយបាន ដូច្នេះចម្លើយពី Intranet-01 មិនមានកន្លែងត្រឹមត្រូវដែលនឹងទៅ ដែលបានផ្អាក TCP handshake។ ការកែលម្អិតលម្អិតនឹងស្ដារឡើងវិញនូវផ្លូវត្រឡប់។"
+        },
+        "my": {
+            "title": "Osaka ගබඩුවෙන් නැතිවූ පිළිතුරු",
+            "story": "PC-Admin ටෝකියෝවලින් Osaka ගබඩුවේ Intranet-01 වෙතින් ඇණවුම් වාර්තා ඇළුම් කිරීමට උත්සාහ කරයි ඉතින් පිටුව කිසිවිට පූරණය නොවේ। ලොජිස්ටික් කණ්ඩායම කියයි මෙය අද උදෑසන සිටින්න අසාර්థක වී ඉන්නේ, ඔවුන් කිතුවතාවත් නැවත උත්සාහ කරතත්.",
+            "objective": "PC-Admin සිට Intranet-01 දක්වා HTTP GET සාර්ථක කරන්න.",
+            "hints": [
+                "ඉල්ලීම Intranet-01 ට ළඟා වේ නමුත් පිළිතුර Router-Osaka ඉවතට නොපැමිණේ එබැවින් සংයෝගය කිසිවිට සම්පූර්ණ නොවේ.",
+                "Router-Osaka PC-Admin ගේ ජාලයට ඔපතට යන ලබන ගමන් කරයි එබැවින් Router ගේ ආපසු ගමනට නිර්මල පාර නොමැත.",
+                "Router-Osaka මත 10.0.12.0/255.255.255.0 ඉවත්කරන්න ապසරණ 10.0.12.0/255.255.255.0 දිනට ස්ථාවර මාර්ගයක් එකතු කරන්න Port 0 හි 10.0.25.1 එක්කගිය."
+            ],
+            "explanation": "ස්ථිතික ගමනක ඉපදුම් තිබිය යුත්තේ එයට බැඳී ඉන්න Port සිට සිටින්නට හැකිවීමිනි. Router-Osaka ගේ PC-Admin ජාලයට ඔපතට යන ගමනුව කරිණු හැකි නොවූ ඉපදුම් යොමු කරන ලද නිසා Intranet-01 ගේ පිළිතුරු කිසිම නිර්මල තිබිල දෙස නොයිතින් TCP handshake එතුතු කරයි. ගමනුව නිවැරදි කිරීම ආපසු ගමනුව ප්‍රතිස්ථාපනය කරයි."
+        }
+    }
+}
