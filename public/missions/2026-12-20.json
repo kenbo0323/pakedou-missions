@@ -1,0 +1,1330 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-20",
+    "number": 91,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "ttl_loop"
+    ],
+    "concepts": [
+        "routing-loop",
+        "ttl"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Support",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.30.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.30.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-East",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-East",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.30.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.9.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.11.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.9.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-West",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.9.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.11.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.30.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.9.1",
+                            "portIndex": 0
+                        },
+                        {
+                            "network": "10.0.11.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.9.1",
+                            "portIndex": 0
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-West",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Intranet-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.11.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.11.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Packets Going in Circles",
+            "story": "PC-Support reports that opening the page on Intranet-01 has not worked all morning, no matter how many times it is retried from the support desk.",
+            "objective": "Make an HTTP GET from PC-Support to Intranet-01 succeed.",
+            "hints": [
+                "The log shows the request from PC-Support never arriving at Intranet-01; it keeps circling back through Router-East until it times out.",
+                "Router-West has a static route back toward the 10.0.11.0 network pointing at Router-East instead of toward its own attached network, so the two routers keep bouncing the packet between them.",
+                "On Router-West, delete the static route to 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "A router should only forward toward a network it does not directly own. Here Router-West had a static route sending traffic for its own attached network back out to Router-East, creating a routing loop that burned up the packet's TTL before it could ever be delivered."
+        },
+        "ja": {
+            "title": "ぐるぐる回るパケット",
+            "story": "PC-Support から、サポートデスクで何度試しても Intranet-01 のページが朝からずっと開かないと報告がありました。",
+            "objective": "PC-Support から Intranet-01 への HTTP GET を成功させましょう。",
+            "hints": [
+                "ログを見ると、PC-Support からのリクエストは Intranet-01 に届かず、Router-East を経由してぐるぐる回り続け、最終的にタイムアウトしています。",
+                "Router-West には 10.0.11.0 ネットワーク宛の静的ルートが、本来自分の接続先ネットワークに向けるべきところを Router-East 向けに設定されており、その結果2台のルーター間でパケットが行き来し続けています。",
+                "Router-West で、10.0.11.0/255.255.255.0 宛て、中継先(ネクストホップ) 10.0.9.1 の静的ルートを削除してください。"
+            ],
+            "explanation": "ルーターは、自分が直接所有していないネットワーク宛てのトラフィックのみを転送すべきです。今回は Router-West が、自分自身の接続先ネットワーク宛てのトラフィックを Router-East へ送り返す静的ルートを持っていたため、ルーティングループが発生し、パケットが配送される前に TTL を使い果たしてしまいました。"
+        },
+        "zh-CN": {
+            "title": "数据包在循环",
+            "story": "PC-Support 报告整个上午都无法打开 Intranet-01 上的页面，无论从支持台重试多少次都失败了。",
+            "objective": "使 PC-Support 向 Intranet-01 发送的 HTTP GET 请求成功。",
+            "hints": [
+                "日志显示来自 PC-Support 的请求从未到达 Intranet-01；它一直通过 Router-East 循环返回，直到超时。",
+                "Router-West 有一条指向 10.0.11.0 网络的静态路由，指向 Router-East 而不是自己的连接网络，导致两个路由器在它们之间来回反弹数据包。",
+                "在 Router-West 上，删除指向 10.0.11.0/255.255.255.0 的静态路由，下一跳为 10.0.9.1。"
+            ],
+            "explanation": "路由器应仅向其不直接拥有的网络转发。这里 Router-West 有一条静态路由，将发往其自己连接网络的流量发回 Router-East，创建了一个路由循环，该循环在数据包到达之前就耗尽了 TTL。"
+        },
+        "zh-TW": {
+            "title": "數據包在循環",
+            "story": "PC-Support 報告整個上午都無法打開 Intranet-01 上的頁面，無論從支持台重試多少次都失敗了。",
+            "objective": "使 PC-Support 向 Intranet-01 發送的 HTTP GET 請求成功。",
+            "hints": [
+                "日誌顯示來自 PC-Support 的請求從未到達 Intranet-01；它一直通過 Router-East 循環返回，直到超時。",
+                "Router-West 有一條指向 10.0.11.0 網路的靜態路由，指向 Router-East 而不是自己的連接網路，導致兩個路由器在它們之間來回反彈數據包。",
+                "在 Router-West 上，刪除指向 10.0.11.0/255.255.255.0 的靜態路由，下一跳為 10.0.9.1。"
+            ],
+            "explanation": "路由器應僅向其不直接擁有的網路轉發。這裡 Router-West 有一條靜態路由，將發往其自己連接網路的流量發回 Router-East，建立了一個路由循環，該循環在數據包到達之前就耗盡了 TTL。"
+        },
+        "ko": {
+            "title": "패킷이 계속 순환 중",
+            "story": "PC-Support가 Intranet-01의 페이지를 열 수 없다고 보고했습니다. 아침 내내 지원팀에서 아무리 많이 재시도해도 작동하지 않습니다.",
+            "objective": "PC-Support에서 Intranet-01로의 HTTP GET 요청을 성공하게 합니다.",
+            "hints": [
+                "로그에 따르면 PC-Support의 요청이 Intranet-01에 도달하지 못하고 있으며, Router-East를 통해 계속 순환하다가 타임아웃됩니다.",
+                "Router-West가 10.0.11.0 네트워크로 향하는 정적 경로를 가지고 있는데, 이것이 자신의 연결된 네트워크가 아닌 Router-East를 가리키고 있어서 두 라우터가 패킷을 계속 주고받습니다.",
+                "Router-West에서 10.0.11.0/255.255.255.0로 가는 정적 경로를 삭제하고 다음 홉은 10.0.9.1입니다."
+            ],
+            "explanation": "라우터는 자신이 직접 소유하지 않은 네트워크로만 전달해야 합니다. 여기서 Router-West가 자신의 연결된 네트워크로 향하는 트래픽을 Router-East로 다시 보내는 정적 경로를 가지고 있어서 라우팅 루프를 만들었고, 이로 인해 패킷이 도달되기 전에 TTL이 모두 소진되었습니다."
+        },
+        "es": {
+            "title": "Paquetes en un Círculo",
+            "story": "PC-Support reporta que abrir la página en Intranet-01 no ha funcionado en toda la mañana, sin importar cuántas veces se reintente desde el escritorio de soporte.",
+            "objective": "Hacer que una solicitud HTTP GET desde PC-Support hacia Intranet-01 sea exitosa.",
+            "hints": [
+                "El registro muestra que la solicitud desde PC-Support nunca llega a Intranet-01; sigue rebotando a través de Router-East hasta que se agota el tiempo de espera.",
+                "Router-West tiene una ruta estática hacia la red 10.0.11.0 que apunta a Router-East en lugar de su propia red conectada, haciendo que los dos routers se pasen el paquete entre sí.",
+                "En Router-West, elimina la ruta estática a 10.0.11.0/255.255.255.0 con siguiente salto 10.0.9.1."
+            ],
+            "explanation": "Un router solo debe reenviar hacia una red que no es suya directamente. Aquí Router-West tenía una ruta estática que enviaba el tráfico destinado a su propia red conectada hacia Router-East, creando un bucle de enrutamiento que consumía el TTL del paquete antes de que pudiera entregarse."
+        },
+        "pt-BR": {
+            "title": "Pacotes em Círculos",
+            "story": "PC-Support relata que abrir a página em Intranet-01 não está funcionando a manhã toda, não importa quantas vezes tente novamente da mesa de suporte.",
+            "objective": "Fazer uma solicitação HTTP GET de PC-Support para Intranet-01 ser bem-sucedida.",
+            "hints": [
+                "O log mostra que a solicitação de PC-Support nunca chega a Intranet-01; fica circulando de volta através de Router-East até expirar.",
+                "Router-West tem uma rota estática de volta para a rede 10.0.11.0 apontando para Router-East em vez de para sua própria rede conectada, fazendo os dois roteadores ficarem devolvendo o pacote entre si.",
+                "Em Router-West, remova a rota estática para 10.0.11.0/255.255.255.0 com próximo salto 10.0.9.1."
+            ],
+            "explanation": "Um roteador deve apenas encaminhar para uma rede que ele não possui diretamente. Aqui Router-West tinha uma rota estática enviando o tráfego para sua própria rede conectada de volta para Router-East, criando um loop de roteamento que consumia o TTL do pacote antes que ele pudesse ser entregue."
+        },
+        "de": {
+            "title": "Pakete drehen sich im Kreis",
+            "story": "PC-Support meldet, dass das Öffnen der Seite auf Intranet-01 seit heute Morgen nicht funktioniert, egal wie oft es von dem Support-Schreibtisch aus erneut versucht wird.",
+            "objective": "Machen Sie einen HTTP GET von PC-Support zu Intranet-01 erfolgreich.",
+            "hints": [
+                "Das Protokoll zeigt, dass die Anfrage von PC-Support nie bei Intranet-01 ankommt; sie zirkuliert immer wieder durch Router-East, bis sie abläuft.",
+                "Router-West hat eine statische Route zurück zum Netzwerk 10.0.11.0, die auf Router-East statt auf sein eigenes angeschlossenes Netzwerk zeigt, sodass die beiden Router das Paket ständig zwischen sich hin und her werfen.",
+                "Löschen Sie auf Router-West die statische Route zu 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "Ein Router sollte nur zu einem Netzwerk weiterleiten, das er nicht direkt besitzt. Hier hatte Router-West eine statische Route, die Datenverkehr für sein eigenes angeschlossenes Netzwerk zurück zu Router-East sendete, was eine Routingschleife erzeugte, die die TTL des Pakets verbrauchte, bevor es jemals zugestellt werden konnte."
+        },
+        "fr": {
+            "title": "Des paquets qui tournent en boucle",
+            "story": "PC-Support signale que l'ouverture de la page sur Intranet-01 ne fonctionne pas depuis ce matin, peu importe le nombre de tentatives depuis le support technique.",
+            "objective": "Réussir un HTTP GET de PC-Support vers Intranet-01.",
+            "hints": [
+                "Le journal montre que la requête de PC-Support n'arrive jamais à Intranet-01 ; elle continue de tourner via Router-East jusqu'à expiration.",
+                "Router-West a une route statique vers le réseau 10.0.11.0 qui pointe sur Router-East au lieu de son propre réseau attaché, ce qui fait que les deux routeurs se renvoient le paquet entre eux.",
+                "Sur Router-West, supprimez la route statique vers 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "Un routeur ne devrait acheminer que vers un réseau qu'il ne possède pas directement. Ici Router-West avait une route statique envoyant le trafic destiné à son propre réseau attaché vers Router-East, créant une boucle de routage qui consommait le TTL du paquet avant qu'il ne puisse jamais être livré."
+        },
+        "hi": {
+            "title": "पैकेट घूमते हुए",
+            "story": "PC-Support ने बताया कि आज सुबह से Intranet-01 पर पेज खोलना काम नहीं कर रहा, चाहे सपोर्ट डेस्क से कितनी भी बार कोशिश की जाए।",
+            "objective": "PC-Support से Intranet-01 तक HTTP GET को सफल बनाएं।",
+            "hints": [
+                "लॉग दिखाता है कि PC-Support का अनुरोध कभी Intranet-01 तक नहीं पहुंचता; यह Router-East के माध्यम से बार-बार घूमता रहता है जब तक समय समाप्त न हो जाए।",
+                "Router-West के पास 10.0.11.0 नेटवर्क की ओर एक स्टेटिक रूट है जो अपने स्वयं के जुड़े नेटवर्क की ओर नहीं बल्कि Router-East की ओर इशारा करता है, इसलिए दोनों राउटर पैकेट को आपस में उछालते रहते हैं।",
+                "Router-West पर, 10.0.11.0/255.255.255.0 के लिए स्टेटिक रूट को 10.0.9.1 के माध्यम से हटाएं।"
+            ],
+            "explanation": "एक राउटर को केवल उस नेटवर्क की ओर फॉरवर्ड करना चाहिए जो वह सीधे मालिक नहीं है। यहां Router-West के पास अपने स्वयं के जुड़े नेटवर्क के लिए ट्रैफिक को Router-East की ओर भेजने वाला स्टेटिक रूट था, जिसने एक रूटिंग लूप बनाया जो पैकेट के TTL को खर्च कर देता था इससे पहले कि यह कभी डिलीवर हो सके।"
+        },
+        "id": {
+            "title": "Paket Berputar-putar",
+            "story": "PC-Support melaporkan bahwa membuka halaman di Intranet-01 tidak berfungsi sejak pagi ini, tidak peduli berapa kali dicoba ulang dari meja dukungan teknis.",
+            "objective": "Buat HTTP GET dari PC-Support ke Intranet-01 berhasil.",
+            "hints": [
+                "Log menunjukkan permintaan dari PC-Support tidak pernah sampai ke Intranet-01; terus berputar melalui Router-East sampai waktu habis.",
+                "Router-West memiliki rute statis menuju jaringan 10.0.11.0 yang menunjuk ke Router-East bukan ke jaringan yang terhubung dengannya sendiri, sehingga kedua router terus saling melempar paket.",
+                "Di Router-West, hapus rute statis ke 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "Router hanya seharusnya meneruskan ke jaringan yang tidak secara langsung dimilikinya. Di sini Router-West memiliki rute statis mengirim lalu lintas untuk jaringan yang terhubung dengannya sendiri kembali ke Router-East, menciptakan loop rute yang menghabiskan TTL paket sebelum pernah dapat dikirimkan."
+        },
+        "ru": {
+            "title": "Пакеты вращаются по кругу",
+            "story": "PC-Support сообщает, что открытие страницы на Intranet-01 не работает с утра, независимо от того, сколько раз повторяется попытка со стола поддержки.",
+            "objective": "Сделайте HTTP GET от PC-Support к Intranet-01 успешным.",
+            "hints": [
+                "Журнал показывает, что запрос от PC-Support никогда не достигает Intranet-01; он продолжает циклически возвращаться через Router-East, пока не истечет время.",
+                "Router-West имеет статический маршрут к сети 10.0.11.0, указывающий на Router-East вместо своей собственной подключённой сети, поэтому два маршрутизатора постоянно отправляют пакет друг другу.",
+                "На Router-West удалите статический маршрут к 10.0.11.0/255.255.255.0 через 10.0.9.1."
+            ],
+            "explanation": "Маршрутизатор должен перенаправлять только в сеть, которой он не владеет напрямую. Здесь Router-West имел статический маршрут, отправляющий трафик для своей собственной подключённой сети обратно к Router-East, создавая цикл маршрутизации, который расходовал TTL пакета до того, как он когда-либо мог быть доставлен."
+        },
+        "it": {
+            "title": "Pacchetti in Circolo",
+            "story": "PC-Support segnala che l'apertura della pagina su Intranet-01 non funziona da questa mattina, indipendentemente da quanti tentativi vengono fatti dalla scrivania del supporto.",
+            "objective": "Effettuare un HTTP GET da PC-Support a Intranet-01 con successo.",
+            "hints": [
+                "Il registro mostra che la richiesta da PC-Support non arriva mai a Intranet-01; rimane in circolo attraverso Router-East finché non scade il timeout.",
+                "Router-West ha una route statica verso la rete 10.0.11.0 che punta a Router-East invece che verso la propria rete collegata, quindi i due Router rimbalzano il pacchetto tra loro.",
+                "Su Router-West, elimina la route statica verso 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "Un Router dovrebbe inoltrare il traffico solo verso una rete che non possiede direttamente. In questo caso Router-West aveva una route statica che inviava il traffico destinato alla propria rete collegata indietro verso Router-East, creando un loop di routing che consumava il TTL del pacchetto prima che potesse essere consegnato."
+        },
+        "tr": {
+            "title": "Paketler Dönüp Duruyor",
+            "story": "PC-Support, sabah boyunca Intranet-01 sayfasının açılması işinin çalışmadığını ve destek masasından kaç kez denense de sorununun devam ettiğini bildiriyor.",
+            "objective": "PC-Support'tan Intranet-01'e başarılı bir HTTP GET gerçekleştirin.",
+            "hints": [
+                "Günlük, PC-Support'tan gelen isteğin hiçbir zaman Intranet-01'e ulaşmadığını gösteriyor; Router-East üzerinden geri dönmeye devam ediyor ve zaman aşımına uğruyor.",
+                "Router-West'in 10.0.11.0 ağına yönelik statik bir rotası vardır ve bu rota Router-East'i işaret ediyor; bunun yerine kendi bağlı ağına yönlendirilmelidir. İki Router paketi aralarında geri gönderiyor.",
+                "Router-West'te, 10.0.9.1 üzerinden 10.0.11.0/255.255.255.0'a giden statik rotayı silin."
+            ],
+            "explanation": "Bir Router, doğrudan sahip olmadığı bir ağa yalnızca yönlendirme yapmalıdır. Burada Router-West, kendi bağlı ağına giden trafiği Router-East'e geri göndermek için statik bir rotaya sahipti. Bu, paketi teslim edilebilmesinden önce TTL'sini tüketen bir yönlendirme döngüsü oluşturdu."
+        },
+        "th": {
+            "title": "แพ็กเก็ตวนเวียนไป",
+            "story": "PC-Support รายงานว่าการเปิดหน้าบน Intranet-01 ใช้งานไม่ได้ตั้งแต่เช้านี้ ไม่ว่าจะลองกี่ครั้งจากโต๊ะช่วยเหลือก็ตาม",
+            "objective": "ทำให้ HTTP GET จาก PC-Support ไปยัง Intranet-01 สำเร็จ",
+            "hints": [
+                "บันทึกแสดงว่าคำขอจาก PC-Support ไม่เคยถึง Intranet-01; มันวนเวียนกลับผ่าน Router-East จนกว่าจะหมดเวลา",
+                "Router-West มีเส้นทางคงที่กลับไปยังเครือข่าย 10.0.11.0 ชี้ไปที่ Router-East แทนที่จะชี้ไปยังเครือข่ายที่เชื่อมต่อของตัวเอง ดังนั้นสองเราเตอร์จึงส่งแพ็กเก็ตไปมาระหว่างกัน",
+                "บน Router-West ให้ลบเส้นทางคงที่ไปยัง 10.0.11.0/255.255.255.0 ผ่าน 10.0.9.1"
+            ],
+            "explanation": "Router ควรส่งต่อเฉพาะไปยังเครือข่ายที่ไม่ได้เป็นเจ้าของโดยตรง ที่นี่ Router-West มีเส้นทางคงที่ที่ส่งการรับส่งข้อมูลสำหรับเครือข่ายที่เชื่อมต่อของตัวเองกลับไปยัง Router-East สิ่งนี้สร้างลูปการกำหนดเส้นทางที่ใช้ TTL ของแพ็กเก็ตก่อนที่จะส่งมอบได้"
+        },
+        "vi": {
+            "title": "Gói Dữ Liệu Vòng Tròn",
+            "story": "PC-Support báo cáo rằng mở trang trên Intranet-01 không hoạt động cả sáng nay, dù có thử bao nhiêu lần từ bàn hỗ trợ cũng vậy.",
+            "objective": "Thực hiện thành công HTTP GET từ PC-Support đến Intranet-01.",
+            "hints": [
+                "Nhật ký cho thấy yêu cầu từ PC-Support không bao giờ đến Intranet-01; nó tiếp tục vòng lại qua Router-East cho đến khi hết thời gian.",
+                "Router-West có tuyến tĩnh quay lại mạng 10.0.11.0 chỉ đến Router-East thay vì chỉ đến mạng được kết nối của chính nó, do đó hai Router liên tục phản hồi gói giữa chúng.",
+                "Trên Router-West, hãy xóa tuyến tĩnh đến 10.0.11.0/255.255.255.0 qua 10.0.9.1."
+            ],
+            "explanation": "Router chỉ nên chuyển tiếp đến một mạng mà nó không sở hữu trực tiếp. Ở đây Router-West có tuyến tĩnh gửi lưu lượng truy cập dành cho mạng được kết nối của chính nó trở lại Router-East, tạo ra một vòng lặp định tuyến đã tiêu thụ TTL của gói trước khi nó có thể được gửi."
+        },
+        "af": {
+            "title": "Pakkette Wat Rondtes Vat",
+            "story": "PC-Support rapporteer dat die opening van die bladsy op Intranet-01 die hele môre nie gewerk het nie, ongeag hoe dikwels dit van die ondersteuningsdesk herprobeer is.",
+            "objective": "Maak 'n HTTP GET van PC-Support na Intranet-01 suksesvol.",
+            "hints": [
+                "Die logboek wys dat die versoek van PC-Support nooit by Intranet-01 aankom nie; dit hou aan om deur Router-East terug te sirkei totdat dit uitloop.",
+                "Router-West het 'n statiese roete terug na die 10.0.11.0-netwerk wat na Router-East wys in stede van na sy eie gekoppelde netwerk, dus stuur die twee Routers die pakket heen en weer.",
+                "Op Router-West, skrap die statiese roete na 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "'n Router behoort slegs na 'n netwerk uit te stuur wat dit nie direk besit nie. Hier het Router-West 'n statiese roete gehad wat verkeer vir sy eie gekoppelde netwerk terug na Router-East stuur, wat 'n roeteringslus skep het wat die pakket se TTL opgebruik het voordat dit afgelewer kon word."
+        },
+        "am": {
+            "title": "ፓኬቶች በክበብ መሄድ",
+            "story": "PC-Support ሪፖርት ያደርጋል የ Intranet-01 ገጽ ማስገባት ሙሉ ጠዋትን አላሰራም፣ ምንም ያህል ከድጋፍ ጠረጴዛ ዳግም ቢሞከር ፡፡",
+            "objective": "HTTP GET ከ PC-Support ወደ Intranet-01 አስኬድ።",
+            "hints": [
+                "ሎግ ያሳያል ጥያቄ ከ PC-Support በ Intranet-01 ላይ አልደረሰም; በ Router-East ውስጥ ወደ ሰዓት መሄድ ይቀጥላል ሰዓት ሞከስ ድረስ።",
+                "Router-West ስታቲክ ርዕዝ ወደ 10.0.11.0 አውታረ መረብ ወደ Router-East ይጠቁማል የራሱ ተያያዥ አውታረ መረብ ወደ ሳይሆን፣ ሁለቱ ራዩተር ፓኬት በመካከላቸው ይወርወራሉ።",
+                "በ Router-West ላይ፣ ስታቲክ ርዕዝ ወደ 10.0.11.0/255.255.255.0 በ 10.0.9.1 ተሳግን።"
+            ],
+            "explanation": "ራዩተር ብቻ ወደ አውታረ መረብ ማስተላለፍ አለበት ቀጥተኛ ባለቤት አይደለም። እዚህ Router-West ስታቲክ ርዕዝ ነበረበት ትራፊክ የራሱ ተያያዥ አውታረ መረብ ወደ Router-East ይመለስ ሎፒንግ ይፈጠራል ፓኬት TTL ማጥቃት ምንም ጊዜ ሊሰጥ ወደ ሚችል።"
+        },
+        "ar": {
+            "title": "حزم تدور في دوائر",
+            "story": "يبلغ PC-Support أن فتح الصفحة على Intranet-01 لم يعمل في صباح اليوم كله، بغض النظر عن عدد محاولات إعادة المحاولة من مكتب الدعم.",
+            "objective": "جعل HTTP GET من PC-Support إلى Intranet-01 ناجحة.",
+            "hints": [
+                "يظهر السجل أن الطلب من PC-Support لم يصل أبدًا إلى Intranet-01؛ يستمر في الدوران من خلال Router-East حتى ينتهي انتظاره.",
+                "لدى Router-West مسار ثابت نحو شبكة 10.0.11.0 يشير إلى Router-East بدلاً من شبكتها المرفقة الخاصة بها، لذلك يستمر الموجهان في ارتداد الحزمة بينهما.",
+                "على Router-West، احذف المسار الثابت إلى 10.0.11.0/255.255.255.0 عبر 10.0.9.1."
+            ],
+            "explanation": "يجب على الموجه فقط إعادة توجيه نحو شبكة لا يملكها مباشرة. هنا كان لدى Router-West مسار ثابت يرسل حركة المرور لشبكتها المرفقة مرة أخرى إلى Router-East، مما أنشأ حلقة توجيه استهلكت TTL الحزمة قبل أن تتمكن من التسليم."
+        },
+        "az": {
+            "title": "Paketlər Dövrdə Hərəkət Edir",
+            "story": "PC-Support hesabat edir ki, Intranet-01-də səhifəni açmaq bütün səhər işləmədi, dəstək masasından neçə dəfə yenidən cəhd edilməsindən asılı olmayaraq.",
+            "objective": "PC-Support-dan Intranet-01-ə HTTP GET-i uğurlu etmək.",
+            "hints": [
+                "Jurnal göstərir ki, PC-Support-dan gələn sorğu heç vaxt Intranet-01-ə çatmamışdır; Router-East vasitəsilə vaxt çıxana qədər dövrdə hərəkət etməyə davam edir.",
+                "Router-West-in 10.0.11.0 şəbəkəsinə doğru statik marşrutu var və Router-East-ə göstərir, öz əlaqəli şəbəkəsinə deyil, buna görə də iki Marşrutlaşdırıcı paketi bir-birinə vurmağa davam edir.",
+                "Router-West-də 10.0.9.1 vasitəsilə 10.0.11.0/255.255.255.0-ə statik marşrutu silin."
+            ],
+            "explanation": "Router yalnız birbaşa sahibi olmadığı şəbəkəyə yönəltməlidir. Burada Router-West, öz əlaqəli şəbəkəsi üçün trafikin Router-East-ə geri göndərməsi üçün statik marşruta malikdir, bu da paket asla çatdırıla bilməmişdən əvvəl paketin TTL-ni yoxa salınız."
+        },
+        "be": {
+            "title": "Пакеты Ляцяць ў Колах",
+            "story": "PC-Support паведамляе, што адкрыццё старонкі на Intranet-01 не працавала ўсё раніцы, незалежна ад таго, колькі разоў яе паўтаралі са стола падтрымкі.",
+            "objective": "Зрабіць HTTP GET з PC-Support на Intranet-01 паспяхова.",
+            "hints": [
+                "Журнал паказвае, што запыт з PC-Support ніколі не дарышоў да Intranet-01; ён продолжает циркуляраваць праз Router-East, пакі не скончыцца ftime ожидания.",
+                "Router-West мае статычны маршрут да сеткі 10.0.11.0, які указвае на Router-East замест уласнай падлучанай сеткі, таму два маршрутизатары продолжают мяцаць пакет паміж сабой.",
+                "На Router-West выдаліце статычны маршрут да 10.0.11.0/255.255.255.0 праз 10.0.9.1."
+            ],
+            "explanation": "Маршрутизатар павінен перанаправляць толькі на сетку, якой ён не валодае напрамую. Тут Router-West мела статычны маршрут, які адпраўляў трафік уласнай падлучанай сеткі назад на Router-East, стварая цыкл маршрутызацыі, які выпальвае TTL пакета, пакі яго никогда не можна было дастаўіць."
+        },
+        "bg": {
+            "title": "Пакетите Циркулират в Кръг",
+            "story": "PC-Support съобщава, че отварянето на страницата на Intranet-01 не е работило цялото утро, независимо колко пъти е бит преопитан от помощния плот.",
+            "objective": "Направете HTTP GET от PC-Support до Intranet-01 успешен.",
+            "hints": [
+                "Журналът показва, че заявката от PC-Support никога не е пристигнала до Intranet-01; тя продължава да циркулира през Router-East, докато времето не се изчерпи.",
+                "Router-West има статичен маршрут към мрежата 10.0.11.0, който сочи към Router-East вместо към собствената си свързана мрежа, така че двата маршрутизатора продължават да отвръщат пакета един на друг.",
+                "На Router-West изтрийте статичния маршрут до 10.0.11.0/255.255.255.0 чрез 10.0.9.1."
+            ],
+            "explanation": "Маршрутизаторът трябва само да препраща към мрежа, която не притежава директно. Тук Router-West имаше статичен маршрут, който пращаше трафика за собствената си свързана мрежа обратно към Router-East, което създаваше цикъл маршрутизация, който разхарчваше TTL на пакета, преди да можеше да бъде доставен."
+        },
+        "bn": {
+            "title": "প্যাকেটগুলি বৃত্তাকার পথে যাচ্ছে",
+            "story": "PC-Support জানায় যে সারাদিন Intranet-01-এর পৃষ্ঠা খোলা কাজ করছে না, সাপোর্ট ডেস্ক থেকে যতবার চেষ্টা করা হোক না কেন।",
+            "objective": "PC-Support থেকে Intranet-01-এ একটি HTTP GET সফল করুন।",
+            "hints": [
+                "লগ দেখায় PC-Support থেকে অনুরোধ Intranet-01-এ কখনো পৌঁছায় না; এটি Router-East এর মাধ্যমে বারবার ফিরে আসে এবং শেষে সময়সীমা শেষ হয়।",
+                "Router-West-এ 10.0.11.0 নেটওয়ার্কে একটি স্ট্যাটিক রুট রয়েছে যা Router-East-এর দিকে নির্দেশ করে, নিজের সংযুক্ত নেটওয়ার্কের দিকে নয়, তাই দুটি রাউটার প্যাকেটটি একে অপরের মধ্যে ফেরত দিতে থাকে।",
+                "Router-West-এ, 10.0.11.0/255.255.255.0 এর স্ট্যাটিক রুটটি ডিলিট করুন (নেক্সট হপ 10.0.9.1)।"
+            ],
+            "explanation": "একটি রাউটার শুধুমাত্র এমন একটি নেটওয়ার্কের দিকে ফরওয়ার্ড করা উচিত যা সরাসরি তার নিজস্ব নয়। এখানে Router-West-এ একটি স্ট্যাটিক রুট ছিল যা তার নিজের সংযুক্ত নেটওয়ার্কের ট্রাফিক Router-East-এর দিকে ফিরিয়ে দিচ্ছিল, একটি রাউটিং লুপ তৈরি করে যা প্যাকেটের TTL ধরে রাখে এবং এটি কখনো ডেলিভারি হতে দেয় না।"
+        },
+        "ca": {
+            "title": "Paquets Girant en Cercles",
+            "story": "PC-Support reporta que obrir la pàgina a Intranet-01 no ha funcionat durant tot el matí, independentment de quantes vegades s'intenti des de l'escriptori de suport.",
+            "objective": "Fer que un HTTP GET des de PC-Support a Intranet-01 tingui èxit.",
+            "hints": [
+                "El registre mostra que la sol·licitud de PC-Support mai no arriba a Intranet-01; segueix girant per Router-East fins que expira.",
+                "Router-West té una ruta estàtica cap a la xarxa 10.0.11.0 que apunta a Router-East en lloc de cap a la seva pròpia xarxa connectada, de manera que els dos encaminadors rebotin el paquet entre ells.",
+                "A Router-West, suprimeix la ruta estàtica a 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "Un encaminador només ha de reenviar cap a una xarxa que no és directament seva. Aquí Router-West tenia una ruta estàtica que enviava el tràfic de la seva pròpia xarxa connectada de tornada a Router-East, creant un bucle d'encaminament que consumia el TTL del paquet abans que pogués ser lliurat."
+        },
+        "cs": {
+            "title": "Pakety Cestují v Kruhu",
+            "story": "PC-Support hlásí, že otevření stránky na Intranet-01 nefunguje už celé dopoledne, bez ohledu na to, kolikrát se to pokusí z helpdesku.",
+            "objective": "Aby se HTTP GET z PC-Support na Intranet-01 zdařilo.",
+            "hints": [
+                "Protokol ukazuje, že požadavek z PC-Support nikdy nedorazí na Intranet-01; pořád se vrací Router-East, dokud nevyprší časový limit.",
+                "Router-West má statickou trasu zpět k síti 10.0.11.0 směřující na Router-East místo vlastní připojené sítě, takže oba маршрутизаторы si navzájem vracejí pakety.",
+                "Na Router-West smažte statickou trasu na 10.0.11.0/255.255.255.0 přes 10.0.9.1."
+            ],
+            "explanation": "Маршрутизátor by měl pouze předávat data směrem k síti, kterou přímo nevlastní. Zde měl Router-West statickou trasu, která odesílala provoz ze své vlastní připojené sítě zpět na Router-East, čímž vytvářela smyčku směrování, která spotřebovala TTL paketu, než mohl být doručen."
+        },
+        "da": {
+            "title": "Pakker i Cirkulær Bevægelse",
+            "story": "PC-Support rapporterer, at det ikke er lykkedes at åbne siden på Intranet-01 hele formiddagen, uanset hvor mange gange det forsøges fra supportdesk'en.",
+            "objective": "Gør en HTTP GET fra PC-Support til Intranet-01 vellykket.",
+            "hints": [
+                "Loggen viser, at anmodningen fra PC-Support aldrig ankommer til Intranet-01; den cirkulerer tilbage gennem Router-East, indtil den udløber.",
+                "Router-West har en statisk rute tilbage mod netværket 10.0.11.0, som peger på Router-East i stedet for sit eget tilsluttede netværk, så de to routere sender pakken mellem hinanden.",
+                "Slet den statiske rute til 10.0.11.0/255.255.255.0 via 10.0.9.1 på Router-West."
+            ],
+            "explanation": "En router bør kun videresende mod et netværk, som den ikke direkte ejer. Her havde Router-West en statisk rute, der sendte trafik fra dets eget tilsluttede netværk tilbage til Router-East, hvilket skabte en routingloop, der forbrugte pakkets TTL, før den kunne leveres."
+        },
+        "el": {
+            "title": "Τα Πακέτα Κινούνται σε Κύκλο",
+            "story": "Το PC-Support αναφέρει ότι το άνοιγμα της σελίδας στο Intranet-01 δεν λειτουργεί όλο το πρωί, ανεξάρτητα από το πόσες φορές γίνεται δοκιμή από το γραφείο υποστήριξης.",
+            "objective": "Κάντε ένα HTTP GET από το PC-Support στο Intranet-01 να πετύχει.",
+            "hints": [
+                "Το αρχείο καταγραφής δείχνει ότι το αίτημα από το PC-Support δεν φτάνει ποτέ στο Intranet-01· κυκλοφορεί ξανά μέσω του Router-East έως ότου λήξει.",
+                "Το Router-West έχει μια στατική διαδρομή προς το δίκτυο 10.0.11.0 που δείχνει στο Router-East αντί να δείχνει στο δικό του συνδεδεμένο δίκτυο, οπότε οι δύο маршрутизаторы ανταλλάσσουν το πακέτο μεταξύ τους.",
+                "Στο Router-West, διαγράψτε τη στατική διαδρομή στο 10.0.11.0/255.255.255.0 μέσω 10.0.9.1."
+            ],
+            "explanation": "Ένας маршрутизатор θα πρέπει να προωθεί μόνο προς ένα δίκτυο που δεν ανήκει άμεσα σε αυτόν. Εδώ το Router-West είχε μια στατική διαδρομή που έστελνε την κίνηση του δικού του συνδεδεμένου δικτύου πίσω στο Router-East, δημιουργώντας έναν βρόχο δρομολόγησης που κατανάλωνε το TTL του πακέτου πριν μπορέσει να παραδοθεί."
+        },
+        "et": {
+            "title": "Paketid käivad ringides",
+            "story": "PC-Support teatab, et Intranet-01 lehe avamine pole kogu hommikupäeva töötanud, olenemata sellest, mitu korda tugitöölaualt uuesti proovitakse.",
+            "objective": "Muutke HTTP GET PC-Support'ilt Intranet-01'le edukaks.",
+            "hints": [
+                "Logis näidatakse, et PC-Support'ilt saadud päring ei jõua kunagi Intranet-01'ni; see liigub ringi läbi Router-East'i, kuni aegumine lõpeb.",
+                "Router-West'il on staatiline marsruut 10.0.11.0 võrgu suunal, mis osutab Router-East'ile asemel enda kinnitatud võrgu suunas, nii et kaks ruuterit põrkavad paketti nende vahel.",
+                "Kustutage Router-West'il staatilne marsruut sihtvõrku 10.0.11.0/255.255.255.0 järgmise hüppega 10.0.9.1."
+            ],
+            "explanation": "Router peab edastama ainult võrku, mida ta otseselt ei omanda. Siin oli Router-West'il staatiline marsruut, mis saatis oma kinnitatud võrgu liikluse tagasi Router-East'ile, luues marsruutimise ringi, mis põletas paketti TTL-i enne, kui see oli kunagi tarnitud."
+        },
+        "eu": {
+            "title": "Paketeak zirkuluan",
+            "story": "PC-Support-ek Intranet-01 orrian ireki ez dela egunean zehar, noiz baitare laguntza-mahaigandik berriz saiatzen den.",
+            "objective": "HTTP GET bat PC-Support-etik Intranet-01-era lortu.",
+            "hints": [
+                "Erregistroan ikusi daiteke PC-Support-etik datorren eskaera ez dagoela Intranet-01-era iristen; Router-East-tik zirkuluan dabil, denbora-ageria arte.",
+                "Router-West-ek 10.0.11.0 sarea atzera egiteko bide estatikoa du, Router-East-era seinalatuz bere sarea atxikitzearen ordez, beraz bi rutaborotek paketea beren artean dabilkatz.",
+                "Router-West-ean, ezabatu 10.0.11.0/255.255.255.0 helmuga-sarearako bide estatikoa 10.0.9.1-etik hurrengo jauziarekin."
+            ],
+            "explanation": "Rutaborok bakarrik ez duten sarea entzutu behar. Hemen Router-West-ek bide estatikoa zeukan bere atxikitako sarearako trafikoa Router-East-eraino bidaltzeko, bideratze-begizta sortzea eta paketaren TTL-a idatzia, inoiz entregatu baino lehenago."
+        },
+        "fa": {
+            "title": "بسته‌ها در حلقه می‌چرخند",
+            "story": "PC-Support گزارش می‌دهد که باز کردن صفحه در Intranet-01 در طول صبح کار نکرده است، مهم نیست چند بار از میز پشتیبانی دوباره تلاش شود.",
+            "objective": "یک HTTP GET از PC-Support به Intranet-01 موفق کنید.",
+            "hints": [
+                "سیاق‌های نشان می‌دهند که درخواست از PC-Support هرگز به Intranet-01 نمی‌رسد؛ تا زمان پایان مهلت، در حلقه از طریق Router-East می‌چرخد.",
+                "Router-West دارای یک مسیر استاتیکی برای شبکه 10.0.11.0 است که به Router-East اشاره می‌کند و نه به شبکه متصل خود، بنابراین دو روتر بسته را بین خود منتقل می‌کنند.",
+                "در Router-West، مسیر استاتیکی به شبکه مقصد 10.0.11.0/255.255.255.0 با هاپ بعدی 10.0.9.1 را حذف کنید."
+            ],
+            "explanation": "روتر فقط باید به سمت شبکه‌ای جلو بفرستد که مستقیماً در اختیار خود ندارد. در اینجا Router-West یک مسیر استاتیکی داشت که ترافیک شبکه متصل خود را به Router-East بازگردانی می‌کرد، و یک حلقه مسیریابی ایجاد می‌کرد که TTL بسته را قبل از تحویل آن می‌سوزاند."
+        },
+        "fi": {
+            "title": "Paketit kiertävät silmukkaa",
+            "story": "PC-Support ilmoittaa, että Intranet-01-sivun avaaminen ei ole toiminut koko aamupäivän, riippumatta siitä, kuinka monta kertaa tukipisteeltä yritetään uudelleen.",
+            "objective": "Tee HTTP GET -pyyntö PC-Support-laitteelta Intranet-01-laitteelle onnistuneeksi.",
+            "hints": [
+                "Lokissa näkyy, että PC-Support-laitteelta lähetetty pyyntö ei koskaan saavuta Intranet-01-laitetta; se kiertää Router-East-laitteen läpi kunnes aikakatkaisu tapahtuu.",
+                "Router-West-laitteella on staattinen reitti 10.0.11.0-verkkoon, joka osoittaa Router-East-laitteeseen sen sijaan, että se osoittaisi omaan liitettyyn verkkoonsa, joten kaksi reitittäjää pompottelee pakettia keskenään.",
+                "Poista Router-West-laitteelta staattinen reitti kohdeverkkooon 10.0.11.0/255.255.255.0 seuraavalla hypyllä 10.0.9.1."
+            ],
+            "explanation": "Reitittäjän tulisi vain lähettää liikennettä verkkoon, jota se ei suoraan omista. Tässä tapauksessa Router-West-laitteella oli staattinen reitti, joka lähetti oman liitetyn verkkoon kuuluvaa liikennettä takaisin Router-East-laitteelle, mikä loi reititysilmukan, joka kulutti paketin TTL-arvon ennen kuin se koskaan voitiin toimittaa."
+        },
+        "fil": {
+            "title": "Mga Paketeng Umiikot sa Bilog",
+            "story": "Nag-ulat ang PC-Support na ang pagbubukas ng pahina sa Intranet-01 ay hindi gumagana sa buong umaga, anuman ang bilang ng pagkakataon na muling sinubok mula sa support desk.",
+            "objective": "Gawing matagumpay ang HTTP GET mula sa PC-Support tungo sa Intranet-01.",
+            "hints": [
+                "Ang log ay nagpapakita na ang kahilingan mula sa PC-Support ay hindi kailanman dumarating sa Intranet-01; ito ay patuloy na umiikot bumalik sa pamamagitan ng Router-East hanggang sa maubos ang oras.",
+                "Ang Router-West ay may isang static na ruta pabalik tungo sa 10.0.11.0 network na tumutuon sa Router-East sa halip na sa sariling nakadikit na network, kaya ang dalawang router ay patuloy na tumatama ng paket sa pagitan nila.",
+                "Sa Router-West, tanggalin ang static na ruta tungo sa 10.0.11.0/255.255.255.0 network na may susunod na hops sa 10.0.9.1."
+            ],
+            "explanation": "Ang isang router ay dapat lamang magpadala tungo sa isang network na hindi nito direktang saklaw. Dito ang Router-West ay may static na ruta na nagpapadala ng trapiko para sa sariling nakadikit na network pabalik sa Router-East, na lumilikha ng routing loop na naubos ang paket TTL bago ito kailanman makapaghatid."
+        },
+        "gl": {
+            "title": "Paquetes Girando en Círculos",
+            "story": "PC-Support informa de que abrir a páxina en Intranet-01 non funcionou toda a mañá, non importa cantas veces se reintente dende a mesa de soporte.",
+            "objective": "Facer que unha solicitude HTTP GET dende PC-Support a Intranet-01 teña éxito.",
+            "hints": [
+                "O rexistro mostra que a solicitude dende PC-Support nunca chegou a Intranet-01; segue circulando cara atrás a través de Router-East ata que caduca.",
+                "Router-West ten unha ruta estática cara á rede 10.0.11.0 que apunta a Router-East en lugar de cara a súa propia rede conectada, polo que os dous encaminadores seguen botando o paquete entre eles.",
+                "En Router-West, elimina a ruta estática a 10.0.11.0/255.255.255.0 a través de 10.0.9.1."
+            ],
+            "explanation": "Un encaminador só debe encaminarse cara a unha rede que non posúe directamente. Aquí Router-West tiña unha ruta estática que enviaba tráfico para a súa propia rede conectada cara atrás a Router-East, creando un bucle de enrutamento que consumiu o TTL do paquete antes de poder ser entregado."
+        },
+        "gu": {
+            "title": "પેકેટ્સ વર્તુળોમાં ફરી રહ્યા છે",
+            "story": "PC-Support અહેવાલ આપે છે કે Intranet-01 પર પૃષ્ઠ ખોલવું આખી સવારે કામ કર્યું નથી, સમર્થન ડેસ્કમાંથી કેટલી વાર પણ પુનઃપ્રયાસ કર્યો હોય તો પણ.",
+            "objective": "PC-Support થી Intranet-01 સુધી HTTP GET સફળ કરો.",
+            "hints": [
+                "લોગ બતાવે છે કે PC-Support નું વિનંતી Intranet-01 પર કધી પહોંચ્યું નથી; તે Router-East દ્વારા પાછળ ફરતું રહે છે જ્યાં સુધી તે સમય સમાપ્ત ન થાય.",
+                "Router-West પાસે 10.0.11.0 નેટવર્ક તરફ સ્થિર રૂટ છે જે Router-East તરફ નિર્દેશિત છે તેના પોતાના જોડાયેલા નેટવર્કની બાજુમાં, તેથી બે રાઉટર્સ પણ પેકેટને તેમની વચ્ચે ફેંકતા રહે છે.",
+                "Router-West પર, 10.0.9.1 દ્વારા 10.0.11.0/255.255.255.0 માટે સ્થિર રૂટ કાઢી નાખો."
+            ],
+            "explanation": "રાઉટર માત્ર તે નેટવર્ક તરફ આગળ વધવું જોઈએ જે તે સીધું માલિક નથી. અહીં Router-West પાસે તેના પોતાના જોડાયેલા નેટવર્ક માટે ટ્રાફિક Router-East તરફ પાછું મોકલતો સ્થિર રૂટ હતો, જે તેને પહોંચાડી શકે તે પહેલાં પેકેટનું TTL સમાપ્ત કરનાર રૂટિંગ લૂપ બનાવ્યો."
+        },
+        "he": {
+            "title": "חבילות הסובבות במעגל",
+            "story": "PC-Support מדווח כי פתיחת הדף ב-Intranet-01 לא עבדה כל הבוקר, לא משנה כמה פעמים ניסו שוב משולחן התמיכה.",
+            "objective": "הצליחו בבקשת HTTP GET מ-PC-Support אל Intranet-01.",
+            "hints": [
+                "היומן מראה שהבקשה מ-PC-Support לא הגיעה אף פעם אל Intranet-01; היא ממשיכה להסתובב חזרה דרך Router-East עד שתגמר המתנה.",
+                "ל-Router-West יש מסלול סטטי חזרה לרשת 10.0.11.0 המצביע על Router-East במקום לרשת המחוברת שלו, כך ששני ניתבים ממשיכים להטיל את החבילה זה לזה.",
+                "ב-Router-West, מחק את המסלול הסטטי אל 10.0.11.0/255.255.255.0 דרך 10.0.9.1."
+            ],
+            "explanation": "ניתב צריך רק להעביר לרשת שהוא לא בעלים ישיר עליה. כאן ל-Router-West היה מסלול סטטי ששלח תעבורה לרשת המחוברת שלו חזרה אל Router-East, ויצר לולאת ניתוב ששרפה את ה-TTL של החבילה עד שלא יכלה להיות מסופקת."
+        },
+        "hr": {
+            "title": "Paketi koji se vrtim u krug",
+            "story": "PC-Support izvještava da otvaranje stranice na Intranet-01 nije radilo sve jutro, bez obzira na to koliko puta se ponovno pokušalo sa stola podrške.",
+            "objective": "Učinite da HTTP GET zahtjev od PC-Support prema Intranet-01 uspije.",
+            "hints": [
+                "Dnevnik pokazuje da zahtjev od PC-Support nikad nije stigao do Intranet-01; neprestano se vraća kroz Router-East dok ne istekne vrijeme.",
+                "Router-West ima statičku rutu prema mreži 10.0.11.0 koja pokazuje na Router-East umjesto prema svojoj vlastitoj povezanoj mreži, pa dva rutера neprestano odbacuju paket jedan drugom.",
+                "Na Router-West, izbrišite statičku rutu do 10.0.11.0/255.255.255.0 preko 10.0.9.1."
+            ],
+            "explanation": "Ruterizator bi trebao samo proslijediti prema mreži koju ne posjeduje izravno. Ovdje je Router-West imao statičku rutu koja je slala promet za svoju vlastitu povezanu mrežu nazad na Router-East, stvarajući petlju usmjeravanja koja je iscrpila TTL paketa prije nego što je mogao biti dostarčen."
+        },
+        "hu": {
+            "title": "Csomagok körben forgása",
+            "story": "A PC-Support azt jelenti, hogy az Intranet-01 oldalának megnyitása az egész reggel nem működött, függetlenül attól, hogy hányszor próbálkoztak újra a támogatási asztaltól.",
+            "objective": "Végezze el az HTTP GET kérést a PC-Support-ból az Intranet-01-hez.",
+            "hints": [
+                "A napló azt mutatja, hogy a PC-Support kérése soha nem érkezik meg az Intranet-01-hez; tovább kering vissza a Router-East felé, amíg le nem jár az időkorlát.",
+                "A Router-West-nek van egy statikus útvonala a 10.0.11.0 hálózat felé, amely a Router-East-re mutat, ahelyett, hogy a saját csatlakoztatott hálózatára mutatna, ezért a két router között folyamatosan visszapattintják a csomagot.",
+                "A Router-West-en törölje a 10.0.11.0/255.255.255.0 statikus útvonalát a 10.0.9.1 felé."
+            ],
+            "explanation": "Egy routernek csak olyan hálózat felé szabad továbbítania, amelynek nem közvetlenül tulajdonosa. Itt a Router-West rendelkezett egy statikus útvonallal, amely a saját csatlakoztatott hálózathoz szóló forgalmat vissza a Router-East felé küldte, ezzel egy útválasztási hurkot hozva létre, amely a csomag TTL-ét elégette, mielőtt ki lehetett volna szállítani."
+        },
+        "hy": {
+            "title": "Փաթեթներ շրջանաձև հոսք",
+            "story": "PC-Support հաղորդում է, որ Intranet-01-ի էջը բացելը ամբողջ առավոտ չի գործել, անկախ նրանից, թե քանի անգամ այն կրկին փորձեր մեջ միջոցով poste ստանդարտ վեց։",
+            "objective": "Հաջողեցնել HTTP GET հարցումը PC-Support-ից մինչ Intranet-01:",
+            "hints": [
+                "Տեղեկամատյանում ցույց է տալիս, որ PC-Support-ից նկարագրել երբեք չի ժամանել Intranet-01, այն շարունակում է շրջանաձև հոսք ունենալ Router-East-ի միջով, մինչև որ ժամանակի սահմանը լրանա։",
+                "Router-West-ն ունի ստատիկ երթուղավորման մուտք 10.0.11.0 ցանցի կողմը, որը ցույց է տալիս Router-East-ի վրա, այլ ոչ թե իր կցված ցանցի կողմ, այսինքն երկու ռուտերը շարունակում են փաթեթը մի-մյուսի միջև գցել։",
+                "Router-West-ի վրա ջնջել ստատիկ երթուղավորման մուտքը 10.0.11.0/255.255.255.0 հաջորդ հանգույց 10.0.9.1 ով։"
+            ],
+            "explanation": "Ռուտերը պետք է միայն այն ցանցի կողմ ծառայել, որը ուղղակի չունի: Այստեղ Router-West-ն ստատիկ երթուղավորման մուտք ուներ, որը իր սեփական կցված ցանցի համար փոխանցում էր Router-East-ի վերադառնար, ինչը ստեղծել էր երթուղավորման շրջանաձև հոսք, որը վառել էր փաթեթի TTL-ն մինչ որ դա երբեք հասնել չէր կարող:"
+        },
+        "is": {
+            "title": "Pakkar í hringum",
+            "story": "PC-Support tilkynnir að opnun síðu á Intranet-01 hefur ekki gengið vel alla morguninn, óháð því hversu oft henni er reynt á ný frá stuðningsborðinu.",
+            "objective": "Gera HTTP GET beiðni frá PC-Support til Intranet-01 farsæla.",
+            "hints": [
+                "Skrá sýnir að beiðnin frá PC-Support kemst aldrei til Intranet-01; hún snýst stöðugt aftur um Router-East þar til tíðfrestur er liðinn.",
+                "Router-West er með kyrrstæða leið til 10.0.11.0 netkerfis sem benda á Router-East í stað eigin tengda netkerfis, svo þessir tveir Router-ar halda að veifra pakkanum á milli sín.",
+                "Á Router-West, eyðir kyrrstæðri leið til 10.0.11.0/255.255.255.0 um 10.0.9.1."
+            ],
+            "explanation": "Router ætti aðeins að beina umferð til netkerfis sem hann á ekki beint. Hér var Router-West með kyrrstæða leið sem sendi umferð fyrir sitt eigið tengda netkerfi aftur til Router-East, sem skapaði beinitöflu hringi sem brenndi TTL pakkans áður en hægt væri að afhenda hann."
+        },
+        "ka": {
+            "title": "პაკეტები წრეში ბრუნდება",
+            "story": "PC-Support იტყობინება, რომ Intranet-01-ის გვერდის გახსნა მთელი დილის განმავლობაში არ ფუნქციონირებს, მიუხედავად იმისა, რომ რამდენჯერაც სცდილობენ განმეორებას მხარდაჭერის დეკიდან.",
+            "objective": "HTTP GET მოთხოვნა PC-Support-ից Intranet-01-მდე წარმატებული გახადოს.",
+            "hints": [
+                "ჟურნალი აჩვენებს, რომ PC-Support-ის მოთხოვნა არასოდეს მივიდა Intranet-01-მდე; ის განუწყვეტლივ დაბრუნდება Router-East-ის შორის, სანამ ის დროშთ გამოიცალა.",
+                "Router-West-ს აქვს სტატიკური მარშრუტი 10.0.11.0 ქსელის სიმღერის მიმართულებით, რომელიც მიმართულია Router-East-ზე თავისი მიერთებული ქსელის ნაცვლად, ამრიგად ორი Router-ი განუწყვეტლივ აკიდებს პაკეტს ერთმანეთის საშუალებით.",
+                "Router-West-ზე წაშალეთ სტატიკური მარშრუტი 10.0.11.0/255.255.255.0 შემდეგი ჰოპი 10.0.9.1-ით."
+            ],
+            "explanation": "Router უნდა გადაამისამთოს მხოლოდ იმ ქსელის მიმართულებით, რომელიც პირდაპირ არ მფლობელობს. აქ Router-West-ს ჰქონდა სტატიკური მარშრუტი, რომელიც აგზავნიდა მის საკუთარი შეერთებული ქსელის ტრაფიკს ხელახლა Router-East-ს, რაც ქმნიდა მარშრუტიზაციის ციკლს, რომელმაც დაწვა პაკეტის TTL-ი სანამ ის წილად ვერ შედეგი მოუთავსებელი შეიძლება."
+        },
+        "kk": {
+            "title": "Пакеттар шеңбергеде айналады",
+            "story": "PC-Support PC-Support ішінде Intranet-01 беттерін ашу оның бүкіл таңында ешқашан жүмысетпей, әйтпесе де қолдау станциясынан қанша рет қайта сынағаңыз болмасын деп ескерту береді.",
+            "objective": "PC-Support-тен Intranet-01-ге дейін HTTP GET өтінішті сәтті кылу.",
+            "hints": [
+                "Журнал PC-Support-тағы сұранысы Intranet-01-ге ешқашан келмегенін көрсетеді; ол ұзақ уақытқа шығып, ұтылған болмасына дейін Router-East арқылы шеңбергеде айналады.",
+                "Router-West-те 10.0.11.0 желісіне кайта статикалық маршрут бар, ол өзінің қосылған желісіне орай емес, Router-East-те көрсетеді, осылайша екі маршрутизатор пакетті олардың арасында бір-біріне салтанатты түрде айналдырады.",
+                "Router-West-те статикалық маршрутты 10.0.11.0/255.255.255.0-ні 10.0.9.1 арқылы жойыңыз."
+            ],
+            "explanation": "Маршрутизатор тек тікелей ие болмайтын желіге бағыт берулі болу керек. Осы жерде Router-West-те өзінің қосылған желісіне арналған трафикті Router-East-ке қайтадан жіберетін статикалық маршрут болды, бұл маршруттау айналымын жасап, пакеттің TTL-ін ешқашан жеткізіле алмас болмасына дейін өндіреді."
+        },
+        "km": {
+            "title": "ពាកិត្តដែលលោតក្នុងរង្វង់",
+            "story": "PC-Support របាយការណ៍ថាការបើក​ទំព័រ​នៅលើ Intranet-01 មិនដំណើរការពេញលេញនៅព្រឹក មិនថាលោកបានព្យាយាមឡើងវិញប៉ុន្មាននោះក្នុងខ្ទប់គាំទ្របង់រម្មាន់។",
+            "objective": "ធានាឱ្យបានថាការស្នើសុំ HTTP GET ពី PC-Support ទៅ Intranet-01 ជោគជ័យ។",
+            "hints": [
+                "កំណត់ហេតុបង្ហាញថាការស្នើសុំពី PC-Support មិនបានទៅដល់ Intranet-01; វាបង្វិលក្រោយលើ Router-East រហូតដល់អស់ពេលវេលា។",
+                "Router-West មាន​ផ្លូវ​ស្ថិរភាព​ដែលចង្អុលទៅ Router-East ជំនួសឱ្យបណ្ដាញដែលភ្ជាប់របស់វា សម្រាប់ បណ្ដាញ 10.0.11.0 ដូច្នេះ Router ទាំងពីរ ឈានដល់ពាកិត្តរវាងពួកវា។",
+                "នៅលើ Router-West សូមលុប ផ្លូវស្ថិរភាព ទៅ 10.0.11.0/255.255.255.0 តាមរយៈ 10.0.9.1។"
+            ],
+            "explanation": "ឧបករណ៍ឧបករណ៍នាំផ្លូវគួរតែបង្ហូរចរាចរដ៏គ្មានស្តង់ដារដ៏គ្មាន។ នៅទីនេះ Router-West មាន ផ្លូវស្ថិរភាព ដែលផ្ញើចរាចរសម្រាប់ បណ្ដាញដែលភ្ជាប់របស់វាផ្ទាល់ ត្រឡប់មកលើ Router-East រដ្ឋបាលលក់ឡើង ដែលបង្កើតចង្វង់នាំផ្លូវដែលបន្ធូលបរិស្ថាន TTL របស់ពាកិត្តមុនពេលដែលវាអាចបានផ្តល់ឱ្យ។"
+        },
+        "kn": {
+            "title": "ಪ್ಯಾಕೆಟ್‌ಗಳು ವೃತ್ತಾಕಾರವಾಗಿ ಚಲಿಸುತ್ತಿವೆ",
+            "story": "PC-Support ರಿಪೋರ್ಟ್ ಮಾಡುತ್ತದೆ ಮನೆ ಸಕಾಳ್ಯ Intranet-01 ನಲ್ಲಿ ಪೇಜ್ ತೆರೆಯುವುದು ಎಲ್ಲ ಬೆಳಿಗ್ಗೆ ಕೆಲಸ ಮಾಡಿಲ್ಲ, ಸಪೋರ್ಟ್ ಡೆಸ್ಕ್ ನಿಂದ ಎಷ್ಟು ಬಾರಿ ಪ್ರಯತ್ನಿಸಿದರೂ ಸ್ವಾಗತ.",
+            "objective": "PC-Support ನಿಂದ Intranet-01 ಗೆ HTTP GET ಯಶಸ್ವಿಯಾಗಿ ಮಾಡಿರಿ.",
+            "hints": [
+                "ಲಾಗ್ ತೋರಿಸುತ್ತದೆ PC-Support ನಿಂದ ಮನವಿ ಎಂದಿಗೂ Intranet-01 ನೆ ಬರುವುದಿಲ್ಲ; ಇದು Router-East ಹೊಂದಿಸಿ ಮೂಲಕ ಪುನಃ ಚಕ್ರ ಹೊಂದಿಸಿ ತ್ಯಾಗ ನೈಸರ್ಗಿಕ ಸಮಯ ಮುಗುಳುತ್ತದೆ.",
+                "Router-West ನ ಸ್ಥಿರ ಮಾರ್ಗ 10.0.11.0 ನೆಟ್‌ವರ್ಕ್ ಕಡೆಗೆ Router-East ನಿಮ್ರ ಸೇ ತನ್ನನ್ನು ಸಂಪರ್ಕ ನೆಟ್‌ವರ್ಕ್ ಕಡೆಗೆ, ಎರಡು Router ನಡುವೆ ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಬೌನ್ಸ್ ಹೊಂದಿಸಿ ಮಾಡುತ್ತಿವೆ.",
+                "Router-West ನಲ್ಲಿ, ಸ್ಥಿರ ಮಾರ್ಗ ಅಳಿಸಿ 10.0.11.0/255.255.255.0 ಮೂಲಕ 10.0.9.1 ನೆಕ್ಸ್ಟ್ ಹಾಪ್."
+            ],
+            "explanation": "ರೂಟರ್ ನೇಕೇವಲ ಒಂದು ನೆಟ್‌ವರ್ಕ್ ಅದು ನೇ ನೋಡುತ್ತದೆ ಮೂಲಕ ಮುಂದಕ್ಕೆ ಕರೆ ಮಾಡಬೇಕು. ಇಲ್ಲಿ Router-West ಒಂದು ಸ್ಥಿರ ಮಾರ್ಗ ತನ್ನನ್ನು ಸಂಪರ್ಕ ನೆಟ್‌ವರ್ಕ್ ಭಾಗ ರೂಪಾಂತರ ಮೂಲಕ Router-East, ಸುಲಸುಲನ ಸುತ್ತುಪಾಳಿ ಲೂಪ್ ತೈರ್ಪಳು ತೂರಲ್ಯದ್ರೊ ಅನುಕ್ರಿಯೆ ಬರೆಯುವ ಮೊದಲೆ TTL ಬರೆ."
+        },
+        "ky": {
+            "title": "Пакеттер Айланипка Кирип Калды",
+            "story": "PC-Support билдирет Intranet-01 сайтын ачуу бүтүн менен иштеген жок, Колдоо столунан канча жолу кайталанганын карабай.",
+            "objective": "PC-Support сайтынан Intranet-01 сайтына барган HTTP GET өндө жараса.",
+            "hints": [
+                "Журнал PC-Support сайтынан сурануунун Intranet-01 сайтына эч качан барбаганын көрсөтүт; ал Router-East аркылуу кайталап айланып, убактысы таштап калат.",
+                "Router-West жылдын аркасында 10.0.11.0 Маршруттоо таблицасы Router-East көз карай эмес, өз ойлоп жүргөн Маршруттоо таблицасы, эки Router сөз чериндеги пакеттерди сокку солду.",
+                "Router-West өндө, статикалык маршрутту 10.0.11.0/255.255.255.0 аркылуу 10.0.9.1 Кийинки түйүн өчүрүңүз."
+            ],
+            "explanation": "Маршруттоосу бир эле каалаган Маршруттоо таблицасы огосу таандык эмес сапта кара алса болот. Бул жерде Router-West сөз чериндеги өз ойлоп жүргөн Маршруттоо таблицасы Router-East болот ылайык нур билгемдер жөндөмөн, эки Маршруттоо таблицасы чегин сокту."
+        },
+        "lo": {
+            "title": "ກະສວນກຸ່ມວ່ຽວລົບກັນວຽວ",
+            "story": "PC-Support ລາຍງານວ່າການເປີດໜ້າເວັບ Intranet-01 ບໍ່ໄດ້ເຮັດວຽກມາຕະຫຼອດເຊົ້າ, ບໍ່ວ່າຈະລອງຈາກມາຕະຖົມຊ່ວຍເຫຼືອກັບກີ່ເທື່ອກໍ່ຕາມ.",
+            "objective": "ລົງທະບຽນໃຫ້ HTTP GET ສຳເລັດຈາກ PC-Support ທີ່ຈະ Intranet-01.",
+            "hints": [
+                "ບົດບັນທຶກສະແດງໃຫ້ຮຽກຮ້ອງຈາກ PC-Support ບໍ່ເຄີຍມາຮອດ Intranet-01; ມັນໝູນວຽວໄປຮ້ອນ Router-East ຈົນກວ່າໜ້າວັກສຸກເກົ່າ.",
+                "Router-West ມີ ເສັ້ນທາງທີ່ຄົງທີ່ກັບຄືນໄປທີ່ເຄືອຂ່າຍ 10.0.11.0 ທີ່ຊີ້ໄປຍັງ Router-East ແທນທີ່ຈະຊີ້ໄປຫາ ເຄືອຂ່າຍທີ່ຕໍ່ຂະຫນາດ, ສະນັ້ນ ຣາວເຕີຽວສອງຕົວກະ bounce ກະສວນວາດວ່າລະຫວ່າງພວກມັນ.",
+                "ໃນ Router-West, ລົບ ເສັ້ນທາງທີ່ຄົງທີ່ກັບ 10.0.11.0/255.255.255.0 ໂດຍວ່າ 10.0.9.1 ເສັ້ນທາງໜ້າ."
+            ],
+            "explanation": "ເສັ້ນທາງຄວນຫຼາຍທີ່ສຸດໄປທາງ ເຄືອຂ່າຍມັນບໍ່ໃກ້ຄຽງ. ທີ່ນີ້ Router-West ມີ ເສັ້ນທາງ ກຳມະຕາຕະລາງທີ່ສົ່ງຜ່ານການ ເຄືອຂ່າຍທີ່ໃກ້ຄຽງ ໂດຍຜ່ານ Router-East, ສ້າງ ເສັ້ນທາງວັກສຸກເກົ່າ ທີ່ເຜົາຜ TUSL ກະສວນກ່ອນ ມັນສາມາດສົ່ງມອບໄດ້."
+        },
+        "lt": {
+            "title": "Paketai Sukinėjasi Ratu",
+            "story": "PC-Support pranešama, kad Intranet-01 puslapio atidarymas nepavyko visą rytą, nesvarbu, kiek kartų jį bandžius iš pagalbos stalo.",
+            "objective": "Sėkmingai įvykdyti HTTP GET iš PC-Support į Intranet-01.",
+            "hints": [
+                "Žurnale parodyta, kad prašymas iš PC-Support niekada nepasiekė Intranet-01; jis vis sugrįžta per Router-East, kol baigsis laikas.",
+                "Router-West turi statinį maršrutą atgal į 10.0.11.0 tinklą, nukreiptą į Router-East, o ne į savo tiesiogiai prijungtą tinklą, todėl abu maršrutizatoriai atmuša paketą vienas į kitą.",
+                "Router-West ištrinkite statinį maršrutą į 10.0.11.0/255.255.255.0 per 10.0.9.1 kito šuolio."
+            ],
+            "explanation": "Maršrutizatorius turėtų siųsti tik į tinklą, kurio jis tiesiogiai nepriklauso. Čia Router-West turėjo statinį maršrutą, siunčiantį savo tiesiogiai prijungto tinklo srautą atgal į Router-East, sukurdamas maršrutizavimo kilpą, kuri sunaikino paketo TTL prieš jį galėjus pristatyti."
+        },
+        "lv": {
+            "title": "Paketes Riņķojās Aplī",
+            "story": "PC-Support ziņo, ka Intranet-01 lapas atvēršana nav strādājusi visu rītu, neatkarīgi no tā, cik reizes to pamēģina no atbalsta galda.",
+            "objective": "Veiksmīgi izpildīt HTTP GET no PC-Support uz Intranet-01.",
+            "hints": [
+                "Žurnāls rāda, ka PC-Support pieprasījums nekad nenonāca Intranet-01; tas pastāvīgi atgriežas caur Router-East, līdz istabas laiks beidzas.",
+                "Router-West ir statisks maršruts atpakaļ uz 10.0.11.0 tīklu, kas norāda uz Router-East, nevis uz tā paša pievienotā tīkla virzienā, tāpēc abi maršrutētāji dod paketi vienu otram.",
+                "Router-West dzēsiet statisko maršrutu uz 10.0.11.0/255.255.255.0 caur 10.0.9.1 nākamais lēciens."
+            ],
+            "explanation": "Maršrutētājs drīkst sūtīt tikai uz tīklu, kuram tas nav tieši piegādāts. Šeit Router-West bija statisks maršruts, kas sūtīja tā paša pievienotā tīkla satiksmēmi atpakaļ uz Router-East, izveidojot maršrutēšanas cilpu, kas bija dedzināta paketes TTL, pirms to varēja piegādāt."
+        },
+        "mk": {
+            "title": "Пакети кружат во круг",
+            "story": "PC-Support пријавува дека отворањето на страната на Intranet-01 не работи цело утро, без обзир колку пати е повторено од работната маса на поддршката.",
+            "objective": "Направи HTTP GET од PC-Support до Intranet-01 да успее.",
+            "hints": [
+                "Дневникот покажува дека барањето од PC-Support никогаш не пристигна на Intranet-01; постојано се враќа низ Router-East додека не ја исцрпи времето.",
+                "Router-West има статичка рутa кон мрежата 10.0.11.0 која покажува на Router-East наместо кон собственото прилепено коло, па двата рутера ја фрлаат пакета меѓусебно.",
+                "На Router-West, избриши ја статичката рута кон 10.0.11.0/255.255.255.0 преку 10.0.9.1."
+            ],
+            "explanation": "Рутерот треба да прослеђува само кон мрежа што не ја поседува директно. Овде Router-West имаше статичка рута која ја испраќаше сообраќајот за собственото прилепено коло назад кон Router-East, создавајќи рутирачка јамка која ја исцрпи TTL-та на пакетот пред да можеше да биде доставен."
+        },
+        "ml": {
+            "title": "പാക്കറ്റുകൾ വൃത്താകാരമായി സഞ്ചരിക്കുന്നു",
+            "story": "PC-Support സൂചിപ്പിക്കുന്നത് Intranet-01 ലെ പേജ് തുറക്കൽ ഇന്നലെ മണിക്കൂറിലെ കാര്യമായി പ്രവർത്തിക്കാത്തതാണ്, എത്ര തവണ പുനഃപ്രയത്നം ചെയ്തിട്ടും സഫലമായിട്ടില്ല.",
+            "objective": "PC-Support മുതൽ Intranet-01 വരെ HTTP GET വിജയിക്കാൻ ഉണ്ടാക്കുക.",
+            "hints": [
+                "ലോഗ് കാണിക്കുന്നത് PC-Support ൽ നിന്നുള്ള അഭ്യർത്ഥന Intranet-01 ൽ എത്തിയില്ലെന്നും, അത് Router-East ന്റെ മാധ്യമത്തിൽ ആവർത്തിച്ച് തിരിയുന്നു കാലാവധി ഉരുപ്പിലാകുന്നതുവരെ.",
+                "Router-West ന് 10.0.11.0 നെറ്റ്‌വർക്കിലേക്കുള്ള ഒരു സ്ഥിരമായ റൂട്ട് ഉണ്ട് അത് Router-East ലേക്ക് സൂചിപ്പിക്കുന്നത്, അതിന്റെ സ്വന്തം നിയോഗിതമായ നെറ്റ്‌വർക്കിലേക്കുള്ള പ്രതിപക്ഷമായി നൽകുന്നു.",
+                "Router-West ൽ, സ്ഥിരമായ റൂട്ട് 10.0.11.0/255.255.255.0 വഴി 10.0.9.1 എന്നത് നീക്കംചെയ്യുക."
+            ],
+            "explanation": "ഒരു Router ആണെങ്കിൽ അത് നേരിട്ട് ഉടമസ്ഥതയില്ലാത്ത നെറ്റ്‌വർക്കിലേക്കായി മാത്രമേ കൈമാറണ്ടത്. ഇവിടെ Router-West ന് സ്വന്തം നിയോഗിതമായ നെറ്റ്‌വർക്കിലേക്കുള്ള ട്രാഫിക് Router-East എന്നതിന് വീണ്ടും നൽകുന്ന ഒരു സ്ഥിരമായ റൂട്ട് ഉണ്ടായിരുന്നു, അത് ഒരു റൂട്ടിംഗ് ലൂപ്പ് സൃഷ്ടിക്കുകയും പാക്കറ്റിന്റെ TTL കത്തിച്ചുകാണിക്കുകയും ചെയ്തു കൈമാറ്റ് ചെയ്യപ്പെടുന്നതിനുമുമ്പ്."
+        },
+        "mn": {
+            "title": "Пакетууд эргүүлэх үйл явцтай",
+            "story": "PC-Support нь Intranet-01 дээрх хуудсыг нээхийн урагш өглөөний туршид ажилладаг байдаггүй, дэмжлэгийн ширээнээс хэдэн удаа оролдсон ч үр дүн өгөөгүй гэж мэдээлэв.",
+            "objective": "PC-Support-ээс Intranet-01 хүрэхэр HTTP GET амжилттай болгоход.",
+            "hints": [
+                "Лог нь PC-Support-ээс ирсэн хүсэлт Intranet-01 хүрээгүй байгаа бөгөөд Router-East-ээр мөчирлөн эргүүлэлт хэвтэн цагаар өнгөрөх хүртэл эргүүлэлт хийж байна гэж харуулж байна.",
+                "Router-West нь 10.0.11.0 сүлжээ рүү буцаж байрлах статик маршрут байгаа бөгөөд энэ нь Router-East өндөрлөсөн байдаг бөгөөд түүний өөрийн хавсасан сүлжээ рүү биш харин хоёр чиглүүлэгч нь пакетыг хооронд нь хүлээлгэдэг байна.",
+                "Router-West дээр статик маршрутыг 10.0.11.0/255.255.255.0 10.0.9.1 рүү арилгаж байхаа алга болгоод."
+            ],
+            "explanation": "Чиглүүлэгч нь зөвхөн шууд эзэмшээгүй сүлжээ рүү дамжуулах ёстой. Энд Router-West нь өөрийнхөө хавсасан сүлжээний төлөө трафик нь Router-East рүү буцаж илгээдэг статик маршрут байсан бөгөөд энэ нь чиглүүлэлтийн түгжээ бүтээж, пакетийн TTL-г өнгөрүүлэх хүртэл шарсан байна."
+        },
+        "mr": {
+            "title": "पॅकेट्स गोलाकार फिरत आहेत",
+            "story": "PC-Support अहवाल देते की Intranet-01 वरील पृष्ठ सकाळभर काम करत नाही, सपोर्ट डेस्कवरून मला किती वेळा पुन्हा प्रयत्न केले तरी.",
+            "objective": "PC-Support वरून Intranet-01 पर्यंत HTTP GET यशस्वी करा.",
+            "hints": [
+                "लॉग दर्शविते की PC-Support वरून विनंती Intranet-01 पर्यंत पोहोचली नाही; ती Router-East द्वारे वारंवार परत आली जोपर्यंत तिचा वेळ संपला.",
+                "Router-West ला 10.0.11.0 नेटवर्कची स्थिर मार्ग आहे जी Router-East ला निर्देशित करते त्याच्या स्वतःच्या जोडलेल्या नेटवर्कऐवजी, म्हणून दोन राउटर पॅकेट परस्पर फेकतात.",
+                "Router-West वर, 10.0.11.0/255.255.255.0 साठी स्थिर मार्ग 10.0.9.1 द्वारे हटवा."
+            ],
+            "explanation": "राउटरने फक्त असे नेटवर्क पुढे केले पाहिजे ज्याचे ते थेट मालिक नाहीत. येथे Router-West ला स्वतःच्या जोडलेल्या नेटवर्कसाठी ट्रॅफिक Router-East बाहेर पाठवणारा स्थिर मार्ग होता, ज्यामुळे दोन राउटर परस्पर पॅकेट फेकतात आणि पॅकेटचा TTL वाया जातो."
+        },
+        "ms": {
+            "title": "Paket Beredar dalam Bulatan",
+            "story": "PC-Support melaporkan bahwa membuka halaman di Intranet-01 tidak berfungsi seharian ini, tidak kira berapa kali dicuba dari meja sokongan.",
+            "objective": "Buat HTTP GET daripada PC-Support ke Intranet-01 berjaya.",
+            "hints": [
+                "Log menunjukkan permintaan daripada PC-Support tidak pernah tiba di Intranet-01; ia terus beredar melalui Router-East sehingga masa tamat.",
+                "Router-West mempunyai laluan statik kembali ke rangkaian 10.0.11.0 yang menunjuk ke Router-East dan bukannya ke rangkaian yang dilampirkan sendiri, jadi kedua-dua Router terus melambung paket antara satu sama lain.",
+                "Pada Router-West, padamkan laluan statik ke 10.0.11.0/255.255.255.0 melalui 10.0.9.1."
+            ],
+            "explanation": "Perutas hanya harus meneruskan ke rangkaian yang tidak dimilikinya secara langsung. Di sini Router-West mempunyai laluan statik yang menghantar trafik untuk rangkaian yang dilampirkan sendiri kembali ke Router-East, mewujudkan gelung penghalaan yang menghabiskan TTL paket sebelum ia dapat dihantar."
+        },
+        "ne": {
+            "title": "प्याकेट सर्कलमा जाँदै छन्",
+            "story": "PC-Support ले रिपोर्ट गरेको छ कि Intranet-01 मा पृष्ठ खोल्न सकिरहेको छैन। सबै बिहान समस्या लगिरहेको छ, समर्थन डेस्कबाट जति पनि पुनः प्रयास गरे पनि।",
+            "objective": "PC-Support बाट Intranet-01 मा HTTP GET सफल गराउनुहोस्।",
+            "hints": [
+                "लग देखाउँछ कि PC-Support बाट अनुरोध Router-East मार्फत फर्किरहेको छ र Intranet-01 मा पुग्दैन।",
+                "Router-West मा 10.0.11.0 नेटवर्कमा कायम मार्ग Router-East को ओर पत्ता लगाइएको छ, आफ्नो जडित नेटवर्कको बजाय, दुबै राउटर प्याकेट एकअर्काबीच पठाइ देखिन्छ।",
+                "Router-West मा, 10.0.11.0/255.255.255.0 via 10.0.9.1 को static route मेटाउनुहोस्।"
+            ],
+            "explanation": "राउटरले केवल त्यो नेटवर्कको दिशामा अग्रसर गर्नुपर्छ जो सिधैनै नियन्त्रण गर्दैन। यहाँ Router-West मा आफ्नै जडित नेटवर्कको लागि static route छ जो ट्राफिक Router-East मार्फत पठाउँछ। यसले routing loop सिर्जना गरेको छ जसले packet को TTL समाप्त गरिदिएको छ।"
+        },
+        "nl": {
+            "title": "Pakketten Draaien in Cirkels",
+            "story": "PC-Support rapporteert dat het openen van de pagina op Intranet-01 de hele ochtend niet werkt, hoe vaak ook geprobeerd van het support desk.",
+            "objective": "Zorg dat een HTTP GET van PC-Support naar Intranet-01 slaagt.",
+            "hints": [
+                "Het logboek toont dat het verzoek van PC-Support nooit bij Intranet-01 aankomt; het blijft terugkeren via Router-East tot de timeout.",
+                "Router-West heeft een Statische route naar het 10.0.11.0 netwerk gericht op Router-East in plaats van het eigen aangesloten netwerk, dus beide routers sturen het pakket heen en weer.",
+                "Verwijder op Router-West de Statische route naar 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "Een Router moet alleen verkeer naar een netwerk dat het niet rechtstreeks bezit doorsturen. Hier had Router-West een Statische route voor het eigen aangesloten netwerk naar Router-East, wat een routeringslus creëerde die de TTL van het pakket opbraakte voordat het kon worden afgeleverd."
+        },
+        "no": {
+            "title": "Pakker Går i Sirkler",
+            "story": "PC-Support rapporterer at det å åpne siden på Intranet-01 ikke har virket hele formiddagen, uansett hvor mange ganger det prøves fra support desk.",
+            "objective": "Gjør at en HTTP GET fra PC-Support til Intranet-01 lykkes.",
+            "hints": [
+                "Loggen viser at forespørselen fra PC-Support aldri kommer til Intranet-01; den sirkulerer bare tilbake gjennom Router-East til den times out.",
+                "Router-West har en statisk rute tilbake mot 10.0.11.0-nettverket pekt på Router-East i stedet for sitt eget tilkoblede nettverk, så de to rutene kaster pakken frem og tilbake.",
+                "På Router-West sletter du den statiske ruten til 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "En Router skal bare videresende trafikk mot et nettverk den ikke direkte eier. Her hadde Router-West en statisk rute som sendte trafikk for sitt eget tilkoblede nettverk tilbake til Router-East, noe som skapte en ruteløkke som brukte opp pakkens TTL før den kunne leveres."
+        },
+        "or": {
+            "title": "ପ୍ୟାକେଟ୍‍ଗୁଡିକ ସର୍କେଲରେ ଯାଉଛନ୍ତି",
+            "story": "PC-Support ରିପୋର୍ଟ କରୁଛି ଯେ Intranet-01 ଉପରେ ପୃଷ୍ଠା ଖୋଲିବା ସମସ୍ତ ସକାଳ ଧରି କାମ କରିନାହିଁ, ସମର୍ଥନ ଡେସ୍କରୁ କେତେ ଥର ଚେଷ୍ଟା କଲେ ମଧ୍ୟ।",
+            "objective": "PC-Support ରୁ Intranet-01 କୁ HTTP GET ସଫଳ କରନ୍ତୁ।",
+            "hints": [
+                "ଲଗ ଦେଖାଏ ଯେ PC-Support ରୁ ଅନୁରୋଧ Intranet-01 ରେ ପହଞ୍ଚୁନାହିଁ; ଏହା Router-East ମାଧ୍ୟମରେ ଫେରି ଆସୁଛି ଯେପର୍ଯ୍ୟନ୍ତ ଏହା ସମୟ ସରିଯାଏ।",
+                "Router-West ର 10.0.11.0 ନେଟୱର୍କର ଦିକରେ ଏକ static route ଅଛି ଯାହା Router-East ତରଫ ଅଙ୍ଗୁଳି ଦେଖାଏ ଏହାର ନିଜର ସଂଯୁକ୍ତ ନେଟୱର୍କ ପରିବର୍ତ୍ତେ, ତେଣୁ ଦୋନୋ ରୋଟର ମଧ୍ୟରେ ପ୍ୟାକେଟ୍ ଫେରିଫେରି ଦିଉଛେ।",
+                "Router-West ରେ, 10.0.11.0/255.255.255.0 via 10.0.9.1 ର static route ଡିଲିଟ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ Router କେବଳ ଏମନ ନେଟୱର୍କ ଆଡକୁ ସୁଦ୍ଧ ଟ୍ରାଫିକ୍ ଫରୱାର୍ଡ କରିବା ଉଚିତ ଯାହା ଏହା ସିଧାସଳଖ ମାଲିକ ନୁହେଁ। ଏଠାରେ Router-West ତାର ନିଜର ସଂଯୁକ୍ତ ନେଟୱର୍କ ପାଇଁ ଏକ static route ଥିଲା ଯାହା Router-East ତରଫେ ଟ୍ରାଫିକ ପଠାଇଥିଲା, ଯାହାଦ୍ୱାରା routing loop ତିଆରି ହୋଇଥିଲା ଯାହା ପ୍ୟାକେଟ୍‍ର TTL ଖଲାସ କରିଦେଇଥିଲା।"
+        },
+        "pa": {
+            "title": "ਪੈਕੇਟ ਗੋਲ ਵਿੱਚ ਜਾ ਰਹੇ ਹਨ",
+            "story": "PC-Support ਨੇ ਰਿਪੋਰਟ ਕੀਤਾ ਹੈ ਕਿ Intranet-01 ਉੱਤੇ ਪੇਜ ਖੋਲਣਾ ਪੂਰੀ ਸਵੇਰ ਕੰਮ ਨਹੀਂ ਕਰ ਰਿਹਾ ਹੈ, ਭਾਵੇ ਸਪੋਰਟ ਡੈਸਕ ਤੋਂ ਕਿੰਨੀ ਵੀ ਵਾਰ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰ ਦਿੱਤੀ ਜਾਵੇ।",
+            "objective": "PC-Support ਤੋਂ Intranet-01 ਤੱਕ HTTP GET ਕਾਮਯਾਬ ਬਣਾਓ।",
+            "hints": [
+                "ਲਾਗ ਦਰਸਾਉਂਦਾ ਹੈ ਕਿ PC-Support ਤੋਂ ਬਣੀ ਬੇਨਤੀ ਕਦੇ Intranet-01 ਤੱਕ ਨਹੀਂ ਪਹੁੰਚਦੀ; ਇਹ Router-East ਦੁਆਰਾ ਵਾਪਸ ਗੋਲ ਲਗਾਈ ਜਾਂਦੀ ਹੈ ਜਦੋਂ ਤੱਕ ਸਮਾਂ ਖਤਮ ਨਹੀਂ ਹੋ ਜਾਂਦਾ।",
+                "Router-West ਕੋਲ 10.0.11.0 ਨੈੱਟਵਰਕ ਵੱਲ ਇੱਕ ਸਥਿਰ ਮਾਰਗ ਹੈ ਜੋ Router-East ਵੱਲ ਹੈ ਨਾ ਕਿ ਆਪਣੇ ਲਗਾਓ ਨੈੱਟਵਰਕ ਵੱਲ, ਇਸ ਲਈ ਦੋਨੋ ਰਾਊਟਰ ਪੈਕੇਟ ਨੂੰ ਇੱਕ-ਦੂਜੇ ਦੇ ਵਿੱਚ ਝੂਠਾ ਪਾ ਰਹੇ ਹਨ।",
+                "Router-West ਉੱਤੇ, 10.0.11.0/255.255.255.0 ਵੱਲ ਮਾਰਗ ਨੂੰ 10.0.9.1 ਦੁਆਰਾ ਮਿਟਾ ਦਿਓ।"
+            ],
+            "explanation": "ਇੱਕ ਰਾਊਟਰ ਨੂੰ ਸਿਰਫ ਉਸ ਨੈੱਟਵਰਕ ਵੱਲ ਭੇਜਣਾ ਚਾਹੀਦਾ ਹੈ ਜੋ ਉਸ ਕੋਲ ਸਿੱਧਾ ਨਹੀਂ ਹੈ। ਇੱਥੇ Router-West ਕੋਲ ਆਪਣੇ ਆਪ ਦੇ ਲਗਾਓ ਨੈੱਟਵਰਕ ਲਈ ਟ੍ਰੈਫਿਕ ਵਾਪਸ Router-East ਵੱਲ ਭੇਜਣ ਲਈ ਇੱਕ ਸਥਿਰ ਮਾਰਗ ਸੀ, ਜਿਸ ਨੇ ਇੱਕ ਰਾਊਟਿੰਗ ਲੂਪ ਬਣਾਇਆ ਜੋ ਪੈਕੇਟ ਦੀ TTL ਨੂੰ ਖਤਮ ਕਰ ਦਿੰਦਾ ਸੀ।"
+        },
+        "pl": {
+            "title": "Pakiety Poruszające się w Kółko",
+            "story": "PC-Support zgłasza, że otwarcie strony na Intranet-01 nie działa od całego poranka, pomimo wielokrotnych ponownych prób z biurka wsparcia.",
+            "objective": "Spraw, aby HTTP GET z PC-Support na Intranet-01 się powiodł.",
+            "hints": [
+                "Log pokazuje, że żądanie z PC-Support nigdy nie dociera do Intranet-01; krąży w kółko przez Router-East, aż do wyczerpania czasu.",
+                "Router-West ma statyczną trasę do sieci 10.0.11.0 wskazującą na Router-East zamiast na własną sieć dołączoną, więc oba routery przekazują pakiet między sobą.",
+                "Na Router-West usuń statyczną trasę do 10.0.11.0/255.255.255.0 przez 10.0.9.1."
+            ],
+            "explanation": "Router powinien przesyłać tylko do sieci, którą nie posiada bezpośrednio. Tutaj Router-West miał statyczną trasę wysyłającą ruch dla swojej własnej przyłączonej sieci z powrotem do Router-East, tworząc pętlę routingu, która wyczerpywała TTL pakietu zanim mógł zostać dostarczony."
+        },
+        "pt-PT": {
+            "title": "Pacotes em Círculos",
+            "story": "PC-Support relata que abrir a página em Intranet-01 não está funcionando a manhã toda, independentemente de quantas vezes tenta novamente a partir da secretária de suporte.",
+            "objective": "Conseguir que um HTTP GET de PC-Support para Intranet-01 seja bem-sucedido.",
+            "hints": [
+                "O registo mostra que o pedido de PC-Support nunca chega a Intranet-01; volta constantemente através de Router-East até esgotar o tempo limite.",
+                "Router-West tem uma rota estática de volta em direção à rede 10.0.11.0 apontando para Router-East em vez de para a sua própria rede anexa, portanto os dois routers trocam o pacote entre si.",
+                "Em Router-West, elimine a rota estática para 10.0.11.0/255.255.255.0 através de 10.0.9.1."
+            ],
+            "explanation": "Um Router só deve encaminhar em direcção a uma rede que não possui directamente. Aqui Router-West tinha uma rota estática enviando tráfego para a sua própria rede anexa de volta para Router-East, criando um ciclo de encaminhamento que consumia o TTL do pacote antes de poder ser entregue."
+        },
+        "rm": {
+            "title": "Packets che sgiran enturn",
+            "story": "PC-Support rapporta che l'atschegna da la pagina sin Intranet-01 n'ha betg funcziunà tuot il mattin, betg impurtant co sovagn ha empruvà danovamain dal biiri dal support.",
+            "objective": "Renda l'HTTP GET da PC-Support a Intranet-01 successiv.",
+            "hints": [
+                "Il log mussa che la dumonda da PC-Support n'arriva mai a Intranet-01; ella sgira constantamain enturn per Router-East enfin ch'ella scada.",
+                "Router-West ha ina ruta statica enturn avantvart la rait 10.0.11.0 che pointescha sin Router-East anzavi che vers sia rait fixada, da tgi che ils dus routers catapultschan il packet tranter lur.",
+                "Sin Router-West, stgaiva la ruta statica a 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "In Router duai enviderschir mo avantvart ina rait che n'appartegna betg a chel. Qua ha Router-West ina ruta statica, che monda il traffic per sia rait fixada enavos a Router-East, tgi che crescheva in loop da routing che consumava il TTL dal packet avant che quel pudess vegnir livradà."
+        },
+        "ro": {
+            "title": "Pachete în Cercuri",
+            "story": "PC-Support raportează că deschiderea paginii de pe Intranet-01 nu a funcționat toată dimineața, indiferent de câte ori s-a reîncercat de la biroul de asistență.",
+            "objective": "Faceți ca HTTP GET de la PC-Support la Intranet-01 să reușească.",
+            "hints": [
+                "Jurnalul arată că cererea de la PC-Support nu ajunge niciodată la Intranet-01; se întoarce mereu prin Router-East până se epuizează timeout-ul.",
+                "Router-West are o rută statică înapoi spre rețeaua 10.0.11.0 care indică Router-East în loc să indice propria sa rețea conectată, deci ambii routeri se trimit pachetul între ei.",
+                "Pe Router-West, ștergeți ruta statică către 10.0.11.0/255.255.255.0 prin 10.0.9.1."
+            ],
+            "explanation": "Un Router ar trebui să înainteze doar către o rețea pe care nu o deține direct. Aici Router-West avea o rută statică care trimitea traficul pentru propria sa rețea conectată înapoi către Router-East, creând o buclă de rutare care consuma TTL-ul pachetului înainte ca acesta să poată fi livrat."
+        },
+        "si": {
+            "title": "පැකට්ටු වටා ගමින් යෑම",
+            "story": "PC-Support එක්ගතයි සහ Intranet-01 හි පිටුව අරඹීම සමස්ත උදෑසන ක්‍රියා නොකර ඇත, සහයක කාර්යාලයෙන් එය කිරෙයින් උත්සාහ කරනු ලැබුවද.",
+            "objective": "PC-Support සිට Intranet-01 ට HTTP GET සාර්ථක කරන්න.",
+            "hints": [
+                "ලඝු ලිපිය දැක්වෙන්නේ PC-Support එකින් එන ඉල්ලීම කිසි විටෙකත් Intranet-01 ට නොපැමිණෙයි; එය Router-East හරහා පැයාසෙන් ආපසු ගමින් যනතුරු සමයි ගිය තුරු.",
+                "Router-West එකට 10.0.11.0 ජාලය දෙසට ඉතිරි ගිය ස්ථිතික ලඟ-මාර්ගයක් ඇත, එය Router-East දෙසට යොමු වන්නට වෙනුවට එහි තමන්ගේ ජාලය දෙසට යොමු වේ, එබැවින් රවුටර් දෙක පැකට්ටුව ඉතිරි ගිය අතර එක දිගේ හසු කරයි.",
+                "Router-West එක සඳහා, 10.0.11.0/255.255.255.0 ට ගිය ස්ථිතික ලඟ-මාර්ගය 10.0.9.1 හරහා මැකූ."
+            ],
+            "explanation": "රවුටරයක් එය සෘජුවම සතුවඩු ජාලයක් දෙසට ඉදිරි කිරීම සිදු නොකළ යුතුයි. Router-West එක තිබුණු ස්ථිතික ලඟ-මාර්ගයක් එහි තමන්ගේ ජාලයෙහි ගිය තැනිතින් Router-East වෙතට ආපසු එවතින්න, රවුටින් දෝචනයක් සෙයින් කිරීම, එතුමා පැකට්ටුගේ TTL දිග දිග කරමින්, එය කිසි විටෙකත් සිදු වුවද."
+        },
+        "sk": {
+            "title": "Pakety krúžia v kruhu",
+            "story": "PC-Support oznamuje, že otvorenie stránky na Intranet-01 nefunguje celé ráno, bez ohľadu na to, koľkokrát sa pokúsi znova z podporného stola.",
+            "objective": "Upravte HTTP GET z PC-Support na Intranet-01 tak, aby bol úspešný.",
+            "hints": [
+                "Denník ukazuje, že požiadavka z PC-Support nikdy nedorazí na Intranet-01; stále sa vracia cez Router-East kým nevyprší čas.",
+                "Router-West má statickú trasu späť k sieti 10.0.11.0 smerujúcu na Router-East namiesto smerovania k svojej vlastnej pripojenej sieti, preto si dva routery medzi sebou odrážajú pakety.",
+                "Na Router-West odstráňte statickú trasu na 10.0.11.0/255.255.255.0 cez 10.0.9.1."
+            ],
+            "explanation": "Router by mal presmerovať iba k sieti, ktorú priamo nevlastní. Tu mal Router-West statickú trasu, ktorá poslala prevádzku ku svojej vlastnej pripojenej sieti späť na Router-East, čím vytvorila smerovací prvok, ktorý vypáli TTL paketu skôr, ako by sa mohol doručiť."
+        },
+        "sl": {
+            "title": "Paketi se krožijo v krog",
+            "story": "PC-Support poroča, da odpiranje strani na Intranet-01 ves teden ne deluje, ne glede na to, kolikokrat se ponovno poskusi s police za podporo.",
+            "objective": "Naredite, da je HTTP GET iz PC-Support na Intranet-01 uspešen.",
+            "hints": [
+                "Dnevnik prikazuje, da zahtevek iz PC-Support nikoli ne pride do Intranet-01; nenehno se vrača skozi Router-East, dokler ne preteče čas.",
+                "Router-West ima statično pot nazaj k omrežju 10.0.11.0, ki kaže na Router-East namesto na svoje lastno priključeno omrežje, zato si dva usmerjevalnika nenehno odbijata paket.",
+                "Na Router-West izbrišite statično pot do 10.0.11.0/255.255.255.0 preko 10.0.9.1."
+            ],
+            "explanation": "Usmerjevalnik bi moral prenašati samo k omrežju, ki ga neposredno ne poseda. Tu je imel Router-West statično pot, ki je promet za svoje lastno priključeno omrežje poslal nazaj na Router-East, kar je ustvarilo zanko usmerjevanja, ki je porabila TTL paketa, preden ga je bilo mogoče dostaviti."
+        },
+        "sq": {
+            "title": "Paketat që qarkullohen në rreth",
+            "story": "PC-Support raporton se hapja e faqes në Intranet-01 nuk ka funksionuar gjatë gjithë mëngjesit, pavarësisht se sa herë provo përsëri nga mesa e mbështetjes.",
+            "objective": "Bëni që HTTP GET nga PC-Support në Intranet-01 të jetë i suksesshëm.",
+            "hints": [
+                "Regjistrimi tregon se kërkesa nga PC-Support nuk mbërrin kurrë në Intranet-01; ajo vazhdon të kthehet përmes Router-East derisa të skadojë koha.",
+                "Router-West ka një rrugë statike mbrapsht drejt rrjetit 10.0.11.0 që tregon në Router-East në vend që të tregojë në rrjetin e tij të lidhur, prandaj të dy marësat i dërgojnë paketet njëra-tjetrës.",
+                "Në Router-West, fshini rrugën statike në 10.0.11.0/255.255.255.0 përmes 10.0.9.1."
+            ],
+            "explanation": "Një ruter duhet të përkthyej vetëm drejt një rrjeti që nuk e zotëron drejtpërdrejt. Këtu Router-West kishte një rrugë statike që dërgon trafikun për rrjetin e tij të lidhur mbrapsht në Router-East, duke krijuar një lak rrugëzimi që llogariti TTL të paketës përpara se të mund të dërgohej."
+        },
+        "sr": {
+            "title": "Пакети који крене у круг",
+            "story": "PC-Support извештава да отварање странице на Intranet-01 није радило током целог јутра, без обзира на то колико пута се покуша поново са дескa подршке.",
+            "objective": "Направите да је HTTP GET из PC-Support на Intranet-01 успешан.",
+            "hints": [
+                "Дневник показује да захтев из PC-Support никад не стигне на Intranet-01; наставља да се враћа кроз Router-East док не истекне време.",
+                "Router-West има статичку руту назад ка мрежи 10.0.11.0 која показује на Router-East уместо ка својој властитој причврђеној мрежи, тако да два рутера наставе да пребацују пакет између себе.",
+                "На Router-West, обришите статичку руту ка 10.0.11.0/255.255.255.0 кроз 10.0.9.1."
+            ],
+            "explanation": "Рутер би требало да упућује само ка мрежи коју директно не поседује. Овде је Router-West имао статичку руту која је слала саобраћај за своју властиту причврђену мрежу назад на Router-East, стварајући рутирајућу петљу која је исцрпела TTL пакета пре него што је могао бити достављен."
+        },
+        "sv": {
+            "title": "Paket går i cirklar",
+            "story": "PC-Support rapporterar att det inte har gått att öppna sidan på Intranet-01 hela morgonen, oavsett hur många gånger den försöks igen från supportskrivbordet.",
+            "objective": "Gör en HTTP GET från PC-Support till Intranet-01 lyckas.",
+            "hints": [
+                "Loggen visar att begäran från PC-Support aldrig anländer till Intranet-01; den cirkulerar tillbaka genom Router-East tills den timeout.",
+                "Router-West har en statisk rutt tillbaka mot nätvärket 10.0.11.0 som pekar på Router-East istället för mot sitt eget anslutna nätverk, så de två routrarna studsar paketet mellan sig.",
+                "På Router-West, ta bort den statiska rutten till 10.0.11.0/255.255.255.0 via 10.0.9.1."
+            ],
+            "explanation": "En Router bör bara vidarebefordra mot ett nätverk som den inte äger direkt. Här hade Router-West en statisk rutt som skickade trafik för sitt eget anslutna nätverk tillbaka till Router-East, vilket skapade en routningloop som slöade bort paketets TTL innan det någonsin kunde levereras."
+        },
+        "sw": {
+            "title": "Pakiti Zinaenda Nchi Kwa Nchi",
+            "story": "PC-Support inakamatia kuwa kufungua ukurasa kwenye Intranet-01 haikufanya kazi asubuhi nzima, bila kujali ni mara ngapi inajaribiwa tena kutoka kwa haba la msaada.",
+            "objective": "Fanya HTTP GET kutoka PC-Support kwenye Intranet-01 ifanikiwe.",
+            "hints": [
+                "Kumbukumbu inaonyesha kuwa ombi kutoka PC-Support halipo wakati umfika Intranet-01; linazunguka nyuma kupitia Router-East hadi timeout.",
+                "Router-West ina njia tuli inayorudi kwenye mtandao 10.0.11.0 inayoelekeza kwenye Router-East badala ya kwenye mtandao wake unaounganishwa, kwa hiyo wasambazaji wote wawili wanakatika pakiti kati yao.",
+                "Kwenye Router-West, futa njia tuli kwenye 10.0.11.0/255.255.255.0 kupitia 10.0.9.1."
+            ],
+            "explanation": "Router inapaswa tu kusambaza tu kuelekea mtandao ambao haiwani mtu yeyote. Hapa Router-West ina njia tuli inayotuma trafiki kwa mtandao wake unaounganishwa nyuma kwenye Router-East, ikisambaza kitanzi cha uelekezaji ambacho kilicheza TTL ya pakiti kabla haijaweza kufikia."
+        },
+        "ta": {
+            "title": "பாக்கெட்‌கள் வட்டங்களில் செல்கின்றன",
+            "story": "PC-Support சொல்கிறது Intranet-01 இல் பக்கத்தை திறக்க முடியாமல் இருந்திருக்கிறது, சப்போர்ட் டெஸ்கிலிருந்து எத்தனை முறை மீண்டும் முயற்சி செய்தாலும் அது வேலை செய்யாது.",
+            "objective": "PC-Support இலிருந்து Intranet-01 க்கு HTTP GET வெற்றிபெற வைக்கவும்.",
+            "hints": [
+                "பதிவு PC-Support இலிருந்த வேண்டுகோள் Intranet-01 ல் ஒருபோதும் வந்துசேரவில்லை என்று காட்டுகிறது; அது Router-East வழியாக மீண்டும் தொடர்ந்து வட்டமாகச் சுற்றி timeout ஆகும் வரை செல்கிறது.",
+                "Router-West ஆனது 10.0.11.0 நெட்வொர்க்கை நோக்கி திரும்ப ஒரு நிலையான ரூட்டைக் கொண்டிருக்கிறது, அது Router-East ஐ நோக்கிச் செல்கிறது, அதன் சொந்த இணைக்கப்பட்ட நெட்வொர்ககைப் பதிலாக, இரண்டு ரூட்டர்களும் பாக்கெட்டை அவற்றுக்கு இடையில் மீண்டும் மீண்டும் உதிர்கின்றன.",
+                "Router-West ல், 10.0.9.1 வழியாக 10.0.11.0/255.255.255.0 ஐ நோக்கிய நிலையான ரூட்டை நீக்கவும்."
+            ],
+            "explanation": "ஒரு Router நேരடியாக சொந்தமாக வைத்திருக்காத நெட்வொர்க்கை நோக்கி மட்டுமே முன்னோக்கி அனுப்பவேண்டும். இங்கு Router-West தனது சொந்த இணைக்கப்பட்ட நெட்வொர்க்கிற்கான ட்ராஃபிக்கை Router-East க்கு பின்னோக்கி அனுப்பும் நிலையான ரூட்டைக் கொண்டிருந்திருக்கிறது, இது பாக்கெட்டின் TTL ஐ எப்போதும் வழங்கப்படுவதற்கு முன்பு சாக்குப்போடுவதால் ரூட்டிங் லூப்பை உருவாக்கியிருக்கிறது."
+        },
+        "te": {
+            "title": "పాకెట్‌లు వృత్తాలలో వెళ్తున్నాయి",
+            "story": "PC-Support సూచించడం ఆ Intranet-01 పేజీ మొత్తం ఉదయం పని చేయలేదని, సపోర్ట్ డెస్క్ నుండి ఎన్నిసార్లు ప్రయత్నించినా.",
+            "objective": "PC-Support నుండి Intranet-01 కు HTTP GET విజయవంతం చేయండి.",
+            "hints": [
+                "లాగ్ PC-Support నుండి అభ్యర్థన Intranet-01 కు ఎన్నడూ చేరుకోలేదని చూపిస్తుంది; ఇది Router-East ద్వారా తిరిగి తిరిగి చేరుకుంటుంది timeout వరకు.",
+                "Router-West 10.0.11.0 నెట్‌వర్క్ వైపు తిరిగి రూటింగ్ చేయడానికి స్టాటిక్ రూట్ ఉంది Router-East కు నిర్దేశించినది, దానికి జోడించిన నెట్‌వర్క్ కూడా కాకుండా, రెండు రూటర్‌లు ప్యాకెట్‌ను వాటి మధ్య తిరిగి తిరిగి అందిస్తున్నాయి.",
+                "Router-West పై, 10.0.9.1 ద్వారా 10.0.11.0/255.255.255.0 కు స్టాటిక్ రూట్ తొలగించండి."
+            ],
+            "explanation": "Router నేరుగా సొంతమైన నెట్‌వర్క్ కు మాత్రమే ఫార్వర్డ్ చేయాలి. ఇక్కడ Router-West దానితో చేర్చిన నెట్‌వర్క్ కోసం ట్రాఫిక్ Router-East కు బ్యాక్‌వర్డ్ పంపుతూ స్టాటిక్ రూట్ కలిగి ఉంది, ఇది ప్యాకెట్ TTLని ఎప్పుడూ పంపిణీ చేయుటకు ముందే కాలిపోయేలా రూటింగ్ లూప్ సృష్టించింది."
+        },
+        "uk": {
+            "title": "Пакети крутяться по колу",
+            "story": "PC-Support повідомляє, що відкриття сторінки на Intranet-01 не працює з ранку, незалежно від кількості повторних спроб зі служби підтримки.",
+            "objective": "Забезпечте успішне виконання HTTP GET з PC-Support на Intranet-01.",
+            "hints": [
+                "Журнал показує, що запит від PC-Support ніколи не доходить до Intranet-01; він постійно повертається через Router-East до тайм-ауту.",
+                "Router-West має статичний маршрут до мережі 10.0.11.0, який указує на Router-East замість того, щоб указати на власну підключену мережу, тому два маршрутизатори передають пакет один одному.",
+                "На Router-West видаліть статичний маршрут до 10.0.11.0/255.255.255.0 через 10.0.9.1."
+            ],
+            "explanation": "Маршрутизатор повинен передавати дані лише до мереж, якими він не володіє безпосередньо. Тут Router-West мав статичний маршрут, який надсилав трафік для своєї власної підключеної мережі назад до Router-East, створюючи цикл маршрутизації, який виснажував TTL пакета перш ніж його можна було доставити."
+        },
+        "ur": {
+            "title": "پیکٹ حلقوں میں جا رہے ہیں",
+            "story": "PC-Support نے بتایا ہے کہ Intranet-01 پر صفحہ کھولنا پوری صبح کام نہیں کر رہا ہے، چاہے سپورٹ ڈیسک سے کتنی بھی بار کوشش کی جائے۔",
+            "objective": "PC-Support سے Intranet-01 کو ایک کامیاب HTTP GET کریں۔",
+            "hints": [
+                "لاگ میں دیکھا جا سکتا ہے کہ PC-Support کی درخواست Intranet-01 تک کبھی نہیں پہنچی؛ یہ Router-East کے ذریعے واپس حلقے میں گھومتی رہتی ہے جب تک کہ ٹائم آؤٹ ہو جائے۔",
+                "Router-West کے پاس 10.0.11.0 نیٹ ورک کی طرف ایک static route ہے جو Router-East کی طرف اشارہ کرتا ہے اپنے الحق نیٹ ورک کی بجائے، تو دونوں روٹرز پیکٹ کو ایک دوسرے کے درمیان پھینکتے رہتے ہیں۔",
+                "Router-West پر، 10.0.9.1 کے ذریعے 10.0.11.0/255.255.255.0 کے لیے static route کو حذف کریں۔"
+            ],
+            "explanation": "ایک Router صرف اس نیٹ ورک کی طرف ترسیل کرے جس کی وہ براہ راست مالک نہ ہو۔ یہاں Router-West کے پاس ایک static route تھا جو اپنے الحق نیٹ ورک کے لیے ٹریفک واپس Router-East کو بھیج رہا تھا، جس سے ایک routing loop بنا جو پیکٹ کے TTL کو ختم کر دیتا تھا اس سے پہلے کہ یہ ترسیل ہو سکتا۔"
+        },
+        "zu": {
+            "title": "Amaphasidi Ajika Ngomsondo",
+            "story": "PC-Support ibika ukuthi ukuvula ikhasi ku-Intranet-01 akusebenzangi umuhla lonke, nokuzikhethela ukuthi kuchithwe kangaki ifuna kwi-support desk.",
+            "objective": "Yenza i-HTTP GET esuka ku-PC-Support ku-Intranet-01 ibe yimpumelelo.",
+            "hints": [
+                "I-log ibonisa ukuthi isicelo esivela ku-PC-Support asikho nasifinyeleli ku-Intranet-01; sihlala sisija ngomsondo ngaphakathi kuka-Router-East kuze kube yi-timeout.",
+                "Router-West ine-static route ebuyela ku-nethiwekhi ye-10.0.11.0 epointiyela ku-Router-East kunokuba kuya ku-nethiwekhi yayo eyakamanga, ngakho ama-routers amabili abulala amaphasidi phakathi kwawo.",
+                "Ku-Router-West, susa i-static route ku-10.0.11.0/255.255.255.0 nge-10.0.9.1."
+            ],
+            "explanation": "I-Router kufanele ihambe kuphela kuya kunethiwekhi engeyona eyayo ngqo. Lapha i-Router-West ibinethambile i-static route ethumela ithrafikhi ye-nethiwekhi yayo eyakamanga uyobuyela ku-Router-East, okwakumbanisa umzila lokuhamba obuwusiza i-TTL yephakedi ngaphandle kwamalisani ukuxhumana."
+        },
+        "my": {
+            "title": "Packets Going in Circles",
+            "story": "PC-Support သည် နံနက်ကစ၍ Intranet-01 ရှိ စာမျက်နှာကို ဖွင့်ရန် မအောင်မြင်ခဲ့ပါ။ ကူညီရန်ဝန်ထမ်းများက အကြိမ်ကြိမ် စမ်းသပ်သော်လည်း ရလဒ်မူလွဲမဟုတ်ပါ။",
+            "objective": "PC-Support မှ Intranet-01 သို့ HTTP GET တစ်ခု အောင်မြင်အောင် ပြုလုပ်ပါ။",
+            "hints": [
+                "လုံခြုံရေးမှတ်တမ်းက PC-Support မှ Request သည် Intranet-01 သို့ အဆင့်မည်သည်မျှ မရောက်ခဲ့ကြောင်း ပြသထားသည်။ ၎င်းသည် Router-East မှတစ်ဆင့် ပြန်လည်ကွင်းဆက်နေကာ Timeout အထိ သည်းခံနေသည်။",
+                "Router-West သည် 10.0.11.0 ကွန်ရက်သို့ ပြန်လည်ရောက်ရှိသည့် Static Route ဆက်တင်ကို Router-East သို့ ညွှန်းဆိုထားသည်။ ၎င်းသည် ကိုယ်ပိုင်ဆက်ဆံထားသည့် ကွန်ရက်ကိုမဟုတ်။ ထို့ကြောင့် Router နှစ်ခုသည် Packet ကို အချင်းချင်း လည်ပတ်စေနေသည်။",
+                "Router-West ကို သွားလည်ပတ်ကာ 10.0.11.0/255.255.255.0 သို 10.0.9.1 မှတစ်ဆင့် အဆင့်မည်သည့် Static Route ကို ဖျက်သိမ်းပါ။"
+            ],
+            "explanation": "Router သည် ကိုယ်ပိုင်ခွင့်အတွင်း မတည်ရှိသည့် ကွန်ရက်သည်တစ်ခုမျှသည် အစွမ်းအလွန် အလွှဲပြောင်းမည်။ ဤအခါ Router-West သည် ကိုယ်ပိုင်ဆက်ဆံထားသည့် ကွန်ရက်အတွက် ကွန်ယက်ကုန်းလမ်းများကို Router-East သို့ ပြန်အလှည့် လုပ်ဆောင်အာ၊ Packet ၏ TTL မည်သည်မျှ ကုန်လွန်မီ အဆင့်မည်သည့် အနေအထားသို့မျှ မရောက်ရှိမှီ ကွင်းဆက်နေတွေ့ရှိရသည်။"
+        }
+    }
+}
