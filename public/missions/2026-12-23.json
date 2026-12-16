@@ -1,0 +1,1141 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-23",
+    "number": 94,
+    "difficulty": 3,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "internet_edge",
+    "faultIds": [
+        "wrong_default_gateway"
+    ],
+    "concepts": [
+        "default-gateway"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Design",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.8.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "203.0.113.10",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Office",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.8.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "203.0.113.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-internet1": {
+                "id": "dev-internet1",
+                "type": "INTERNET",
+                "name": "shop.example.net",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-internet1-p0",
+                        "index": 0,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "203.0.113.10",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-internet1-p1",
+                        "index": 1,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-internet1-p2",
+                        "index": 2,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-internet1-p3",
+                        "index": 3,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": [],
+                    "domainName": "shop.example.net"
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-internet1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-internet1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-internet1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-internet1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "No Response From the Shop Site",
+            "story": "The sales team reports that PC-Design cannot open the company's shop website this morning. They suspect the whole internet connection is down in the office.",
+            "objective": "Get an HTTP request from PC-Design to shop.example.net to succeed.",
+            "hints": [
+                "The request never gets past PC-Design itself — it is dropped before it even reaches Switch-Office.",
+                "PC-Design is pointed at an address that isn't a router at all, so it has nowhere valid to send outbound traffic.",
+                "On PC-Design, set the default gateway to Router-Main's address, 10.0.8.254."
+            ],
+            "explanation": "Every device needs a default gateway that points to an actual router on its own subnet. If the gateway address points elsewhere, outbound packets are dropped immediately since the device has no path off its local network."
+        },
+        "zh-CN": {
+            "title": "商店网站无响应",
+            "story": "销售团队报告说，PC-Design 今天早上无法打开公司的商店网站。他们怀疑办公室的整个互联网连接已断开。",
+            "objective": "使 PC-Design 向 shop.example.net 发出的 HTTP 请求成功。",
+            "hints": [
+                "请求从未离开 PC-Design —— 它在到达 Switch-Office 之前就被丢弃了。",
+                "PC-Design 指向的地址根本不是 Router，所以它没有有效的路径来发送出站流量。",
+                "在 PC-Design 上，将默认网关设置为 Router-Main 的地址 10.0.8.254。"
+            ],
+            "explanation": "每个设备都需要一个指向其自己子网上的实际 Router 的默认网关。如果网关地址指向其他地方，出站数据包会立即被丢弃，因为该设备没有离开其本地网络的路径。"
+        },
+        "zh-TW": {
+            "title": "商店網站無回應",
+            "story": "業務團隊回報 PC-Design 今天早上無法開啟公司的商店網站。他們懷疑辦公室的整個網際網路連線已斷開。",
+            "objective": "使 PC-Design 對 shop.example.net 的 HTTP 請求成功。",
+            "hints": [
+                "請求從未離開 PC-Design —— 它在到達 Switch-Office 之前就被丟棄了。",
+                "PC-Design 指向的位址根本不是 Router，所以它沒有有效的路徑來傳送出站流量。",
+                "在 PC-Design 上，將預設閘道設定為 Router-Main 的位址 10.0.8.254。"
+            ],
+            "explanation": "每個裝置都需要一個指向其自己子網路上的實際 Router 的預設閘道。如果閘道位址指向其他地方，出站封包會立即被丟棄，因為該裝置沒有離開其本機網路的路徑。"
+        },
+        "ko": {
+            "title": "상점 웹사이트 응답 없음",
+            "story": "판매팀이 오늘 아침 PC-Design에서 회사 상점 웹사이트를 열 수 없다고 보고했습니다. 그들은 사무실의 인터넷 연결 전체가 끊어졌다고 의심하고 있습니다.",
+            "objective": "PC-Design에서 shop.example.net으로의 HTTP 요청이 성공하도록 만듭니다.",
+            "hints": [
+                "요청이 PC-Design을 절대 벗어나지 못합니다 — Switch-Office에 도달하기도 전에 버려집니다.",
+                "PC-Design이 Router가 아닌 주소를 가리키고 있어서 아웃바운드 트래픽을 보낼 유효한 경로가 없습니다.",
+                "PC-Design에서 기본 게이트웨이를 Router-Main의 주소인 10.0.8.254로 설정합니다."
+            ],
+            "explanation": "모든 장치는 자신의 서브넷에 있는 실제 Router를 가리키는 기본 게이트웨이가 필요합니다. 게이트웨이 주소가 다른 곳을 가리키면 디바이스가 로컬 네트워크를 벗어날 경로가 없으므로 아웃바운드 패킷이 즉시 버려집니다."
+        },
+        "es": {
+            "title": "Sin respuesta del sitio de tienda",
+            "story": "El equipo de ventas reporta que PC-Design no puede abrir el sitio web de la tienda de la empresa esta mañana. Sospechan que toda la conexión a Internet de la oficina está caída.",
+            "objective": "Lograr que una solicitud HTTP desde PC-Design a shop.example.net sea exitosa.",
+            "hints": [
+                "La solicitud nunca sale de PC-Design —— se descarta antes de llegar a Switch-Office.",
+                "PC-Design está apuntando a una dirección que no es un Router en absoluto, por lo que no tiene una ruta válida para enviar tráfico saliente.",
+                "En PC-Design, establece el Gateway predeterminado a la dirección de Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Cada dispositivo necesita un Gateway predeterminado que apunte a un Router real en su propia subred. Si la dirección de Gateway apunta a otro lugar, los paquetes salientes se descartan inmediatamente ya que el dispositivo no tiene una ruta para salir de su red local."
+        },
+        "pt-BR": {
+            "title": "Sem resposta do site da loja",
+            "story": "O time de vendas relata que o PC-Design não consegue abrir o site da loja da empresa nesta manhã. Eles suspeitam que toda a conexão com a Internet do escritório está inativa.",
+            "objective": "Fazer uma solicitação HTTP de PC-Design para shop.example.net ser bem-sucedida.",
+            "hints": [
+                "A solicitação nunca sai de PC-Design — ela é descartada antes de chegar ao Switch-Office.",
+                "PC-Design está apontando para um endereço que não é um Router, por isso não tem uma rota válida para enviar tráfego de saída.",
+                "No PC-Design, defina o Gateway padrão para o endereço do Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Todo dispositivo precisa de um Gateway padrão que aponte para um Router real em sua própria sub-rede. Se o endereço do Gateway apontar para outro lugar, os pacotes de saída são descartados imediatamente, pois o dispositivo não tem nenhum caminho para sair de sua rede local."
+        },
+        "de": {
+            "title": "Keine Antwort von der Shop-Website",
+            "story": "Das Verkaufsteam berichtet, dass PC-Design die Website des Unternehmensshops heute Morgen nicht öffnen kann. Sie vermuten, dass die gesamte Internetverbindung im Büro ausgefallen ist.",
+            "objective": "Eine HTTP-Anfrage von PC-Design an shop.example.net zum Erfolg bringen.",
+            "hints": [
+                "Die Anfrage kommt nicht über PC-Design hinaus – sie wird bereits vor Switch-Office verworfen.",
+                "PC-Design zeigt auf eine Adresse, die gar kein Router ist, also hat es keinen gültigen Weg für ausgehenden Verkehr.",
+                "Stellen Sie auf PC-Design das Standard-Gateway auf die Adresse von Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Jedes Gerät benötigt ein Standard-Gateway, das auf einen echten Router im gleichen Subnetz verweist. Wenn die Gateway-Adresse woanders hin zeigt, werden ausgehende Pakete sofort verworfen, da das Gerät keinen Weg aus dem lokalen Netzwerk hat."
+        },
+        "fr": {
+            "title": "Pas de Réponse du Site Shop",
+            "story": "L'équipe commerciale signale que PC-Design ne peut pas ouvrir le site shop de l'entreprise ce matin. Ils soupçonnent que toute la connexion Internet est en panne au bureau.",
+            "objective": "Faire réussir une requête HTTP de PC-Design vers shop.example.net.",
+            "hints": [
+                "La requête n'arrive pas à sortir de PC-Design — elle est abandonnée avant même d'atteindre Switch-Office.",
+                "PC-Design pointe vers une adresse qui n'est pas du tout un routeur, il n'a donc aucun chemin valide pour envoyer le trafic sortant.",
+                "Sur PC-Design, réglez la passerelle par défaut sur l'adresse de Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Chaque appareil a besoin d'une Passerelle par défaut qui pointe vers un vrai routeur sur son propre sous-réseau. Si l'adresse de la passerelle pointe ailleurs, les paquets sortants sont abandonnés immédiatement car l'appareil n'a aucune route pour quitter le réseau local."
+        },
+        "hi": {
+            "title": "Shop साइट से कोई जवाब नहीं",
+            "story": "बिक्रय दल की रिपोर्ट है कि PC-Design आज सुबह कंपनी की shop वेबसाइट नहीं खोल पा रहा है। उन्हें संदेह है कि ऑफिस में पूरा इंटरनेट कनेक्शन डाउन है।",
+            "objective": "PC-Design से shop.example.net को HTTP अनुरोध सफल करें।",
+            "hints": [
+                "यह अनुरोध PC-Design से आगे नहीं जाता — यह Switch-Office तक पहुंचने से पहले ही ड्रॉप हो जाता है।",
+                "PC-Design एक ऐसे पते की ओर इशारा कर रहा है जो बिल्कुल भी Router नहीं है, इसलिए उसके पास आउटबाउंड ट्रैफिक भेजने का कोई वैध रास्ता नहीं है।",
+                "PC-Design पर डिफ़ॉल्ट गेटवे को Router-Main के पते पर सेट करें, 10.0.8.254।"
+            ],
+            "explanation": "प्रत्येक डिवाइस को एक डिफ़ॉल्ट गेटवे की आवश्यकता होती है जो अपने ही सबनेट पर एक वास्तविक Router की ओर इशारा करता है। यदि गेटवे पता किसी और स्थान की ओर इशारा करता है, तो आउटबाउंड पैकेट तुरंत ड्रॉप हो जाते हैं क्योंकि डिवाइस के पास अपने स्थानीय नेटवर्क से बाहर निकलने का कोई रास्ता नहीं होता।"
+        },
+        "id": {
+            "title": "Tidak Ada Respons dari Situs Shop",
+            "story": "Tim penjualan melaporkan bahwa PC-Design tidak dapat membuka situs shop perusahaan pagi ini. Mereka mencurigai bahwa seluruh koneksi internet di kantor sedang down.",
+            "objective": "Buat permintaan HTTP dari PC-Design ke shop.example.net berhasil.",
+            "hints": [
+                "Permintaan tidak pernah melewati PC-Design itu sendiri — permintaan ditolak sebelum mencapai Switch-Office.",
+                "PC-Design menunjuk ke alamat yang bukan Router sama sekali, jadi tidak ada jalur yang sah untuk mengirim lalu lintas keluar.",
+                "Di PC-Design, atur Gateway Default ke alamat Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Setiap perangkat memerlukan Gateway Default yang menunjuk ke Router nyata di subnet yang sama. Jika alamat gateway menunjuk ke tempat lain, paket keluar langsung ditolak karena perangkat tidak memiliki jalur keluar dari jaringan lokal."
+        },
+        "ru": {
+            "title": "Нет ответа от сайта магазина",
+            "story": "Отдел продаж сообщает, что PC-Design не может открыть корпоративный сайт магазина с этого утра. Они подозревают, что вся интернет-соединение в офисе упало.",
+            "objective": "Добиться успешного выполнения HTTP-запроса от PC-Design к shop.example.net.",
+            "hints": [
+                "Запрос не проходит дальше самого PC-Design — он отбрасывается ещё до Switch-Office.",
+                "PC-Design указывает на адрес, который вообще не является маршрутизатором, поэтому у него нет действительного пути для отправки исходящего трафика.",
+                "На PC-Design установите Шлюз по умолчанию на адрес Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Каждому устройству нужен Шлюз по умолчанию, который указывает на реальный маршрутизатор в той же подсети. Если адрес шлюза указывает в другое место, исходящие пакеты немедленно отбрасываются, так как устройство не имеет маршрута выхода из локальной сети."
+        },
+        "it": {
+            "title": "Nessuna Risposta dal Sito del Negozio",
+            "story": "Il team di vendite segnala che PC-Design non riesce ad aprire il sito web del negozio aziendale stamattina. Sospettano che l'intera connessione internet sia interrotta in ufficio.",
+            "objective": "Far sì che una richiesta HTTP da PC-Design a shop.example.net abbia successo.",
+            "hints": [
+                "La richiesta non supera PC-Design stesso — viene scartata prima ancora di raggiungere Switch-Office.",
+                "PC-Design punta a un indirizzo che non è affatto un router, quindi non ha un percorso valido per inviare il traffico in uscita.",
+                "Su PC-Design, imposta il Gateway predefinito all'indirizzo di Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Ogni dispositivo ha bisogno di un Gateway predefinito che punti a un router effettivo sulla sua stessa subnet. Se l'indirizzo del gateway punta altrove, i pacchetti in uscita vengono scartati immediatamente poiché il dispositivo non ha alcun percorso per lasciare la rete locale."
+        },
+        "tr": {
+            "title": "Mağaza Web Sitesinden Yanıt Yok",
+            "story": "Satış ekibi, PC-Design'in bu sabah şirketin mağaza web sitesini açamadığını bildiriyor. Ofisteki tüm internet bağlantısının kesildiğinden şüpheleniyorlar.",
+            "objective": "PC-Design'den shop.example.net'e bir HTTP isteğinin başarılı olmasını sağlayın.",
+            "hints": [
+                "İstek PC-Design'in kendisini asla geçemiyor — Switch-Office'e ulaşmadan önce düşürülüyor.",
+                "PC-Design, hiç bir router olmayan bir adrese işaret ediyor, bu nedenle giden trafik göndermek için geçerli bir yolu yok.",
+                "PC-Design'de varsayılan ağ geçidini Router-Main'in adresi olan 10.0.8.254 olarak ayarlayın."
+            ],
+            "explanation": "Her cihazın kendi alt ağında gerçek bir router'ı gösteren bir varsayılan ağ geçidine ihtiyacı vardır. Ağ geçidi adresi başka yere işaret ederse, cihazın yerel ağından çıkış yolu olmadığı için giden paketler anında düşürülür."
+        },
+        "th": {
+            "title": "ไม่มีการตอบสนองจากเว็บไซต์ร้านค้า",
+            "story": "ทีมฝ่ายขายรายงานว่า PC-Design ไม่สามารถเปิดเว็บไซต์ร้านค้าของบริษัทในเช้านี้ได้ พวกเขาสงสัยว่าการเชื่อมต่ออินเทอร์เน็ตทั้งหมดในสำนักงานดับลงแล้ว",
+            "objective": "ทำให้คำขอ HTTP จาก PC-Design ไปยัง shop.example.net สำเร็จ",
+            "hints": [
+                "คำขอไม่เคยผ่าน PC-Design เอง — มันถูกทิ้งก่อนที่จะถึง Switch-Office",
+                "PC-Design ชี้ไปที่ที่อยู่ที่ไม่ใช่เราเตอร์เลย ดังนั้นจึงไม่มีเส้นทางที่ถูกต้องสำหรับการส่งการรับส่งข้อมูลขาออก",
+                "บน PC-Design ให้ตั้งค่าเกตเวย์เริ่มต้นเป็นที่อยู่ของ Router-Main 10.0.8.254"
+            ],
+            "explanation": "ทุกอุปกรณ์ต้องการเกตเวย์เริ่มต้นที่ชี้ไปยังเราเตอร์จริงบนเซ็บเน็ตของตัวเอง หากที่อยู่เกตเวย์ชี้ไปที่อื่น แพ็กเก็ตขาออกจะถูกทิ้งทันทีเนื่องจากอุปกรณ์ไม่มีเส้นทางออกจากเครือข่ายท้องถิ่น"
+        },
+        "vi": {
+            "title": "Không Nhận Phản Hồi Từ Trang Web Cửa Hàng",
+            "story": "Nhóm bán hàng báo cáo rằng PC-Design không thể mở trang web cửa hàng của công ty sáng nay. Họ nghi ngờ rằng toàn bộ kết nối internet trong văn phòng đã bị gián đoạn.",
+            "objective": "Tạo cho yêu cầu HTTP từ PC-Design đến shop.example.net thành công.",
+            "hints": [
+                "Yêu cầu không bao giờ vượt qua PC-Design — nó bị loại bỏ trước khi chạm tới Switch-Office.",
+                "PC-Design trỏ đến một địa chỉ không phải là bộ định tuyến nào cả, nên nó không có tuyến đường hợp lệ để gửi lưu lượng truy cập đi.",
+                "Trên PC-Design, hãy đặt cổng mặc định thành địa chỉ của Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Mỗi thiết bị cần một cổng mặc định trỏ đến bộ định tuyến thực tế trên cùng một mạng con. Nếu địa chỉ cổng trỏ đến nơi khác, các gói tin đi sẽ bị loại bỏ ngay lập tức vì thiết bị không có tuyến đường rời khỏi mạng cuc bộ của nó."
+        },
+        "af": {
+            "title": "Geen Reaksie Van die Winkelwebtuiste",
+            "story": "Die verkoopspan meld dat PC-Design die maatskappy se winkelwebtuiste vanmore nie kan oopmaak nie. Hulle vermoed dat die hele internetverbinding in die kantoor af is.",
+            "objective": "Maak seker dat 'n HTTP-versoek van PC-Design na shop.example.net slaag.",
+            "hints": [
+                "Die versoek kom nooit verby PC-Design self nie — dit word weggegooi voordat dit selfs Switch-Office bereik.",
+                "PC-Design wys na 'n adres wat glad nie 'n router is nie, dus het dit geen geldige pad om uitgaande verkeer te stuur nie.",
+                "Op PC-Design, stel die verstek-gateway in op Router-Main se adres, 10.0.8.254."
+            ],
+            "explanation": "Elke toestel benodig 'n verstek-gateway wat na 'n werklike router op sy eie subnetwerk wys. As die gatewey-adres elders wys, word uitgaande pakkette onmiddellik verwerp omdat die toestel geen pad van sy plaaslike netwerk af het nie."
+        },
+        "am": {
+            "title": "ከShop Site ምንም ምላሽ የለም",
+            "story": "የሽያጭ ቡድኑ ዛሬ ጠዋት PC-Design ሰዋሳዊ የቤተሰብ ድረ ገጽ ማስቀመጥ ሳይችል ዛሬ ምሪ ሪፖርት ያቀርበዋል። ሙሉ የበይነ መረብ ግንኙነት በቢሮው ውስጥ ዝቅ ብሏል ሚል ይጠረጠራሉ።",
+            "objective": "ከ PC-Design ወደ shop.example.net የ HTTP ጥያቄ ስኬታማ እንደሆነ ያስቀምጡ።",
+            "hints": [
+                "ጥያቄው PC-Design ራሱን ሳያልፍ አይሄድም — ወደ Switch-Office ከመድረሱ በፊት ተወርዷል።",
+                "PC-Design ወደ ራውተር ያልሆነ አድራሻ ያመሰክራል፣ ስለዚህ ወደ ውጫዊ ትራፊክ ዋጋ ያለው ቦታ የለውም።",
+                "PC-Design ላይ ነባሪ ጌትዌይን ወደ Router-Main አድራሻ 10.0.8.254 ያዘጋጁ።"
+            ],
+            "explanation": "እያንዳንዱ መሳሪያ በራሱ ሱብኔት ላይ ወደ ትክክለኛ ራውተር የሚያመለክት ነባሪ ጌትዌይ ያስፈልገዋል። ጌትዌይ አድራሻ ሌላ ቦታ ያመለክቱ ከሆነ፣ መሳሪያው በአካባቢውለ አውታረ መረብ ውስጥ ምንም መንገድ ስለሌለው ወደ ውጭ ፓኬቶች ወዲያውኑ ይወድቃሉ።"
+        },
+        "ar": {
+            "title": "لا توجد استجابة من موقع المتجر",
+            "story": "يبلغ فريق المبيعات أن PC-Design لا يستطيع فتح موقع متجر الشركة هذا الصباح. يشكون في أن اتصال الإنترنت بالكامل معطل في المكتب.",
+            "objective": "اجعل طلب HTTP من PC-Design إلى shop.example.net ينجح.",
+            "hints": [
+                "الطلب لا يتجاوز PC-Design نفسه — يتم حذفه قبل وصوله إلى Switch-Office.",
+                "PC-Design يشير إلى عنوان ليس بموجه على الإطلاق، لذا لا توجد طريقة صحيحة لإرسال حركة المرور الصادرة.",
+                "على PC-Design، اضبط البوابة الافتراضية على عنوان Router-Main، 10.0.8.254."
+            ],
+            "explanation": "كل جهاز يحتاج إلى بوابة افتراضية تشير إلى موجه فعلي على شبكته الخاصة. إذا كان عنوان البوابة يشير في مكان آخر، فسيتم حذف الحزم الصادرة على الفور لأن الجهاز ليس لديه مسار خارج شبكته المحلية."
+        },
+        "az": {
+            "title": "Shop Saytından Cavab Yoxdur",
+            "story": "Satış komandası bildirir ki, PC-Design bu sabah şirkətin mağaza veb-saytını aça bilmir. Bütün internet bağlantısının ofisində yerində olduğunu ehtimal edirlər.",
+            "objective": "PC-Design-dən shop.example.net-ə olan HTTP sorğusunun uğurlu olmasını təmin edin.",
+            "hints": [
+                "Sorğu PC-Design-ın özünü keçmir — Switch-Office-ə çatmazdan əvvəl silinir.",
+                "PC-Design ümumiyyətlə router olmayan bir ünvana işarə edir, buna görə də xarici trafik göndərmək üçün heç bir etibarlı yol yoxdur.",
+                "PC-Design-da defolt şlüzü Router-Main-in ünvanı 10.0.8.254-ə təyin edin."
+            ],
+            "explanation": "Hər bir cihazın öz subneti-ndə həqiqi bir marşrutlaşdırıcıya işarə edən defolt şlüzə ehtiyacı var. Şlüz ünvanı başqa yerə işarə edirsə, cihazın yerli şəbəkəsindən çıxış yolu olmadığı üçün xarici paketlər dərhal silinir."
+        },
+        "be": {
+            "title": "Няма адказу ад сайта скліда",
+            "story": "Команда прадажаў паведамляе, што PC-Design не можа адкрыць сайт магазіна кампаніі гэтай раніцы. Яны падазрэваюць, што ўсё інтэрнет-злучэнне адключаны ў офісе.",
+            "objective": "Пакіньце запыт HTTP ад PC-Design да shop.example.net, каб ён быў паспяхо́вым.",
+            "hints": [
+                "Запыт не прайду́ за PC-Design — ён выдаляецца да прыбыцця ў Switch-Office.",
+                "PC-Design выказвае адрас, які яваўляецца не маршрутызатарам, таму няма адпаведнага шляху для адхо́дніцкага трафіку.",
+                "На PC-Design задайце шлюз па змаўчанні на адрас Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Кожнаму прыладу потрэбны шлюз па змаўчанні, які указвае на сапраўдны маршрутызатар у яго ўласнай сетцы. Калі адрас шлюза указвае на іншае месца, пакеты, якія выходзяць, адразу ж выдаляюцца, паколькі прылада не мае шляху з яе мясцовай сеткі."
+        },
+        "bg": {
+            "title": "Няма отговор от сайта на магазина",
+            "story": "Екипът на продажбите докладва, че PC-Design не може да отвори уебсайта на магазина на компанията утринта. Те подозират, че цялата интернет връзка е прекъсната в офиса.",
+            "objective": "Получете успешен HTTP запит от PC-Design до shop.example.net.",
+            "hints": [
+                "Запитът никога не преминава PC-Design — он бива изтрит преди да стигне до Switch-Office.",
+                "PC-Design е насочен към адрес, който изобщо не е маршрутизатор, така че няма валиден път за изходящ трафик.",
+                "На PC-Design задайте шлюза по подразбиране на адреса на Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Всеки уред се нуждае от шлюз по подразбиране, който указва на реален маршрутизатор в собствената му подмрежа. Ако адресът на шлюза указва другаде, изходящите пакети се изтриват незабавно, тъй като устройството няма пътека извън локалната си мрежа."
+        },
+        "bn": {
+            "title": "শপ সাইটে কোনো প্রতিক্রিয়া নেই",
+            "story": "বিক্রয় দল জানায় যে PC-Design আজ সকালে কোম্পানির শপ ওয়েবসাইট খুলতে পারছে না। তারা সন্দেহ করছে অফিসের সম্পূর্ণ ইন্টারনেট সংযোগ বন্ধ হয়ে গেছে।",
+            "objective": "PC-Design থেকে shop.example.net এ একটি HTTP অনুরোধ সফল করুন।",
+            "hints": [
+                "অনুরোধটি কখনো PC-Design-এর বাইরে যায় না — এটি Switch-Office পৌঁছানোর আগেই ড্রপ হয়ে যায়।",
+                "PC-Design এমন একটি অ্যাড্রেস দেখাচ্ছে যা রাউটার নয়, তাই বহিরাগত ট্রাফিক পাঠানোর জন্য কোনো বৈধ পথ নেই।",
+                "PC-Design-এ ডিফল্ট গেটওয়ে Router-Main-এর অ্যাড্রেস 10.0.8.254-তে সেট করুন।"
+            ],
+            "explanation": "প্রতিটি ডিভাইসের একটি ডিফল্ট গেটওয়ে প্রয়োজন যা তার নিজস্ব সাবনেটে একটি প্রকৃত রাউটারের দিকে নির্দেশ করে। যদি গেটওয়ে অ্যাড্রেস অন্যত্র নির্দেশ করে, তাহলে বহিরাগত প্যাকেট অবিলম্বে ড্রপ হয়ে যায় কারণ ডিভাইসের স্থানীয় নেটওয়ার্কের বাইরে কোনো পথ নেই।"
+        },
+        "ca": {
+            "title": "Sense resposta del lloc de la botiga",
+            "story": "L'equip de vendes reporta que PC-Design no pot obrir el lloc web de la botiga de l'empresa avui al matí. Sospiten que tota la connexió a internet de l'oficina està caiguda.",
+            "objective": "Aconseguiu que una sol·licitud HTTP de PC-Design a shop.example.net tingui èxit.",
+            "hints": [
+                "La sol·licitud mai no passa de PC-Design mateix — es descarta abans de tenir contacte amb Switch-Office.",
+                "PC-Design apunta a una adreça que no és un router, así que no té cap ruta válida per enviar tràfic sortint.",
+                "A PC-Design, establiu la passarel·la per defecte a l'adreça del Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Cada dispositiu necessita una passarel·la per defecte que apunti a un router real a la seva pròpia subxarxa. Si l'adreça de la passarel·la apunta a un altre lloc, els paquets sortints es descartem immediatament ja que el dispositiu no té cap camí fora de la seva xarxa local."
+        },
+        "cs": {
+            "title": "Žádná odpověď z obchodního webu",
+            "story": "Tým prodeje hlásí, že PC-Design dnes ráno nemůže otevřít webové stránky firemního obchodu. Podezírají, že je v kanceláři vypnuté celé internetové připojení.",
+            "objective": "Zajistěte, aby se požadavek HTTP z PC-Design na shop.example.net zdařil.",
+            "hints": [
+                "Požadavek nikdy neopustí samotný PC-Design — je zahozen předtím, než dosáhne Switch-Office.",
+                "PC-Design ukazuje na adresu, která není router, takže nemá platnou cestu pro odesílání odchozího provozu.",
+                "Na PC-Design nastavte Výchozí bránu na adresu Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Každé zařízení potřebuje výchozí bránu, která ukazuje na skutečný router v jeho vlastní podsíti. Pokud adresa brány ukazuje jinam, odchozí pakety se okamžitě zahazují, protože zařízení nemá cestu ven z místní sítě."
+        },
+        "da": {
+            "title": "Intet svar fra webstedet for butikken",
+            "story": "Salgsteamet rapporterer, at PC-Design ikke kan åbne virksomhedens butikwebsted i dag morges. De har mistanke om, at hele internetforbindelsen på kontoret er nede.",
+            "objective": "Få en HTTP-anmodning fra PC-Design til shop.example.net til at lykkes.",
+            "hints": [
+                "Anmodningen kommer aldrig ud over PC-Design selv — den bliver droppet, før den når Switch-Office.",
+                "PC-Design peger på en adresse, der slet ikke er en router, så den har ingen gyldig rute til at sende udgående trafik.",
+                "Indstil standardgatewayen på PC-Design til Router-Main's adresse, 10.0.8.254."
+            ],
+            "explanation": "Hvert apparat skal have en standardgateway, der peger på en faktisk router på dets eget undernet. Hvis gatewayadressen peger et anden sted hen, bliver udgående pakker smidt væk med det samme, da apparatet ikke har nogen vej ud af sit lokale netværk."
+        },
+        "el": {
+            "title": "Χωρίς απάντηση από τη σελίδα καταστήματος",
+            "story": "Η ομάδα πωλήσεων αναφέρει ότι ο PC-Design δεν μπορεί να ανοίξει την ιστοσελίδα του καταστήματος της εταιρείας αυτό το πρωί. Υποψιάζονται ότι ολόκληρη η σύνδεση στο διαδίκτυο του γραφείου είναι εκτός λειτουργίας.",
+            "objective": "Επιτύχετε μια αίτηση HTTP από PC-Design προς shop.example.net.",
+            "hints": [
+                "Το αίτημα δεν ξεπερνά ποτέ τον ίδιο τον PC-Design — απορρίπτεται πριν φτάσει ακόμη στο Switch-Office.",
+                "Ο PC-Design δείχνει σε μια διεύθυνση που δεν είναι καθόλου δρομολογητής, οπότε δεν έχει έγκυρη διαδρομή για την αποστολή εξερχόμενης κίνησης.",
+                "Στον PC-Design, ορίστε την προεπιλεγμένη πύλη στη διεύθυνση του Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Κάθε συσκευή χρειάζεται μια προεπιλεγμένη πύλη που δείχνει σε έναν πραγματικό δρομολογητή στο δικό της υποδίκτυο. Εάν η διεύθυνση της πύλης δείχνει αλλού, τα εξερχόμενα πακέτα απορρίπτονται αμέσως επειδή η συσκευή δεν έχει διαδρομή έξω από το τοπικό της δίκτυο."
+        },
+        "eu": {
+            "title": "Entzulea ez da erantzuten dendaren gunean",
+            "story": "Saltzen den taldeak adierazten du PC-Design ezin dezan irekitzen enpresaren dendan orria goizean. Ikuspegi dutenez osoa internet konexioa deskonektatuta dago bulego-erdia.",
+            "objective": "HTTP eskaera egitea PC-Design seadmea shop.example.net etara arrakasta amuekoa.",
+            "hints": [
+                "Eskaera ez da inoiz PC-Design halako gainditzen — uzten nabe Switch-Office etarik aurretik.",
+                "PC-Design jaregaki atzekontzat erelugo baina routera ez denari begietsi dute, beraz ez dautzke beti bidea irteera traffic egotzeko.",
+                "PC-Design seadmean atebidea lehenetsia sartu Router-Main-en gataza zeina, 10.0.8.254."
+            ],
+            "explanation": "Bederatze seadmak badituzte beharraren batek atebidea lehenetsia adierazona egon beharrengan erribatzea galek beten hariatua. Baldin ere galea lehernetsiaren gatzeak adierazten salatzen, kale egiten eta besterikean paketeen aizetara gelditua dira zergatik galea ez deutzake biderik bete lokala sarea garren aldetik irten."
+        },
+        "fa": {
+            "title": "بدون پاسخ از سایت فروشگاه",
+            "story": "تیم فروش گزارش می‌دهد که PC-Design امروز صبح نمی‌تواند وبسایت فروشگاه شرکت را باز کند. آن‌ها مشکوک هستند که کل اتصال اینترنت در دفتر قطع شده است.",
+            "objective": "درخواست HTTP را از PC-Design به shop.example.net موفق کنید.",
+            "hints": [
+                "درخواست هرگز از PC-Design فراتر نمی‌رود — قبل از رسیدن به Switch-Office کنار گذاشته می‌شود.",
+                "PC-Design به آدرسی اشاره می‌کند که اصلاً روتر نیست، پس هیچ مسیر معتبری برای ارسال ترافیک خروجی ندارد.",
+                "روی PC-Design، دروازه پیش‌فرض را به آدرس Router-Main تنظیم کنید: 10.0.8.254."
+            ],
+            "explanation": "هر دستگاه به دروازه پیش‌فرضی نیاز دارد که به یک روتر واقعی در همان زیرشبکه اشاره کند. اگر آدرس دروازه به جای دیگری اشاره کند، بسته‌های خروجی فوراً کنار گذاشته می‌شوند زیرا دستگاه راهی برای خروج از شبکه محلی خود ندارد."
+        },
+        "fi": {
+            "title": "Ei vastausta kauppasivulta",
+            "story": "Myyntitiimi raportoi, että PC-Design ei pysty avaamaan yrityksen verkkokauppaa tänä aamuna. He epäilevät, että koko internetyhteys on poikki toimistolla.",
+            "objective": "Saada HTTP-pyyntö PC-Design-laitteelta shop.example.net-sivulle onnistuneesti.",
+            "hints": [
+                "Pyyntö ei pääse koskaan PC-Design-laitteen ohi — se pudotetaan ennen kuin se edes saavuttaa Switch-Office-laitteen.",
+                "PC-Design osoittaa osoitteeseen, joka ei ole lainkaan reitittäjä, joten sillä ei ole kelvollista polkua lähtevälle liikenteelle.",
+                "Aseta PC-Design-laitteella oletusyhdyskäytäväksi Router-Main:n osoite 10.0.8.254."
+            ],
+            "explanation": "Jokaisella laitteella on oltava oletusyhdyskäytävä, joka osoittaa todelliselle reitittäjälle sen omassa aliverkossa. Jos yhdyskäytävän osoite osoittaa muualle, lähtevät paketit pudotetaan välittömästi, koska laitteella ei ole reittiä pois paikallisesta verkosta."
+        },
+        "fil": {
+            "title": "Walang Tugon Mula sa Shop Site",
+            "story": "Ang sales team ay nag-ulat na ang PC-Design ay hindi makakabuksan ng website ng shop ng kumpanya ngayong umaga. Pinaghihinala nila na ang buong internet connection ay nabigo sa opisina.",
+            "objective": "Gawing matagumpay ang HTTP request mula PC-Design hanggang shop.example.net.",
+            "hints": [
+                "Ang request ay hindi kailanman umabot sa PC-Design — ito ay ibinababa bago pa man ito makaabot sa Switch-Office.",
+                "Ang PC-Design ay nakaturo sa isang address na hindi kahit router, kaya walang valid na daan para sa outbound traffic.",
+                "Sa PC-Design, itakda ang default gateway sa address ng Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Bawat device ay kailangan ng default gateway na nakaturo sa isang tunay na router sa sarili nitong subnet. Kung ang gateway address ay nakaturo sa ibang lugar, ang outbound packets ay agad na ibinababa dahil ang device ay walang daan upang umalis sa sarili nitong local network."
+        },
+        "gl": {
+            "title": "Sen Resposta do Sitio da Tenda",
+            "story": "O equipo de vendas informa que PC-Design non pode abrir o sitio web da empresa esta mañá. Sospechan que toda a conexión a internet está caída na oficina.",
+            "objective": "Conseguir que unha solicitude HTTP desde PC-Design a shop.example.net teña éxito.",
+            "hints": [
+                "A solicitude non vai máis alá do propio PC-Design — é descartada antes de chegar a Switch-Office.",
+                "PC-Design apunta a un enderezo que non é un Router en absoluto, polo que non ten onde enviar tráfico saínte válido.",
+                "En PC-Design, estabelece a Pasarela predeterminada á dirección de Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Todo dispositivo precisa dunha Pasarela predeterminada que apunte a un verdadeiro Router na súa propia subrede. Se o enderezo da pasarela apunta noutro lugar, os paquetes saíntes son descartados inmediatamente xa que o dispositivo non ten camiño fora da súa rede local."
+        },
+        "gu": {
+            "title": "શોપ સાઈટમાંથી કોઈ પ્રતિક્રિયા નથી",
+            "story": "વિક્રય ટીમ અહેવાલ આપે છે કે PC-Design આજ સવારે કંપનીની શોપ વેબસાઈટ ખોલી શકતું નથી. તેમને શંકા છે કે સમગ્ર ઇન્ટરનેટ કનેક્શન ઓફિસમાં બંધ છે.",
+            "objective": "PC-Design થી shop.example.net માટે HTTP વિનંતી સફળ થાય તે સુનિશ્ચિત કરો.",
+            "hints": [
+                "વિનંતી PC-Design પોતાને આગળ ક્યારેય જતી નથી — તે Switch-Office સુધી પણ પહોંચે તે પહેલાં તેને મૂકી દેવામાં આવે છે.",
+                "PC-Design એક એવાને સરનામું પર નિર્દેશ કરે છે જે Router તો બિલકુલ નથી, તેથી તેની પાસે માન્ય બહિર્ગમન ટ્રાફિક મોકલવાનું ક્યાં નથી.",
+                "PC-Design પર, ડિફૉલ્ટ ગેટવે Router-Main નાં સરનામું, 10.0.8.254 પર સેટ કરો."
+            ],
+            "explanation": "દરેક ઉપકરણને ડિફૉલ્ટ ગેટવે જરૂર છે જે તેના પોતાના સબનેટ પર વાસ્તવિક Router તરફ નિર્દેશ કરે. જો ગેટવે સરનામું બીજે તરફ નિર્દેશ કરે, તો બહિર્ગમન પેકેટો તરત જ મૂકી દેવામાં આવે છે કારણ કે ઉપકરણ પાસે તેના સ્થાનિક નેટવર્કની બહાર કોઈ રસ્તો નથી."
+        },
+        "he": {
+            "title": "אין תגובה מאתר החנות",
+            "story": "צוות המכירות מדווח כי PC-Design לא יכול לפתוח את אתר החנות של החברה הבוקר. הם חושדים שכל חיבור האינטרנט למטה בעיר הקטנה.",
+            "objective": "הצליח בהצלחה בקשת HTTP מ-PC-Design ל-shop.example.net.",
+            "hints": [
+                "הבקשה לא עוברת מעבר ל-PC-Design עצמו — היא מושלכת לפני שהיא אפילו מגיעה ל-Switch-Office.",
+                "PC-Design מצביע לכתובת שהיא בכלל לא Router, ולכן אין לו לאן שלוח תעבורה יוצאת תקנית.",
+                "ב-PC-Design, הגדר את שער ברירת המחדל לכתובת של Router-Main, 10.0.8.254."
+            ],
+            "explanation": "כל התקן זקוק לשער ברירת מחדל המצביע לנתב ממשי בתת-הרשת שלו. אם כתובת השער מצביעה לאחרים, מנות יוצאות מושלכות מיד מכיוון שלהתקן אין נתיב מחוץ לרשת המקומית שלו."
+        },
+        "hr": {
+            "title": "Nema Odgovora s Web-stranice Trgovine",
+            "story": "Prodajni tim javlja da PC-Design ne može otvoriti web-stranicu trgovine tvrtke ovo jutro. Sumnjaju da je cijela internetska veza prekinuta na kanalu.",
+            "objective": "Omogući da HTTP zahtjev s PC-Design na shop.example.net uspije.",
+            "hints": [
+                "Zahtjev ne ide dalje od samog PC-Design — ostavljen je prije nego što čak i dosegne Switch-Office.",
+                "PC-Design pokazuje na adresu koja uopće nije Router, pa nema gdje slati validni odlazni promet.",
+                "Na PC-Design, postavi Zadani pristupnik na adresu Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Svaki uređaj trebuje Zadanu pristupnika koji pokazuje na pravilan Router na svojoj vlastitoj podmreži. Ako je adresa pristupnika drugdje, odlazni paketi se odmah odbacuju jer uređaj nema puta van svoje lokalne mreže."
+        },
+        "hu": {
+            "title": "Nincs Válasz az Üzlet Webhelyéről",
+            "story": "Az értékesítési csapat azt jelenti, hogy a PC-Design ma reggel nem tudja megnyitni a vállalat üzletét. Azt gyanítják, hogy az egész internetkapcsolat az irodában le van állítva.",
+            "objective": "Biztosítson egy HTTP kérést PC-Design-ből shop.example.net-re sikeresen.",
+            "hints": [
+                "A kérés nem megy túl a PC-Design-en — el lett dobva, mielőtt még a Switch-Office-hez érne.",
+                "A PC-Design olyan címre mutat, amely egyáltalán nem Router, így nincsen érvényes kimenő forgalom továbbítási helye.",
+                "A PC-Design-nél állítsa az alapértelmezett átjárót a Router-Main címére, 10.0.8.254."
+            ],
+            "explanation": "Minden eszköznek szüksége van egy alapértelmezett átjáróra, amely a saját alhálózatán lévő valódi Router-re mutat. Ha az átjáró címe máshová mutat, a kimenő csomagok azonnal el lesznek dobva, mivel az eszköznek nincs útja a helyi hálózatán kívül."
+        },
+        "hy": {
+            "title": "Shop Կայքից Պատասխան Չկա",
+            "story": "Վաճառքի թիմը հաղորդում է, որ PC-Design չի կարող բացել ընկերության shop կայքը այս առավոտ։ Նրանք կասկածում են, որ ամբողջ ինտերնետային կապը անջատված է գրասենյակում։",
+            "objective": "PC-Design-ից shop.example.net հասցեին HTTP հարցում ունենալ հաջողված:",
+            "hints": [
+                "Հարցումը երբեք չի անցնում PC-Design-ից շուտ — այն անջատվում է նույնիսկ Switch-Office-ին հասնելուց առաջ:",
+                "PC-Design-ը ուղղված է հասցեի, որը ընդամենը ռուտեր չէ, այնպես որ այն վավեր տեղ չունի արտաքին տրաֆիկ ուղարկելու համար:",
+                "PC-Design-ում սահմանեք Լռելյայն դարպաս ՝ Router-Main-ի հասցեին, 10.0.8.254:"
+            ],
+            "explanation": "Յուրաքանչյուր սարք պետք է ունենա Լռելյայն դարպաս, որը ցույց է տալիս իր սեփական ցանցի վրա փաստացի ռուտերի: Եթե դարպասի հասցեն ուղղված է այլ վայրում, ելքային փաթեթները անջատվում են անմիջապես, քանի որ սարքը իր տեղական ցանցից դուրս ճանապարհ չունի:"
+        },
+        "is": {
+            "title": "Engin Svörun Frá Shop Vefnum",
+            "story": "Sölumenningin tilkynnti að PC-Design geti ekki opnað verslunarvefsíðu fyrirtækisins í þetta skipti. Þeir grunar að allri internettengingu sé slökkt á skrifstofu.",
+            "objective": "Fá HTTP beiðni frá PC-Design til shop.example.net til að dafna.",
+            "hints": [
+                "Beiðnin fer aldrei fram úr PC-Design sjálfu — hún er slegin út áður en hún nær til Switch-Office.",
+                "PC-Design benda á heimilisfang sem er endalaust ekki ástöð, svo það hefur ekkert gilt ástæðu til að senda útgangsgögn.",
+                "Á PC-Design, stilltu Sjálfgefna gátt á heimilisfang Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Öll tæki þurfa Sjálfgefna gátt sem bendir á raunverulega ástöð á sinni eigin undirneti. Ef gáttarheimilisfang bendir annað, þá falla útgangarpakkar strax vegna þess að tækið hefur enga leið frá staðbundnu neti sínu."
+        },
+        "ka": {
+            "title": "მაგაზიის საიტიდან პასუხი არ არის",
+            "story": "გაყიდვების გუნდი ცნობაარს აკეთებს, რომ PC-Design ვერ აკეთებს კომპანიის მაგაზიის ვებსაიტის გახსნას დღეს დილით. მათ ეჭვი აქვთ, რომ ოფისში სრული ინტერნეტ კავშირი ავარიულია.",
+            "objective": "მიუღია HTTP მოთხოვნა PC-Design-იდან shop.example.net-მდე წარმატებული.",
+            "hints": [
+                "მოთხოვნა არასოდეს გადის PC-Design-იდან თავის — ის შლის Switch-Office-ზე მისვლამდე.",
+                "PC-Design არის მიმართული მისამართზე, რომელი რუტერი არ არის საერთოდ, ასე რომ მას აქვს არაფერი მოქმედი გამოსატანი ტრაფიკის გასაგზავნად.",
+                "PC-Design-ზე დააყენეთ ნაგულისხმევი შლუზი Router-Main-ის მისამართზე, 10.0.8.254."
+            ],
+            "explanation": "თითოეულ მოწყობილობას აქვს ნაგულისხმევი შლუზი, რომელიც მიუთითებს რეალური რუტერის თავის სუბნეტზე. თუ შლუზის მისამართი მიუთითებს სხვას, გამოსატანი პაკეტები მყისვე ჩერდება, რადგან მოწყობილობას თავის ლოკალური ქსელიდან გამოსავალი გზა არ აქვს."
+        },
+        "kk": {
+            "title": "Дүкен Сайтынан Жауап Жоқ",
+            "story": "Сатыс командасы хабарлайды, PC-Design осы таңертең компанияның дүкен веб-сайтын ашы алмайды. Олар офисте бүтін интернет байланысының ажыратылғанына күмәнәнеді.",
+            "objective": "PC-Design-дан shop.example.net-қа HTTP сұрауы сәтті болуына байланысты.",
+            "hints": [
+                "Сұрау ешқашан PC-Design-нан өтпейді — ол Switch-Office-ке жеткенінен бұрын ажыратылады.",
+                "PC-Design әдепкі рәтінде бір мекенжайға есептелген, ол рүтер емес, сондықтан ол шығыс тралақын жіберуге арналған жарамды орын жоқ.",
+                "PC-Design-де Әдепкі шлюзді Router-Main мекенжайына, 10.0.8.254-ке орнатыңыз."
+            ],
+            "explanation": "Әрбір құрылғының өз ішкі желісіндегі нағыз маршруттағыш көрсететін Әдепкі шлюзі болуы керек. Егер шлюз мекенжайы басқа жерге көрсетілсе, шығыс пакеттері ұйқасына ажыратылады, өйткені құрылғының жергілік желісінен шығу жолы жоқ."
+        },
+        "km": {
+            "title": "គ្មានការឆ្លើយឆ្លង ពីក្រុមហ៊ុនលក់នេះ",
+            "story": "ក្រុមលក់ដែលរាយការណ៍ថា PC-Design មិនអាចបើកគេហទំព័រហាង example.net នៃក្រុមហ៊ុនបាននៅពេលព្រឹក។ ពួកគេមានការសង្ស័យថាការតភ្ជាប់អ៊ីនធឺណិតទាំងលេងមិនដំណើរការក្នុងការិយាល័យ។",
+            "objective": "ទទួលបាននូវសំណើ HTTP ពី PC-Design ទៅ shop.example.net ដែលមានលក្ខណៈបង្ហាញលក្ខណៈសម្រដ្ឋ។",
+            "hints": [
+                "សំណើមិនដែលឆ្លងកាត់ PC-Design ដោយខ្លួនវា — វាត្រូវបានលុបចោលលហើយមិនទាន់បានដល់ Switch-Office។",
+                "PC-Design ត្រូវបានចង្អុលបង្ហាញទៅលើអាសយដ្ឋាននៃ Router មិនមែនទេ ដូច្នេះវាមិនមានកន្លែងមួយដែលត្រឹមត្រូវដើម្បីផ្ញើចរាចរណ៍ខាងក្រៅ។",
+                "នៅលើ PC-Design កំណត់ការកំណត់ច្រក Router-Main ទៅលើ 10.0.8.254។"
+            ],
+            "explanation": "ឧបករណ៍នីមួយៗត្រូវការការកំណត់ច្រក ដែលចង្អុលបង្ហាញលើ Router ពិតប្រាកដនៅលើ subnet របស់វា។ ប្រសិនបើអាសយដ្ឋាននៃច្រកចង្អុលបង្ហាញនៅកន្លែងផ្សេង ដោះស្រាយលេខដែលផ្ទុកទិន្នន័យដែលចេញមកត្រូវបានលុបចោលលម្ហាង ដោយសារតែឧបករណ៍មិនមាន path នៃបណ្ដាញក្នុងស្រុក។"
+        },
+        "kn": {
+            "title": "ಶಾಪ್ ಸೈಟ್‌ನಿಂದ ಪ್ರತಿಕ್ರಿಯೆ ಇಲ್ಲ",
+            "story": "ಮಾರಾಟ ತಂಡವು ವರದಿ ಮಾಡುತ್ತದೆ ಎಂದರೆ PC-Design ಇಂದು ಬೆಳಿಗ್ಗೆ ಕಂಪನಿಯ ಶಾಪ್ ವೆಬ್‌ಸೈಟ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ. ಅವರು ಸಂಪೂರ್ಣ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಕಛೇರಿಯಲ್ಲಿ ಬೀಳಿ ಹೋಗಿದೆ ಎಂದು ಅನುಮಾನಿಸುತ್ತಾರೆ.",
+            "objective": "PC-Design ನಿಂದ shop.example.net ಗೆ ಒಂದು HTTP ವಿನಂತಿ ಯಶಸ್ವಿಯಾಗುವಂತೆ ಮಾಡಿ.",
+            "hints": [
+                "ವಿನಂತಿ PC-Design ಅನ್ನು ಎಂದಿಗೂ ಮಿಂಚಲು ಮೈಸಿತ್ತಿಲ್ಲ — ಇದನ್ನು Switch-Office ಗೆ ಮೊದಲೇ ಬಿಸಿ ಹೊಡೆಯಲಾಗಿದೆ.",
+                "PC-Design ಒಂದು ಸರಣಿಯನ್ನು ತೋರಿಸುತ್ತದೆ ಅದು ರೂಟರ್ ನಲ್ಲ, ಆದ್ದರಿಂದ ಹೊರಗಿನ ಟ್ರೆಫಿಕ್ ಪಠಿಸಲು ಇದರ ಹತ್ತಿರ ಯಾವುದೇ ಸಮರ್ಥ ದಾರಿ ಇಲ್ಲ.",
+                "PC-Design ನಲ್ಲಿ, ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಅನ್ನು Router-Main ನ ಸರಣಿ, 10.0.8.254 ಗೆ ಸೆಟ್ ಮಾಡಿ."
+            ],
+            "explanation": "ಪ್ರತಿಟೊ ಸಾಧನ ತನ್ನ ಸ್ವಂತ ಸಬ್‌ನೆಟ್‌ನಲ್ಲಿ ನಿಜವಾದ ರೂಟರ್‌ನನ್ನು ತೋರಿಸುವ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಅಗತ್ಯವಿದೆ. ಗೇಟ್‌ವೇ ಸರಣಿ ಬೇರೆ ಸ್ಥಾನವನ್ನು ತೋರಿಸಿದರೆ, ಹೊರಗಿನ ಪ್ಯಾಕೆಟ್‌ಗಳು ತಕ್ಷಣವೇ ಬಿಸಿ ಹೊಡೆಯಲಾಗುತ್ತವೆ ಏಕೆಂದರೆ ಸಾಧನ ತನ್ನ ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನ ಹೊರಗಿಂದ ಹೊರಬರಲು ಯಾವುದೇ ರಸ್ತೆ ಇಲ್ಲ."
+        },
+        "ky": {
+            "title": "Дүкөн сайтынан жооп жок",
+            "story": "Сатуу тобу бүгүн таң mentime PC-Design компаниянын дүкөн вебсайтын ача албаганын билдирет. Алар бүтүндөй интернет байланышы офисте үзүлүп калган деп сынамышат.",
+            "objective": "PC-Design ден shop.example.net бүгүн HTTP сурамынын ийгилүүсүнө жетишет.",
+            "hints": [
+                "Сураму эч качан PC-Design ден аттай албайт — ал Switch-Office сыйла бүтүнө чейин түшүрүлөт.",
+                "PC-Design маршрутка операдасына каап таралып жатат, ошондуктан чыгуу трафигин жиберүүнүн жолу жок.",
+                "PC-Design де демейки шлюзун Router-Main чегинин дареси 10.0.8.254 кылып коюңуз."
+            ],
+            "explanation": "Ар бир аппарат өз сабнетинде чыныгы маршрутчуну көрсөтө турган демейки шлюзге керек. Эгер шлюз дареси башка жерди көрсөтсө, чыгуу пакеттери бүтүнө түшүрүлөт, анткени аппаратта анын жергиликтүү тармагынан чыгуунун жолу жок."
+        },
+        "lo": {
+            "title": "ບໍ່ມີຄໍາຕອບຈາກເວັບໄຊທ໌ຮ້ານຄ້າ",
+            "story": "ທີມຂາຍລາຍງານວ່າ PC-Design ບໍ່ສາມາດເປີດເວັບໄຊທ໌ຮ້ານຄ້າຂອງບໍລິສັດໃນເຊົ້າວັນນີ້ໄດ້. ພວກເຂົາສົມມຸດວ່າການເຊື່ອມຕໍ່ Internet ທັງໝົດໃນສຳນັກງານຕັດຂາດ.",
+            "objective": "ເພື່ອໃຫ້ HTTP ຄໍາຂໍຈາກ PC-Design ເຖິງ shop.example.net ປະສົບຜົນສຳເລັດ.",
+            "hints": [
+                "ຄໍາຂໍບໍ່ເຄີຍເກີນໄປຫຼາຍ PC-Design ເອງ - ມັນໄດ້ຖືກຍົກເລີກກ່ອນທີ່ມັນຈະເຖິງ Switch-Office.",
+                "PC-Design ຊີ້ໄປທີ່ທີ່ຢູ່ທີ່ບໍ່ແມ່ນ Router ເລີຍ, ດັ່ງນັ້ນມັນບໍ່ມີວິທີທີ່ຖືກຕ້ອງເພື່ອສົ່ງທາງອອກ traffic.",
+                "ກ່ຽວກັບ PC-Design, ກໍານົດ Default gateway ເປັນ Router-Main ທີ່ຢູ່, 10.0.8.254."
+            ],
+            "explanation": "ທຸກອຸປະກອນຕ້ອງມີ Default gateway ທີ່ຊີ້ໄປທີ່Router ທີ່ແທ້ຈິງໃນ subnet ຂອງມັນ. ຖ້າທີ່ຢູ່ gateway ຊີ້ໄປບ່ອນອື່ນ, ແພ ອອກໄປຈະຖືກວາງໄວ້ດຽວນີ້ເພາະວ່າອຸປະກອນບໍ່ມີເສັ້ນທາງອອກຈາກເຄືອຂ່າຍທ້ອງຖິ່ນຂອງມັນ."
+        },
+        "lt": {
+            "title": "Nėra atsakymo iš parduotuvės svetainės",
+            "story": "Pardavimų komanda praneša, kad PC-Design šiandien ryto negali atidaryti bendrovės parduotuvės svetainės. Jie įtaria, kad visas interneto ryšys biure nutrūkęs.",
+            "objective": "Padaryti, kad HTTP užklausa iš PC-Design į shop.example.net būtų sėkminga.",
+            "hints": [
+                "Užklausa niekada nepraeis PC-Design — ji nupjauna dar prieš pasiekiant Switch-Office.",
+                "PC-Design nukreiptas į adresą, kuris iš viso nėra maršrutizatorius, todėl nėra tinkamo kelio siųsti siunčiamus duomenis.",
+                "PC-Design nustatykite numatytąjį šliuzą kaip Router-Main adresą, 10.0.8.254."
+            ],
+            "explanation": "Kiekvienas įrenginys turi numatytąjį šliuzą, kuris rodo į realų maršrutizatorių savo tinklelyje. Jei šliuzo adresas rodo į kitą vietą, siunčiamieji paketai iš karto nupjauni, nes įrenginys neturi kelio iš savo vietinio tinklo."
+        },
+        "lv": {
+            "title": "Nav atbildes no veikala vietnes",
+            "story": "Pārdošanas komanda ziņo, ka PC-Design šorīt nevar atvērt uzņēmuma veikala vietni. Viņi aizdomājas, ka visa interneta savienojums birojos ir pārrāvies.",
+            "objective": "Panākt, lai HTTP pieprasījums no PC-Design uz shop.example.net būtu sekmīgs.",
+            "hints": [
+                "Pieprasījums nekad nepārsniedz pašu PC-Design — tas tiek norauts pirms sasniegšanas Switch-Office.",
+                "PC-Design norāda uz adresi, kas vispār nav maršrutētājs, tāpēc nav likumīga ceļa izejošajam trafiku sūtīt.",
+                "PC-Design noklusējuma vārteja iestatiet kā Router-Main adresi, 10.0.8.254."
+            ],
+            "explanation": "Katram ierīcei ir nepieciešama noklusējuma vārteja, kas norāda uz faktisko maršrutētāju savā apakštīklā. Ja vārtejas adrese norāda citur, izejošie paketi tiek uzreiz norauti, jo ierīcei nav ceļa no sava lokālā tīkla."
+        },
+        "mk": {
+            "title": "Нема Одговор Од Shop Сајтот",
+            "story": "Тимот за продажба пријави дека PC-Design не може да го отвори веб-сајтот на компанијата овово утро. Тие сумневаат дека целата интернет врска е прекината во канцеларијата.",
+            "objective": "Направи HTTP барање од PC-Design до shop.example.net да успее.",
+            "hints": [
+                "Барањето никогаш не поминува покрај PC-Design себе — се паѓа пред да стигне до Switch-Office.",
+                "PC-Design е насочен кон адреса која вообще не е рутер, така што нема валидна одредба за испраќање на излезен сообраќај.",
+                "На PC-Design, постави Default gateway на адресата на Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Секој уред има потреба од Default gateway што покажува на вистински рутер на неговата сопствена подмрежа. Ако адресата на gateway-то покажува некаде другаде, излезните пакети се паѓаат веднаш бидејќи уредот нема патека од неговата локална мрежа."
+        },
+        "ml": {
+            "title": "Shop സൈറ്റിൽ നിന്ന് പ്രതികരണം ഇല്ല",
+            "story": "വിൽപ്പന ടീം റിപ്പോർട്ട് ചെയ്യുന്നത് PC-Design കമ്പനിയുടെ shop വെബ്സൈറ്റ് ഇന്ന് രാവിലെ തുറക്കാൻ കഴിയാത്തതാണ്. സമ്പൂർണ്ണ ഇന്റർനെറ്റ് കണക്ഷൻ ഓഫീസിൽ പ്രവർത്തിക്കാത്തതാണെന്ന് അവർ സംശയിക്കുന്നു.",
+            "objective": "PC-Design ൽ നിന്ന് shop.example.net ലേക്കുള്ള HTTP അഭ്യർത്ഥന വിജയിക്കാൻ ഉണ്ടാക്കുക.",
+            "hints": [
+                "അഭ്യർത്ഥന PC-Design നെ കടന്നതില്ല — അത് Switch-Office എത്തുന്നതിനു മുമ്പ് നിരസിക്കപ്പെട്ടിരിക്കുന്നു.",
+                "PC-Design ഒരു Router അല്ലാത്ത ഒരു അഡ്രസിലേക്ക് ചൂണ്ടിക്കാണിക്കുന്നു, അതിനാൽ ബാഹ്യ ട്രാഫിക് അയയ്ക്കാൻ അതിന് സാധുതയുള്ള ഘടനയില്ല.",
+                "PC-Design ൽ, ഡിഫോൾട്ട് ഗേറ്റ്‌വേ Router-Main ന്റെ അഡ്രസ്സ്, 10.0.8.254 എന്നതിലേക്ക് സജ്ജമാക്കുക."
+            ],
+            "explanation": "ഓരോ ഉപകരണത്തിനും ഡിഫോൾട്ട് ഗേറ്റ്‌വേ ആവശ്യമാണ്, അത് സ്വന്തം സബ്നെറ്റിൽ യഥാർത്ഥ Router നെ പോയിന്റ് ചെയ്യുന്നു. എങ്കിൽ gateway അഡ്രസ്സ് മറ്റൊരിടത്തേക്ക് പോയിന്റ് ചെയ്യുന്നു, ബാഹ്യ പാക്കറ്റുകൾ ഉടൻ നിരസിക്കപ്പെടും കാരണം ഉപകരണത്തിന് അതിന്റെ പ്രാദേശിക നെറ്റ്‌വർക്കിൽ നിന്ന് പോകാനുള്ള പാത ഇല്ല."
+        },
+        "mn": {
+            "title": "Shop Сайтаас Хариу Алга",
+            "story": "Борлуулалтын баг PC-Design компанийн shop вэбсайтыг өнөөдрийн өглөө нээх боломжгүй болсон гэж мэдээлэв. Бүхэл интернэт холболт офисд байхгүй байна гэж сэжээнэ.",
+            "objective": "PC-Design с shop.example.net рүүх HTTP асуулт амжилттай болгох.",
+            "hints": [
+                "Асуулт PC-Design өөрөөс хөдөлж амжаагүй — Switch-Office хүрэхээс өмнө унадаг.",
+                "PC-Design нь огтхон Router биш хаягрүүх чиглүүлэгдсэн байдаг тул гадаад урсгал илгээх хүчин төгөлдөр замгүй байна.",
+                "PC-Design дээр Default gateway-г Router-Main-ийн хаяг болох 10.0.8.254 руу тохируулна уу."
+            ],
+            "explanation": "Аливаа төхөөрөмж өөрийн дэд сүлжээнээс бодит ルーター рүүх чиглүүлэх Default gateway-тай байх ёстой. Хэрэв gateway хаяг өөр газар заасан бол гадаад пакет тэр даруй цохиогддог, учир нь төхөөрөмж нь нутаг дэвсгэлийн сүлжээнээс ямар ч зам байхгүй."
+        },
+        "mr": {
+            "title": "Shop Site कडून प्रतिसाद नाही",
+            "story": "विक्रय संघाने अहवाल दिला की PC-Design कंपनीची shop वेबसाइट आज सकाळी उघडू शकत नाही. त्यांना संपूर्ण इंटरनेट कनेक्शन कार्यालयात खाली आहे असा संशय आहे.",
+            "objective": "PC-Design कडून shop.example.net ला HTTP विनंती यशस्वी करा.",
+            "hints": [
+                "विनंती PC-Design स्वतःच पार होत नाही — ती Switch-Office पर्यंत पोहोचण्याआधी सोडली जाते.",
+                "PC-Design एका अशा पत्त्याकडे निर्देशित आहे जो वास्तविक Router नाही, म्हणून त्याला आउटबाउंड ट्रॅफिक पाठवण्यासाठी वैध पाथ नाही.",
+                "PC-Design वर, डिफॉल्ट गेटवे Router-Main च्या पत्त्यावर, 10.0.8.254 वर सेट करा."
+            ],
+            "explanation": "प्रत्येक डिव्हाइसला Default gateway आवश्यक आहे जो त्याच्या स्वतःच्या सबनेटवरील वास्तविक Router कडे निर्देशित करतो. जर gateway पत्ता इतरत्र निर्देशित करत असेल तर आउटबाउंड पॅकेट लगेच सोडले जातात कारण डिव्हाइसला त्याच्या स्थानिक नेटवर्कमधून बाहेर जाण्याचा कोणताही मार्ग नाही."
+        },
+        "ms": {
+            "title": "Tiada Respons Dari Laman Shop",
+            "story": "Pasukan penjualan melaporkan bahawa PC-Design tidak dapat membuka laman web shop syarikat pagi ini. Mereka mencurigai bahawa seluruh sambungan internet terputus di pejabat.",
+            "objective": "Dapatkan permintaan HTTP dari PC-Design ke shop.example.net berjaya.",
+            "hints": [
+                "Permintaan tidak pernah melewati PC-Design itu sendiri — ia dijatuhkan sebelum sampai ke Switch-Office.",
+                "PC-Design ditunjukkan ke alamat yang bukan Router sama sekali, jadi ia tidak mempunyai jalan yang sah untuk menghantar trafik keluar.",
+                "Pada PC-Design, tetapkan Get Laluan Lalai ke alamat Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Setiap peranti memerlukan Get Laluan Lalai yang menunjuk ke Router sebenar di subnetnya sendiri. Jika alamat gateway menunjuk ke tempat lain, paket keluar dijatuhkan serta-merta kerana peranti tidak mempunyai laluan keluar dari rangkaian setempat."
+        },
+        "my": {
+            "title": "Shop Site မှ ပြန်လည်အလိုက်အလျှောက် မရှိ",
+            "story": "အရောင်းအဖြန်အသင်းသည် PC-Design မှ ကုမ္ပဏီ၏ cater ဝက်ဘ်ဆိုက် shop.example.net ကို ဖွင့်၍ မရသည်ဟု သတင်းပို့သည်။ သူတို့သည် အစုလိုက်အပြုံလိုက် အင်တာနက်ချိတ်ဆက်မှု ရုံးတွင် ကျဆင်းသွားသည်ဟု သံသယ်ရှိသည်။",
+            "objective": "PC-Design မှ shop.example.net သို့ HTTP တောင်းဆိုမှု အောင်မြင်စေရန်။",
+            "hints": [
+                "တောင်းဆိုမှု PC-Design မှပဆုံးဆည်းဆည်ပြီး Switch-Office သို့ ရောက်မည်မ ကျေးဇူး။",
+                "PC-Design သည် Router မဟုတ်သော လိပ်စာသို့ အညွှန်းဖြစ်သည်။ ထို့ကြောင့် ထွက်ခွာသည့် လုံခြုံသော လမ်းကြောင်း မရှိသည်။",
+                "PC-Design တွင် Default Gateway ကို Router-Main၏ လိပ်စာ 10.0.8.254 သို့ ချိန်ညှိပါ။"
+            ],
+            "explanation": "အသုံးပြုမူ-မူတစ်ခုစီမှ ကိုယ်ပိုင် Subnet ရှိ ကျင်းဝင် Router အပြစ်တင်သော Default Gateway လိုအပ်သည်။ Gateway လိပ်စာမှ အခြားနေရာသို့ အညွှန်းခံရလျှင် ကွန်ပျူတာ၏ Local Network မှ ထွက်သည့်လမ်းမရှိသည်သည့်အတွက် ထွက်ပိတ်သည့် Packet များကို ချက်ချင်း ပယ်ဖျက်သည်။"
+        },
+        "ne": {
+            "title": "Shop Site बाट कुनै प्रतिक्रिया छैन",
+            "story": "बिक्रय दलले रिपोर्ट गरेको छ कि PC-Design ले आज बिहान कम्पनीको दोकान वेबसाइट shop.example.net खोल्न सक्दैन। तिनीहरूलाई शंका छ कि अफिसमा सम्पूर्ण इन्टरनेट जडान तल आएको हो।",
+            "objective": "PC-Design बाट shop.example.net मा HTTP अनुरोध सफल गर्नुहोस्।",
+            "hints": [
+                "अनुरोध PC-Design बाहिर कहिल्यै पनि जान्दैन — यो Switch-Office सम्म पनि पुग्नु अघी हटाइएको छ।",
+                "PC-Design एक ठेगानामा औंल्याएको छ जो Router नै होइन, त्यसैले यसको बाहिरी ट्राफिक पठाउनको लागि कुनै मान्य मार्ग छैन।",
+                "PC-Design मा, डिफल्ट गेटवे लाई Router-Main को ठेगाना 10.0.8.254 मा सेट गर्नुहोस्।"
+            ],
+            "explanation": "प्रत्येक साधनलाई आफ्नो साबनेटमा वास्तविक राउटरलाई औंल्याउने डिफल्ट गेटवे चाहिन्छ। यदि गेटवे ठेगाना अलैं औंल्याएको छ भने बाहिरी प्याकेटहरू तुरुन्त हटाइन्छन् किनभने साधनको स्थानीय नेटवर्क बाहिर कुनै मार्ग छैन।"
+        },
+        "nl": {
+            "title": "Geen Reactie Van de Shopsite",
+            "story": "Het verkoopteam meldt dat PC-Design de bedrijfswebsite van de winkel, shop.example.net, deze ochtend niet kan openen. Ze vermoeden dat de volledige internetverbinding in het kantoor is verbroken.",
+            "objective": "Zorg dat een HTTP-aanvraag van PC-Design naar shop.example.net succesvol is.",
+            "hints": [
+                "De aanvraag komt niet verder dan PC-Design zelf — deze wordt al verwijderd voordat deze Switch-Office bereikt.",
+                "PC-Design wijst naar een adres dat helemaal geen Router is, dus het heeft geen geldig pad om uitgaand verkeer te verzenden.",
+                "Stel op PC-Design de Standaardgateway in op het adres van Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Elk apparaat heeft een Standaardgateway nodig die naar een echte Router op hetzelfde subnet wijst. Als het gatewadres ergens anders naar wijst, worden uitgaande pakketten onmiddellijk verwijderd omdat het apparaat geen pad van zijn lokale netwerk af heeft."
+        },
+        "no": {
+            "title": "Ingen Respons Fra Butikknettstedet",
+            "story": "Salgsteamet rapporterer at PC-Design ikke kan åpne bedriftens butikknettsted shop.example.net i morges. De mistenker at hele internetttilkoblingen i kontoret er nede.",
+            "objective": "Få en HTTP-forespørsel fra PC-Design til shop.example.net til å lykkes.",
+            "hints": [
+                "Forespørselen kommer aldri videre enn PC-Design selv — den blir droppet før den når Switch-Office.",
+                "PC-Design peker på en adresse som ikke er en Router i det hele tatt, så det har ingen gyldig vei til å sende utgående trafikk.",
+                "Sett Standard gateway på PC-Design til adressen til Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Hver enhet trenger en Standard gateway som peker til en faktisk Router på samme subnet. Hvis gateway-adressen peker et annet sted hen, blir utgående pakker droppet umiddelbart fordi enheten ikke har noen vei fra sitt lokale nettverk."
+        },
+        "or": {
+            "title": "ଦୋକାନ ସାଇଟରୁ କୋନ ପ୍ରତିକ୍ରିୟା ନାହିଁ",
+            "story": "ବିକ୍ରୟ ଦଳ ରିପୋର୍ଟ କରେ ଯେ PC-Design ଏହି ସକାଳେ କମ୍ପାନୀର ଦୋକାନ ୱେବସାଇଟ shop.example.net ଖୋଲିପାରିନାହି। ତାହାମାନେ ସନ୍ଦେହ କରନ୍ତି ଯେ ସମ୍ପୂର୍ଣ୍ଣ ଇଣ୍ଟରନେଟ ସଂଯୋଗ ଅଫିସରେ ବନ୍ଦ ରହିଯାଇଛି।",
+            "objective": "PC-Design ରୁ shop.example.net କୁ ଏକ HTTP ଅନୁରୋଧ ସଫଳ କର।",
+            "hints": [
+                "ଅନୁରୋଧ PC-Design ନିଜେ ବାହାରକୁ କଦେ ଯାଏ ନାହିଁ — ଏହା Switch-Office ରେ ପହଞ୍ଚିବା ପୂର୍ବରୁ ଛାଡି ଦିଆଯାଏ।",
+                "PC-Design ଏକ ଠିକଣାକୁ ନିର୍ଦେଶ କରେ ଯାହା ବିଲକୁଳ ଏକ Router ନୁହେଁ, ତେଣୁ ଏଥିରେ ବାହ୍ୟ ଟ୍ରାଫିକ ପଠାଇବାର କୌଣସି ବୈଧ ମାର୍ଗ ନାହିଁ।",
+                "PC-Design ରେ, ଡିଫଲ୍ଟ ଗେଟୱେ କୁ Router-Main ର ଠିକଣା 10.0.8.254 ରେ ସେଟ କର।"
+            ],
+            "explanation": "ପ୍ରତ୍ୟେକ ଉପକରଣର ନିଜର ସବନେଟରେ ଏକ ପ୍ରକୃତ Router ର ସୂଚନା ଦେଇଥିବା ଏକ ଡିଫଲ୍ଟ ଗେଟୱେ ଦରକାର। ଯଦି ଗେଟୱେ ଠିକଣା ଅନ୍ୟତ୍ର ସୂଚନା କରେ, ତେବେ ବାହ୍ୟ ପ୍ୟାକେଟଗୁଡିକ ତୁରନ୍ତ ଛାଡି ଦିଆଯାଏ କାରଣ ଉପକରଣର ନିଜ ସ୍ଥାନୀୟ ନେଟୱର୍କ ରୁ ବାହାରକୁ ଯାଉଥିବା ମାର୍ଗ ନାହିଁ।"
+        },
+        "pa": {
+            "title": "ਸ਼ਾਪ ਸਾਈਟ ਤੋਂ ਕੋਈ ਜਵਾਬ ਨਹੀਂ",
+            "story": "ਸੇਲਸ ਟੀਮ ਰਿਪੋਰਟ ਕਰਦੀ ਹੈ ਕਿ PC-Design ਅੱਜ ਸਵੇਰੇ ਕੰਪਨੀ ਦੀ ਸ਼ਾਪ ਵੈਬਸਾਈਟ ਨੂੰ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦਾ। ਉਹ ਸ਼ਕ ਕਰਦੇ ਹਨ ਕਿ ਸਾਰਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਦਫਤਰ ਵਿੱਚ ਡਾਊਨ ਹੈ।",
+            "objective": "PC-Design ਤੋਂ shop.example.net ਨੂੰ HTTP ਰਿਕੁਈਸਟ ਸਫਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+            "hints": [
+                "ਰਿਕੁਈਸਟ PC-Design ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ — ਇਹ Switch-Office ਤੱਕ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਡਰਾਪ ਹੋ ਜਾਂਦੀ ਹੈ।",
+                "PC-Design ਇੱਕ ਅਜਿਹੇ ਐਡਰੈਸ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ ਜੋ ਬਿਲਕੁਲ ਰਾਊਟਰ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਸ ਕੋਲ ਬਾਹਰ ਦੀ ਟ੍ਰੈਫਿਕ ਭੇਜਣ ਲਈ ਕੋਈ ਵੈਧ ਮਾਰਗ ਨਹੀਂ ਹੈ।",
+                "PC-Design ਤੇ, ਡਿਫਾਲਟ ਗੇਟਵੇ ਨੂੰ Router-Main ਦੇ ਐਡਰੈਸ 10.0.8.254 ਤੇ ਸੈਟ ਕਰੋ।"
+            ],
+            "explanation": "ਹਰੇਕ ਡਿਵਾਈਸ ਨੂੰ ਇੱਕ ਡਿਫਾਲਟ ਗੇਟਵੇ ਦੀ ਜ਼ਰੂਰਤ ਹੈ ਜੋ ਇਸ ਦੇ ਆਪਣੇ ਸਬਨੈਟ ਤੇ ਇੱਕ ਅਸਲ ਰਾਊਟਰ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰੇ। ਜੇ ਗੇਟਵੇ ਦਾ ਐਡਰੈਸ ਕਿਤੇ ਹੋਰ ਦਿਖਾਂਦਾ ਹੈ, ਤਾਂ ਬਾਹਰ ਦੇ ਪੈਕਟ ਤੁਰੰਤ ਡ੍ਰਾਪ ਹੋ ਜਾਂਦੇ ਹਨ ਕਿਉਂਕਿ ਡਿਵਾਈਸ ਕੋਲ ਆਪਣੇ ਲੋਕਲ ਨੈੱਟਵਰਕ ਤੋਂ ਬਾਹਰ ਜਾਣ ਦਾ ਕੋਈ ਮਾਰਗ ਨਹੀਂ ਹੈ।"
+        },
+        "pl": {
+            "title": "Brak odpowiedzi ze strony sklepu",
+            "story": "Zespół sprzedaży informuje, że PC-Design nie może otworzyć witryny sklepu firmy tego ranka. Podejrzewają, że całe połączenie internetowe w biurze jest niedostępne.",
+            "objective": "Żądanie HTTP z PC-Design do shop.example.net powinno się powieść.",
+            "hints": [
+                "Żądanie nigdy nie przechodzi poza PC-Design — jest usuwane, zanim nawet dotrze do Switch-Office.",
+                "PC-Design wskazuje na adres, który w ogóle nie jest routerem, więc nie ma ono gdzie wysyłać ruchu wychodzącego.",
+                "Na PC-Design ustaw bramę domyślną na adres Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Każde urządzenie potrzebuje bramy domyślnej wskazującej na rzeczywisty router w jego własnej podsieci. Jeśli adres bramy wskazuje gdzie indziej, pakiety wychodzące są natychmiast usuwane, ponieważ urządzenie nie ma ścieżki poza sieć lokalną."
+        },
+        "pt-PT": {
+            "title": "Sem resposta do site da loja",
+            "story": "A equipa de vendas relata que PC-Design não consegue abrir o site da loja da empresa esta manhã. Suspeitam que toda a ligação à Internet está inativa no escritório.",
+            "objective": "Um pedido HTTP de PC-Design para shop.example.net deverá ser bem-sucedido.",
+            "hints": [
+                "O pedido nunca passa além de PC-Design — é abandonado antes mesmo de chegar a Switch-Office.",
+                "PC-Design está apontado para um endereço que não é nenhum router, portanto não tem onde válido enviar tráfego de saída.",
+                "Em PC-Design, defina o gateway predefinido para o endereço do Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Cada dispositivo necessita de um gateway predefinido que aponte para um router real na sua própria sub-rede. Se o endereço do gateway apontar para outro local, os pacotes de saída são abandonados imediatamente, pois o dispositivo não tem um caminho fora da sua rede local."
+        },
+        "rm": {
+            "title": "Ngen resposta dal website dal butegn",
+            "story": "La squadra da vendita rapporta che PC-Design na po avrir il website dal butegn da l'interpresa stad matina. Els suspectian che tutta la connexiun ad internet è tschon en l'uffizi.",
+            "objective": "In request HTTP da PC-Design ad shop.example.net sto reussir.",
+            "hints": [
+                "Il request na va mai pasa sur PC-Design — el vegn dropà avant che el arriva a Switch-Office.",
+                "PC-Design è pointà ad ina adra che n'è betg in Router, uschia n'ha el nulla per trametter traffic dal sortir.",
+                "Sül PC-Design, configuratescha il default gateway cul'adra dal Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Mintga apparat duai avair in default gateway che pointescha ad in Router real sin sia propria subnet. Sch'il gateway pointescha en in'autra direcziun, vegn il traffic dal sortir preschentamain dropà, perquai che l'apparat n'ha basa via per bandutscher da la rait locala."
+        },
+        "ro": {
+            "title": "Fără răspuns de la site-ul magazinului",
+            "story": "Echipa de vânzări raportează că PC-Design nu poate deschide site-ul magazinului companiei în această dimineață. Suspectează că toată conexiunea la Internet este defectă în birou.",
+            "objective": "O cerere HTTP de la PC-Design către shop.example.net trebuie să reușească.",
+            "hints": [
+                "Cererea nu trece niciodată dincolo de PC-Design — este eliminată înainte de a ajunge măcar la Switch-Office.",
+                "PC-Design este setat pe o adresă care nu este deloc un router, deci nu are unde valid să trimită traficul de ieșire.",
+                "Pe PC-Design, setează gateway-ul implicit la adresa Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Fiecare dispozitiv are nevoie de un gateway implicit care să indice un router real pe propria sa sub-rețea. Dacă adresa gateway-ului indică în altă parte, pachetele de ieșire sunt eliminate imediat, deoarece dispozitivul nu are nicio cale pentru a ieși din rețeaua sa locală."
+        },
+        "si": {
+            "title": "Shop Websiteපතුවලින් කිසිදු ප්‍රතිඩිය නැත",
+            "story": "අලෙවිකරණ කණ්ඩායම වාර්තා කරයි PC-Design පෙරෙහි සමාගමේ shop website එක විවෘත කරගන්න නොහැකි බවයි. ඔවුන් සිතන්නේ සමස්ත ඉන්ටර්නෙට් සংযોගය කාර්යාලයේ බිඳී ගොස් ඇති බවයි.",
+            "objective": "PC-Design වෙතින් HTTP ඉල්ලීම shop.example.net ට සාර්ථක වන්න.",
+            "hints": [
+                "ඉල්ලීම PC-Design හිතින් ඉවතට යන්නේ නැත - එය Switch-Office ට ඇතුළු වීමටත් පෙර ඉවතලනු ලබයි.",
+                "PC-Design ඉංගිතකරන්නේ ලිපිනයකට එය රවුටරයක් නොවේ, එබැවින් එයට බිතින් ගමනාග්‍රාහී ගිණුම් කිසිම සදහා තැබිය නොහැකිය.",
+                "PC-Design හි, පෙරනිමි ගේට්වේ Router-Main හි ලිපිනය, 10.0.8.254 ට සකසන්න."
+            ],
+            "explanation": "සෑම උපකරණයකටම එහි සරල ජාලයේ ඇති සැබෑ රවුටරයකට පෙරනිමි ගේට්වේ අවශ්‍ය වේ. ගේට්වේ ලිපිනය වෙනත් ස්ථානයකට පෙරලුනහොත්, බිතින් පැකට්ටු වහාම ඉවතලනු ලබයි එසේනම් උපකරණයට එහි නිකට ජාලයෙන් ඉවතට යාමේ ගමන් පත එකතු නැත."
+        },
+        "sk": {
+            "title": "Bez odozvy z obchodu",
+            "story": "Predajný tím hlási, že PC-Design nemôže otvoriť webovú stránku obchodu spoločnosti dnes ráno. Podozrievajú, že celé internetové pripojenie je v kancelárii vypnuté.",
+            "objective": "Dosiahnite, aby bol HTTP požiadavka od PC-Design k shop.example.net úspešný.",
+            "hints": [
+                "Požiadavka sa nikdy nedostane mimo PC-Design - je zrušená ešte predtým, než sa dostane k Switch-Office.",
+                "PC-Design je nasmerovaný na adresu, ktorá vôbec nie je smerovač, takže nemá možnosť poslať odchádzajúcu prevádzku.",
+                "Na PC-Design nastavte Predvolená brána na adresu Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Každé zariadenie potrebuje Predvolená brána, ktorá poukazuje na skutočný smerovač v jeho vlastnej sieti. Ak adresa brány poukazuje inam, odchádzajúce pakety sú okamžite zrušené, pretože zariadenie nemá cestu mimo svojej miestnej siete."
+        },
+        "sl": {
+            "title": "Nič ne pride od trgovine",
+            "story": "Prodajni oddelek poroča, da PC-Design te zjutraj ne more odpreti spletnega mesta trgovine družbe. Sumijo, da je celotna internetna povezava v pisarni prekinjena.",
+            "objective": "Naredite, da je zahteva HTTP od PC-Design do shop.example.net uspešna.",
+            "hints": [
+                "Zahteva nikoli zapusti PC-Design - prekinjena je, preden sploh pride do Switch-Office.",
+                "PC-Design je usmerjena na naslov, ki sploh ni usmerjevalnik, zato nima kam poslati odhajajoči promet.",
+                "Na PC-Design nastavite Privzeti prehod na naslov Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Vsaka naprava potrebuje Privzeti prehod, ki kaže na pravi usmerjevalnik v svojem podsetiqu. Če naslov prehoda kaže drugam, se odhajajočih paketov takoj prekine, ker naprava nima poti izven svoje lokaln omrežja."
+        },
+        "sq": {
+            "title": "Nuk ka përgjigje nga dyqani",
+            "story": "Ekipi i shitjeve raporton se PC-Design nuk mund të hapë faqen e internetit të dyqanit të kompanisë këtë mëngjes. Ata dyshojnë se e gjithë lidhja me internetin në zyrë është e prishur.",
+            "objective": "Siguroni që kërkesa HTTP nga PC-Design tek shop.example.net të ketë sukses.",
+            "hints": [
+                "Kërkesa kurrë nuk largohet nga PC-Design - ajo hidhet poshtë përpara se të arrijë në Switch-Office.",
+                "PC-Design është drejtuar në një adresë që nuk është fare një ruter, kështu që nuk ka më vend për të dërguar trafikun dalës.",
+                "Në PC-Design, vendosni Porta e paracaktuar tek adresa e Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Çdo pajisje ka nevojë për një Porta e paracaktuar që tregon një ruter të vërtetë në rrjetin e vet. Nëse adresa e portës tregon diku tjetër, paketat dalëse hidhen menjëherë sepse paisja nuk ka rrugë jashtë rrjetit të vet lokal."
+        },
+        "sr": {
+            "title": "Нема одговора од продавнице",
+            "story": "Тим за продају извештава да PC-Design не може да отвори веб странице продавнице компаније овог јутра. Сумњају да је читава интернет веза у канцеларији прекинута.",
+            "objective": "Учините да је HTTP захтев од PC-Design до shop.example.net успешан.",
+            "hints": [
+                "Захтев никада не напушта PC-Design - пада чак пре него што достигне Switch-Office.",
+                "PC-Design је усмерена на адресу која уопште није рутер, тако да нема ваљаног места за слање исходећег саобраћаја.",
+                "На PC-Design, поставите Подразумевани мрежни пролаз на адресу Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Свака мрежна јединица мора да има Подразумевани мрежни пролаз који показује на прави рутер у сопственој подмрежи. Ако адреса пролаза показује другде, исходећи пакети се одмах отпадају јер јединица нема пута са локалне мреже."
+        },
+        "sv": {
+            "title": "Inget svar från webbplatsen för butiken",
+            "story": "Försäljningsteamet rapporterar att PC-Design inte kan öppna företagets webbplats för butiken denna morgon. De misstänker att hela internetanslutningen är nere på kontoret.",
+            "objective": "Få en HTTP-förfrågan från PC-Design till shop.example.net att lyckas.",
+            "hints": [
+                "Förfrågan kommer aldrig längre än PC-Design själv — den släpps innan den ens når Switch-Office.",
+                "PC-Design pekar på en adress som inte är en Router alls, så den har ingen giltig väg för att skicka utgående trafik.",
+                "Ställ in Standardgateway på PC-Design till Router-Main-adressen 10.0.8.254."
+            ],
+            "explanation": "Varje enhet behöver en Standardgateway som pekar på en faktisk Router på sitt eget subnät. Om gatewayadressen pekar någon annanstans, släpps utgående paket omedelbar efter eftersom enheten inte har någon väg från sitt lokala nätverk."
+        },
+        "sw": {
+            "title": "Hakuna Jibu Kutoka Tovuti ya Duka",
+            "story": "Timu ya mauzo inaripoti kwamba PC-Design haiwezi kufungua tovuti ya duka la kampuni asubuhi hii. Wanashuku kwamba muunganisho mzima wa Mtandao ni chini katika ofisi.",
+            "objective": "Fanya ombi la HTTP kutoka PC-Design kwenda shop.example.net liwe na mafanikio.",
+            "hints": [
+                "Ombi halilendi zaidi ya PC-Design yenyewe — linatosha kabla hata kufikia Switch-Office.",
+                "PC-Design inaelekeza kwenye anwani ambayo si Router kabisa, kwa hivyo haina njia halali ya kutuma trafiki inayoenda nje.",
+                "Katika PC-Design, weka Lango chaguo-msingi kwenye anwani ya Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Kila kifaa kina haja ya Lango chaguo-msingi kinachoelea kwenye Router halisi kwenye subneti yake mwenyewe. Ikiwa anwani ya lango iko mahali pengine, pakiti za nje hutupwa mara moja kwa sababu kifaa hakina njia kutoka ntwiki yake ya ndani."
+        },
+        "ta": {
+            "title": "கடை வெளியீட்டிலிருந்து பதிலுமில்லை",
+            "story": "விற்பனை குழு PC-Design என்ற கோட்பாட்டின் வணிக வெளியீட்டைத் திறக்க முடியாது என்று இந்த காலை தெரிவித்துள்ளது. அவர்கள் முழு இணையத் தொடர்பு அலுவலகத்தில் முடங்கிவிட்டதாக சந்தேகிக்கின்றனர்.",
+            "objective": "PC-Design இலிருந்து shop.example.net க்கு HTTP விண்ணப்பம் வெற்றிகரமாக பெறவும்.",
+            "hints": [
+                "விண்ணப்பம் PC-Design தன்னையே கடக்கவில்லை — Switch-Office ஐ கூட அடைய முன் நிறுத்தப்படுகிறது.",
+                "PC-Design ஒரு Router-யல்ல இந்த முகவரியை சுட்டிக்காட்டுகிறது, எனவே வெளிவரும் போக்குவரத்தை அனுப்ப எந்த செல்லுபடியாகும் பாதையும் இல்லை.",
+                "PC-Design இல், இயல்புநிலை கேட்வே-ஐ Router-Main இன் முகவரியான 10.0.8.254 இற்கு அமைக்கவும்."
+            ],
+            "explanation": "ஒவ்வொரு சாதனத்திற்கும் அதன் சொந்த சாபநெட்வொர்க்கில் ஒரு Router-ஐ சுட்டிக்காட்டும் இயல்புநிலை கேட்வே தேவைப்படுகிறது. Gateway முகவரி வேறு இடத்தைக் சுட்டிக்காட்டினால், சாதனத்திற்கு அதன் உள்ளூர் நெட்வொர்க்கிலிருந்து வெளிவர எந்த பாதையும் இல்லாததால் வெளிவரும் பாக்கெட்டுகள் உடனடியாக நிறுத்தப்படுகிறது."
+        },
+        "te": {
+            "title": "దుకాణ సైట్ నుండి ప్రతిస్పందన లేదు",
+            "story": "విక్రయ బృందం PC-Design కంపెనీ దుకాణ వెబ్‌సైట్‌ను ఈ ఉదయం తెరవలేకపోయిందని నివేదిస్తుంది. సమస్త ఇంటర్నెట్ సংযోగం కార్యాలయంలో చోటులో ఉందని వారు సందేహిస్తారు.",
+            "objective": "PC-Design నుండి shop.example.net కు HTTP అభ్యర్థన విజయవంతమయ్యేలా చేయండి.",
+            "hints": [
+                "అభ్యర్థన PC-Design నుండి ఎక్కువ దూరం వెళ్లదు — Switch-Office చేరుకోవడానికి ముందు అది వదులుగా ఉంటుంది.",
+                "PC-Design రూటర్ కాని చిరునామాను సూచిస్తుంది, కనుక అది బయటకు వెళ్లే ట్రాఫిక్‌ను పంపడానికి ఎటువంటి చెల్లుబాటు అయ్యే మార్గం లేదు.",
+                "PC-Design పై, డిఫాల్ట్ గేట్‌వే-ని Router-Main చిరునామా 10.0.8.254 కు సెట్ చేయండి."
+            ],
+            "explanation": "ప్రతిটి సాధనానికి దాని స్వంత సబ్‌నెట్‌పై నిజమైన రూటర్‌ను సూచించే డిఫాల్ట్ గేట్‌వే కావాలి. గేట్‌వే చిరునామా ఇతర చోట ఉంటే, సాధనకు దాని స్థానిక నెట్‌వర్క్ నుండి బయటకు వెళ్లే మార్గం లేనందున బయటకు వెళ్లే ప్యాకెట్‌లు వెంటనే వదులుగా ఉంటాయి."
+        },
+        "uk": {
+            "title": "Немає відповіді від сайту магазину",
+            "story": "Команда продажів повідомляє, що PC-Design не може відкрити веб-сайт магазину компанії цього ранку. Вони підозрюють, що все Інтернет-з'єднання в офісі відключено.",
+            "objective": "Дозвольте HTTP-запиту від PC-Design до shop.example.net вдало завершитися.",
+            "hints": [
+                "Запит не проходить далі за сам PC-Design — він відкидається перед тим, як досягнути Switch-Office.",
+                "PC-Design вказує на адресу, яка взагалі не Router, тому він не має дійсного маршруту для надіслання вихідного трафіку.",
+                "На PC-Design встановіть Шлюз за замовчуванням на адресу Router-Main 10.0.8.254."
+            ],
+            "explanation": "Кожному пристрою потрібен Шлюз за замовчуванням, який вказує на фактичний Router у його власній підмережі. Якщо адреса шлюзу вказує на інше місце, вихідні пакети одразу відкидаються, оскільки пристрій не має шляху з локальної мережі."
+        },
+        "ur": {
+            "title": "دکان کی سائٹ سے کوئی جواب نہیں",
+            "story": "سیلز ٹیم کو رپورٹ ہے کہ PC-Design آج صبح کمپنی کی دکان کی ویب سائٹ کھول نہیں سکتا۔ وہ شک کرتے ہیں کہ آفس میں پورا انٹرنیٹ کنکشن ڈاؤن ہے۔",
+            "objective": "PC-Design سے shop.example.net تک ایک HTTP درخواست کو کامیاب بنائیں۔",
+            "hints": [
+                "درخواست PC-Design سے ہی آگے نہیں جاتی — یہ Switch-Office تک پہنچنے سے پہلے ہی ڈراپ ہو جاتی ہے۔",
+                "PC-Design ایک ایسے پتے کی طرف اشارہ کرتا ہے جو بالکل بھی Router نہیں ہے، اس لیے اس کے پاس آؤٹ باؤنڈ ٹریفک بھیجنے کے لیے کوئی درست راستہ نہیں ہے۔",
+                "PC-Design پر، ڈیفالٹ گیٹ وے کو Router-Main کے پتے، 10.0.8.254 پر سیٹ کریں۔"
+            ],
+            "explanation": "ہر ڈیوائس کو ڈیفالٹ گیٹ وے کی ضرورت ہے جو اپنے ہی سب نیٹ پر ایک حقیقی Router کی طرف اشارہ کرتا ہے۔ اگر گیٹ وے کا پتہ کہیں اور کی طرف اشارہ کرتا ہے، تو آؤٹ بائونڈ پیکٹس فوری طور پر ڈراپ ہو جاتے ہیں کیونکہ ڈیوائس کے پاس اپنے مقامی نیٹ ورک سے باہر جانے کا کوئی راستہ نہیں ہے۔"
+        },
+        "zu": {
+            "title": "Ayikho i-Response Isuka Kuwebhasayithi Yesitolo",
+            "story": "Ithimu lenkontshi lireporta ukuthi PC-Design ayikwazi ukuvula iwebhasayithi yesitolo yenkampani ngayomuhla ntambama. Bancinga ukuthi konke ukuxhuma kwe-Internet kuzo kusiqalo ofisini.",
+            "objective": "Ukwenza ukuba HTTP request kusuka ku-PC-Design kupinda ku-shop.example.net ube njalo.",
+            "hints": [
+                "Isicelo esikhulumwayo akusephambili kwanele lapho i-PC-Design iyoba — ibiyelwa ngaphambi kokuthi ifike ku-Switch-Office.",
+                "I-PC-Design ikhomba indawo engeyona Router kahle, ngakho ayinayo indlela efanele yokuthumela uthrafikhi lwangaphandle.",
+                "Ku-PC-Design, hlela i-default gateway kuyadela kwethuluzi lika-Router-Main, 10.0.8.254."
+            ],
+            "explanation": "Idivayisi ngayinye idinga i-default gateway ekhomba ku-router yangempela kusubunethiwekhi yayo. Uma ikheli le-gateway likhomba kwenye indawo, amapakhethi angaphandle abiyeliwe kamuva njengoba idivayisi ayinayo indlela ethuthuke kunetiwekhi yayo yendawo."
+        },
+        "ja": {
+            "title": "ショップサイトに応答がない",
+            "story": "営業チームから、今朝PC-Designが会社のショップウェブサイトを開けないと報告がありました。オフィスのインターネット接続全体がダウンしているのではないかと疑っています。",
+            "objective": "PC-Designからshop.example.netへのHTTPリクエストを成功させてください。",
+            "hints": [
+                "リクエストはPC-Design自体を通過できていません。Switch-Officeに届く前に破棄されています。",
+                "PC-Designはルーターではないアドレスを指定しているため、送信先トラフィックを送るための有効な経路がありません。",
+                "PC-Designで、デフォルトゲートウェイをRouter-Mainのアドレス、10.0.8.254に設定してください。"
+            ],
+            "explanation": "すべての機器には、自身と同じサブネット上にある実際のルーターを指すデフォルトゲートウェイが必要です。ゲートウェイのアドレスが別の場所を指している場合、機器はローカルネットワークの外へ出る経路を持たないため、送信パケットは即座に破棄されてしまいます。"
+        },
+        "et": {
+            "title": "Vastust poe saidilt pole",
+            "story": "Müügimeeskond teatab, et PC-Design ei saa täna hommikul avada ettevõtte poesaiti. Nad kahtlustavad, et terve internetiühendus on kontori peal maas.",
+            "objective": "Tagage, et HTTP-päring PC-Design'ist shop.example.net-i saaks õnnestuda.",
+            "hints": [
+                "Päring ei liigu üle PC-Design'i — see kukkub enne kui jõuab Switch-Office'i.",
+                "PC-Design osutab aadressile, mis üldse ei ole ruuter, seega pole tal kehtivat viisi väljamineva liikluse saatmiseks.",
+                "Määrake PC-Design'il Vaikelüüs Router-Main'i aadressile 10.0.8.254."
+            ],
+            "explanation": "Igal seadmel peab olema Vaikelüüs, mis osutab tegelikule reuterile samael alamvõrgul. Kui lüüsi aadress osutab mujale, kukutatakse väljaminevad paketid kohe, kuna seadmel pole võimalust oma kohalikust võrgust välja minna."
+        }
+    }
+}
