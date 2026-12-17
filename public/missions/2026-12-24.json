@@ -1,0 +1,1294 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-24",
+    "number": 95,
+    "difficulty": 3,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "missing_route"
+    ],
+    "concepts": [
+        "static-route"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.6.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.6.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Sapporo",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Sapporo",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.6.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.16.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.4.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.16.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Fukuoka",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.16.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.4.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Fukuoka",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "File-Server",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.4.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.4.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Lost on the Way Back",
+            "story": "Reception staff at the branch office say the inventory server will not answer their requests at all, and they need it working before the holiday rush starts.",
+            "objective": "Make an HTTP GET from PC-Reception to File-Server succeed.",
+            "hints": [
+                "The reply gets as far as Router-Fukuoka and goes no further; the request itself reaches File-Server, but the handshake never completes.",
+                "Router-Fukuoka has no routing entry for PC-Reception's network, so it cannot send the server's reply back toward it.",
+                "On Router-Fukuoka add a static route to 10.0.6.0 / 255.255.255.0 via next hop 10.0.16.1 on port 0."
+            ],
+            "explanation": "A router must have a route back to every network it needs to answer, not just a route for the outgoing request. Without a matching entry in Router-Fukuoka's routing table, File-Server's replies to PC-Reception had nowhere to go and the TCP handshake timed out."
+        },
+        "ja": {
+            "title": "帰り道で迷子",
+            "story": "支店の受付スタッフから、在庫サーバーからの応答がまったく無いという連絡がありました。休暇シーズンの混雑が始まる前に復旧させる必要があります。",
+            "objective": "PC-Reception から File-Server への HTTP GET を成功させてください。",
+            "hints": [
+                "応答は Router-Fukuoka までは届きますが、その先には進みません。リクエスト自体は File-Server に届いていますが、ハンドシェイクが完了していません。",
+                "Router-Fukuoka に PC-Reception のネットワーク宛てのルーティングエントリがないため、サーバーからの応答をそちらへ送り返せません。",
+                "Router-Fukuoka で、宛先ネットワーク 10.0.6.0 / マスク 255.255.255.0 へのスタティックルートを、中継先(ネクストホップ) 10.0.16.1、ポート 0 で追加します。"
+            ],
+            "explanation": "ルーターは、送信するリクエストへのルートだけでなく、応答する必要のあるすべてのネットワークへの帰りのルートも持っている必要があります。Router-Fukuoka のルーティングテーブルに該当するエントリがなかったため、File-Server から PC-Reception への応答が行き場を失い、TCPハンドシェイクがタイムアウトしてしまいました。"
+        },
+        "zh-CN": {
+            "title": "返程迷路",
+            "story": "分公司前台工作人员报告库存服务器完全无法响应他们的请求，他们需要在假期高峰期开始前让其恢复工作。",
+            "objective": "使 PC-Reception 向 File-Server 发起的 HTTP GET 请求成功。",
+            "hints": [
+                "回复到达 Router-Fukuoka 后就没有继续传送；请求本身到达了 File-Server，但握手始终未完成。",
+                "Router-Fukuoka 的路由表中没有 PC-Reception 所在网络的路由条目，因此无法将服务器的回复发送回去。",
+                "在 Router-Fukuoka 上添加一条静态路由：目标网络 10.0.6.0 / 255.255.255.0，下一跳 10.0.16.1，端口号 0。"
+            ],
+            "explanation": "路由器必须拥有指向所有需要应答的网络的路由，而不仅仅是处理传出请求的路由。如果 Router-Fukuoka 的路由表中没有对应的条目，File-Server 对 PC-Reception 的回复将无处可去，导致 TCP 握手超时。"
+        },
+        "zh-TW": {
+            "title": "返程迷路",
+            "story": "分公司前台工作人員報告庫存伺服器完全無法回應他們的請求，他們需要在假期高峰期開始前讓其復原。",
+            "objective": "使 PC-Reception 向 File-Server 發起的 HTTP GET 請求成功。",
+            "hints": [
+                "回覆到達 Router-Fukuoka 後就沒有繼續傳送；請求本身到達了 File-Server，但握手始終未完成。",
+                "Router-Fukuoka 的路由表中沒有 PC-Reception 所在網路的路由項目，因此無法將伺服器的回覆發送回去。",
+                "在 Router-Fukuoka 上新增一條靜態路由：目的網路 10.0.6.0 / 255.255.255.0，下一跳 10.0.16.1，連接埠號 0。"
+            ],
+            "explanation": "路由器必須擁有指向所有需要回應的網路的路由，而不僅僅是處理傳出請求的路由。如果 Router-Fukuoka 的路由表中沒有對應的項目，File-Server 對 PC-Reception 的回覆將無處可去，導致 TCP 握手逾時。"
+        },
+        "ko": {
+            "title": "돌아가는 길을 잃다",
+            "story": "지사 접수팀이 재고 서버가 요청에 전혀 응답하지 않는다고 보고하고 있으며, 휴가 성수기가 시작하기 전에 복구해야 합니다.",
+            "objective": "PC-Reception에서 File-Server로의 HTTP GET 요청을 성공하게 만들기.",
+            "hints": [
+                "응답이 Router-Fukuoka까지는 도달하지만 그 이상 진행되지 않습니다. 요청 자체는 File-Server에 도달하지만 핸드셰이크가 완료되지 않습니다.",
+                "Router-Fukuoka의 라우팅 테이블에 PC-Reception의 네트워크로 가는 항목이 없어서 서버 응답을 돌려보낼 수 없습니다.",
+                "Router-Fukuoka에 목적지 네트워크 10.0.6.0 / 255.255.255.0, 다음 홉 10.0.16.1, 포트 0으로 정적 라우트를 추가하십시오."
+            ],
+            "explanation": "라우터는 나가는 요청에 대한 경로뿐만 아니라 응답해야 하는 모든 네트워크로 가는 경로를 가져야 합니다. Router-Fukuoka의 라우팅 테이블에 해당 항목이 없으면 File-Server가 PC-Reception에 보내는 응답이 갈 곳이 없어 TCP 핸드셰이크가 시간 초과되는 것입니다."
+        },
+        "es": {
+            "title": "Perdido en el Camino de Regreso",
+            "story": "El personal de recepción de la sucursal reporta que el servidor de inventario no responde en absoluto a sus solicitudes, y lo necesitan funcionando antes de que comience el apogeo de las vacaciones.",
+            "objective": "Hacer que una solicitud HTTP GET de PC-Reception a File-Server sea exitosa.",
+            "hints": [
+                "La respuesta llega hasta Router-Fukuoka y no va más allá; la solicitud en sí llega a File-Server, pero el handshake nunca se completa.",
+                "Router-Fukuoka no tiene una entrada de ruta para la red de PC-Reception, por lo que no puede devolver la respuesta del servidor hacia ella.",
+                "En Router-Fukuoka agregue una ruta estática a 10.0.6.0 / 255.255.255.0 vía siguiente salto 10.0.16.1 en el puerto 0."
+            ],
+            "explanation": "Un router debe tener una ruta hacia todas las redes a las que necesita responder, no solo una ruta para la solicitud saliente. Sin una entrada coincidente en la tabla de rutas de Router-Fukuoka, las respuestas de File-Server a PC-Reception no tenían adónde ir y el handshake TCP se agotó."
+        },
+        "pt-BR": {
+            "title": "Perdido no Caminho de Volta",
+            "story": "O pessoal da recepção da filial relata que o servidor de inventário não responde suas solicitações, e eles precisam que funcione antes do período de pico de férias começar.",
+            "objective": "Fazer com que uma requisição HTTP GET de PC-Reception para File-Server seja bem-sucedida.",
+            "hints": [
+                "A resposta chega até Router-Fukuoka e não vai além; a requisição em si alcança File-Server, mas o handshake nunca é concluído.",
+                "Router-Fukuoka não tem uma entrada de rota para a rede de PC-Reception, então não consegue devolver a resposta do servidor para ela.",
+                "Em Router-Fukuoka, adicione uma rota estática para 10.0.6.0 / 255.255.255.0 via próximo salto 10.0.16.1 na porta 0."
+            ],
+            "explanation": "Um router deve ter uma rota para todas as redes às quais precisa responder, não apenas uma rota para a requisição de saída. Sem uma entrada correspondente na tabela de roteamento de Router-Fukuoka, as respostas de File-Server para PC-Reception não tinham para onde ir e o handshake TCP expirou."
+        },
+        "de": {
+            "title": "Verloren auf dem Rückweg",
+            "story": "Das Rezeptionspersonal der Filiale meldet, dass der Bestandsserver nicht auf ihre Anfragen antwortet und benötigen die Verbindung vor Beginn des Festtagsrummel wieder hergestellt.",
+            "objective": "Erfolgreiche HTTP GET Anfrage von PC-Reception zu File-Server durchführen.",
+            "hints": [
+                "Die Antwort kommt bis Router-Fukuoka und dann nicht weiter; die Anfrage selbst erreicht File-Server, aber der Handshake wird nicht abgeschlossen.",
+                "Router-Fukuoka hat keinen Routing-Eintrag für das Netzwerk von PC-Reception und kann die Serverantwort nicht zu ihr zurückschicken.",
+                "Füge auf Router-Fukuoka eine statische Route zum Zielnetzwerk 10.0.6.0 / 255.255.255.0 mit Nächster Hop 10.0.16.1 an Port 0 hinzu."
+            ],
+            "explanation": "Ein Router muss eine Rückroute zu jedem Netzwerk haben, auf das er antworten muss, nicht nur eine Route für die ausgehende Anfrage. Ohne einen passenden Eintrag in der Routing-Tabelle von Router-Fukuoka hatten die Antworten von File-Server zu PC-Reception keinen Weg und der TCP-Handshake lief ab."
+        },
+        "fr": {
+            "title": "Perdu sur le chemin du retour",
+            "story": "Le personnel de la réception à la succursale signale que le serveur d'inventaire ne répond pas du tout à leurs demandes et doit être fonctionnel avant la période des fêtes.",
+            "objective": "Réussir une requête HTTP GET de PC-Reception vers File-Server.",
+            "hints": [
+                "La réponse parvient jusqu'à Router-Fukuoka puis s'arrête ; la demande elle-même atteint File-Server, mais l'établissement de la connexion ne se termine pas.",
+                "Router-Fukuoka n'a pas d'entrée de routage pour le réseau de PC-Reception et ne peut pas renvoyer la réponse du serveur.",
+                "Sur Router-Fukuoka, ajoutez une route statique vers le réseau de destination 10.0.6.0 / 255.255.255.0 via le saut suivant 10.0.16.1 sur le port 0."
+            ],
+            "explanation": "Un routeur doit avoir une route de retour vers chaque réseau auquel il doit répondre, pas seulement une route pour la demande sortante. Sans une entrée correspondante dans la table de routage de Router-Fukuoka, les réponses du serveur File-Server vers PC-Reception n'avaient nulle part aller et l'établissement de la connexion a expiré."
+        },
+        "hi": {
+            "title": "रास्ते में खो गया",
+            "story": "शाखा कार्यालय के रिसेप्शन कर्मचारियों का कहना है कि इन्वेंटरी सर्वर बिल्कुल उनके अनुरोधों का जवाब नहीं दे रहा है, और उन्हें छुट्टियों की भीड़ शुरू होने से पहले इसे काम करना होगा।",
+            "objective": "PC-Reception से File-Server को HTTP GET सफल बनाएँ।",
+            "hints": [
+                "जवाब Router-Fukuoka तक पहुँचता है और आगे नहीं बढ़ता; अनुरोध स्वयं File-Server तक पहुँचता है, लेकिन हैंडशेक पूरा नहीं होता।",
+                "Router-Fukuoka के पास PC-Reception की नेटवर्क के लिए कोई रूटिंग प्रविष्टि नहीं है, इसलिए यह सर्वर के जवाब को वापस नहीं भेज सकता।",
+                "Router-Fukuoka पर गंतव्य नेटवर्क 10.0.6.0 / 255.255.255.0 के लिए अगला हॉप 10.0.16.1 पोर्ट 0 पर एक स्थैतिक रूट जोड़ें।"
+            ],
+            "explanation": "एक राउटर को हर नेटवर्क के लिए एक रिटर्न रूट होना चाहिए जिसे उसे जवाब देना है, केवल आउटगोइंग अनुरोध के लिए नहीं। Router-Fukuoka के रूटिंग टेबल में एक मेल खाने वाली प्रविष्टि के बिना, File-Server के जवाब PC-Reception को कहीं नहीं जा सकते थे और TCP हैंडशेक समाप्त हो गया।"
+        },
+        "id": {
+            "title": "Tersesat di Jalan Pulang",
+            "story": "Staf resepsi di kantor cabang mengatakan bahwa server inventaris tidak merespons permintaan mereka sama sekali, dan mereka membutuhkannya berfungsi sebelum keramaian liburan dimulai.",
+            "objective": "Jadikan HTTP GET dari PC-Reception ke File-Server berhasil.",
+            "hints": [
+                "Balasan sampai ke Router-Fukuoka dan tidak melanjutkan; permintaan itu sendiri mencapai File-Server, tetapi jabat tangan tidak pernah selesai.",
+                "Router-Fukuoka tidak memiliki entri routing untuk jaringan PC-Reception, sehingga tidak dapat mengirim balasan server kembali ke PC-Reception.",
+                "Pada Router-Fukuoka, tambahkan rute statis ke jaringan tujuan 10.0.6.0 / 255.255.255.0 melalui hop berikutnya 10.0.16.1 pada port 0."
+            ],
+            "explanation": "Router harus memiliki rute kembali ke setiap jaringan yang perlu dijawabnya, bukan hanya rute untuk permintaan keluar. Tanpa entri yang sesuai dalam tabel routing Router-Fukuoka, balasan File-Server ke PC-Reception tidak memiliki tempat untuk pergi dan jabat tangan TCP habis waktu."
+        },
+        "ru": {
+            "title": "Потеряны на обратном пути",
+            "story": "Сотрудники отделения жалуются, что сервер инвентаризации совсем не отвечает на их запросы, и им нужно восстановить его работу перед праздничным сезоном.",
+            "objective": "Успешно выполнить HTTP GET запрос от PC-Reception к File-Server.",
+            "hints": [
+                "Ответ доходит до Router-Fukuoka и дальше не идет; сам запрос достигает File-Server, но подтверждение соединения не завершается.",
+                "Router-Fukuoka не имеет записи маршрутизации для сети PC-Reception и не может отправить ответ сервера обратно.",
+                "На Router-Fukuoka добавьте статический маршрут к целевой сети 10.0.6.0 / 255.255.255.0 через следующий узел 10.0.16.1 на порту 0."
+            ],
+            "explanation": "Маршрутизатор должен иметь обратный маршрут в каждую сеть, на которую ему нужно отвечать, а не только маршрут для исходящего запроса. Без соответствующей записи в таблице маршрутизации Router-Fukuoka ответы File-Server на PC-Reception просто теряются, и установление TCP соединения истекает."
+        },
+        "it": {
+            "title": "Perso sulla via del ritorno",
+            "story": "Lo staff della reception presso la filiale dice che il server di magazzino non risponde affatto alle loro richieste, e ne hanno bisogno funzionante prima che inizi la stagione festiva.",
+            "objective": "Fai un HTTP GET da PC-Reception a File-Server con successo.",
+            "hints": [
+                "La risposta arriva fino a Router-Fukuoka e non va oltre; la richiesta stessa raggiunge File-Server, ma l'handshake non si completa mai.",
+                "Router-Fukuoka non ha una voce di routing per la rete di PC-Reception, quindi non può rinviare la risposta del server verso di essa.",
+                "Su Router-Fukuoka aggiungi una route statica a 10.0.6.0 / 255.255.255.0 con Gateway predefinito 10.0.16.1 sulla porta 0."
+            ],
+            "explanation": "Un router deve avere una route di ritorno verso ogni rete a cui deve rispondere, non solo una route per la richiesta in uscita. Senza una voce corrispondente nella Tabella di routing di Router-Fukuoka, le risposte di File-Server verso PC-Reception non avevano una destinazione e l'handshake TCP è andato in timeout."
+        },
+        "tr": {
+            "title": "Dönüş Yolunda Kaybolmuş",
+            "story": "Şube ofisindeki resepsiyon personeli, envanter sunucusunun isteklerine hiç cevap vermediğini ve tatil döneminden önce çalışmaya ihtiyaç duyduğunu söylüyor.",
+            "objective": "PC-Reception'dan File-Server'a başarılı bir HTTP GET gerçekleştirin.",
+            "hints": [
+                "Yanıt Router-Fukuoka'ya kadar ulaşır ve daha ileri gitmez; istek File-Server'a ulaşır, ancak el sıkışma hiç tamamlanmaz.",
+                "Router-Fukuoka'nın PC-Reception'ın ağı için yönlendirme girişi yoktur, bu nedenle sunucunun yanıtını geri gönderemededir.",
+                "Router-Fukuoka'ya 10.0.6.0 / 255.255.255.0 için Sonraki sıçrama 10.0.16.1 ve Port 0 ile statik bir rota ekleyin."
+            ],
+            "explanation": "Bir yönlendiricinin giden istek için bir rota olmasının yanı sıra, yanıt vermesi gereken her ağa geri dönüş rotası olması gerekir. Router-Fukuoka'nın Yönlendirme Tablosu'nda karşılık gelen bir giriş olmadan, File-Server'ın PC-Reception'a gönderdiği yanıtların gidecek yeri olmadı ve TCP el sıkışması zaman aşımına uğradı."
+        },
+        "th": {
+            "title": "หลงทางในการกลับ",
+            "story": "เจ้าหน้าที่ต้อนรับที่สำนักงานสาขาบอกว่าเซิร์ฟเวอร์สินค้าคงคลังไม่ตอบสนองต่อคำขอของพวกเขาเลย และต้องใช้งานได้ก่อนที่จะเข้าสู่ช่วงวันหยุด",
+            "objective": "ส่ง HTTP GET จาก PC-Reception ไปยัง File-Server ให้สำเร็จ",
+            "hints": [
+                "การตอบกลับไปถึง Router-Fukuoka แล้วไม่เดินหน้าต่อ คำขอไปถึง File-Server แต่การจับมือไม่สำเร็จ",
+                "Router-Fukuoka ไม่มีรายการเส้นทางสำหรับเครือข่ายของ PC-Reception จึงไม่สามารถส่งการตอบกลับของเซิร์ฟเวอร์กลับไปได้",
+                "ใน Router-Fukuoka เพิ่มเส้นทางคงที่ไปยัง 10.0.6.0 / 255.255.255.0 โดยใช้ ฮ็อปถัดไป 10.0.16.1 บนพอร์ต 0"
+            ],
+            "explanation": "เราเตอร์ต้องมีเส้นทางกลับไปยังทุกเครือข่ายที่ต้องตอบสนอง ไม่เพียงแต่เส้นทางสำหรับคำขอขาออกเท่านั้น หากไม่มีรายการที่ตรงกันในตารางเส้นทางของ Router-Fukuoka การตอบกลับของ File-Server ไปยัง PC-Reception ก็ไม่มีที่ไปและการจับมือ TCP จะหมดเวลา"
+        },
+        "vi": {
+            "title": "Lạc Đường Quay Lại",
+            "story": "Nhân viên tiếp tân tại chi nhánh cho biết máy chủ kho hàng không phản hồi lại các yêu cầu, và họ cần nó hoạt động trước khi mùa lễ hội bắt đầu.",
+            "objective": "Thực hiện HTTP GET từ PC-Reception đến File-Server thành công.",
+            "hints": [
+                "Phản hồi đến Router-Fukuoka rồi không tiếp tục; yêu cầu tới File-Server nhưng không hoàn thành bắt tay.",
+                "Router-Fukuoka không có mục định tuyến cho mạng của PC-Reception, nên không thể gửi phản hồi từ máy chủ về lại.",
+                "Trên Router-Fukuoka thêm tuyến tĩnh đến 10.0.6.0 / 255.255.255.0 với Hop tiếp theo 10.0.16.1 trên cổng 0."
+            ],
+            "explanation": "Một router phải có tuyến trở lại mọi mạng cần phản hồi, không chỉ tuyến cho yêu cầu đi ra. Nếu không có mục khớp trong Bảng định tuyến của Router-Fukuoka, phản hồi từ File-Server tới PC-Reception sẽ không có đích và bắt tay TCP sẽ hết thời gian chờ."
+        },
+        "af": {
+            "title": "Verlore op die Terugweg",
+            "story": "Ontvangpersoneel by die kantoor sê die voorraadskakaserver antwoord glad nie op hulle versoeke nie, en hulle het dit nodig voordat die vakantieseisoen begin.",
+            "objective": "Maak 'n HTTP GET van PC-Reception na File-Server slaag.",
+            "hints": [
+                "Die antwoord kom by Router-Fukuoka aan en gaan nie verder nie; die versoek bereik File-Server, maar die handskud word nooit voltooi.",
+                "Router-Fukuoka het geen roeteringsinvoer vir PC-Reception se netwerk nie, dus kan dit die bediener se antwoord nie teruggee nie.",
+                "Op Router-Fukuoka voeg 'n statiese roete na 10.0.6.0 / 255.255.255.0 met Volgende hop 10.0.16.1 op poort 0 by."
+            ],
+            "explanation": "'n Roeteerder moet 'n roete terug na elke netwerk hê wat dit moet beantwoord, nie net 'n roete vir die uitgaande versoek nie. Sonder 'n ooreenstemmende invoer in Router-Fukuoka se Roeteringstabel het File-Server se antwoorde na PC-Reception nêrens heen gegaan nie en het die TCP-handskud uitgeloop."
+        },
+        "ar": {
+            "title": "تائه في الطريق للعودة",
+            "story": "يقول موظفو الاستقبال في مكتب الفرع إن خادم المخزون لن يرد على طلباتهم على الإطلاق، وهم بحاجة إليه قبل بدء فترة العطلات.",
+            "objective": "اجعل HTTP GET من PC-Reception إلى File-Server ينجح.",
+            "hints": [
+                "الرد يصل إلى Router-Fukuoka ولا يتجاوزه؛ الطلب نفسه يصل إلى File-Server، لكن المصافحة لا تكتمل أبداً.",
+                "Router-Fukuoka ليس لديه إدخال جدول التوجيه لشبكة PC-Reception، لذلك لا يمكنه إرسال رد الخادم للعودة إليه.",
+                "على Router-Fukuoka أضف مسار ثابت إلى 10.0.6.0 / 255.255.255.0 عبر القفزة التالية 10.0.16.1 على رقم المنفذ 0."
+            ],
+            "explanation": "يجب أن يكون لدى الموجه مسار للعودة إلى كل شبكة يحتاج إلى الرد عليها، وليس فقط مسار للطلب الصادر. بدون إدخال مطابق في جدول التوجيه الخاص بـ Router-Fukuoka، لم تكن هناك وجهة لرد File-Server إلى PC-Reception، وانتهت مهلة المصافحة."
+        },
+        "az": {
+            "title": "Dönüş Yolunda Ümidsiz",
+            "story": "Şaxə ofisində qabul personali zərərçəkdən ki, inventar server onların tələblərinə ümumiyyətlə cavab vermir, və onu tətil faslından əvvəl işləməsi lazımdır.",
+            "objective": "PC-Reception-dən File-Server-ə HTTP GET sorğusu uğurlu olsun.",
+            "hints": [
+                "Cavab Router-Fukuoka-ya çatır və daha da getmir; sorğu özü File-Server-ə çatır, lakin əl tutma asla tamamlanmır.",
+                "Router-Fukuoka-da PC-Reception şəbəkəsi üçün marşrutlaşdırma cədvəli girişi yoxdur, buna görə də serverən cavabını ona geri göndərə bilmir.",
+                "Router-Fukuoka-da 10.0.6.0 / 255.255.255.0-ə statik rota əlavə edin, növbəti keçid 10.0.16.1 vasitəsilə port 0-da."
+            ],
+            "explanation": "Yönləndirici, sadəcə gedən sorğu üçün rota deyil, cavab verməsi lazım olan hər şəbəkəyə geri döndərmə rotasına sahib olmalıdır. Router-Fukuoka-nın marşrutlaşdırma cədvəlində uyğun bir girişsiz, File-Server-ən cavabları PC-Reception-ə getmək üçün heç bir yerə getməyib və TCP əl tutması vaxt aşımına uğramışdır."
+        },
+        "be": {
+            "title": "Страчаны на зваротным пути",
+            "story": "Персонал прыёму ў філіялі жалуецца, што сервер інвентара наогул не адказвае на іх запыты, а яны павінны яго ўключыць да пачатку прадаж на святкі.",
+            "objective": "Зрабіць HTTP GET ад PC-Reception да File-Server паспяхова.",
+            "hints": [
+                "Адказ дасягае Router-Fukuoka і не іде далей; сам запыт даходзіць да File-Server, але рукаціск так і не завяршаецца.",
+                "Router-Fukuoka не мае табліцы маршрутызацыі для сеткі PC-Reception, таму не можа адправіць адказ сервера назад.",
+                "На Router-Fukuoka дабавіце статычны маршрут да 10.0.6.0 / 255.255.255.0 з наступным пераходам 10.0.16.1 на порце 0."
+            ],
+            "explanation": "Маршрутызатар мусіць мець маршрут для вяртання да кожнай сеткі, на якую ён павінен адказваць, а не толькі маршрут для выходзячага запыта. Без адпаведнага ўпіса ў табліцы маршрутызацыі Router-Fukuoka адказы File-Server да PC-Reception нямалі куды йсці, і рукаціск TCP просцягся."
+        },
+        "bg": {
+            "title": "Загубен на пътя назад",
+            "story": "Персоналът в рецепцията на клона казва, че сървърът за инвентар не отговаря на техните заявки, и трябва да работи преди началото на праздничния сезон.",
+            "objective": "Направете HTTP GET от PC-Reception към File-Server успешен.",
+            "hints": [
+                "Отговорът стига до Router-Fukuoka и не продължава; самата заявка стига до File-Server, но ръкостискането никога не се завършва.",
+                "Router-Fukuoka няма запис в таблицата за маршрутизация за мрежата на PC-Reception, затова не може да изпрати обратно отговора на сървъра.",
+                "На Router-Fukuoka добавете статичен маршрут към 10.0.6.0 / 255.255.255.0 през следващия преход 10.0.16.1 на порт 0."
+            ],
+            "explanation": "Маршрутизаторът трябва да има маршрут назад към всяка мрежа, на която трябва да отговори, не само маршрут за входящата заявка. Без съответстващ запис в таблицата за маршрутизация на Router-Fukuoka, отговорите на File-Server към PC-Reception нямаше къде да отидат и ръкостискането на TCP изтече."
+        },
+        "bn": {
+            "title": "ফেরার পথে হারিয়ে যাওয়া",
+            "story": "শাখা অফিসের রিসেপশন কর্মীরা বলছেন যে ইনভেন্টরি সার্ভার তাদের অনুরোধের কোন উত্তর দিচ্ছে না এবং হলিডে রাশের আগে এটি কাজ করতে হবে।",
+            "objective": "PC-Reception থেকে File-Server এ HTTP GET অনুরোধ সফল করুন।",
+            "hints": [
+                "উত্তর Router-Fukuoka পর্যন্ত পৌঁছায় এবং আর এগায় না; অনুরোধ নিজে File-Server এ পৌঁছায়, কিন্তু হ্যান্ডশেক কখনো সম্পন্ন হয় না।",
+                "Router-Fukuoka এর কাছে PC-Reception এর নেটওয়ার্কের জন্য কোনো রাউটিং এন্ট্রি নেই, তাই সার্ভারের উত্তর তার দিকে পাঠাতে পারে না।",
+                "Router-Fukuoka এ একটি স্ট্যাটিক রুট যোগ করুন: গন্তব্য নেটওয়ার্ক 10.0.6.0, মাস্ক 255.255.255.0, নেক্সট হপ 10.0.16.1, পোর্ট নম্বর 0।"
+            ],
+            "explanation": "একটি রাউটার শুধুমাত্র আউটগোয়িং অনুরোধের জন্যই নয়, বরং প্রতিটি নেটওয়ার্কে উত্তর পাঠানোর জন্যও একটি রুট থাকা আবশ্যক। Router-Fukuoka এর রাউটিং টেবিলে মিলে এমন কোনো এন্ট্রি না থাকায় File-Server এর উত্তর PC-Reception এর দিকে যাওয়ার কোনো পথ ছিল না এবং TCP হ্যান্ডশেক টাইম আউট হয়ে গেছে।"
+        },
+        "ca": {
+            "title": "Perdut en el camí de retorn",
+            "story": "El personal de recepció de la sucursal diu que el servidor d'inventari no respon les seves sol·licituds i necessiten que funcioni abans que comenci la temporada de vacacions.",
+            "objective": "Feu que un HTTP GET de PC-Reception a File-Server tingui èxit.",
+            "hints": [
+                "La resposta arriba fins a Router-Fukuoka i no va més lluny; la sol·licitud arriba a File-Server, però l'acord de connexió mai s'estableix.",
+                "Router-Fukuoka no té cap entrada d'encaminament per a la xarxa de PC-Reception, así no pot enviar la resposta del servidor cap enrere.",
+                "A Router-Fukuoka, afegiu una ruta estàtica a 10.0.6.0 / 255.255.255.0 via salt següent 10.0.16.1 al port 0."
+            ],
+            "explanation": "Un Router ha de tenir una ruta de retorn cap a cada xarxa a la qual ha de respondre, no només una ruta per a la sol·licitud sortint. Sense una entrada que coincideixi a la taula d'encaminament de Router-Fukuoka, les respostes del File-Server cap a PC-Reception no tenien cap lloc per anar-hi i l'acord de connexió TCP va expirar."
+        },
+        "cs": {
+            "title": "Ztraceni na zpáteční cestě",
+            "story": "Personál recepce v pobočce říká, že inventární server vůbec neodpovídá na jejich požadavky a potřebují jej zprovoznit před nápěchem svátků.",
+            "objective": "Nechte HTTP GET z PC-Reception na File-Server uspět.",
+            "hints": [
+                "Odpověď se dostane na Router-Fukuoka a dál se nedostane; samotný požadavek dosáhne File-Server, ale handshake se nikdy nedokončí.",
+                "Router-Fukuoka nemá směrovací tabulku pro síť PC-Reception, takže nemůže poslat odpověď serveru zpět.",
+                "Na Router-Fukuoka přidejte statickou trasu na cílovou síť 10.0.6.0 / 255.255.255.0 s dalším skokem 10.0.16.1 na portu 0."
+            ],
+            "explanation": "Router musí mít trasu zpět do každé sítě, do které potřebuje odpovídat, ne pouze trasu pro odchozí požadavek. Bez odpovídající položky v směrovací tabulce Router-Fukuoka neměly odpovědi File-Server pro PC-Reception kam jít a TCP handshake vypršel."
+        },
+        "da": {
+            "title": "Vej hjem",
+            "story": "Receptionsmedarbeiderne på kontorfialen siger, at inventarserveren slet ikke svarer på deres anmodninger, og de skal have den kørende før ferietrangselen starter.",
+            "objective": "Få en HTTP GET fra PC-Reception til File-Server til at lykkes.",
+            "hints": [
+                "Svaret kommer til Router-Fukuoka og kommer ikke videre; selve anmodningen når File-Server, men forbindelsesopretningen fuldføres aldrig.",
+                "Router-Fukuoka har ingen routingindgang for PC-Reception's netværk, så det kan ikke sende serverens svar tilbage.",
+                "Tilføj en statisk rute på Router-Fukuoka til 10.0.6.0 / 255.255.255.0 via standardgateway 10.0.16.1 på portnummer 0."
+            ],
+            "explanation": "En Router skal have en rute tilbage til hvert netværk, som den skal svare på, ikke kun en rute for den udgående anmodning. Uden en matchende indgang i Router-Fukuoka's routingtabel havde File-Server's svar til PC-Reception ingen vej at gå, og TCP forbindelsesopretningen fik timeout."
+        },
+        "el": {
+            "title": "Χαμένος στην επιστροφή",
+            "story": "Το προσωπικό υποδοχής του υποκαταστήματος λέει ότι ο διακομιστής καταγραφής δεν απαντά καθόλου στα αιτήματά τους και χρειάζεται να λειτουργεί πριν αρχίσει η αποδοχή αγορών των διακοπών.",
+            "objective": "Κάντε ένα HTTP GET από PC-Reception σε File-Server να επιτύχει.",
+            "hints": [
+                "Η απάντηση φτάνει στον Router-Fukuoka και δεν προχωρά περαιτέρω· το αίτημα φτάνει στον File-Server, αλλά η διαπραγμάτευση δεν ολοκληρώνεται ποτέ.",
+                "Ο Router-Fukuoka δεν έχει καμία καταχώρηση δρομολόγησης για το δίκτυο του PC-Reception, οπότε δεν μπορεί να αποστείλει την απάντηση του διακομιστή πίσω.",
+                "Στον Router-Fukuoka, προσθέστε στατική διαδρομή σε 10.0.6.0 / 255.255.255.0 μέσω επόμενου βήματος 10.0.16.1 στον αριθμό θύρας 0."
+            ],
+            "explanation": "Ένας Router πρέπει να έχει μια διαδρομή επιστροφής σε κάθε δίκτυο που χρειάζεται να απαντήσει, όχι μόνο μια διαδρομή για το εξερχόμενο αίτημα. Χωρίς μια αντίστοιχη καταχώρηση στον πίνακα δρομολόγησης του Router-Fukuoka, οι απαντήσεις του File-Server προς το PC-Reception δεν είχαν πουθενά να πάνε και το TCP handshake timeout."
+        },
+        "et": {
+            "title": "Tagasi teel kaduma",
+            "story": "Vastuvõtuosakonna töötajad filiaalis ütlevad, et laovarutuste server ei vasta nende päringutele üldse ja nad vajavad seda enne pühade kiire perioodi.",
+            "objective": "Tehke HTTP GET arvutist PC-Reception serverile File-Server.",
+            "hints": [
+                "Vastus jõuab Router-Fukuoka-ni ja ei lähe edasi; päring ise jõuab File-Server-ile, kuid käepigistus ei täiendu kunagi.",
+                "Router-Fukuoka-l puudub marsruutimiskirje PC-Reception võrgu jaoks, nii et see ei saa serveri vastust tagasi saata.",
+                "Lisage Router-Fukuoka-le staatiline marsruut sihtvõrku 10.0.6.0 / 255.255.255.0 järgmise hüppega 10.0.16.1 pordi 0 kaudu."
+            ],
+            "explanation": "Ruuteritel peavad olema marsruudid tagasi igale võrgule, millele nad peavad vastama, mitte ainult marsruudid väljaminevale päringule. Ilma vastavate kirjeteta Router-Fukuoka marsruutimistabelis polnud File-Server vastustel PC-Reception-le kuhugi minna ja TCP käepigistus aegus."
+        },
+        "eu": {
+            "title": "Bidean galduta itzulera",
+            "story": "Jasotzeko atala filialean esaten dute biltegiko zerbitzaria ez duela erantzuten beren eskaerei, eta beharrezkoa dute lan egitea opari-baztan aurretik.",
+            "objective": "Egin HTTP GET PC-Reception-etik File-Server-era.",
+            "hints": [
+                "Erantzuna Router-Fukuoka-ra heltzen da eta ez da aurrera joaten; eskaera bera File-Server-era heltzen da, baina oztopoa ez da inoiz osatzen.",
+                "Router-Fukuoka-k ez du bideratze-taula sarrerarik PC-Reception-en sarearen egokia, beraz ezin du zerbitzariaren erantzuna itzuli.",
+                "Router-Fukuoka-n gehitu helmuga-sarea 10.0.6.0 / 255.255.255.0 ra hurrengo jauziz 10.0.16.1 ataka-zenbakia 0 erabiliz."
+            ],
+            "explanation": "Bideratuak itzulera bide bat eduki behar du sarera guztia behartzean erantzun, ez bakarrik aldeko eskaeraren bidearen. Router-Fukuoka-ren bideratze-taula egokiaren gabe, File-Server-aren erantzunak PC-Reception-era nora joateak ez zeukan eta TCP oztopoa denbora agortze zuen."
+        },
+        "fa": {
+            "title": "گمشده در راه بازگشت",
+            "story": "کارمندان پذیرایی در شعبه می‌گویند که سرور انبار به درخواست‌های آنها اصلاً پاسخ نمی‌دهد و آن‌ها به آن نیاز دارند قبل از شروع فصل تعطیلات.",
+            "objective": "یک HTTP GET از PC-Reception به File-Server انجام دهید.",
+            "hints": [
+                "پاسخ تا Router-Fukuoka می‌رسد و بیشتر نمی‌رود؛ درخواست خود به File-Server می‌رسد، اما دستان‌دهی هرگز کامل نمی‌شود.",
+                "Router-Fukuoka هیچ جدول مسیریابی برای شبکه PC-Reception ندارد، بنابراین نمی‌تواند پاسخ سرور را برگرداند.",
+                "در Router-Fukuoka یک مسیر ایستا برای شبکه مقصد 10.0.6.0 / 255.255.255.0 با هاپ بعدی 10.0.16.1 روی پورت 0 اضافه کنید."
+            ],
+            "explanation": "یک روتر باید برای هر شبکه‌ای که نیاز به پاسخ دهی دارد یک مسیر برگشت داشته باشد، نه فقط یک مسیر برای درخواست خروجی. بدون رکورد مطابق در جدول مسیریابی Router-Fukuoka، پاسخ‌های File-Server به PC-Reception جایی برای رفتن نداشتند و دستان‌دهی TCP زمان‌خور شد."
+        },
+        "fi": {
+            "title": "Eksyksissä palautumisteillä",
+            "story": "Vastaanoton henkilökunta sivukonttorilla sanoo, että varaston palvelin ei vastaa heidän pyyntöihinsä lainkaan ja he tarvitsevat sen toimivaksi ennen lomaruuhkan alkamista.",
+            "objective": "Suorita HTTP GET tietokoneelta PC-Reception palvelimelle File-Server.",
+            "hints": [
+                "Vastaus saavuttaa Router-Fukuoka-n ja ei jatka pidemmälle; pyynnön itse saavuttaa File-Server, mutta kättelyä ei koskaan saada valmiiksi.",
+                "Router-Fukuoka-lla ei ole reititystaulu-merkintää PC-Reception-n verkolle, joten se ei voi lähettää palvelimen vastausta takaisin.",
+                "Lisää Router-Fukuoka-lle staattinen reitti kohdeverkkooon 10.0.6.0 / 255.255.255.0 seuraavalla hypyllä 10.0.16.1 portissa 0."
+            ],
+            "explanation": "Reitittimellä on oltava paluureitti jokaiseen verkkoon, jolle sen täytyy vastata, ei vain reitti lähteville pyynnöille. Ilman vastaavaa merkintää Router-Fukuoka-n reititystaulu-ssa File-Server-in vastaukset PC-Reception-lle eivät tienneet minne mennä ja TCP-kättelyä odotettiin turhaan."
+        },
+        "fil": {
+            "title": "Nawala sa Daan ng Pagbalik",
+            "story": "Ang staff ng reception sa branch office ay nagsasabi na ang inventory server ay hindi tumutugon sa kanilang mga kahilingan at kailangan nitong gumana bago ang holiday rush.",
+            "objective": "Gumawa ng HTTP GET mula sa PC-Reception papunta sa File-Server.",
+            "hints": [
+                "Ang tugon ay umaabot sa Router-Fukuoka at hindi na sumusulong pa; ang kahilingan mismo ay umaabot sa File-Server, ngunit ang handshake ay hindi kailanman napapakumpleto.",
+                "Ang Router-Fukuoka ay walang routing entry para sa network ng PC-Reception, kaya hindi nito maibabalik ang reply ng server.",
+                "Sa Router-Fukuoka, magdagdag ng static route sa 10.0.6.0 / 255.255.255.0 gamit ang next hop 10.0.16.1 sa port 0."
+            ],
+            "explanation": "Ang router ay dapat may route pabalik sa bawat network na kailangan nitong sagutin, hindi lamang route para sa outgoing request. Kung wala ang matching entry sa routing table ng Router-Fukuoka, ang replies ng File-Server sa PC-Reception ay walang lugar na mapuntahan at ang TCP handshake ay nag-timeout."
+        },
+        "gl": {
+            "title": "Perdido no Camiño de Volta",
+            "story": "O persoal de recepción da oficina delegada di que o servidor de inventario non responde ás súas solicitudes, e precisalo en funcionamento antes de que comece a prisa do período de festas.",
+            "objective": "Facer que unha solicitude HTTP GET de PC-Reception a File-Server teña éxito.",
+            "hints": [
+                "A resposta chega ata Router-Fukuoka e non vai máis alá; a solicitude mesma chega a File-Server, pero o aperto de mans nunca se completa.",
+                "Router-Fukuoka non ten ningunha entrada de enrutamento para a rede de PC-Reception, polo que non pode devolver a resposta do servidor cara a ela.",
+                "En Router-Fukuoka engade unha ruta estática a 10.0.6.0 / 255.255.255.0 a través do seguinte salto 10.0.16.1 no porto 0."
+            ],
+            "explanation": "Un Router debe ter unha ruta de volta a cada rede á que necesite respostar, non só unha ruta para a solicitude saínte. Sen una entrada coincidente na táboa de enrutamento de Router-Fukuoka, as respostas de File-Server a PC-Reception non tiñan onde ir e o aperto de mans TCP esgotou o tempo de espera."
+        },
+        "gu": {
+            "title": "રસ્તામાં হারિયો",
+            "story": "શાખા કચેરીના રિસેપ્શન સ્ટાફ કહે છે કે ઈન્વેન્ટરી સર્વર તેમની વિનંતીઓ જવાબ આપશે નહીં, અને તેમને છુટ્ટીના ધસધસ શરૂ થાય તે પહેલાં તે કામમાં લાગવું જોઈએ.",
+            "objective": "PC-Reception થી File-Server સુધી HTTP GET સફળ કરો.",
+            "hints": [
+                "જવાબ Router-Fukuoka સુધી પહોંચે છે અને આગળ જતો નથી; વિનંતી પોતે File-Server સુધી પહોંચે છે, પરંતુ હ્যાન્ડશેક ક્યારેય પૂર્ણ થતું નથી.",
+                "Router-Fukuoka પાસે PC-Reception ના નેટવર્ક માટે કોઈ રાઉટિંગ એન્ટ્રી નથી, તેથી તે સર્વરના જવાબને તેની તરફ પાછા ફરી શકતું નથી.",
+                "Router-Fukuoka પર 10.0.6.0 / 255.255.255.0 માટે સ્થિર માર્ગ ઉમેરો નેક્સ્ટ હોપ 10.0.16.1 પર પોર્ટ 0 પર."
+            ],
+            "explanation": "એક Router ને પ્રતિક્રિયા આપવાની જરૂર હોય તેવા પ્રત્યેક નેટવર્કનો માર્ગ હોવો જોઈએ, માત્ર આઉટગોઇંગ વિનંતી માટે નહીં. Router-Fukuoka ના રાઉટિંગ ટેબલમાં મેળતી એન્ટ્રી વિના, File-Server ના PC-Reception ને જવાબો ક્યાં જવાનો હતો અને TCP હ્યાન્ડશેક સમય સમાપ્ત હોઈ ગયો."
+        },
+        "he": {
+            "title": "תועים בדרך חזרה",
+            "story": "הצוות בקבלה במשרד הסניף אומר שהשרת המלאי לא מגיב כלל לבקשותיהם, והם זקוקים לו לפעולה לפני שמתחילה התיגבורת הקונים של תקופת החגים.",
+            "objective": "הצליחו בבקשת HTTP GET מ־PC-Reception אל File-Server.",
+            "hints": [
+                "התשובה מגיעה עד Router-Fukuoka ולא חוצה הלאה; הבקשה עצמה מגיעה ל־File-Server אך היצירת ההסכם לא הסתיימה לעולם.",
+                "ל־Router-Fukuoka אין ערך ניתוב לרשת של PC-Reception, ולכן הוא לא יכול לשלוח את התשובה של השרת בחזרה אליו.",
+                "ב־Router-Fukuoka הוסף מסלול סטטי אל 10.0.6.0 / 255.255.255.0 דרך הקפיצה הבאה 10.0.16.1 על מספר יציאה 0."
+            ],
+            "explanation": "ל־Router חייב להיות מסלול חזרה אל כל רשת שהוא צריך להגיב אליה, לא רק מסלול לבקשה היוצאת. ללא ערך תואם בטבלת הניתוב של Router-Fukuoka, התשובות של File-Server אל PC-Reception לא היו להן לאן ללכת ויצירת ההסכם TCP פגה בזמן."
+        },
+        "hr": {
+            "title": "Izgubljen na Putu Natrag",
+            "story": "Zaposlenici recepcije u filijali kažu da poslužitelj zaliha uopće ne odgovara njihovim zahtjevima, te ga trebaju da radi prije nego što krene blagajni praznični period.",
+            "objective": "Omogući da HTTP GET zahtjev s PC-Reception na File-Server bude uspješan.",
+            "hints": [
+                "Odgovor stigne do Router-Fukuoka i ne ide dalje; sam zahtjev stigne do File-Server, ali rukovanje vezom se nikada ne završi.",
+                "Router-Fukuoka nema stavke usmjeravanja za mrežu PC-Reception, pa ne može poslati odgovor poslužitelja natrag prema njoj.",
+                "Na Router-Fukuoka dodaj statičku rutu na 10.0.6.0 / 255.255.255.0 preko sljedećeg skoka 10.0.16.1 na portu 0."
+            ],
+            "explanation": "Router mora imati rutu natrag do svake mreže na koju treba odgovoriti, ne samo rutu za izlazni zahtjev. Bez podudarajuće stavke u tablici usmjeravanja Router-Fukuoka, odgovori File-Server prema PC-Reception nisu imali gdje ići pa je rukovanje vezom TCP isteklo."
+        },
+        "hu": {
+            "title": "Elveszett az Úton Vissza",
+            "story": "A fiókirodai recepció munkatársai azt mondják, hogy a készletszerver egyáltalán nem válaszol a kérésekre, és működésre van szüksége a holiday rush időszak előtt.",
+            "objective": "Végezze el a HTTP GET kérést PC-Reception-ról File-Server-re.",
+            "hints": [
+                "A válasz eléri Router-Fukuoka-t és nem megy tovább; a kérés magát eléri File-Server-t, de a kézfogás soha nem fejeződik be.",
+                "Router-Fukuoka-nak nincs routing bejegyzése PC-Reception hálózatához, így nem tudja visszaküldeni a kiszolgáló válaszát.",
+                "Router-Fukuoka-n adjon hozzá egy statikus útvonalat a 10.0.6.0 / 255.255.255.0 címre a 10.0.16.1 következő ugráson keresztül a 0 porton."
+            ],
+            "explanation": "Az Routing-nak rendelkeznie kell egy útvonallal minden olyan hálózathoz, amelyre válaszolnia kell, nem csak az kimenő kéréshez. Router-Fukuoka routing táblájában szereplő bejegyzés nélkül a File-Server válaszainak PC-Reception-nak nincs hova mennie, és a TCP kézfogás időtúllépés miatt meghiúsult."
+        },
+        "hy": {
+            "title": "Ճանապարհում կորչել",
+            "story": "Մասնաճյուղի գրասենյակի ընկերակցական անձնակազմն ասում է, որ պահեստի File-Server-ը չի պատասխանում նրանց հարցումներին, և դրանք պետք է աշխատեն՝ տոնական շտապ մեկնարկից առաջ։",
+            "objective": "HTTP GET-ի հաջողական կատարում PC-Reception-ից File-Server-ին։",
+            "hints": [
+                "Պատասխանը հասնում է Router-Fukuoka-ին և ավելի չի առաջ գնում. հարցումն ինքը հասնում է File-Server-ին, բայց շերտաբերում ընդամենը չի ավարտվում։",
+                "Router-Fukuoka-ն չունի երթուղավորման մուտք PC-Reception-ի ցանցի համար, ուստի չի կարող պատասխանը վերադարձել։",
+                "Router-Fukuoka-ում ավելացրեք ստատիկ երթուղ 10.0.6.0 / 255.255.255.0 հաջորդ հանգույց 10.0.16.1-ի միջոցով 0 պորտի վրա։"
+            ],
+            "explanation": "Երթուղարկիչը պետք է ունենա երթուղ յուրաքանչյուր ցանցի համար, որին պետք է պատասխանել, ոչ միայն ելքային հարցման համար: Առանց համապատասխան մուտքի Router-Fukuoka-ի երթուղավորման աղյուսակում, File-Server-ի պատասխանները PC-Reception-ին որտե՞ղ միջոցի չունեին, և TCP շերտաբերումը լրանցավ:"
+        },
+        "is": {
+            "title": "Týnt á leiðinni til baka",
+            "story": "Starfsmenn við aðgöngu útibúsins segja að birgðaþjónn File-Server svarar ekki fyrirspurnum þeirra og verða þeir að vera tilbúnir áður en frí og fjöldi gesta nær hámarki.",
+            "objective": "Gera HTTP GET frá PC-Reception til File-Server að gengnu gengi.",
+            "hints": [
+                "Svarið nær til Router-Fukuoka og ber ekki lengra; beiðnin sjálf nær til File-Server, en snúningur tengisins er aldrei lokið.",
+                "Router-Fukuoka hefur enga beinitöfluskriðu fyrir net PC-Reception, svo það getur ekki sent svar þjónsins til baka.",
+                "Á Router-Fukuoka, bætið kyrrstöðu leið til 10.0.6.0 / 255.255.255.0 í gegnum næstu hopp 10.0.16.1 á portnúmer 0."
+            ],
+            "explanation": "Beiniðari verður að hafa leið til hvers nets sem hann á að svara, ekki bara leið fyrir útleið beiðnina. Án samsvarandi færslu í beinitöflu Router-Fukuoka, höfðu svör File-Server til PC-Reception ekkert hvert að fara og TCP snúningur tók of langan tíma."
+        },
+        "ka": {
+            "title": "გზაში დაკარგული",
+            "story": "ფილიალის ოფისის მიმღები თანამშრომლები აცხადებენ, რომ საინვენტარო სერვერი File-Server საერთოდ არ პასუხობს მათ მოთხოვნებს, და მას სჭირდება სამუშაო მდგომარეობა დღეების რუშის დაწყებამდე.",
+            "objective": "HTTP GET-ის წარმატებული შესრულება PC-Reception-დან File-Server-ში.",
+            "hints": [
+                "პასუხი Router-Fukuoka-მდე ვერ აღემატება; თავად მოთხოვნა File-Server-ს აღწევს, მაგრამ კავშირის დამყარება არასოდეს დასრულდება.",
+                "Router-Fukuoka-ს PC-Reception-ის ქსელის მარშრუტიზაციის ჩანაწერი არ აქვს, ამიტომ სერვერის პასუხი ვერ დაბრუნდება.",
+                "Router-Fukuoka-ზე დაამატეთ სტატიკური მარშრუტი 10.0.6.0 / 255.255.255.0 შემდეგი ჰოპი 10.0.16.1 მეშვეობით პორტი 0-ზე."
+            ],
+            "explanation": "მარშრუტიზატორს უნდა ჰქონდეს მარშრუტი ყველა ქსელისკენ, რომელზეც უნდა პასუხი გაუწიოს, არა მხოლოდ გამავალი მოთხოვნის მარშრუტი. Router-Fukuoka-ს მარშრუტიზაციის ცხრილში სათანადო ჩანაწერის გარეშე, File-Server-ის პასუხები PC-Reception-მდე არსად წავიდნენ და TCP კავშირის დამყარება ვადაგასული."
+        },
+        "kk": {
+            "title": "Жолда жоғалған",
+            "story": "Філиалдың қабылдау қызметінің қызметкерлері файл сервері File-Server-ке ешқандай сұрауға жауап бермейді деп айтынады, және оны мерекелік шапшаңдықтың басталуына дейін орындау керек.",
+            "objective": "PC-Reception-нан File-Server-ге HTTP GET сұрауын сәтті орындау.",
+            "hints": [
+                "Жауап Router-Fukuoka-ға дейін барады және одан әрі бармайды; сұрау өзі File-Server-ге жетеді, бірақ байланыс орындалмай қалады.",
+                "Router-Fukuoka-да PC-Reception-ның желісіне арналған маршруттау кестесінің жазбасы жоқ, сондықтан сервер жауабын қайта жібере алмайды.",
+                "Router-Fukuoka-да 10.0.6.0 / 255.255.255.0 желісіне келесі хоп 10.0.16.1 арқылы 0 портындағы статикалық маршрут қосыңыз."
+            ],
+            "explanation": "Маршруттаушы барлық желіге қайту үшін маршруты болуы керек, тек шығыс сұрауына ғана емес. Router-Fukuoka-ның маршруттау кестесінде сәйкес жазба болмасақ, File-Server-дің PC-Reception-ға жүгінген жауаптарының қайта айналу жолы болмады және TCP қолқалау ыдырап кетті."
+        },
+        "ky": {
+            "title": "Өтүүчүлүк жок болду",
+            "story": "Филиалдын кабульчусу менен штабы инвентаризация серверинин сурооларына жооп бербей турганын айтып жатышат. Демилик ырталасы башталмасына чейин анын иштөө керек.",
+            "objective": "PC-Reception тан File-Server ге HTTP GET жүргүз.",
+            "hints": [
+                "Жооп Router-Fukuoka га чейин жетип баратат жана андан илгери барбайт; суроо өзү File-Server га жетет, бирок байланышы толугу менен болбойт.",
+                "Router-Fukuoka де PC-Reception тордун тармагына маршруттоо таблицасында жазуу жок, ошондуктан серверди жооп кайра жөнөтө албайт.",
+                "Router-Fukuoka де статикалык маршруттоо таблицасы жазуу 10.0.6.0 / 255.255.255.0 кийинки түйүн 10.0.16.1 порт 0 түзүнүстүрүңүз."
+            ],
+            "explanation": "Маршруттоочу ар бир тармакка каалаган жооп кайта жылдыруу маршруту болушу керек, бирок фактылуу билдирүүгө мүмкин болуучу маршруту гана эмес. Router-Fukuoka маршруттоо таблицасында ылайык болгон жазуусуз болсо, File-Server жооп PC-Reception тугун түнө жер жокпу жана TCP байланышы убактыны көтөрүп чыккан."
+        },
+        "lo": {
+            "title": "ສູญหายໃນເສັ້ນທາງກັບຄືນ",
+            "story": "ພະนັກງານຮັບទ່ວпринимать ຢູ່ສາຂາກ່າວວ່າ ເຄື່ອງ File-Server ບໍ່ຕອບສະໜອງຄຳຂໍຂອງເຂົາເຈົ້າ ແລະເຂົາເຈົ້າຕ້ອງໃຫ້ມັນເຮັດວຽກກ່ອນທີ່ຄວາມວຸ່ນວາຍວັນພັກຈະເລີ່ມຕົ້ນ.",
+            "objective": "ສົ່ງຄໍາຂໍ HTTP GET ຈາກ PC-Reception ໄປຍັງ File-Server.",
+            "hints": [
+                "ການຕອບກັບໄປຮອດ Router-Fukuoka ແລະກໍ່ຫຼືກາຍເສົາ; ຄໍາຂໍເອງໄປຮອດ File-Server ແຕ່ການຕໍ່ເຊື່ອມບໍ່ສຳເລັດ.",
+                "Router-Fukuoka ບໍ່ມີ ຕາຕະລາງເສັ້ນທາງ ສໍາລັບ ເຄືອຂ່າຍ PC-Reception, ດັ່ງນັ້ນມັນບໍ່ສາມາດສົ່ງການຕອບກັບເຄື່ອງເຊີບເວີກັບຄືນໄປໃຫ້.",
+                "ເພີ່ມ ເສັ້ນທາງ ສະຖີຕ ໃຫ້ 10.0.6.0 / 255.255.255.0 ໂດຍ ເຊື່ອມຕໍ່ຫາ 10.0.16.1 ໄປ ພໍດ 0 ໃຫ້ Router-Fukuoka."
+            ],
+            "explanation": "Router ຕ້ອງມີ ເສັ້ນທາງ ກັບຄືນໄປຫາທຸກເຄືອຂ່າຍທີ່ຕ້ອງການຕອບສະໜອງ, ບໍ່ພຽງແຕ່ ເສັ້ນທາງ ສໍາລັບຄໍາຂໍອອກໄປ. ໂດຍບໍ່ມີລາຍການ ເໃນ ຕາຕະລາງເສັ້ນທາງ ຂອງ Router-Fukuoka, ການຕອບກັບຂອງ File-Server ກັບ PC-Reception ບໍ່ມີບ່ອນໄປ ແລະ TCP ແອັບເກມໄດ້ໝົດເວລາ."
+        },
+        "lt": {
+            "title": "Pasiklydo grįžtimo kelyje",
+            "story": "Šakos biuro resepcinės darbuotojai sako, kad inventoriaus serveris neatsako į jų prašymus, todėl jis turi veikti prieš atsisveikinant su ruošomis nuopielvose.",
+            "objective": "Atlikti HTTP GET iš PC-Reception į File-Server.",
+            "hints": [
+                "Atsakymas pasiekia Router-Fukuoka ir nebežengk toliau; prašymas pats pasiekia File-Server, bet ryšys niekada nebaigtas.",
+                "Router-Fukuoka neturi Maršrutų lentelė įrašo PC-Reception tinklo, todėl negali grąžinti serverio atsakymo.",
+                "Pridėkite statinį maršrutą Router-Fukuoka į 10.0.6.0 / 255.255.255.0 per kitas šuolis 10.0.16.1 prievade 0."
+            ],
+            "explanation": "Maršrutuotuve turi būti maršruto grįžtis į kiekvieną tinklą, kuriuo jis turi atsakyti, o ne tik maršrutą siuntimui. Be atitinkamo įrašo Router-Fukuoka Maršrutų lentelė, File-Server atsakymai į PC-Reception neturėjo kur eiti ir TCP ryšys pasibaigė."
+        },
+        "lv": {
+            "title": "Pazudis ceļā atpakaļ",
+            "story": "Filiāles birojs Uzņemšanas personāls saka, ka krājumu serveris nereaģē uz viņu pieprasījumiem, un tas jāpieņem pirms Brīvlaiks pūciņu sākuma.",
+            "objective": "Veikt HTTP GET no PC-Reception uz File-Server.",
+            "hints": [
+                "Atbilde sasniedz Router-Fukuoka un nedodas tālāk; pieprasījums pats sasniedz File-Server, bet rokošana nekad nepabeidzas.",
+                "Router-Fukuoka nav Maršrutēšanas tabula ieraksta PC-Reception tīklam, tāpēc tas nevar sūtīt servera atbildi atpakaļ.",
+                "Router-Fukuoka pievienojiet statisku maršrutu uz 10.0.6.0 / 255.255.255.0 caur nākamais lēciens 10.0.16.1 portā 0."
+            ],
+            "explanation": "Maršrutētājam ir jābūt maršrutam uz atpakaļ uz katru tīklu, kam tas jāatbild, ne tikai maršrutam izejošajiem pieprasījumiem. Bez atbilstoša ieraksta Router-Fukuoka Maršrutēšanas tabula, File-Server atbildes uz PC-Reception nebija kur iet un TCP rokošana iestājās."
+        },
+        "mk": {
+            "title": "Загубено на враќањето",
+            "story": "Персоналот на рецепцијата во филијалата вели дека серверот за инвентар не одговара на нивните барања, и го потребуваат работечки пред почетокот на празничниот удар.",
+            "objective": "Направи HTTP GET од PC-Reception до File-Server успешен.",
+            "hints": [
+                "Одговорот стигнува до Router-Fukuoka и не оди понатаму; барањето самото стигнува до File-Server, но рукувањето никогаш се не завршува.",
+                "Router-Fukuoka нема рутирачка ставка за мрежата на PC-Reception, така што не може да го испрати одговорот на серверот назад кон неа.",
+                "На Router-Fukuoka додај статичка рута до 10.0.6.0 / 255.255.255.0 преку следен скок 10.0.16.1 на порта 0."
+            ],
+            "explanation": "Рутер мора да има рута назад до секоја мрежа на која мора да одговори, не само рута за излегувачкото барање. Без совпадачка ставка во Рутирачката табела на Router-Fukuoka, одговорите на File-Server кон PC-Reception немаше каде да одат и TCP рукувањето истече."
+        },
+        "ml": {
+            "title": "വഴി നഷ്ടപ്പെട്ടത്",
+            "story": "ബ്രാഞ്ച് ഓഫീസിലെ റിസപ്ഷൻ സ്റ്റാഫ് പറയുന്നത് ഇൻവെന്ററി സെർവർ അവരുടെ അഭ്യർത്ഥനകൾക്കും ഉത്തരം നൽകുന്നില്ല എന്നാണ്, കൂടാതെ ഉത്സവ കാലം ആരംഭിക്കുന്നതിന് മുമ്പ് അത് പ്രവർത്തിക്കേണ്ടതുണ്ട്.",
+            "objective": "PC-Reception ൽ നിന്ന് File-Server ലേക്ക് HTTP GET വിജയകരമാക്കുക.",
+            "hints": [
+                "പ്രതികരണം Router-Fukuoka വരെ എത്തി അതിനപ്പുറം പോകുന്നില്ല; അഭ്യർത്ഥന തന്നെ File-Server ലേക്ക് എത്തുന്നു, പക്ഷേ കൈകോലി ഒരിക്കലും പൂർത്തിയാകുന്നില്ല.",
+                "Router-Fukuoka ന് PC-Reception ന്റെ നെറ്റ്‌വർക്കിനായി റൂട്ടിംഗ് ടേബിൾ എൻട്രി ില്ല, അതിനാൽ സെർവറിന്റെ പ്രതികരണം അതിലേക്ക് തിരികെ അയയ്ക്കാൻ കഴിയില്ല.",
+                "Router-Fukuoka ൽ 10.0.6.0 / 255.255.255.0 ലേക്ക് സ്റ്റാറ്റിക് റൂട്ട് ചേർക്കുക, നെക്സ്റ്റ് ഹോപ്പ് 10.0.16.1, പോർട്ട് 0."
+            ],
+            "explanation": "ഒരു Router ന് അത് ഉത്തരം നൽകേണ്ട എല്ലാ നെറ്റ്‌വർക്കിലേക്കും ഒരു റൂട്ട് ഉണ്ടായിരിക്കണം, അയച്ച അഭ്യർത്ഥനയുടെ ഒരു റൂട്ട് മാത്രമാണ് അല്ല. Router-Fukuoka ന്റെ റൂട്ടിംഗ് ടേബിളിൽ ഒരു സമ്മത എൻട്രി ഇല്ലാതെ, File-Server ന്റെ പ്രതികരണങ്ങൾ PC-Reception ലേക്ക് പോകാൻ ഇടയില്ല എന്നതും TCP കൈകോലി സമയം കഴിയുകയും ചെയ്തു."
+        },
+        "mn": {
+            "title": "Эргэх замд алдагдсан",
+            "story": "Салбар газрын дүүргэлтийн ажилтнууд агуулахын сервер тэдний хүсэлтэд ноцдоггүй байгаа гэж хэлэх ба түнэлжийн эргүүлэхийн өмнө үүнийг ажиллуулах шаардлагатай.",
+            "objective": "PC-Reception -аас File-Server руу HTTP GET амжилтай болгох.",
+            "hints": [
+                "Хариу Router-Fukuoka хүртэл ирээд цааш явдаггүй; хүсэлт нь өөрөө File-Server хүртэл ирдэг ч, гарын авлага хэзээ ч биелэгддэггүй.",
+                "Router-Fukuoka нь PC-Reception сүлжээний чиглүүлэлтийн хүснэгтийн оруулга байхгүй тул сервер хариуг буцаав явуулж чадахгүй.",
+                "Router-Fukuoka дээр 10.0.6.0 / 255.255.255.0 руу Чиглүүлэлтийн хүснэгтийн оруулга нэмнэ, дараагийн алхам 10.0.16.1, Портын дугаар 0."
+            ],
+            "explanation": "Router сүлжээ рүү хариу өгөх шаардлагатай бүх сүлжээн рүүхэмжээний маршрутбайх ёстой, гөлгөр хүсэлтийн замаар л биш. Router-Fukuoka-ийн Чиглүүлэлтийн хүснэгтэд таарах оруулга байхгүй бол File-Server хариу PC-Reception руу явах газартай байхгүй ба TCP гарын авлага хугацаа дууссан."
+        },
+        "mr": {
+            "title": "परत जाण्याच्या मार्गावर हरवले",
+            "story": "शाखा कार्यालयातील रिसेप्शन कर्मचाऱ्यांनी सांगितले की इन्व्हेंटरी सर्व्हर त्यांच्या विनंत्यांना उत्तर देत नाही, आणि सुट्टीच्या गर्दीपूर्वी त्याला कार्यरत करणे आवश्यक आहे.",
+            "objective": "PC-Reception पासून File-Server पर्यंत HTTP GET यश व्हावा.",
+            "hints": [
+                "उत्तर Router-Fukuoka पर्यंत पोहोचते आणि पुढे जात नाही; विनंती स्वतः File-Server पर्यंत पोहोचते, परंतु हँडशेक कधीही पूर्ण होत नाही.",
+                "Router-Fukuoka कडे PC-Reception च्या नेटवर्कसाठी राउटिंग टेबल प्रविष्टी नाही, म्हणून तो सर्व्हरचे उत्तर त्याच्या बाजूने परत पाठवू शकत नाही.",
+                "Router-Fukuoka वर 10.0.6.0 / 255.255.255.0 साठी स्थिर मार्ग जोडा, नेक्स्ट हॉप 10.0.16.1, पोर्ट 0 वर."
+            ],
+            "explanation": "रूटरकडे प्रत्येक नेटवर्कचा मार्ग असणे आवश्यक आहे ज्यावर तिने उत्तर द्यायचे आहे, केवळ बाहेर जाणाऱ्या विनंतीसाठीचा मार्ग नाही. Router-Fukuoka च्या राउटिंग टेबलमध्ये जुळणारी प्रविष्टी नसल्यामुळे File-Server च्या PC-Reception ला उत्तरांना कोठे जायचे नव्हते आणि TCP हँडशेक संपला."
+        },
+        "ms": {
+            "title": "Tersesat di Jalan Pulang",
+            "story": "Kakitangan Resepsyon di pejabat cawangan mengatakan pelayan inventori tidak bertindak balas kepada permintaan mereka sama sekali, dan mereka memerlukannya berfungsi sebelum keadaan sibuk cuti bermula.",
+            "objective": "Buat HTTP GET daripada PC-Reception ke File-Server berjaya.",
+            "hints": [
+                "Balasan sampai ke Router-Fukuoka dan tidak meneruskan; permintaan sendiri sampai ke File-Server, tetapi uluran tangan tidak pernah selesai.",
+                "Router-Fukuoka tidak mempunyai Jadual Penghalaan untuk rangkaian PC-Reception, jadi ia tidak dapat menghantar balasan pelayan kembali kepadanya.",
+                "Pada Router-Fukuoka tambah laluan statik ke 10.0.6.0 / 255.255.255.0 melalui Lompatan seterusnya 10.0.16.1 pada port 0."
+            ],
+            "explanation": "Sebuah Router mesti mempunyai laluan balik ke setiap rangkaian yang perlu ia jawab, bukan hanya laluan untuk permintaan keluar. Tanpa Jadual Penghalaan yang sepadan di Router-Fukuoka, balasan File-Server kepada PC-Reception tidak mempunyai tempat untuk pergi dan uluran tangan TCP telah tamat masa."
+        },
+        "my": {
+            "title": "နံရံပြန်သည့်လမ်း",
+            "story": "ခွဲခြင်းရုံး၏စာတင်ခန်းမဝန်ထမ်းများကအစုအဝေးဆာဗာ၏တုန်းခံမည်ကိုမည်သည့်အခါမျှမကြားဖူးပြီးအားလပ်ရက်အရမ်းစိတ်ကူးမတိုင်မီဆာဗာအလုပ်လုပ်ရန်လိုအပ်သည်။",
+            "objective": "PC-Reception မှ File-Server သို့ HTTP GET ကိုအောင်မြင်အောင်လုပ်ပါ။",
+            "hints": [
+                "ပြန်လည်အမြန်ကြေးသည် Router-Fukuoka ကိုအလွန်ရောက်ရှိပြီးပိုမိုမဆင်းသက်တော့မည်မဟုတ်ပါ။တောင်းဆိုမှုကိုယ်တွင်File-Server သို့ရောက်ရှိသည်သည်အလက်ကွဲထွက်မည်ကိုမည်သည့်အခါမျှမကြားဖူးပါ။",
+                "Router-Fukuoka တွင် PC-Reception ၏ကွန်ရက်၏လမ်းကြောင်းမှတ်တမ်းမရှိသည်ကြောင့်ဆာဗာ၏ပြန်လည်ပေးပို့မှုကိုပြန်အပ်ရန်မည်သည့်အခါမျှမကြားဖူးပါ။",
+                "Router-Fukuoka တွင် 10.0.6.0 / 255.255.255.0 သို့ static route ကို next hop 10.0.16.1 ပေါ်တွင် port 0 ကိုထည့်သွင်းပါ။"
+            ],
+            "explanation": "Router သည်အထွက်တောင်းဆိုမှုအတွက်လမ်းကြောင်းကိုအသုံးပြုမည်သည့်အခါမျှအားလုံးသောကွန်ရက်များသို့ပြန်ခြင်းလမ်းကြောင်းရှိရမည်ပါ။Router-Fukuoka ၏ routing table တွင်ကိုက်ညီသောမှတ်တမ်းမရှိလျှင်File-Server ၏ပြန်လည်သောတုံ့ပြန်မှုများမှ PC-Reception သို့မည်သည့်အခါမျှမကြားဖူးပြီး TCP handshake သည်အချိန်ကုန်ရှောင်ခွင့်ရပါသည်။"
+        },
+        "ne": {
+            "title": "पथ वापस हराएको",
+            "story": "शाखा कार्यालयको रिसेप्शन कर्मचारीहरूले भन्छन् कि इन्भेन्टरी सर्भर तिनीहरूको अनुरोधको जवाफ दिँदैन, र त्योहारको जल्दबजारी अगाडि यो काम गर्न आवश्यक छ।",
+            "objective": "PC-Reception बाट File-Server मा HTTP GET सफल गर्नुहोस्।",
+            "hints": [
+                "जवाफ Router-Fukuoka सम्म पुग्छ र अगाडि जान्न सक्दैन; अनुरोध नै File-Server मा पुग्छ, तर हस्तक्षेप कहिले पनि पूरा हुँदैन।",
+                "Router-Fukuoka सँग PC-Reception को नेटवर्कको लागि कुनै राउटिङ प्रविष्टि छैन, त्यसकारण यसले सर्भरको जवाफ यो तर्फ पठाउन सक्दैन।",
+                "Router-Fukuoka मा नेक्स्ट हप 10.0.16.1 को माध्यमबाट पोर्ट 0 मा 10.0.6.0 / 255.255.255.0 मा स्ट्याटिक मार्ग थप्नुहोस्।"
+            ],
+            "explanation": "राउटर प्रत्येक नेटवर्कको लागि आउट गोइङ अनुरोधको लागि मार्ग मात्र होइन, यसको जवाफ दिन सक्नु पर्ने प्रत्येक नेटवर्कको लागि मार्ग हुनु पर्छ। Router-Fukuoka को राउटिङ तालिका मा मेल खाने प्रविष्टि बिना, File-Server को जवाफहरू PC-Reception मा कहिले पनि पुग्न सकेनन् र TCP हस्तक्षेप समय समाप्त भयो।"
+        },
+        "nl": {
+            "title": "Terug verdwaald",
+            "story": "Receptionisten op de vestiging zeggen dat de inventarisserver helemaal niet op hun verzoeken antwoordt, en ze moeten deze laten werken voordat de vakantierush begint.",
+            "objective": "Maak een HTTP GET van PC-Reception naar File-Server succesvol.",
+            "hints": [
+                "Het antwoord bereikt Router-Fukuoka en gaat niet verder; het verzoek zelf bereikt File-Server, maar de handshake wordt nooit voltooid.",
+                "Router-Fukuoka heeft geen routeringsitem voor het netwerk van PC-Reception, dus het kan het antwoord van de server niet terugsturen.",
+                "Voeg op Router-Fukuoka een statische route naar 10.0.6.0 / 255.255.255.0 toe via volgende hop 10.0.16.1 op poort 0."
+            ],
+            "explanation": "Een router moet een route terug hebben naar elk netwerk waarop het moet antwoorden, niet alleen een route voor het uitgaande verzoek. Zonder een overeenkomende invoer in de Routeringstabel van Router-Fukuoka hadden de antwoorden van File-Server naar PC-Reception nergens heen kunnen gaan en is de TCP-handshake onderbroken."
+        },
+        "no": {
+            "title": "Tapt på vei tilbake",
+            "story": "Resepsjonspersonalet på filialen sier at inventarserveren ikke svarer på forespørslene deres i det hele tatt, og de trenger at den fungerer før feriestausen begynner.",
+            "objective": "Gjør en HTTP GET fra PC-Reception til File-Server vellykket.",
+            "hints": [
+                "Svaret når Router-Fukuoka og kommer ikke videre; selve forespørselen når File-Server, men håndtrykket blir aldri fullført.",
+                "Router-Fukuoka har ingen ruteposter for PC-Reception sitt nettverk, så den kan ikke sende serverens svar tilbake til den.",
+                "Legg til en statisk rute til 10.0.6.0 / 255.255.255.0 på Router-Fukuoka via neste hopp 10.0.16.1 på port 0."
+            ],
+            "explanation": "En ruter må ha en rute tilbake til hvert nettverk som den må svare på, ikke bare en rute for den utgående forespørselen. Uten en samsvarende oppføring i Rutetabellen til Router-Fukuoka hadde File-Server sine svar til PC-Reception ingen plass å gå, og TCP-håndtrykket gikk ut på tid."
+        },
+        "or": {
+            "title": "ରାସ୍ତାରେ ହରିଯାଇଥିବା",
+            "story": "ଶାଖା କାର୍ଯ୍ୟାଳୟର ରିସେପ୍ସନ କର୍ମଚାରୀମାନେ କହନ୍ତି ଯେ ତାଲିକା ସର୍ଭର ସେମାନଙ୍କ ଅନୁରୋଧର ଉତ୍ତର ଦେଇନଥାଏ, ଏବଂ ଛୁଟିର ତତ୍ପରତା ଆରମ୍ଭ ହେବା ପୂର୍ବରୁ ଏହାକୁ କାର୍ଯ୍ୟକରୀ କରିବା ଆବଶ୍ୟକ।",
+            "objective": "PC-Reception ରୁ File-Server କୁ HTTP GET ସଫଳ କର।",
+            "hints": [
+                "ଉତ୍ତର Router-Fukuoka ମଧ୍ୟକୁ ପହଞ୍ଚେ ଏବଂ ଅଗ୍ରସର ହୁଏ ନାହିଁ; ଅନୁରୋଧ ନିଜେ File-Server କୁ ପହଞ୍ଚେ, କିନ୍ତୁ ହ୍ୟାଣ୍ଡଶେକ କଦାପି ସମ୍ପନ୍ନ ହୁଏ ନାହିଁ।",
+                "Router-Fukuoka ର PC-Reception ର ନେଟୱର୍କ ପାଇଁ କୌଣସି ରାଉଟିଂ ପ୍ରବିଷ୍ଟି ନାହିଁ, ତେଣୁ ଏହା ସର୍ଭରର ଉତ୍ତର ପଠାଇ ପାରେ ନାହିଁ।",
+                "Router-Fukuoka ରେ ଆଗାମୀ ହପ 10.0.16.1 ମାଧ୍ୟମରେ ପୋର୍ଟ 0 ରେ 10.0.6.0 / 255.255.255.0 ର ଏକ ସ୍ଥିର ମାର୍ଗ ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ ରାଉଟର ପ୍ରତ୍ୟେକ ନେଟୱର୍କ ପାଇଁ ଏକ ମାର୍ଗ ଆବଶ୍ୟକ, ଶୁଧୁ ଆଉଟଗୋଇଂ ଅନୁରୋଧ ନୁହେଁ। Router-Fukuoka ର ରାଉଟିଂ ଟେବୁଲ ରେ କୋଡ ଆବଦ୍ଧ ନଥିଲେ, File-Server ର ଉତ୍ତରଗୁଡିକ PC-Reception ର କୌଣସି ସ୍ଥାନକୁ ଯାଇ ନ ପାରିବା ଏବଂ TCP ହ୍ୟାଣ୍ଡଶେକ ସମୟ ସମାପ୍ତ ହୋଇଥିଲା।"
+        },
+        "pa": {
+            "title": "ਰਸਤੇ ਵਿੱਚ ਖੁਆ ਜਾਣਾ",
+            "story": "ਬ੍ਰਾਂਚ ਦਫ਼ਤਰ ਦੇ ਰਿਸੈਪਸ਼ਨ ਸਟਾਫ ਕਹਿ ਰਹੇ ਹਨ ਕਿ ਇਨਵੈਂਟਰੀ ਸਰਵਰ ਉਹਨਾਂ ਦੀਆਂ ਬੇਨਤੀਆਂ ਦਾ ਜਵਾਬ ਹੀ ਨਹੀਂ ਦੇ ਰਿਹਾ, ਅਤੇ ਉਹਨਾਂ ਨੂੰ ਇਹ ਛੁੱਟੀ ਦੀ ਭਗਦੜ ਸ਼ੁਰੂ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਠੀਕ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ।",
+            "objective": "PC-Reception ਤੋਂ File-Server ਤੱਕ HTTP GET ਸਫਲ ਬਣਾਓ।",
+            "hints": [
+                "ਜਵਾਬ Router-Fukuoka ਤੱਕ ਪਹੁੰਚ ਜਾਂਦਾ ਹੈ ਅਤੇ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦਾ; ਬੇਨਤੀ ਖੁਦ File-Server ਤੱਕ ਪਹੁੰਚ ਜਾਂਦੀ ਹੈ, ਪਰ ਹ্ਯਾਂਡਸ਼ੇਕ ਕਦੇ ਪੂਰਾ ਨਹੀਂ ਹੁੰਦਾ।",
+                "Router-Fukuoka ਕੋਲ PC-Reception ਦੇ ਨੈੱਟਵਰਕ ਲਈ ਕੋਈ ਰੂਟਿੰਗ ਐਂਟਰੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਸਰਵਰ ਦਾ ਜਵਾਬ ਵਾਪਸ ਨਹੀਂ ਭੇਜ ਸਕਦਾ।",
+                "Router-Fukuoka ਉੱਪਰ 10.0.6.0 / 255.255.255.0 ਲਈ ਇੱਕ ਸਥਿਰ ਮਾਰਗ ਜੋੜੋ, ਮੰਜ਼ਿਲ ਦਾ ਅਗਲਾ ਹੌਪ 10.0.16.1 ਪੋਰਟ 0 ਉੱਪਰ।"
+            ],
+            "explanation": "ਇੱਕ ਰਾਊਟਰ ਨੂੰ ਹਰ ਨੈੱਟਵਰਕ ਲਈ ਇੱਕ ਮਾਰਗ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ ਜਿਸ ਦਾ ਜਵਾਬ ਦੇਣਾ ਹੈ, ਸਿਰਫ ਜਾਣ ਵਾਲੀ ਬੇਨਤੀ ਲਈ ਨਹੀਂ। Router-Fukuoka ਦੀ ਰੂਟਿੰਗ ਟੇਬਲ ਵਿੱਚ ਮੇਲਖਾਂਦਾ ਐਂਟਰੀ ਦੇ ਬਿਨਾਂ, File-Server ਦੇ PC-Reception ਨੂੰ ਜਵਾਬ ਕਹੀਂ ਜਾ ਹੀ ਨਹੀਂ ਸਕਦੇ ਸੀ ਅਤੇ TCP ਹ್ਯਾਂਡਸ਼ੇਕ ਸਮਾਂ-ਬਾਹਰ ਹੋ ਗਿਆ।"
+        },
+        "pl": {
+            "title": "Zagubiona w drodze powrotnej",
+            "story": "Personel recepcji w biurze oddziału mówi, że serwer inwentaryzacyjny wcale nie odpowiada na ich żądania i musi on działać przed rozpoczęciem okresu przedświątecznego.",
+            "objective": "Spraw, by żądanie HTTP GET z PC-Reception do File-Server się powiodło.",
+            "hints": [
+                "Odpowiedź dociera do Router-Fukuoka i nie idzie dalej; samo żądanie dotarło do File-Server, ale uścisk dłoni nigdy się nie skończył.",
+                "Router-Fukuoka nie ma wpisu routingu dla sieci PC-Reception, więc nie może wysłać odpowiedzi serwera z powrotem w jej kierunku.",
+                "Na Router-Fukuoka dodaj trasę statyczną do 10.0.6.0 / 255.255.255.0 za pomocą następnego skoku 10.0.16.1 na porcie 0."
+            ],
+            "explanation": "Router musi mieć trasę powrotną do każdej sieci, na którą musi odpowiadać, a nie tylko trasę dla żądania wychodzącego. Bez pasującego wpisu w tablicy routingu Router-Fukuoka, odpowiedzi File-Server do PC-Reception nie miały dokąd pójść i uścisk dłoni TCP wygasł."
+        },
+        "pt-PT": {
+            "title": "Perdido no Caminho de Volta",
+            "story": "O pessoal da receção do escritório sucursal diz que o servidor de inventário não responde aos seus pedidos, e precisam que funcione antes da época de picos de procura.",
+            "objective": "Fazer com que um GET HTTP de PC-Reception para File-Server seja bem-sucedido.",
+            "hints": [
+                "A resposta chega até Router-Fukuoka e não vai mais longe; o pedido em si alcança File-Server, mas o aperto de mão nunca se completa.",
+                "Router-Fukuoka não tem uma entrada de encaminhamento para a rede de PC-Reception, portanto não consegue enviar a resposta do servidor de volta na sua direção.",
+                "Em Router-Fukuoka, adicione uma rota estática para 10.0.6.0 / 255.255.255.0 através do próximo salto 10.0.16.1 na porta 0."
+            ],
+            "explanation": "Um encaminhador deve ter uma rota de volta para cada rede à qual precisa responder, não apenas uma rota para o pedido de saída. Sem uma entrada correspondente na tabela de encaminhamento de Router-Fukuoka, as respostas de File-Server para PC-Reception não tinham para onde ir e o aperto de mão TCP expirou."
+        },
+        "rm": {
+            "title": "Perschitvegn sin voi enfin",
+            "story": "Il persunal da la receziun sin l'ufficci da la branca dattier che il server per l'inventari na risponda betg als lur demands, e ina stoppa a manar che quest a funcziuna avant che la perioda cun gran chargia da lavur cummanza.",
+            "objective": "Fa che ina dumonda HTTP GET da PC-Reception a File-Server vegnia cun success.",
+            "hints": [
+                "La resposta arriv a Router-Fukuoka e na va plü innanter; la dumonda sezza arriv a File-Server, ma la seriacion dal handshake na cumplescha betg.",
+                "Router-Fukuoka n'ha betg ina entrada da routing per la rait da PC-Reception, perquai na po ella betg trametter la resposta dal server en torna.",
+                "Sin Router-Fukuoka addecz ina statica rait a 10.0.6.0 / 255.255.255.0 cun il next hop 10.0.16.1 sin il port 0."
+            ],
+            "explanation": "In router sto avair ina rait en torna a tgida rait da la qual ch'el sto respunder, nona mo ina rait per la dumonda d'exteriur. Senza ina entrada che tutgatta in la tabella da routing da Router-Fukuoka, las responsas da File-Server a PC-Reception n'avevan nulla da far e il TCP handshake è turnà timeout."
+        },
+        "ro": {
+            "title": "Rătacit pe drumul înapoi",
+            "story": "Personalul recepției de la biroul sucursalei spune că serverul de inventar nu răspunde deloc la cererile lor și trebuie să funcționeze înainte de perioada grăbită de sărbători.",
+            "objective": "Asigurați-vă că o cerere HTTP GET de la PC-Reception la File-Server reușită.",
+            "hints": [
+                "Răspunsul ajunge la Router-Fukuoka și nu merge mai departe; cererea în sine ajunge la File-Server, dar apretarea mâinilor nu se finalizează niciodată.",
+                "Router-Fukuoka nu are o intrare de rutare pentru rețeaua PC-Reception, deci nu poate trimite răspunsul serverului înapoi spre ea.",
+                "Pe Router-Fukuoka, adăugați o rută statică la 10.0.6.0 / 255.255.255.0 prin urmatorul salt 10.0.16.1 pe portul 0."
+            ],
+            "explanation": "Un ruter trebuie să aibă o rută înapoi la fiecare rețea căreia trebuie să îi răspundă, nu doar o rută pentru cererea de ieșire. Fără o intrare corespunzătoare în tabela de rutare Router-Fukuoka, răspunsurile File-Server la PC-Reception nu aveau nicăieri să meargă și apretarea mâinilor TCP a expirat."
+        },
+        "si": {
+            "title": "ගිය මගේ පසුවට",
+            "story": "ශාඛා කාර්යාලයේ ගිණුම්කරණ කර්මාන්තිකයින් පවසන්නේ File-Server ඔවුන්ගේ ඉල්ලීම්වලට කිසිසේත් ප්‍රතිචාර නොදෙන බවයි, සහ ඔවුන්ට සැමformally ගෙන්වන ඉක්මන් කාලය ආරම්භයට පෙර එය ක්‍රියාකාරී කරගත යුතුය.",
+            "objective": "PC-Reception සිට File-Server වෙත HTTP GET එක සාර්ථක කරන්න.",
+            "hints": [
+                "ප්‍රතිචාරය Router-Fukuoka දක්වා ළඟා වන නමුත් එයින් ඉදිරියට යන්නේ නැත; ඉල්ලීම File-Server දක්වා ළඟා වන නමුත් හස්තශිල්පකරණය කිසිසේ නිම නොවේ.",
+                "Router-Fukuoka සතුව PC-Reception ගේ ජාලය සඳහා රවුටින් ඇතුළත් නොමැත, එබැවින් එය සේවාදායකයාගේ ප්‍රතිචාරය එය වෙතට ආපසු යැවිය නොහැකිය.",
+                "Router-Fukuoka මත 10.0.6.0 / 255.255.255.0 වෙත ස්ථිතික ලකුණු එක්කර යොමුවන්න ඊළඟ හොප් 10.0.16.1 පෝට් අංකය 0 මගින්."
+            ],
+            "explanation": "Router එක ඉල්ලීම මිට ප්‍රතිචාර දිය යුතු සෑම ජාලයකටම ලකුණු ඇතිව තිබිය යුතු බවයි, අවසරයි එ ඊට එකතු කර ඉල්ලීම් යැවීම සඳහා ලකුණු ඇතිව තිබිය යුතු බවයි. Router-Fukuoka ගේ රවුටින් වගුවෙහි සරිගැලෙන ඇතුළත් නොමැති නම්, File-Server ගේ ප්‍රතිචාර PC-Reception වෙත යාමට කිසිසේ ඉඩක්ෂේත්‍රයක් තිබුණු නොවේ සහ TCP හස්තශිල්පකරණය කාලය ඉක්මවා ගිය."
+        },
+        "sk": {
+            "title": "Stratený na spiatočnej ceste",
+            "story": "Personál recepcie vo filialnej kancelárii tvrdí, že File-Server vôbec neodpovedá na ich požiadavky a potrebujú ho obnoviť pred začatím vianočného náporu.",
+            "objective": "Spravte HTTP GET z PC-Reception na File-Server úspešný.",
+            "hints": [
+                "Odpoveď sa dostane až k Router-Fukuoka a ďalej nepôjde; samotný požiadavka sa dostane na File-Server, ale handshake sa nikdy nedokončí.",
+                "Router-Fukuoka nemá smerovaciu položku pre sieť PC-Reception, preto nemôže poslať odpoveď servera späť.",
+                "Na Router-Fukuoka pridajte statickú trasu na 10.0.6.0 / 255.255.255.0 cez ďalší skok 10.0.16.1 na porte 0."
+            ],
+            "explanation": "Smerovacia tabuľka musí mať spátenú cestu pre každú sieť, na ktorú musí odpovedať, nie len trasu pre odchádzajúci požiadavek. Bez zodpovedajúcej položky v smerovacia tabuľke Router-Fukuoka nemali odpovede File-Server na PC-Reception kam ísť a TCP handshake vypršal."
+        },
+        "sl": {
+            "title": "Izgubljen na poti nazaj",
+            "story": "Personál recepcije v podružnici pravi, da File-Server sploh ne odgovarja na njihove zahteve in ga morajo obnoviti pred začetkom prazničnega napora.",
+            "objective": "Izvršite uspešen HTTP GET z PC-Reception na File-Server.",
+            "hints": [
+                "Odgovor doseže Router-Fukuoka in se tam ustavi; zahteva sama dosege File-Server, a stisku rok se nikoli ne izpelje.",
+                "Router-Fukuoka nima usmerjevalne postavke za omrežje PC-Reception, zato ne more poslati odgovora strežnika nazaj.",
+                "Na Router-Fukuoka dodajte statično pot do 10.0.6.0 / 255.255.255.0 preko naslednjega skoka 10.0.16.1 na vratih 0."
+            ],
+            "explanation": "Usmerjevalnik mora imeti pot nazaj v vsako omrežje, na katero mora odgovoriti, ne samo pot za odhajajoči zahtevek. Brez ustreznega vnosa v usmerjevalno tabelo Router-Fukuoka odgovori File-Server PC-Reception niso imeli kam iti in je stisk rok potekel."
+        },
+        "sq": {
+            "title": "I humbur në rrugën e kthimit",
+            "story": "Personeli i marrjes së vizitorëve në zyrën e degës thotë se File-Server nuk i përgjigjet fare kërkesave të tyre dhe kanë nevojë që të funksionojë përpara fillimit të shitjeve të festave.",
+            "objective": "Bëni të suksesshëm një HTTP GET nga PC-Reception në File-Server.",
+            "hints": [
+                "Përgjigja arrin Router-Fukuoka dhe ndalon atje; vetë kërkesa arrin File-Server, por pajtimi nuk përfundohet kurrë.",
+                "Router-Fukuoka nuk ka hyrje rrugëzimi për rrjetin e PC-Reception, prandaj nuk mund të dërgojë përgjigjen e serverit prapa.",
+                "Në Router-Fukuoka shtoni një rrugë statike në 10.0.6.0 / 255.255.255.0 përmes hapit tjetër 10.0.16.1 në numrin e portit 0."
+            ],
+            "explanation": "Një ruter duhet të ketë një rrugë të kundërt për çdo rrjet që duhet të përgjigjet, jo vetëm një rrugë për kërkesën që largohet. Pa një hyrje përputhëse në tabelën e rrugëzimit të Router-Fukuoka, përgjigjet e File-Server ndaj PC-Reception nuk kishin ku të shkonin dhe pajtimi i TCP-së përfundoi me timeout."
+        },
+        "sr": {
+            "title": "Заблудо на повратку",
+            "story": "Запослени в рецепцији филијале кажу да File-Server уопште не одговара на њихове захтеве и морају га довести у функцију пре него што почне божићни наглас.",
+            "objective": "Успешно изведите HTTP GET са PC-Reception на File-Server.",
+            "hints": [
+                "Одговор стигне до Router-Fukuoka и даље не иде; сам захтев стигне до File-Server, али рукување никада не буде извршено.",
+                "Router-Fukuoka нема рутне ставке за мрежу PC-Reception, па не може послати одговор сервера назад.",
+                "На Router-Fukuoka додајте статички маршрут до 10.0.6.0 / 255.255.255.0 кроз следећи скок 10.0.16.1 на броју порта 0."
+            ],
+            "explanation": "Рутер мора имати маршруту назад на сваку мрежу на коју мора одговорити, а не само маршруту за одлазећи захтев. Без одговарајуће ставке у табели рутирања Router-Fukuoka, одговори File-Server на PC-Reception нису имали куда да крену и TCP рукување је временски истекло."
+        },
+        "sv": {
+            "title": "Vilse på vägen tillbaka",
+            "story": "Receptionen vid filialkontoret säger att lagerservern inte svarar på deras förfrågningar alls, och de behöver den fungera innan helgtiden startar.",
+            "objective": "Gör en HTTP GET från PC-Reception till File-Server lyckas.",
+            "hints": [
+                "Svaret kommer så långt som Router-Fukuoka och går inte vidare; själva förfrågan når File-Server, men handskakningen slutförs aldrig.",
+                "Router-Fukuoka saknar routingpost för PC-Reception:s nätverk, så det kan inte skicka serverns svar tillbaka mot den.",
+                "Lägg till en statisk route till 10.0.6.0 / 255.255.255.0 på Router-Fukuoka via nästa hopp 10.0.16.1 på portnummer 0."
+            ],
+            "explanation": "En router måste ha en route tillbaka till varje nätverk den behöver svara på, inte bara en route för den utgående förfrågan. Utan en motsvarande post i Router-Fukuoka:s routingtabell hade File-Server:s svar till PC-Reception inget ställe att gå och TCP-handskakningen gick ut på tid."
+        },
+        "sw": {
+            "title": "Kupotea Kwenye Njia ya Kurudi",
+            "story": "Wafanyikazi wa pokezi katika ofisi ya matawi wanasema kwamba seva ya hesabu hautakamatia ombi lao kabisa, na wanahitaji itumike kabla ya haraka ya likizo kuanza.",
+            "objective": "Fanya HTTP GET kutoka PC-Reception kwenda File-Server ifanikiwe.",
+            "hints": [
+                "Jibu linakamatia Router-Fukuoka na haliendi zaidi; ombi lenyewe linarika File-Server, lakini mfumo wa mgwanzo hauwezi kukamilika.",
+                "Router-Fukuoka haina ingizo la uelekezaji kwa mtandao wa PC-Reception, hivyo haiwezi kutuma jibu la seva kurudi kumgeukia.",
+                "Kwenye Router-Fukuoka ongeza njia tuli kwenda 10.0.6.0 / 255.255.255.0 kupitia hop inayofuata 10.0.16.1 kwenye nambari ya port 0."
+            ],
+            "explanation": "Router lazima iwe na njia kurudi kwa kila mtandao inayohitaji kujibu, si tu njia ya ombi linaloenda. Bila ingizo lenye laana katika jedwali la uelekezaji la Router-Fukuoka, majibu ya File-Server kwenda PC-Reception hayakuwa na mahali pa kwenda na mfumo wa mgwanzo wa TCP ulikamatia kwa muda."
+        },
+        "ta": {
+            "title": "பாதையில் இழந்துவிட்டது",
+            "story": "கிளை அலுவலகத்தில் உள்ள பெறுநர் பணியாளர்கள் சொல்கிறார்கள் அஞ்சல் சேவையகம் அவர்களின் வேண்டுகோள்களுக்கு பதிலளிக்கவே இல்லை, மற்றும் விடுமுறை வெள்ளத்திற்கு முன் அதை வேலை செய்ய வேண்டும்.",
+            "objective": "PC-Reception இலிருந்து File-Server க்கு HTTP GET செயல்படுவதை உறுதிசெய்யவும்.",
+            "hints": [
+                "பதில் Router-Fukuoka வரை சென்று அதற்கு மேல் செல்லவில்லை; வேண்டுகோள் File-Server ஐ சென்றடைகிறது, ஆனால் கையில் பிடித்தல் முடிந்து விடவில்லை.",
+                "Router-Fukuoka க்கு PC-Reception:ன் சேருமிட நெட்வொர்க்கைப் பற்றிய ரூட்டிங் நுழைவு இல்லை, எனவே சேவையகத்தின் பதிலை அதன் பக்கம் திருப்பி அனுப்ப முடியாது.",
+                "Router-Fukuoka இல் 10.0.6.0 / 255.255.255.0 க்கு அடுத்த ஹாப் 10.0.16.1, போர்ட் எண் 0 மூலம் ஒரு நிலையான ரூட்டை சேர்க்கவும்."
+            ],
+            "explanation": "ரூட்டர் வெளிச்செல்லும் வேண்டுகோளுக்கான ரூட்டு மட்டுமல்ல, பதிலளிக்க வேண்டிய ஒவ்வொரு சேருமிட நெட்வொர்க்குக்கும் மீண்டு வரும் ரூட்டு இருக்க வேண்டும். Router-Fukuoka:ன் ரூட்டிங் அட்டவணையில் பொருந்தக்கூடிய நுழைவு இல்லாமல், File-Server:ன் பதிலுக்கு PC-Reception:ற்கு எங்குவது சாயம் இல்லாமல் போயிற்று மற்றும் TCP கையில் பிடித்தல் நேரம் மூடிவிட்டது."
+        },
+        "te": {
+            "title": "మార్గంలో పోయిపోయింది",
+            "story": "శాఖ కార్యాలయంలోని ఆహ్వాన సిబ్బంది ఎటువంటి ఇన్వెంటరీ సర్వర్ వారి అభ్యర్థనలకు ఆ విధంగా సమాధానం ఇవ్వదని కూడా చెప్పారు, మరియు సెలవుల నుండి ముందుగానే సరిగా పనిచేయడం చేసి రాకూడదని అవసరం ఉంది.",
+            "objective": "PC-Reception నుండి File-Server కు HTTP GET విజయవంతం చేయండి.",
+            "hints": [
+                "సమాధానం Router-Fukuoka వరకు చేరుకుంటుంది మరియు ఆ ఆगం ముందుకు బెనిఫిట్ నుండిద్దు; అభ్యర్థన File-Server చేరుకుంటుంది, కానీ హ్యాండ్‌షేక్ ఎప్పటికీ సంపూర్ణం కాదు.",
+                "Router-Fukuoka దగ్గర PC-Reception:ల నెట్‌వర్క్ కోసం రూటింగ్ ఎంట్రీ లేనందున, ఇది సర్వర్ సమాధానాన్ని దానికి వెనుకకు పంపలేనందున.",
+                "Router-Fukuoka నుండి 10.0.6.0 / 255.255.255.0 కు నెక్స్ట్ హాప్ 10.0.16.1, పోర్ట్ సంఖ్య 0 ద్వారా ఒక స్థిర మార్గాన్ని జోడించండి."
+            ],
+            "explanation": "రూటర్ తిరిగి రావటానికి ఆ నెట్‌వర్క్ కి ఎంట్రీ ఉండాలి, కానీ నెక్స్ట్ హాప్ రూట్ కొరకు ఎంట్రీ కూడా ఉండాలి. Router-Fukuoka:ల రూటింగ్ టేబుల్ లో సరిపోయే ఎంట్రీ లేనందున, File-Server:ల సమాధానాలకు PC-Reception:కు ఎక్కడు లేనందున విధానం చేయుటకు TCP హ్యాండ్‌శేక్ బెనిఫిట్ నుండుని."
+        },
+        "uk": {
+            "title": "Загублено на зворотному шляху",
+            "story": "Персонал ресепшену філіалу каже, що сервер інвентаризації зовсім не відповідає на їхні запити, і їм потрібно, щоб він працював перед святковим сезоном.",
+            "objective": "Забезпечте успішний HTTP GET з PC-Reception на File-Server.",
+            "hints": [
+                "Відповідь доходить до Router-Fukuoka і не йде далі; сам запит дорівнює File-Server, але рукостискання ніколи не завершується.",
+                "Router-Fukuoka не має запису маршрутизації для мережі PC-Reception, тому він не може відправити відповідь сервера назад до неї.",
+                "На Router-Fukuoka додайте статичний маршрут до 10.0.6.0 / 255.255.255.0 через наступний перехід 10.0.16.1 на номер порту 0."
+            ],
+            "explanation": "Маршрутизатор повинен мати маршрут назад до кожної мережі, якій потрібно відповідати, а не лише маршрут для вихідного запиту. Без відповідного запису в таблиці маршрутизації Router-Fukuoka, відповіді File-Server до PC-Reception не мали куди йти і рукостискання TCP закінчилося часом."
+        },
+        "ur": {
+            "title": "واپسی کی راہ میں",
+            "story": "برانچ آفس میں استقبالیہ عملہ کہتے ہیں کہ انوینٹری سرور ان کی درخواستوں کا جواب بالکل نہیں دے رہا، اور انہیں موسم تہوار سے پہلے اسے کام کرنے کی ضرورت ہے۔",
+            "objective": "PC-Reception سے File-Server تک HTTP GET کو کامیاب بنائیں۔",
+            "hints": [
+                "جواب Router-Fukuoka تک پہنچتا ہے اور آگے نہیں جاتا؛ درخواست خود File-Server تک پہنچتی ہے، لیکن ہینڈ شیک مکمل نہیں ہوتی۔",
+                "Router-Fukuoka کے پاس PC-Reception کے نیٹ ورک کے لیے کوئی روٹنگ ٹیبل اندراج نہیں ہے، اس لیے یہ سرور کا جواب واپس اس کی طرف نہیں بھیج سکتا۔",
+                "Router-Fukuoka پر 10.0.6.0 / 255.255.255.0 تک ایک جامد راؤٹ شامل کریں نیکسٹ ہاپ 10.0.16.1 کے ذریعے پورٹ 0 پر۔"
+            ],
+            "explanation": "ایک Router کے پاس ہر نیٹ ورک کے لیے ایک راؤٹ ہونا ضروری ہے جس کا اسے جواب دینا ہے، نہ کہ صرف بھیجنے والی درخواست کے لیے ایک راؤٹ۔ Router-Fukuoka کی روٹنگ ٹیبل میں مماثل اندراج کے بغیر، File-Server کے PC-Reception کو بھیجے گئے جوابات کے لیے کوئی راستہ نہیں تھا اور TCP ہینڈ شیک ختم ہو گیا۔"
+        },
+        "zu": {
+            "title": "Ulalele Endleleni Yokubuyela",
+            "story": "Abasebenzi bakusasa e-branche yethu bathi iFile-Server yabo ayiphenduleli izicelo zabo kahle, futhi bayidinga ukuthi isebenze phambi kokuqala okwesikhathi somholo.",
+            "objective": "Yenza ukuthi iHTTP GET esukela ku-PC-Reception iye ku-File-Server iphumelele.",
+            "hints": [
+                "Impendulo iyafinyelela ku-Router-Fukuoka futhi ayihambisani; isicelo ngokwalo sifinyelela ku-File-Server, kodwa i-handshake ayikaze igcwalise.",
+                "I-Router-Fukuoka ayinayo iThebula lemizila yokubuya ku-inethiwekhi ye-PC-Reception, ngakho anikwazi ukuthumela impendulo yeseva buya kuyo.",
+                "Ku-Router-Fukuoka engeza umzila oqinile uya ku-10.0.6.0 / 255.255.255.0 nge-i-next hop 10.0.16.1 ku-port 0."
+            ],
+            "explanation": "I-Router kufanele ibe nomzila wobuya kuzo zonke iinethiwekhi okufanele izibuye, hhayi kuphela umzila wesicelo esisikwayo. Ngaphandle kwe-entry ehambelana ku-Routing Table ye-Router-Fukuoka, impendulo ye-File-Server kuya ku-PC-Reception ayinaye indlela yokuhamba futhi i-TCP handshake yagubha ixesha.}"
+        },
+        "kn": {
+            "title": "ಮಾರ್ಗದಲ್ಲಿ ಕಳೆದುಹೋದ",
+            "story": "ಶಾಖೆ ಕಛೇರಿಯಲ್ಲಿ ಸ್ವಾಗತ ಸಿಬ್ಬಂದಿ ಅವರ ಆವಿಷ್ಕಾರ ಸರ್ವರ್ ಅವರ ವಿನಂತಿಯನ್ನು ಸಿದ್ಧ ಪರಿಸ್ಥಿತಿಯನ್ನು ನೀಡುವುದಿಲ್ಲ ಮತ್ತು ಛುಟ್ಟಿ ನರಿಯದ ಹೆಚ್ಚಳದ ಮೊದಲು ಇದನ್ನು ಕಾರ್ಯಾಚರಣೆ ಮಾಡಿಸಿದ್ದು ಆವಶ್ಯಕ.",
+            "objective": "PC-Reception ನಿಂದ File-Server ಗೆ HTTP GET ಸಫಲವಾಗಿ ಮಾಡಿರಿ।",
+            "hints": [
+                "ಸಿದ್ಧ ಪರಿಸ್ಥಿತಿ Router-Fukuoka ನಲ್ಲಿ ಮುಂದೆ ಸಾಲುವುದಿಲ್ಲ; ವಿನಂತಿ ಸ್ವತಃ File-Server ಗೆ ಸಾಲುತ್ತದೆ, ಆದರೆ ಕರಪರೆಯ ಸಹಮತಿ ಬಾರದು।",
+                "Router-Fukuoka ನ ರೂಟಿಂಗ್ ಟೇಬಲ್‌ನಲ್ಲಿ PC-Reception ನ ಗಮ್ಯ ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಯಾವುದೇ ರೂಟ್ ನಮೂದು ಇಲ್ಲ, ಆದ್ದರಿಂದ ಸರ್ವರ್‌ನ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಿಂತಿರುಗಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ।",
+                "Router-Fukuoka ನಲ್ಲಿ 10.0.6.0 / 255.255.255.0 ಗೆ ಸ್ಥಿರ ರೂಟ್ ಸೇರಿಸಿ, ನೆಕ್ಸ್ಟ್ ಹಾಪ್ 10.0.16.1, ಪೋರ್ಟ್ ಸಂಖ್ಯೆ 0."
+            ],
+            "explanation": "Router ಅದರ ಹಿಂತಿರುಗಿ ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು ಪ್ರತಿಯೊಂದು ನೆಟ್‌ವರ್ಕ್‌ಗೆ ರೂಟ್ ಅಗತ್ಯವಾಗಿದೆ, ಹೊರಹೋಗುವ ವಿನಂತಿಗೆ ರೂಟ್ ಅಗತ್ಯವಿಲ್ಲ. Router-Fukuoka ನ ರೂಟಿಂಗ್ ಟೇಬಲ್‌ನಲ್ಲಿ ಹೊಂದಾಣಿಕೆಯಾಗುವ ನಮೂದು ಇಲ್ಲದೆ, File-Server ನ ಪ್ರತಿಕ್ರಿಯೆ PC-Reception ಗೆ ಎಲ್ಲಿಗೆ ಹೋಗಬಹುದು ಮತ್ತು TCP ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಸಮಯಾವಧಿ ಮುಗಿಯಿತು।"
+        }
+    }
+}
