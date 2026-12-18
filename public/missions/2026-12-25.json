@@ -1,0 +1,1324 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-25",
+    "number": 96,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "wrong_next_hop"
+    ],
+    "concepts": [
+        "static-route",
+        "next-hop"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Sales",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.26.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.26.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Tokyo",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Tokyo",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.26.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.22.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.17.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.22.2",
+                            "portIndex": 5
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Osaka",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.22.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.17.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.26.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.22.1",
+                            "portIndex": 0
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Osaka",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Web-Server",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.17.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.17.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "Shipments Stuck: Warehouse Server Unreachable",
+            "story": "The logistics team at the Tokyo office says PC-Sales cannot pull up the warehouse Web-Server page this morning. Shipments are stuck waiting on the data, and nobody has touched anything since yesterday.",
+            "objective": "Restore an HTTP GET from PC-Sales to Web-Server so the page loads.",
+            "hints": [
+                "The request from PC-Sales never gets past Router-Tokyo — it never reaches the Osaka side at all.",
+                "Router-Tokyo has a static route for the Web-Server's network, but it sends traffic out the wrong port instead of toward Router-Osaka.",
+                "On Router-Tokyo, delete the existing route to 10.0.17.0/255.255.255.0 and add a new one via 10.0.22.2 on port 1."
+            ],
+            "explanation": "A static route must send traffic out the port that actually leads toward the next-hop router. Here the route's next hop was correct in address but bound to the wrong outgoing port, so Router-Tokyo dropped every packet before it could cross the WAN link to Router-Osaka."
+        },
+        "ja": {
+            "title": "配送が止まった:倉庫サーバーに到達できない",
+            "story": "東京オフィスの物流チームによると、今朝PC-Salesから倉庫のWeb-Serverのページが開けないとのことです。データ待ちで出荷作業が止まっており、昨日から誰も設定を変更していません。",
+            "objective": "PC-SalesからWeb-ServerへのHTTP GETを復旧し、ページが表示されるようにする。",
+            "hints": [
+                "PC-Salesからのリクエストは、Router-Tokyoより先に進んでいません。大阪側にはまったく届いていません。",
+                "Router-TokyoにはWeb-Serverのネットワーク宛ての静的ルートがありますが、Router-Osaka方向ではなく誤ったポートへ送信されています。",
+                "Router-Tokyoで、10.0.17.0/255.255.255.0への既存のルートを削除し、中継先(ネクストホップ)を10.0.22.2、ポート1として新しいルートを追加してください。"
+            ],
+            "explanation": "静的ルートは、実際に中継先ルーターへ向かうポートからトラフィックを送出する必要があります。今回は中継先のアドレス自体は正しかったものの、出力先のポートが誤って設定されていたため、Router-TokyoはWANリンクを越えてRouter-Osakaに到達する前にすべてのパケットを破棄していました。"
+        },
+        "zh-CN": {
+            "title": "货物滞留：仓库 Web-Server 无法访问",
+            "story": "东京办公室的物流团队表示 PC-Sales 无法在今天上午打开仓库 Web-Server 页面。货物正在等待数据才能继续处理，自昨天以来没有人修改任何设置。",
+            "objective": "恢复从 PC-Sales 到 Web-Server 的 HTTP GET 请求，使页面能够加载。",
+            "hints": [
+                "来自 PC-Sales 的请求从未通过 Router-Tokyo——它根本没有到达大阪端。",
+                "Router-Tokyo 有到 Web-Server 网络的静态路由，但它将流量发送到错误的端口而不是朝向 Router-Osaka。",
+                "在 Router-Tokyo 上，删除现有的到 10.0.17.0/255.255.255.0 的路由，并通过 10.0.22.2 在端口 1 上添加新路由。"
+            ],
+            "explanation": "静态路由必须将流量发送到实际通向下一跳 Router 的端口。这里路由的下一跳地址是正确的，但绑定到了错误的出站端口，所以 Router-Tokyo 在数据包跨越广域网链路到达 Router-Osaka 之前就将其丢弃了。"
+        },
+        "zh-TW": {
+            "title": "貨物滯留：倉庫 Web-Server 無法連接",
+            "story": "東京辦公室的物流團隊表示 PC-Sales 無法在今天上午打開倉庫 Web-Server 頁面。貨物正在等待資料才能繼續處理，自昨天以來沒有人修改任何設定。",
+            "objective": "恢復從 PC-Sales 到 Web-Server 的 HTTP GET 請求，使頁面能夠載入。",
+            "hints": [
+                "來自 PC-Sales 的請求從未通過 Router-Tokyo——它根本沒有到達大阪端。",
+                "Router-Tokyo 有到 Web-Server 網路的靜態路由，但它將流量發送到錯誤的連接埠而不是朝向 Router-Osaka。",
+                "在 Router-Tokyo 上，刪除現有的到 10.0.17.0/255.255.255.0 的路由，並透過 10.0.22.2 在連接埠 1 上新增路由。"
+            ],
+            "explanation": "靜態路由必須將流量發送到實際通向下一跳 Router 的連接埠。這裡路由的下一跳位址是正確的，但繫結到了錯誤的出站連接埠，所以 Router-Tokyo 在資料包跨越廣域網連結到達 Router-Osaka 之前就將其丟棄了。"
+        },
+        "ko": {
+            "title": "화물 체류: 창고 Web-Server 접속 불가",
+            "story": "도쿄 사무실의 물류팀은 PC-Sales가 오늘 아침 창고 Web-Server 페이지를 열 수 없다고 말합니다. 화물이 데이터를 기다리느라 움직이지 못하고 있으며, 어제 이후로 아무것도 건드린 적이 없습니다.",
+            "objective": "PC-Sales에서 Web-Server로의 HTTP GET을 복구하여 페이지가 로드되도록 합니다.",
+            "hints": [
+                "PC-Sales의 요청이 Router-Tokyo를 통과하지 못합니다 — 오사카 쪽에 도달하지 않습니다.",
+                "Router-Tokyo는 Web-Server 네트워크로의 정적 경로를 가지고 있지만, Router-Osaka를 향해서가 아니라 잘못된 포트로 트래픽을 보냅니다.",
+                "Router-Tokyo에서 10.0.17.0/255.255.255.0로의 기존 경로를 삭제하고 10.0.22.2를 통해 포트 1에서의 새 경로를 추가합니다."
+            ],
+            "explanation": "정적 경로는 실제로 다음 홉 라우터로 가는 포트로 트래픽을 보내야 합니다. 여기서 경로의 다음 홉 주소는 올바르지만 잘못된 나가는 포트에 연결되어 있어서, Router-Tokyo가 패킷이 Router-Osaka로의 WAN 링크를 건너기 전에 모든 패킷을 버렸습니다."
+        },
+        "es": {
+            "title": "Envíos bloqueados: Web-Server del almacén inaccesible",
+            "story": "El equipo de logística de la oficina de Tokio informa que PC-Sales no puede acceder a la página Web-Server del almacén esta mañana. Los envíos están esperando los datos y nadie ha tocado nada desde ayer.",
+            "objective": "Restaurar una solicitud HTTP GET de PC-Sales a Web-Server para que la página se cargue.",
+            "hints": [
+                "La solicitud de PC-Sales nunca pasa Router-Tokyo — no llega al lado de Osaka en absoluto.",
+                "Router-Tokyo tiene una ruta estática hacia la red Web-Server, pero envía el tráfico por el puerto incorrecto en lugar de hacia Router-Osaka.",
+                "En Router-Tokyo, elimine la ruta existente a 10.0.17.0/255.255.255.0 y agregue una nueva a través de 10.0.22.2 en puerto 1."
+            ],
+            "explanation": "Una ruta estática debe enviar el tráfico por el puerto que realmente conduce al router del siguiente salto. Aquí el siguiente salto de la ruta tenía la dirección correcta pero estaba vinculado al puerto de salida incorrecto, así que Router-Tokyo eliminó cada paquete antes de que pudiera cruzar el enlace WAN a Router-Osaka."
+        },
+        "pt-BR": {
+            "title": "Embarques presos: Web-Server do armazém inacessível",
+            "story": "O time de logística do escritório de Tóquio relata que PC-Sales não consegue abrir a página Web-Server do armazém nesta manhã. Os embarques estão presos esperando pelos dados, e ninguém tocou em nada desde ontem.",
+            "objective": "Restaurar uma requisição HTTP GET de PC-Sales para Web-Server para que a página carregue.",
+            "hints": [
+                "A requisição de PC-Sales nunca passa por Router-Tokyo — não chega ao lado de Osaka.",
+                "Router-Tokyo tem uma rota estática para a rede Web-Server, mas envia o tráfego pela porta errada em vez de pela direção de Router-Osaka.",
+                "Em Router-Tokyo, delete a rota existente para 10.0.17.0/255.255.255.0 e adicione uma nova via 10.0.22.2 na porta 1."
+            ],
+            "explanation": "Uma rota estática deve enviar o tráfego pela porta que realmente leva ao roteador do próximo salto. Aqui o próximo salto da rota tinha o endereço correto mas estava vinculado à porta de saída errada, então Router-Tokyo descartou cada pacote antes que pudesse cruzar o link WAN para Router-Osaka."
+        },
+        "de": {
+            "title": "Lieferungen blockiert: Warehouse Server unerreichbar",
+            "story": "Das Logistik-Team des Tokyo-Büros berichtet, dass PC-Sales die Web-Server-Seite des Lagers heute Morgen nicht laden kann. Lieferungen warten auf die Daten, und niemand hat seit gestern etwas verändert.",
+            "objective": "Stellen Sie einen HTTP GET von PC-Sales zu Web-Server wieder her, damit die Seite geladen wird.",
+            "hints": [
+                "Die Anfrage von PC-Sales kommt nicht über Router-Tokyo hinaus – sie erreicht gar nicht die Osaka-Seite.",
+                "Router-Tokyo hat eine statische Route zum Netzwerk des Web-Server, sendet den Datenverkehr aber über die falsche Portnummer statt in Richtung Router-Osaka.",
+                "Löschen Sie auf Router-Tokyo die bestehende Route zu 10.0.17.0/255.255.255.0 und fügen Sie eine neue Route via 10.0.22.2 auf Portnummer 1 hinzu."
+            ],
+            "explanation": "Eine statische Route muss den Datenverkehr über die Portnummer senden, die tatsächlich zum Nächster Hop Router führt. Hier war die Adresse des Nächster Hop korrekt, aber die Route war an die falsche ausgehende Portnummer gebunden, daher verwarf Router-Tokyo jedes Paket, bevor es die WAN-Verbindung zu Router-Osaka durchqueren konnte."
+        },
+        "fr": {
+            "title": "Envois bloqués : Serveur d'entrepôt inaccessible",
+            "story": "L'équipe logistique du bureau de Tokyo signale que PC-Sales ne peut pas charger la page du Web-Server d'entrepôt ce matin. Les envois sont bloqués en attente de données, et personne n'a touché à rien depuis hier.",
+            "objective": "Restaurez une requête HTTP GET de PC-Sales vers Web-Server pour que la page se charge.",
+            "hints": [
+                "La requête de PC-Sales n'arrive pas au-delà de Router-Tokyo – elle n'atteint pas du tout le côté Osaka.",
+                "Router-Tokyo dispose d'une route statique pour le réseau du Web-Server, mais elle envoie le trafic sur le mauvais Numéro de port au lieu de vers Router-Osaka.",
+                "Sur Router-Tokyo, supprimez la route existante vers 10.0.17.0/255.255.255.0 et ajoutez-en une nouvelle via 10.0.22.2 sur le Numéro de port 1."
+            ],
+            "explanation": "Une route statique doit envoyer le trafic sur le Numéro de port qui mène réellement vers le Saut suivant. Ici, l'adresse du Saut suivant était correcte mais la route était liée au mauvais Numéro de port sortant, donc Router-Tokyo a rejeté chaque paquet avant qu'il ne puisse traverser la liaison WAN vers Router-Osaka."
+        },
+        "hi": {
+            "title": "शिपमेंट अटके: वेयरहाउस सर्वर अप्राप्य",
+            "story": "टोक्यो ऑफिस की लॉजिस्टिक्स टीम बताती है कि PC-Sales आज सुबह वेयरहाउस Web-Server पेज को नहीं खोल सकता। शिपमेंट डेटा की प्रतीक्षा में अटके हैं, और कल से किसी ने कुछ नहीं बदला है।",
+            "objective": "PC-Sales से Web-Server तक HTTP GET को पुनः स्थापित करें ताकि पेज लोड हो सके।",
+            "hints": [
+                "PC-Sales का अनुरोध Router-Tokyo से आगे नहीं जाता – वह बिल्कुल ही Osaka पक्ष तक नहीं पहुंचता।",
+                "Router-Tokyo के पास Web-Server के नेटवर्क के लिए एक स्टैटिक रूट है, लेकिन वह ट्रैफिक को Router-Osaka की ओर जाने के बजाय गलत पोर्ट नंबर से भेजता है।",
+                "Router-Tokyo पर, 10.0.17.0/255.255.255.0 के लिए मौजूदा रूट को हटाएं और पोर्ट नंबर 1 पर 10.0.22.2 के माध्यम से एक नया रूट जोड़ें।"
+            ],
+            "explanation": "एक स्टैटिक रूट को ट्रैफिक को उस पोर्ट नंबर से भेजना चाहिए जो वास्तव में अगला हॉप राउटर की ओर जाता है। यहां अगला हॉप का पता सही था लेकिन रूट गलत आउटगोइंग पोर्ट नंबर से जुड़ा था, इसलिए Router-Tokyo ने हर पैकेट को छोड़ दिया इससे पहले कि वह Router-Osaka के लिए WAN लिंक को पार कर सके।"
+        },
+        "id": {
+            "title": "Pengiriman Terhenti: Server Gudang Tidak Dapat Dijangkau",
+            "story": "Tim logistik kantor Tokyo melaporkan bahwa PC-Sales tidak dapat membuka halaman Web-Server gudang pagi ini. Pengiriman tertahan menunggu data, dan tidak ada yang menyentuh apapun sejak kemarin.",
+            "objective": "Pulihkan HTTP GET dari PC-Sales ke Web-Server agar halaman dimuat.",
+            "hints": [
+                "Permintaan dari PC-Sales tidak pernah melewati Router-Tokyo — sama sekali tidak mencapai sisi Osaka.",
+                "Router-Tokyo memiliki rute statis untuk Jaringan Web-Server, tetapi mengirim lalu lintas keluar Nomor port yang salah bukan menuju Router-Osaka.",
+                "Di Router-Tokyo, hapus rute yang ada ke 10.0.17.0/255.255.255.0 dan tambahkan yang baru melalui 10.0.22.2 pada Nomor port 1."
+            ],
+            "explanation": "Rute statis harus mengirim lalu lintas keluar Nomor port yang sebenarnya mengarah ke Hop berikutnya. Di sini Hop berikutnya sudah benar alamatnya tetapi rute terikat pada Nomor port keluar yang salah, jadi Router-Tokyo menghapus setiap paket sebelum dapat melintasi tautan WAN ke Router-Osaka."
+        },
+        "ru": {
+            "title": "Доставки застряли: сервер хранилища недоступен",
+            "story": "Команда логистики офиса Токио сообщает, что PC-Sales не может загрузить страницу Web-Server хранилища сегодня утром. Доставки застряли в ожидании данных, и никто ничего не трогал со вчера.",
+            "objective": "Восстановите HTTP GET от PC-Sales к Web-Server, чтобы страница загрузилась.",
+            "hints": [
+                "Запрос от PC-Sales не проходит дальше Router-Tokyo — вообще не достигает сторону Osaka.",
+                "Router-Tokyo имеет статический маршрут для сети Web-Server, но отправляет трафик через неправильный Номер порта вместо Router-Osaka.",
+                "На Router-Tokyo удалите существующий маршрут к 10.0.17.0/255.255.255.0 и добавьте новый через 10.0.22.2 на Номер порта 1."
+            ],
+            "explanation": "Статический маршрут должен отправлять трафик через Номер порта, который фактически ведет к Следующему узлу. Здесь адрес Следующего узла был правильным, но маршрут был привязан к неправильному исходящему Номеру порта, поэтому Router-Tokyo отбрасывал каждый пакет, прежде чем он мог пересечь WAN-канал к Router-Osaka."
+        },
+        "it": {
+            "title": "Spedizioni bloccate: Web-Server non raggiungibile",
+            "story": "Il team della logistica dell'ufficio di Tokyo segnala che PC-Sales non riesce ad aprire la pagina Web-Server questa mattina. Le spedizioni sono in attesa dei dati e nessuno ha toccato nulla da ieri.",
+            "objective": "Ripristina una richiesta HTTP GET da PC-Sales a Web-Server in modo che la pagina si carichi.",
+            "hints": [
+                "La richiesta da PC-Sales non passa mai Router-Tokyo — non raggiunge affatto il lato Osaka.",
+                "Router-Tokyo ha una rotta statica per la rete di Web-Server, ma invia il traffico sulla porta sbagliata invece di dirigerlo verso Router-Osaka.",
+                "Su Router-Tokyo, elimina la rotta esistente verso 10.0.17.0/255.255.255.0 e aggiungine una nuova tramite 10.0.22.2 sulla porta 1."
+            ],
+            "explanation": "Una rotta statica deve inviare il traffico sulla porta che effettivamente conduce al router del next hop. Qui l'indirizzo del next hop della rotta era corretto ma associato alla porta in uscita sbagliata, quindi Router-Tokyo ha scartato ogni pacchetto prima che potesse attraversare il collegamento WAN verso Router-Osaka."
+        },
+        "tr": {
+            "title": "Sevkiyatlar Takılı: Web-Server Erişilemiyor",
+            "story": "Tokyo ofisinin lojistik ekibi, PC-Sales'in bu sabah Web-Server sayfasını açamadığını bildiriyor. Sevkiyatlar veriler için beklemeye alındı ve dün beri kimse bir şeye dokunmadı.",
+            "objective": "PC-Sales'ten Web-Server'a HTTP GET isteğini geri yükleyin, böylece sayfa yüklensin.",
+            "hints": [
+                "PC-Sales'teki istek asla Router-Tokyo'yu geçmiyor — Osaka tarafına hiç ulaşmıyor.",
+                "Router-Tokyo, Web-Server'ın ağı için statik bir yol içeriyor, ancak trafiği Router-Osaka'ya doğru yönlendirmek yerine yanlış porta gönderiyor.",
+                "Router-Tokyo üzerinde, 10.0.17.0/255.255.255.0 adresine giden mevcut yolu silin ve 10.0.22.2 üzerinden port 1'de yeni bir yol ekleyin."
+            ],
+            "explanation": "Statik bir yol, trafiği aslında sonraki sıçrama yönlendiricisine doğru ilerleyen porta göndermeli. Burada yolun sonraki sıçrama adresi doğru ancak yanlış giden porta bağlıydı, bu nedenle Router-Tokyo, paketi WAN bağlantısı üzerinden Router-Osaka'ya ulaşmadan önce düştürdü."
+        },
+        "th": {
+            "title": "การส่งค้างค้าง: ไม่สามารถเข้าถึง Web-Server",
+            "story": "ทีมโลจิสติกส์ที่สำนักงานโตเกียวรายงานว่า PC-Sales ไม่สามารถเปิดหน้า Web-Server ได้เช้านี้ การส่งค้างอยู่รอข้อมูล และไม่มีใครแตะต้องอะไรเลยตั้งแต่เมื่อวาน",
+            "objective": "เรียกคืนการร้องขอ HTTP GET จาก PC-Sales ไปยัง Web-Server เพื่อให้หน้าโหลดได้",
+            "hints": [
+                "คำขอจาก PC-Sales ไม่มีวันผ่าน Router-Tokyo — ไม่ถึงด้านโอซากาเลย",
+                "Router-Tokyo มีเส้นทางคงที่สำหรับเครือข่าย Web-Server แต่ส่งข้อมูลออกไปพอร์ตผิดแทนที่จะมุ่งไป Router-Osaka",
+                "บน Router-Tokyo ให้ลบเส้นทางที่มีอยู่ไปยัง 10.0.17.0/255.255.255.0 แล้วเพิ่มเส้นทางใหม่ผ่าน 10.0.22.2 บนพอร์ต 1"
+            ],
+            "explanation": "เส้นทางคงที่จะต้องส่งข้อมูลออกไปพอร์ตที่นำไปยัง Router ฮ็อปถัดไปจริงๆ ที่นี่ที่อยู่ฮ็อปถัดไปของเส้นทางถูกต้อง แต่ผูกกับพอร์ตออกผิด ดังนั้น Router-Tokyo จึงทิ้งแพคเก็ตทุกตัวก่อนที่จะข้ามลิงก์ WAN ไปยัง Router-Osaka"
+        },
+        "vi": {
+            "title": "Lô Hàng Bị Kẹt: Không Thể Truy Cập Web-Server",
+            "story": "Đội logistik tại văn phòng Tokyo báo cáo rằng PC-Sales không thể mở trang Web-Server sáng nay. Lô hàng đang chờ dữ liệu và không ai động đến gì kể từ hôm qua.",
+            "objective": "Khôi phục yêu cầu HTTP GET từ PC-Sales đến Web-Server để trang tải được.",
+            "hints": [
+                "Yêu cầu từ PC-Sales không bao giờ vượt qua Router-Tokyo — nó không bao giờ tiếp cận phía Osaka.",
+                "Router-Tokyo có tuyến tĩnh cho mạng Web-Server, nhưng nó gửi lưu lượng ra đúng cổng sai thay vì hướng đến Router-Osaka.",
+                "Trên Router-Tokyo, hãy xóa tuyến hiện có đến 10.0.17.0/255.255.255.0 và thêm tuyến mới qua 10.0.22.2 trên cổng 1."
+            ],
+            "explanation": "Tuyến tĩnh phải gửi lưu lượng ra cổng thực sự dẫn đến router hop tiếp theo. Ở đây địa chỉ hop tiếp theo của tuyến là chính xác nhưng bị gắn với cổng gửi đi sai, do đó Router-Tokyo đã loại bỏ mọi gói trước khi nó có thể vượt qua liên kết WAN đến Router-Osaka."
+        },
+        "af": {
+            "title": "Versendinge Vasgesteek: Web-Server Onbereikbaar",
+            "story": "Die logistiekspan by die Tokyo-kantoor rapporteer dat PC-Sales nie die Web-Server-bladsy vanmore kan oopmaak nie. Versendinge wag op data en niemand het iets aangeraak sedert gister nie.",
+            "objective": "Herstel 'n HTTP GET-aanvraag van PC-Sales na Web-Server sodat die bladsy laai.",
+            "hints": [
+                "Die aanvraag van PC-Sales kom nooit verby Router-Tokyo — dit bereik glad nie die Osaka-kant nie.",
+                "Router-Tokyo het 'n statiese roete vir Web-Server se netwerk, maar stuur verkeer op die verkeerde poort in plaas daarvan om na Router-Osaka te wy.",
+                "Op Router-Tokyo, verwyder die bestaande roete na 10.0.17.0/255.255.255.0 en voeg 'n nuwe een by via 10.0.22.2 op poort 1."
+            ],
+            "explanation": "'n Statiese roete moet verkeer op die poort stuur wat werklik na die volgende hop-router voer. Hier was die roete se volgende hop-adres korrek maar aan die verkeerde uitgaande poort gekoppel, so Router-Tokyo het elke pakket laat val voordat dit die WAN-skakel na Router-Osaka kon oorsteek."
+        },
+        "ar": {
+            "title": "الشحنات عالقة: خادم المستودع غير قابل للوصول",
+            "story": "يقول فريق الخدمات اللوجستية في مكتب طوكيو أن PC-Sales لا يمكنه فتح صفحة Web-Server للمستودع هذا الصباح. الشحنات عالقة في انتظار البيانات، ولم يلمس أحد أي شيء منذ أمس.",
+            "objective": "استعيد HTTP GET من PC-Sales إلى Web-Server حتى تتم تحميل الصفحة.",
+            "hints": [
+                "الطلب من PC-Sales لا يتجاوز أبدًا Router-Tokyo — لا يصل إلى جانب أوساكا على الإطلاق.",
+                "Router-Tokyo لديه مسار ثابت لشبكة Web-Server، لكنه يرسل حركة المرور من خلال المنفذ الخاطئ بدلاً من توجيهها نحو Router-Osaka.",
+                "على Router-Tokyo، احذف المسار الموجود إلى 10.0.17.0/255.255.255.0 وأضف مسارًا جديدًا عبر 10.0.22.2 على المنفذ 1."
+            ],
+            "explanation": "يجب أن يرسل المسار الثابت حركة المرور عبر المنفذ الذي يؤدي فعلاً نحو جهاز التوجيه ذي القفزة التالية. هنا كان عنوان القفزة التالية للمسار صحيحًا ولكنه كان مرتبطًا بالمنفذ الصادر الخاطئ، لذلك قام Router-Tokyo بإسقاط كل حزمة قبل أن تتمكن من عبور رابط WAN إلى Router-Osaka."
+        },
+        "az": {
+            "title": "Göndərişlər Bloklanıb: Anbar Serveri Əlçatılmaz",
+            "story": "Tokio ofisindəki logistika komandası deyir ki, PC-Sales bu sabah anbar Web-Server səhifəsini aça bilmir. Göndərişlər məlumat üçün gözləyir və dünən bəri heç kim heç nəyə toxunmayıb.",
+            "objective": "PC-Sales-dən Web-Server-ə HTTP GET bərpa et ki, səhifə yüklənsin.",
+            "hints": [
+                "PC-Sales-dən olan sorğu heç vaxt Router-Tokyo-dan keçmir — Osaka tərəfinə heç vaxt çatmır.",
+                "Router-Tokyo-nun Web-Server şəbəkəsi üçün statik marşrutu var, lakin Router-Osaka-ya doğru əvəzinə trafikini səhv portu ilə göndərir.",
+                "Router-Tokyo-da, 10.0.17.0/255.255.255.0-a marşrutunu sil və 10.0.22.2 vasitəsilə port 1-də yeni marşrut əlavə et."
+            ],
+            "explanation": "Statik marşrut trafikini həqiqətən növbəti keçid marşrutörinə aparan porta göndərməlidir. Burada marşrutun növbəti keçid ünvanı doğru idi, lakin səhv çıxış portuna bağlı idi, buna görə Router-Tokyo Router-Osaka-ya WAN keçidi qət edə biləcəkdən əvvəl hər paketi atdı."
+        },
+        "be": {
+            "title": "Адпраўкі Заблякованы: Серверы Склада Недаступны",
+            "story": "Команда логістыкі офіса Токіо каже, што PC-Sales не можа адкрыць старонку Web-Server склада гэта раніца. Адпраўкі чакаюць даных, і нікто нічога не тычыў з вчорашняга дня.",
+            "objective": "Восстаніце HTTP GET ад PC-Sales да Web-Server, каб старонка загрузілася.",
+            "hints": [
+                "Запыт ад PC-Sales никога не проходзіць мімо Router-Tokyo — ён ніколі не дасягае boku Osaka.",
+                "Router-Tokyo мае статычны маршрут для сеткі Web-Server, але ён адпраўляе трафік праз невернага портуза тамтэй Router-Osaka.",
+                "На Router-Tokyo выдаліце існуючы маршрут да 10.0.17.0/255.255.255.0 і дадайце новы маршрут праз 10.0.22.2 на порце 1."
+            ],
+            "explanation": "Статычны маршрут павінен адпраўляць трафік праз порт, які насамрэч вядзе да наступнага маршрутызатара. Тут наступны перахоў маршруту быў правільнай адрасай, але была прывязана да невернага выходнога порта, таму Router-Tokyo выкінуў кожны пакет да таго, як ён мог перасеч WAN-сувязь да Router-Osaka."
+        },
+        "bg": {
+            "title": "Пратките са Завързани: Сървър на Складът е Недостъпен",
+            "story": "Логистичният екип на офиса в Токио казва, че PC-Sales не може да отвори страницата на Web-Server в хранилището тази сутрин. Пратките чакат данните и никой не е засяг нищо от вчера.",
+            "objective": "Възстановете HTTP GET от PC-Sales до Web-Server, за да се зареди страницата.",
+            "hints": [
+                "Заявката от PC-Sales никога не преминава по Router-Tokyo — не стига до страната Osaka.",
+                "Router-Tokyo има статичен маршрут за мрежата на Web-Server, но изпраща трафика през грешния порт вместо към Router-Osaka.",
+                "На Router-Tokyo изтрийте съществуващия маршрут до 10.0.17.0/255.255.255.0 и добавете нов маршрут чрез 10.0.22.2 на порт 1."
+            ],
+            "explanation": "Статичният маршрут трябва да изпраща трафика през портът, който действително води към следващия маршрутизатор. Тук следващият преход на маршрута имаше правилния адрес, но беше свързан с грешния изходящ порт, така че Router-Tokyo отхвърли всеки пакет, преди да можа да премине WAN връзката до Router-Osaka."
+        },
+        "bn": {
+            "title": "শিপমেন্ট আটকে গেছে: গুদাম সার্ভার অপ্রবেশ্য",
+            "story": "টোকিও অফিসের লজিস্টিক্স দল বলছে যে PC-Sales আজ সকালে গুদাম Web-Server পৃষ্ঠা খুলতে পারছে না। শিপমেন্টগুলি ডেটার জন্য অপেক্ষা করছে এবং গতকাল থেকে কেউ কিছু স্পর্শ করেনি।",
+            "objective": "PC-Sales থেকে Web-Server এ একটি HTTP GET পুনরুদ্ধার করুন যাতে পৃষ্ঠা লোড হয়।",
+            "hints": [
+                "PC-Sales থেকে অনুরোধ Router-Tokyo এর বাইরে যায় না — এটি ওসাকা পাশে পৌঁছায় না।",
+                "Router-Tokyo এর Web-Server এর নেটওয়ার্কের জন্য একটি স্ট্যাটিক রুট রয়েছে, কিন্তু এটি Router-Osaka এর দিকে ট্রাফিক পাঠানোর পরিবর্তে ভুল পোর্ট দিয়ে ট্রাফিক পাঠায়।",
+                "Router-Tokyo তে, 10.0.17.0/255.255.255.0 এ বিদ্যমান রুট মুছুন এবং পোর্ট 1 এ 10.0.22.2 এর মাধ্যমে একটি নতুন রুট যোগ করুন।"
+            ],
+            "explanation": "একটি স্ট্যাটিক রুট অবশ্যই ট্রাফিক সেই পোর্টের মাধ্যমে পাঠাবে যা প্রকৃতপক্ষে নেক্সট হপ রাউটারের দিকে নিয়ে যায়। এখানে রুটের নেক্সট হপ ঠিকানায় সঠিক ছিল কিন্তু ভুল আউটগোয়িং পোর্টে আবদ্ধ ছিল, তাই Router-Tokyo প্রতিটি প্যাকেট ফেলে দিয়েছে যেটি Router-Osaka এর কাছে WAN লিঙ্ক অতিক্রম করতে পারে।"
+        },
+        "ca": {
+            "title": "Enviaments Bloquejats: Servidor del Magatzem Inaccessible",
+            "story": "L'equip de logística de l'oficina de Tòquio diu que PC-Sales no pot obrir la pàgina del servidor Web-Server del magatzem aquest matí. Els enviaments estan bloquejats esperant les dades, i ningú ha tocat res des de ahir.",
+            "objective": "Restaura una sol·licitud HTTP GET des de PC-Sales a Web-Server perquè la pàgina es carregui.",
+            "hints": [
+                "La sol·licitud de PC-Sales mai no passa de Router-Tokyo — mai no arriba al costat d'Osaka.",
+                "Router-Tokyo té una ruta estàtica per a la xarxa de Web-Server, però envia el trànsit pel port erroni en lloc de cap a Router-Osaka.",
+                "A Router-Tokyo, suprimeix la ruta existent a 10.0.17.0/255.255.255.0 i afegeix una de nova via 10.0.22.2 al port 1."
+            ],
+            "explanation": "Una ruta estàtica ha d'enviar el trànsit pel port que realment porta cap al router següent. Aquí el salt següent de la ruta era correcte en adreça però vinculat al port de sortida equivocat, per tant Router-Tokyo va deixar caure cada paquet abans de poder creuar l'enllaç WAN a Router-Osaka."
+        },
+        "cs": {
+            "title": "Zásilky Zablokované: Server Skladu Nedostupný",
+            "story": "Tým logistiky z kanceláře v Tokiu hlásí, že PC-Sales nemůže dnes ráno otevřít stránku skladového serveru Web-Server. Zásilky čekají na data a od včerajšího dne se nic dotýkat nemělo.",
+            "objective": "Obnovte HTTP GET požadavek z PC-Sales na Web-Server tak, aby se stránka načetla.",
+            "hints": [
+                "Požadavek z PC-Sales nikdy neprojde přes Router-Tokyo — vůbec se nedostane na stranu Osaky.",
+                "Router-Tokyo má statickou trasu pro síť Web-Server, ale odesílá provoz chybným portem místo směrem k Router-Osaka.",
+                "Na Router-Tokyo odstraňte stávající trasu do 10.0.17.0/255.255.255.0 a přidejte novou přes 10.0.22.2 na portu 1."
+            ],
+            "explanation": "Statická trasa musí odesílat provoz portem, který skutečně vede k dalšímu skoku routeru. Zde byl další skok trasy správný v adrese, ale vázán na chybný odchozí port, takže Router-Tokyo zahodil každý paket, než mohl překročit připojení WAN k Router-Osaka."
+        },
+        "da": {
+            "title": "Forsendelser Blokeret: Lagerserver Utilgængelig",
+            "story": "Logistikteamet på Tokyo-kontoret siger, at PC-Sales ikke kan åbne lagerserveren Web-Server i dag morgen. Forsendelser sidder fast og venter på data, og ingen har rørt ved noget siden i går.",
+            "objective": "Gendan en HTTP GET-anmodning fra PC-Sales til Web-Server, så siden indlæses.",
+            "hints": [
+                "Anmodningen fra PC-Sales kommer aldrig forbi Router-Tokyo — den når aldrig til Osaka-siden.",
+                "Router-Tokyo har en statisk rute til Web-Server-netværket, men sender trafik ud af den forkerte port i stedet for mod Router-Osaka.",
+                "På Router-Tokyo skal du slette den eksisterende rute til 10.0.17.0/255.255.255.0 og tilføje en ny via 10.0.22.2 på port 1."
+            ],
+            "explanation": "En statisk rute skal sende trafik ud af den port, der faktisk fører til næste-hop-routeren. Her var rutens næste hop korrekt i adresse, men bundet til den forkerte udgående port, så Router-Tokyo slettede hver pakke, før den kunne krydse WAN-forbindelsen til Router-Osaka."
+        },
+        "el": {
+            "title": "Αποστολές Κολλημένες: Διακομιστής Αποθήκης Ανεπίλυτος",
+            "story": "Η ομάδα logistics του γραφείου Τόκιο λέει ότι ο PC-Sales δεν μπορεί να ανοίξει τη σελίδα του αποθηκευτικού Web-Server σήμερα το πρωί. Οι αποστολές είναι κολλημένες περιμένοντας τα δεδομένα και κανείς δεν έχει αγγίξει τίποτα από χθες.",
+            "objective": "Επαναφέρετε ένα HTTP GET από PC-Sales σε Web-Server ώστε η σελίδα να φορτώσει.",
+            "hints": [
+                "Το αίτημα από PC-Sales ποτέ δεν προχωρά παραπέρα από το Router-Tokyo — ποτέ δεν φτάνει καν στην πλευρά του Osaka.",
+                "Ο Router-Tokyo έχει μια στατική διαδρομή για το δίκτυο του Web-Server, αλλά στέλνει κίνηση στη λάθος θύρα αντί προς το Router-Osaka.",
+                "Στο Router-Tokyo, διαγράψτε την υπάρχουσα διαδρομή προς 10.0.17.0/255.255.255.0 και προσθέστε μια νέα μέσω 10.0.22.2 στη θύρα 1."
+            ],
+            "explanation": "Μια στατική διαδρομή πρέπει να στείλει κίνηση μέσω της θύρας που στην πραγματικότητα οδηγεί προς το επόμενο βήμα (next hop) του δρομολογητή. Εδώ το επόμενο βήμα της διαδρομής ήταν σωστό στη διεύθυνση αλλά δεσμευμένο στη λάθος εξερχόμενη θύρα, οπότε ο Router-Tokyo απέrrψε κάθε πακέτο πριν να μπορέσει να διασχίσει τη σύνδεση WAN προς το Router-Osaka."
+        },
+        "gl": {
+            "title": "Envíos atrapados: Servidor de Almacén Inaccesible",
+            "story": "O equipo de loxística da oficina de Tokio di que PC-Sales non pode abrir a páxina do Web-Server do almacén esta mañana. Os envíos están atrapados á espera dos datos, e ninguén tocou nada desde onte.",
+            "objective": "Restaurar un HTTP GET desde PC-Sales a Web-Server para que a páxina se cargue.",
+            "hints": [
+                "A solicitude de PC-Sales nunca pasa de Router-Tokyo — nunca chega ao lado de Osaka en absoluto.",
+                "Router-Tokyo ten unha ruta estática para a rede do Web-Server, pero envía o tráfico polo porto equivocado en lugar de cara a Router-Osaka.",
+                "En Router-Tokyo, elimina a ruta existente a 10.0.17.0/255.255.255.0 e engade unha nova a través de 10.0.22.2 no porto 1."
+            ],
+            "explanation": "Unha ruta estática debe enviar o tráfico polo porto que realmente leva cara ao enrutador de seguinte salto. Aquí o seguinte salto da ruta era correcto en endereza pero vinculado ao porto saínte equivocado, polo que Router-Tokyo descartou cada paquete antes de que puidese cruzar a ligazón WAN a Router-Osaka."
+        },
+        "gu": {
+            "title": "ચાલુ હોય તેવા શિપમેન્ટ: વેરહાઉસ સર્વર અણસુલભ",
+            "story": "ટોક્યો ઓફિસના લોજિસ્ટિક્સ ટીમ કહે છે કે PC-Sales આજ સવારે વેરહાઉસ Web-Server પૃષ્ઠ ખોલી શકતું નથી. શિપમેન્ટ ડેટાની રાહમાં અટકી ગયા છે, અને કોઈએ ગઈ કાલથી કોઈ પણ વસ્તુ ક્ષેપ કરી નથી.",
+            "objective": "PC-Sales થી Web-Server સુધી HTTP GET પુનः સ્થાપિત કરો જેથી પૃષ્ઠ લોડ થાય.",
+            "hints": [
+                "PC-Sales પાસેથીનો વિનંતી Router-Tokyo ને પણ પાર કરતી નથી — તે ઓસાકા બાજુ પર કોઈપણ રીતે પહોંચતી નથી.",
+                "Router-Tokyo પાસે Web-Server નેટવર્ક માટે સ્ટેટિક રુટ છે, પણ તે ટ્રાફિક ખોટા પોર્ટ પર મોકલે છે Router-Osaka તરફ બદલે.",
+                "Router-Tokyo પર, 10.0.17.0/255.255.255.0 ના હાલના રુટને હટાવો અને નેક્સ્ટ હોપ 10.0.22.2 પર પોર્ટ 1 માટે નવો રુટ ઉમેરો."
+            ],
+            "explanation": "સ્ટેટિક રુટ એ ટ્રાફિક તે પોર્ટ પર મોકલવી જોઈએ જે નેક્સ્ટ હોપ રાઉટર તરફ ખરેખર દોરી જાય. અહીં રુટનો નેક્સ્ટ હોપ સરનામાં સાચો હતો પણ ખોટા આઉટગોઇંગ પોર્ટ સાથે બંધાયો હતો, તેથી Router-Tokyo એ દરેક પેકેટ ને Router-Osaka ને WAN લિંક પર ક્રોસ કરી શકે તે પહેલાં છોડી દીધો."
+        },
+        "he": {
+            "title": "משלוחים תקועים: שרת המחסן אינו נגיש",
+            "story": "צוות הלוגיסטיקה במשרד טוקיו אומר כי PC-Sales לא יכול לפתוח את דף Web-Server של המחסן הבוקר. המשלוחים תקועים בהמתנה לנתונים, ואף אחד לא נגע בשום דבר מאז אתמול.",
+            "objective": "שחזר HTTP GET מ-PC-Sales ל-Web-Server כדי שהעמוד ייטען.",
+            "hints": [
+                "הבקשה מ-PC-Sales לעולם לא עוברת ל-Router-Tokyo — היא כלל לא מגיעה לצד של אוסקה.",
+                "Router-Tokyo כולל מסלול סטטי עבור רשת Web-Server, אך הוא שולח תעבורה לשלחן יציאה שגוי במקום לכיוון Router-Osaka.",
+                "ב-Router-Tokyo, מחק את המסלול הקיים ל-10.0.17.0/255.255.255.0 והוסף חדש דרך 10.0.22.2 ביציאה 1."
+            ],
+            "explanation": "מסלול סטטי חייב לשלוח תעבורה דרך היציאה שבעצם מובילה לכיוון ה-Router של הקפיצה הבאה. כאן הקפיצה הבאה של המסלול הייתה נכונה בכתובת אך קשורה ליציאה היוצאת שגויה, כך Router-Tokyo זרק כל חבילה לפני שהיא יכלה להיות חוצה את קישור ה-WAN ל-Router-Osaka."
+        },
+        "hr": {
+            "title": "Pošiljke zaglavljene: Skladišni Server nedostupan",
+            "story": "Tim logistike u uredu u Tokiju kaže da PC-Sales ne može otvoriti stranicu Web-Server skladišta ovog jutra. Pošiljke su zaglavljene u čekanju na podatke, a nitko nije promijenio ništa od jučer.",
+            "objective": "Obnovite HTTP GET od PC-Sales do Web-Server kako bi se stranica učitala.",
+            "hints": [
+                "Zahtjev od PC-Sales nikad ne prođe dalje od Router-Tokyo — nikako ne dostiže stranu Osake.",
+                "Router-Tokyo ima statičku rutu za mrežu Web-Server, ali šalje promet na krivi port umjesto prema Router-Osaka.",
+                "Na Router-Tokyo, obriši postojeću rutu do 10.0.17.0/255.255.255.0 i dodaj novu preko 10.0.22.2 na portu 1."
+            ],
+            "explanation": "Statička ruta mora slati promet kroz port koji zaista vodi prema sljedećem usmjerivaču. Ovdje je sljedeći skok rute bio ispravan kao adresa ali vezan na krivi odlazni port, pa je Router-Tokyo odbacio svaki paket prije nego što je mogao prijeći WAN vezu do Router-Osaka."
+        },
+        "hu": {
+            "title": "Megakadt szállítások: Raktár szerver nem elérhető",
+            "story": "A tokiói iroda logisztikai csapata azt mondja, hogy PC-Sales nem tudja megnyitni a raktár Web-Server oldalát ma reggel. A szállítások az adatok várakozásában megakadtak, és senki sem módosított semmit a tegnap óta.",
+            "objective": "Állítsa vissza a HTTP GET-et PC-Sales-ből Web-Server-re, hogy az oldal betöltődjön.",
+            "hints": [
+                "A PC-Sales-ból érkező kérés soha nem megy túl a Router-Tokyo-n — egyáltalán nem éri el az Osaka oldalát.",
+                "Router-Tokyo statikus útvonallal rendelkezik a Web-Server hálózatához, de a forgalmat a rossz porton keresztül küldi a Router-Osaka helyett.",
+                "A Router-Tokyo-n törölje a meglévő útvonalat a 10.0.17.0/255.255.255.0-hoz, és adjon hozzá egy újat a 10.0.22.2 szám 1-es portjánál."
+            ],
+            "explanation": "A statikus útvonal úgy kell, hogy a forgalmat az azon a porton keresztül küldje, amely valóban a következő ugrás felé vezet. Itt a ruta következő ugrása a cím szerint helyes volt, de a rossz kimenő porthoz kötött, így a Router-Tokyo minden csomagot eldobott, mielőtt átléphette volna a WAN-kapcsolatot a Router-Osaka-hoz."
+        },
+        "hy": {
+            "title": "Առաքումները մեկնաբեր են. Պահեստի սերվերը հասանելի չէ",
+            "story": "Տոկիոյի գրասենյակի լոգիստիկայի թիմը ասում է, որ PC-Sales-ը այս առավոտ չի կարող բացել պահեստի Web-Server էջը: Առաքումները կպած են՝ տվյալների համար սպասելով, և ցեզի ետ ոչ ոք ոչինչ չի շարժել:",
+            "objective": "Վերականգնել HTTP GET-ը PC-Sales-ից Web-Server-ին, որպեսզի էջը բեռնվի:",
+            "hints": [
+                "PC-Sales-ից գալող հայցը երբեք չի անցնում Router-Tokyo-ից դուրս — այն ընդամենը չի հասնում Osaka կողմ:",
+                "Router-Tokyo-ն ունի ստատիկ երթուղ Web-Server-ի ցանցի համար, բայց այն ուղարկում է ճանապարհը սխալ պորտից` Router-Osaka-ի ուղղությամբ դանդաղեցնելու փոխարեն:",
+                "Router-Tokyo-ում ջնջեք գոյություն ունեցող երթուղը 10.0.17.0/255.255.255.0-ին և ավելացրեք նորը ՝ 10.0.22.2-ի միջոցով 1 պորտի վրա:"
+            ],
+            "explanation": "Ստատիկ երթուղը պետք է ուղարկի ճանապարհը այն պորտից, որը իրականում հանգեցնում է հաջորդ հանգույցի маршруտизատորին: Այստեղ երթուղի հաջորդ հանգույցը ճիշտ էր հասցեի հետ, բայց կապված սխալ ելքի պորտի հետ, այնպես որ Router-Tokyo-ն անջատեց յուրաքանչյուր փաթեթ, մինչ այն կարող էր անցել WAN հղինկին Router-Osaka-ին:"
+        },
+        "is": {
+            "title": "Sendingar stöðvaðar: Vöruhús Server óaðgengilegt",
+            "story": "Flutningateymi á Tókíó-skrifstofunni segir að PC-Sales geti ekki opnað Web-Server síðu vöruhússins í morgun. Sendingar eru stöðvaðar og blikur er á gögnum, og enginn hefur snert neitt síðan í gær.",
+            "objective": "Endurheimtið HTTP GET frá PC-Sales til Web-Server svo síðan hladist.",
+            "hints": [
+                "Beiðnin frá PC-Sales komst aldrei út fyrir Router-Tokyo — hún nær alls ekki til Osaka-hliðar.",
+                "Router-Tokyo hefur kyrrstæða leið fyrir Net áfangastaðar Web-Server, en hún sendir umferð út rancan tengja í stað þess að beina henni til Router-Osaka.",
+                "Á Router-Tokyo skal eyða gildandi leið til 10.0.17.0/255.255.255.0 og bæta neirri nýrri út 10.0.22.2 á tengja 1."
+            ],
+            "explanation": "Kyrrstæð leið verður að senda umferð út tengja sem raunverulega leiðir til næsta hopps. Hér var næsti hoppur rétt í heimilisfangi en bundinn rangri gengandi tengja, þannig Router-Tokyo sleppti öllum pökkum áður en þeir gátu farið yfir WAN tengil til Router-Osaka."
+        },
+        "ka": {
+            "title": "ტვირთები გაჭედილია: სივრცე სერვერი მიუწვდომელი",
+            "story": "ტოკიოს ოფისის ლოჯისტიკის გუნდი ამბობს, რომ PC-Sales ამ დილით ვერ იხსნის სასაწყობო Web-Server გვერდს. ტვირთები გაჭედილია მონაცემების მოლოდინში, და ვინმე რა არ არის შეხებული გუშინიდან.",
+            "objective": "აღსადგინელია HTTP GET PC-Sales-დან Web-Server-ზე, რათა გვერდი ჩამოიტვირთოს.",
+            "hints": [
+                "PC-Sales-იდან მომდინარე მოთხოვნა არასოდეს გადის Router-Tokyo-ს გარეთ — ის საერთოდ არ ეძლევა Osaka-ს მხარეს.",
+                "Router-Tokyo-ს აქვს სტატიკური მარშრუტი Web-Server-ის დანიშნულების ქსელისთვის, მაგრამ იგი ამარტივებს ტრაფიკს არასწორი პორტით Router-Osaka-ს მიმართულებაში გამოგზავნის ნაცვლად.",
+                "Router-Tokyo-ში წაშალეთ არსებული მარშრუტი 10.0.17.0/255.255.255.0-ზე და დაამატეთ ახალი 10.0.22.2-ის მეშვეობით პორტი 1-ზე."
+            ],
+            "explanation": "სტატიკური მარშრუტი უნდა გამოგზავნოს ტრაფიკი პორტით, რომელიც რეალურად ეშვება შემდეგი ჰოპი Router-ისკენ. აქ მარშრუტის შემდეგი ჰოპი სწორი იყო მისამართით, მაგრამ უკავშირდებოდა არასწორ გამომავალ პორტს, ამიტომ Router-Tokyo დაუშვა ყველა პაკეტი მის წინ, სანამ ის WAN ხაზის გადაკვეთა შეიძლებოდა Router-Osaka-სკენ."
+        },
+        "km": {
+            "title": "ការផ្ទុក​ជាប់​គាំង៖ សោនserver ​មិន​អាច​ទាក់ទង​បាន",
+            "story": "ក្រុម​ផ្នែក​បង្ហាញ​ឧបករណ៍​របស់​ការិយាល័យ Tokyo និយាយ​ថា PC-Sales មិន​អាច​បើក​ទំព័រ Web-Server របស់​ឯងស៎ដែល​មាន​ឯងស៎ក្នុង​ព្រឹក​នេះ​បានទេ។ ការផ្ទុក​ជាប់​គាំង ឈរ​ឩ្ឡើង​ដើម្បី​ទទួល​បាន​ទិន្នន័យ ហើយ​មិន​មាន​នរណា​ឈម​មាន់​ពេល​ម្សិលមិញ​ឡើយ។",
+            "objective": "សូម​ស្ដារ HTTP GET ពី PC-Sales ទៅ Web-Server ដើម្បី​ឱ្យ​ទំព័រ​ផ្ទុក។",
+            "hints": [
+                "សាលក​សុំ​ពី PC-Sales មិន​ដែល​ឆ្លងកាត់ Router-Tokyo ឡើយ — វា​មិន​ឈានដល់​ផ្នែក Osaka ទាល់​តែ​សោះ។",
+                "Router-Tokyo មាន​ផ្លូវ​ស្ថិតិ​សម្រាប់បណ្ដាញ​គោលដៅ Web-Server ប៉ុន្តែ​វា​ផ្ញើ​ចរាចរ​ចេញ​ដោយ​ច្រក​ខុស​ជំនួស​ឱ្យ​ទម្ងាប់​ Router-Osaka។",
+                "នៅលើ Router-Tokyo សូម​លុប​ផ្លូវ​ដែល​មាន​ស្ថិតិ​ទៅ 10.0.17.0/255.255.255.0 ហើយ​បន្ថែម​ផ្លូវ​ថ្មី​តាមរយៈ 10.0.22.2 នៅលើ​ច្រក 1។"
+            ],
+            "explanation": "ផ្លូវ​ស្ថិតិ​ត្រូវតែផ្ញើ​ចរាចរ​ចេញ​ដោយ​ច្រក​ដែល​ពិតជា​នាំទៅ​រកៃលជង្ហង​បន្ទាប់។ នៅទីនេះ ហ្រ្ស័ង​បន្ទាប់របស់​ផ្លូវ​មាន​ទម្ងាប់​ដែលត្រឹមត្រូវ​ប៉ុន្តែ​ត្រូវបាន​ចង​ទៅ​ច្រក​ចេញ​ដែល​មិនត្រឹមត្រូវ ដូច្នេះ Router-Tokyo បានបោះចោល​ប្រវត្តិពន្ធ័ណ្ឌ​នីមួយៗ​មុនពេល​វា​អាច​ឆ្លងកាត់​តំណភ្ជាប់ WAN ទៅកាន់ Router-Osaka។"
+        },
+        "kn": {
+            "title": "ಶಿಪ್ಮೆಂಟ್‌ಗಳು ಸ್ಥಿರವಾಗಿದೆ: ವೇರ್‌ಹೌಸ್ ವೆಬ್-ಸರ್ವರ್ ತಲುಪಲಿಲ್ಲ",
+            "story": "ಟೋಕಿಯೋ ಕಚೇರಿಯ ಲಾಜಿಸ್ಟಿಕ್ಸ್ ತಂಡವು PC-Sales ನಿಂದ ವೇರ್‌ಹೌಸ್ Web-Server ಪುಟವನ್ನು ಈ ಬೆಳಿಗ್ಗೆ ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ ಎಂದು ಹೇಳುತ್ತಿದೆ. ಶಿಪ್ಮೆಂಟ್‌ಗಳು ಡೇಟಾದ ಕಾಯಾಲಯವನ್ನು ನಿರೀಕ್ষಿಸುತ್ತಿವೆ, ಮತ್ತು ನಿನ್ನೆಯಿಂದ ಯಾರೂ ಏನನ್ನೂ ಸ್ಪರ್ಶ ಮಾಡಿಲ್ಲ.",
+            "objective": "PC-Sales ನಿಂದ Web-Server ಗೆ HTTP GET ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ ಇದರಿಂದ ಪುಟ ಲೋಡ್ ಆಗುತ್ತದೆ.",
+            "hints": [
+                "PC-Sales ನಿಂದಿನ ವಿನಂತಿ Router-Tokyo ಅನ್ನು ಎಂದಿಗೂ ಛೇದಿಸುವುದಿಲ್ಲ — ಇದು ಓಸಾಕಾ ಪಕ್ಷಕ್ಕೆ ತಲುಪುವುದಿಲ್ಲ.",
+                "Router-Tokyo ಕ್ಕೆ Web-Server ನ ನೆಟ್‌ವರ್ಕ್‌ನ ಸ್ಥಿರ ಮಾರ್ಗವಿದೆ, ಆದರೆ ಇದು Router-Osaka ಪ್ರತಿ ತ್ರಾಣಿಕ ಸರಿಯಾದ ಪೋರ್ಟ್ ಬದಲಿಗೆ ಟ್ರಾಫಿಕ್ ಅನ್ನು ಮಾರ್ಗದರ್ಶನ ಮಾಡುತ್ತದೆ.",
+                "Router-Tokyo ನಲ್ಲಿ, 10.0.17.0/255.255.255.0 ಗೆ ಅಸ್ತಿತ್ವದ ಮಾರ್ಗವನ್ನು ಅಳಿಸಿ ಮತ್ತು ಪೋರ್ಟ್ 1 ನಲ್ಲಿ 10.0.22.2 ನೆಕ್ಸ್ಟ್ ಹಾಪ್ ಮೂಲಕ ಹೊಸ ಮಾರ್ಗವನ್ನು ಸೇರಿಸಿ."
+            ],
+            "explanation": "ಸ್ಥಿರ ಮಾರ್ಗವು ಟ್ರಾಫಿಕ್ ಅನ್ನು ನೆಕ್ಸ್ಟ್ ಹಾಪ್ ರೂಟರ್ ನ ಕಡೆಗೆ ನಿಜವಾಗಿ ಕರೆತರುವ ಪೋರ್ಟ್ ನ ಮೂಲಕ ಕಳುಹಿಸಬೇಕು. ಇಲ್ಲಿ ಮಾರ್ಗದ ನೆಕ್ಸ್ಟ್ ಹಾಪ್ ವಿಳಾಸದಲ್ಲಿ ಸರಿಯಾಗಿತ್ತು ಆದರೆ ತಪ್ಪು ನಿರ್ಗಮನಶೀಲ ಪೋರ್ಟ್ ಗೆ ಸಂಬಂಧಿತವಾಗಿತ್ತು, ಆದ್ದರಿಂದ Router-Tokyo ಎಲ್ಲಾ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು WAN ಲಿಂಕ್ ಅನ್ನು Router-Osaka ಗೆ ಅತಿಕ್ರಮಿಸುವುದಕ್ಕೆ ಮುನ್ನವೆ ಬೀಸಿದೆ."
+        },
+        "ky": {
+            "title": "Жүктөмөлөр зочолун: Склад сервери жетишсиз",
+            "story": "Түндүк Түндүк Түндүк кантард логистика тимиси PC-Sales ээдеги склад Web-Server барагын бүгүн таңдыда ачалбай калган деп айтып жатат. Жүктөмөлөр маалыматты күтүп турганында, кимде-бирси чейин эч нерсеге кол сулаган жок.",
+            "objective": "PC-Sales ээдеги HTTP GET барагын Web-Server ээлерине жооп беришин чектөө үчүн калыбына келтирүүлүк эле.",
+            "hints": [
+                "PC-Sales ээдеги сордоо Router-Tokyo ээне асча салчу эмес — Осака жагына жоло барбайт.",
+                "Router-Tokyo ээде Web-Server тармагы үчүн статиялык маршруу бар, бирок ал трафикти Router-Osaka ээне карай эмес, туура эмес портко жөнөтөт.",
+                "Router-Tokyo ээде 10.0.17.0/255.255.255.0 ээдегі маршруутту алып салыңыз жана 1-порт ээдеги 10.0.22.2 нэкст хоп ээдеги жаңы маршруутту кошуңуз."
+            ],
+            "explanation": "Статиялык маршруут трафикти нэкст-хоп рутерге чынында алып барган портко жөнөтүүчү керек. Бул жердеге маршруутун нэкст хоп дареги туура болчу, бирок жалпак чыккан портко байланыштуу болчу, ошондуктан Router-Tokyo ар бир пакетти WAN баганасын Router-Osaka ээлерине кесип өтөөрүнөн мурун таштап жиберди."
+        },
+        "lo": {
+            "title": "ສົ່ງໜຶ່ງທີ່ຕິດຂັດ: ເຊີເວີຄລັງສິນຄ້າບໍ່ສາມາດຮອດໄດ້",
+            "story": "ທີມໍລັອຈິສຕິກສ໌ຂອງສະຫຼາກໂຕກຽວກ່າວວ່າ PC-Sales ບໍ່ສາມາດໂຫລດໜ້າ Web-Server ຄລັງສິນຄ້າໄດ້ໃນເຊົ້ານີ້. ສົ່ງໜຶ່ງລໍຖ້າຂໍ້ມູນ ແລະບໍ່ມີໃຜສໍາພັດໃຫຍ່ຕັ້ງແຕ່ເມື່ອວານ.",
+            "objective": "ກູ້ຄືນ HTTP GET ຈາກ PC-Sales ໄປ Web-Server ເພື່ອໃຫ້ໜ້າໂຫລດ.",
+            "hints": [
+                "ການຮ້ອງຂໍຈາກ PC-Sales ບໍ່ເຄີຍປະຕໍ່ Router-Tokyo — ມັນບໍ່ເຄີຍຮອດຝั່ງ Osaka.",
+                "Router-Tokyo ມີເສັ້ນທາງຄົງທີ່ສໍາລັບເຄືອຂ່າຍຂອງ Web-Server, ແຕ່ມັນສົ່ງトราຟິກໄປຫາພອດຜິດແທນທີ່ຈະໄປຫາ Router-Osaka.",
+                "ໃນ Router-Tokyo, ລົບເສັ້ນທາງທີ່ມີຢູ່ເປັນ 10.0.17.0/255.255.255.0 ແລະເພີ່ມໃໝ່ມີຜ່ານ 10.0.22.2 ໃນພອດ 1."
+            ],
+            "explanation": "ເສັ້ນທາງຄົງທີ່ຕ້ອງສົ່ງトราຟິກໄປຍັງພອດທີ່ກວັນໆນໍາໄປຫາ ネクストホップ Router. ຢູ່ທີ່ນີ້, Next hop ຂອງເສັ້ນທາງແມ່ນຖືກຕ້ອງໃນທີ່ຢູ່, ແຕ່ຜູກມັດກັບພອດອອກທີ່ຜິດ, ດັ່ງນັ້ນ Router-Tokyo ຈຶ່ງຖີ້ມກະເປົາທັງຫມົດກ່ອນທີ່ມັນຈະຂ້າມ WAN link ໄປ Router-Osaka."
+        },
+        "lt": {
+            "title": "Siuntiniai Užstrigę: Sandėlio Serveris Nepasiekiamas",
+            "story": "Tokijo biuro logistikos komanda sako, kad PC-Sales šią rytą negali atidaryti sandėlio Web-Server puslapio. Siuntiniai laukia duomenų, o nuo vakar niekas nieko nedominė.",
+            "objective": "Atkurti HTTP GET nuo PC-Sales iki Web-Server, kad puslapis būtų įkeltas.",
+            "hints": [
+                "Užklausa iš PC-Sales niekada neperžengia Router-Tokyo — ji apskritai nepasiekia Osaka pusės.",
+                "Router-Tokyo turi statinį maršrutą Web-Server tinklamui, tačiau siunčia srautą per klaidingą prievadą, o ne link Router-Osaka.",
+                "Router-Tokyo, ištrinkite esamą maršrutą iki 10.0.17.0/255.255.255.0 ir pridėkite naują per 10.0.22.2 prievade 1."
+            ],
+            "explanation": "Statinis maršrutas turi siųsti srautą per prievadą, kuris tiesą sakant veda link Nākamasis šuolis maršrutizatoriaus. Čia maršruto Nākamasis šuolis adresas buvo teisingas, tačiau susietas su neteisingais išėjimo prievadu, todėl Router-Tokyo atmete visus paketus, kol jie galėjo kirsti WAN ryšį į Router-Osaka."
+        },
+        "lv": {
+            "title": "Sūtījumi Iestrēguši: Noliktavas Serveris Nav Pieejams",
+            "story": "Tōkijas biroja loģistikas komanda saka, ka PC-Sales šorīt nevar ielādēt noliktavas Web-Server lapu. Sūtījumi gaida datus, un kopš vakardienas neviens neko nav skāris.",
+            "objective": "Atjaunot HTTP GET no PC-Sales uz Web-Server, lai lapa ielādētos.",
+            "hints": [
+                "Pieprasījums no PC-Sales nekad nepāriet Router-Tokyo — tas vispār nesamazina Ōsaka pusi.",
+                "Router-Tokyo ir statiskais maršruts Web-Server tīklam, bet tas nosūta trafiku uz nepareizu portu, nevis pret Router-Osaka.",
+                "Uz Router-Tokyo, dzēsiet esošo maršrutu uz 10.0.17.0/255.255.255.0 un pievienojiet jaunu caur 10.0.22.2 portā 1."
+            ],
+            "explanation": "Statiskajam maršrutam ir jānosūta trafika uz portu, kas faktiski veda uz Nākamais lēciens maršrutētāju. Šeit maršruta Nākamais lēciens adrese bija pareiza, bet bija piesaistīta nepareizajam izejošajam portam, tāpēc Router-Tokyo nometa visus paketus, pirms tie varētu šķērsot WAN saiti uz Router-Osaka."
+        },
+        "mk": {
+            "title": "Пратките Застанале: Складскиот Сервер Недостижен",
+            "story": "Логистичкиот тим на офисот во Токио вели дека PC-Sales не може да го отвори страницата на складскиот Web-Server оваа утрина. Пратките се застанале и чекаат податоци, а никој ништо не ја менувал од вчера.",
+            "objective": "Обновете HTTP GET од PC-Sales до Web-Server така што страницата ќе се вчита.",
+            "hints": [
+                "Барањето од PC-Sales никогаш не ја преминува Router-Tokyo — воопшто не стигнува на страната на Osaka.",
+                "Router-Tokyo има статичка рута за мрежата на Web-Server, но ја пушта трафикот преку погрешна порта наместо кон Router-Osaka.",
+                "На Router-Tokyo, избришете го постојниот маршрут до 10.0.17.0/255.255.255.0 и додајте нов преку 10.0.22.2 на порта 1."
+            ],
+            "explanation": "Статичка рута мораше да го пратува трафикот преку портата која навистина води кон Router-от на следниот скок. Овде рутата имаше точна адреса за следниот скок, но била врзана на погрешната излезна порта, па Router-Tokyo ги отфрлаше сите пакети пред да можат да пречекорат WAN врската до Router-Osaka."
+        },
+        "ml": {
+            "title": "അയയ്ക്കൽ തടഞ്ഞിരിക്കുന്നു: വെയർഹൗസ് സെർവർ എത്തില്ല",
+            "story": "ടോക്കിയോ ഓഫീസിലെ ലജിസ്റ്റിക്സ് ടീം പറയുന്നതനുസരിച്ച് PC-Sales ഇന്ന് രാവിലെ വെയർഹൗസ് Web-Server പേജ് തുറക്കാൻ കഴിയുന്നില്ല. അയയ്ക്കലുകൾ ഡാറ്റയ്ക്കായി കാത്തിരിക്കുന്നു, കൂടാതെ ഇതേ കാലം ആരും ഒന്നും മാറ്റിയിട്ടില്ല.",
+            "objective": "PC-Sales ൽ നിന്ന് Web-Server ലേക്കുള്ള HTTP GET പുനഃസ്ഥാപിക്കുക, അതിനാൽ പേജ് ലോഡായി.",
+            "hints": [
+                "PC-Sales നിന്നുള്ള അഭ്യർത്ഥന Router-Tokyo കടന്നിട്ടില്ല — Osaka വശത്തിലേക്ക് എത്തുന്നില്ല.",
+                "Router-Tokyo ന് Web-Server ന്റെ നെറ്റ്‌വർക്കിനായി നിലവിലുള്ള റൂട്ട് ഉണ്ട്, പക്ഷേ അത് Router-Osaka ന് പകരായി തെറ്റായ പോർട്ടിലൂടെ ട്രാഫിക് അയയ്ക്കുന്നു.",
+                "Router-Tokyo ൽ, 10.0.17.0/255.255.255.0 ലേക്കുള്ള നിലവിലെ റൂട്ട് ഇല്ലാതാക്കി, 10.0.22.2 വഴി പോർട്ട് 1 ൽ ഒരു പുതിയ റൂട്ട് ചേർക്കുക."
+            ],
+            "explanation": "നിലവിലെ റൂട്ട് നെക്സ്റ്റ് ഹോപ്പ് റൂട്ടറിലേക്ക് സത്യത്തിൽ നയിക്കുന്ന പോർട്ടിലൂടെ ട്രാഫിക് അയയ്ക്കണം. ഇവിടെ റൂട്ടിന്റെ നെക്സ്റ്റ് ഹോപ്പ് വിലാസം ശരിയായിരുന്നു എന്നാൽ തെറ്റായ ഔട്ട്‌ഗോയിംഗ് പോർട്ടിലേക്ക് ബന്ധിപ്പിച്ചിരുന്നു, അതിനാൽ Router-Tokyo WAN ലിങ്ക് Router-Osaka ലേക്ക് കടക്കുന്നതിന് മുമ്പ് എല്ലാ പാക്കറ്റുകളും ഉപേക്ഷിച്ചു."
+        },
+        "mn": {
+            "title": "Илгээлтүүд Баригдсан: Агуулахын Сервер Хүрээгүй",
+            "story": "Токионы оффисын логистик багаас PC-Sales өнөө өглөө агуулахын Web-Server хуудсыг нээж чадаагүй гэж хэлэв. Илгээлтүүд мэдээллийг хүлээн байгаа бөгөөд хэн ч өчигдрөөс хойш юу ч сорогдоогүй байна.",
+            "objective": "PC-Sales-ээс Web-Server руу HTTP GET-ийг сэргээж, хуудас ачаалагдахようにしてください.",
+            "hints": [
+                "PC-Sales-ээс ирсэн хүсэлт Router-Tokyo-г хэзээ ч давдаггүй — Osaka талд огтхон ч хүрдэггүй.",
+                "Router-Tokyo нь Web-Server-ийн сүлжээний хувьд Чиглүүлэлтийн хүснэгт хүснэгттэй боловч ачаалал нь Router-Osaka-н оронд буруу Портын дугаар дээр явдаг.",
+                "Router-Tokyo дээр 10.0.17.0/255.255.255.0 руу явуулсан Чиглүүлэлтийн хүснэгтийг устгаж, 10.0.22.2-ээр Портын дугаар 1 дээр шинэ нэмнэ."
+            ],
+            "explanation": "Статик маршрут нь ачаалалыг дараачийн хопын маршрутчилагч руу үнэхээр хөтөлж буй Портын дугаар дээр явуулах ёстой. Энд маршрутын дараачийн хоп хаяг зөв байсан боловч буруу гадаад Портын дугаар руу холбогдсон тул Router-Tokyo нь WAN холбоос руу Router-Osaka руу явахаас өмнө бүх пакет дасгал хийв."
+        },
+        "mr": {
+            "title": "शिपमेंट अटके: वेयरहाउस सर्व्हर अप्राप्य",
+            "story": "टोक्यो कार्यालयातील लॉजिस्टिक्स टीम म्हणते की PC-Sales आज सकाळी वेयरहाउस Web-Server पृष्ठ उघडू शकत नाही. शिपमेंट डेटाची प्रतीक्षा करत अटकले आहेत, आणि काल पासून कोणीही काहीही बदलले नाही.",
+            "objective": "PC-Sales पासून Web-Server पर्यंत HTTP GET पुनर्स्थापित करा जेणेकरून पृष्ठ लोड होईल.",
+            "hints": [
+                "PC-Sales वरून प्राप्त होणारी विनंती कधीही Router-Tokyo ओलांडत नाही — ती ओसाकाकडे पोहोचत नाही.",
+                "Router-Tokyo कडे Web-Server च्या नेटवर्कसाठी स्थिर मार्ग आहे, परंतु तो Router-Osaka कडे जाण्याऐवजी चुकीच्या पोर्ट क्रमांक वर ट्रॅफिक पाठवतो.",
+                "Router-Tokyo वर, 10.0.17.0/255.255.255.0 चा विद्यमान मार्ग हटवा आणि 10.0.22.2 द्वारे पोर्ट क्रमांक 1 वर नवीन जोडा."
+            ],
+            "explanation": "स्थिर मार्ग ट्रॅफिक त्या पोर्ट क्रमांक वर पाठवले पाहिजे जो नेक्स्ट हॉप राउटरकडे खरोखर जाते. येथे मार्गाचा नेक्स्ट हॉप पता योग्य होता परंतु चुकीच्या बाहेर जाणार्‍या पोर्ट क्रमांक शी जोडला होता, त्यामुळे Router-Tokyo ने WAN लिंक Router-Osaka पर्यंत ओलांडण्यापूर्वी प्रत्येक पॅकेट टाकून दिला."
+        },
+        "ms": {
+            "title": "Penghantaran Tersekat: Pelayan Gudang Tidak Dapat Dicapai",
+            "story": "Pasukan logistik di pejabat Tokyo mengatakan PC-Sales tidak dapat membuka halaman Web-Server gudang pagi ini. Penghantaran tersekat menunggu data, dan tidak ada yang mengubah apa pun sejak semalam.",
+            "objective": "Pulihkan HTTP GET dari PC-Sales ke Web-Server supaya halaman dimuatkan.",
+            "hints": [
+                "Permintaan dari PC-Sales tidak pernah melewati Router-Tokyo — tidak sampai ke sisi Osaka sama sekali.",
+                "Router-Tokyo mempunyai Jadual Penghalaan statik untuk rangkaian Web-Server, tetapi menghantarkan trafik melalui Nombor port yang salah daripada ke Router-Osaka.",
+                "Pada Router-Tokyo, padamkan Jadual Penghalaan sedia ada ke 10.0.17.0/255.255.255.0 dan tambah yang baru melalui 10.0.22.2 pada Nombor port 1."
+            ],
+            "explanation": "Jadual Penghalaan statik mesti mengirim trafik melalui Nombor port yang benar-benar membawa ke Lompatan seterusnya. Di sini Lompatan seterusnya Jadual Penghalaan mempunyai Nama Domain yang betul tetapi terikat pada Nombor port keluar yang salah, jadi Router-Tokyo membuang setiap paket sebelum ia dapat melintasi Pautan WAN ke Router-Osaka."
+        },
+        "ne": {
+            "title": "पठाइका बन्धित : गोदाम सर्भर पहुँचयोग्य छैन",
+            "story": "टोक्यो कार्यालयको लजिस्टिक्स टीमले भन्छ PC-Sales आज बिहान गोदाम Web-Server पृष्ठ देख्न सक्दैन। पठाइका डेटाको लागि रोकिएका छन्, र कसैले कल मपनी कल बदलेको छैन।",
+            "objective": "PC-Sales बाट Web-Server मा HTTP GET पुनर्स्थापित गरी पृष्ठ लोड गरिमुनि।",
+            "hints": [
+                "PC-Sales को अनुरोध Router-Tokyo को परे जान्छ — यो ओसाका पक्षमा कहिले पुग्दैन।",
+                "Router-Tokyo को Web-Server नेटवर्कको लागि स्थिर मार्ग छ, तर यो ट्राफिक Router-Osaka को बजाय गलत पोर्टबाट पठाउँछ।",
+                "Router-Tokyo मा, 10.0.17.0/255.255.255.0 को मौजूदा मार्ग हटाएर नेक्स्ट हप 10.0.22.2 र पोर्ट 1 को माध्यमबाट नयाँ मार्ग जोडी।"
+            ],
+            "explanation": "एक स्थिर मार्गले ट्राफिकलाई त्यो पोर्टबाट पठाउनुपर्छ जुन वास्तवमा नेक्स्ट हप राउटरतर्फ जान्छ। यहाँ मार्गको नेक्स्ट हप ठिकानामा सही थियो तर गलत आउटगोइङ पोर्टसँग बाँधिएको थियो, त्यसैले Router-Tokyo ले प्रत्येक प्याकेट WAN लिङ्क पार गरि Router-Osaka मा पुग्नु अघि डारियो।"
+        },
+        "nl": {
+            "title": "Zendingen vastgelopen: Magazijnserver onbereikbaar",
+            "story": "Het logistieke team van het Tokio kantoor zegt dat PC-Sales de pagina van Magazijn Web-Server vanmorgen niet kan laden. Zendingen staan stil in afwachting van de gegevens, en niemand heeft iets aangeraakt sinds gisteren.",
+            "objective": "Een HTTP GET van PC-Sales naar Web-Server herstellen zodat de pagina laadt.",
+            "hints": [
+                "Het verzoek van PC-Sales gaat niet voorbij Router-Tokyo — het bereikt de Osaka-zijde helemaal niet.",
+                "Router-Tokyo heeft een statische route naar het netwerk van Web-Server, maar stuurt verkeer via de verkeerde poort in plaats van naar Router-Osaka.",
+                "Verwijder op Router-Tokyo de bestaande route naar 10.0.17.0/255.255.255.0 en voeg een nieuwe toe via 10.0.22.2 op poort 1."
+            ],
+            "explanation": "Een statische route moet verkeer via de poort sturen die daadwerkelijk naar de volgende router leidt. Hier was het volgende hop-adres van de route correct, maar gekoppeld aan de verkeerde uitgaande poort. Daarom verwierp Router-Tokyo elk pakket voordat het de WAN-verbinding naar Router-Osaka kon kruisen."
+        },
+        "no": {
+            "title": "Forsendelser stoppet: Lagerserver utilgjengelig",
+            "story": "Logistikkteamet på Tokyo-kontoret sier at PC-Sales ikke kan hente lageret Web-Server-siden i dag. Forsendelser står stille i påvente av dataene, og ingen har rørt noe siden i går.",
+            "objective": "Gjenopprett en HTTP GET fra PC-Sales til Web-Server slik at siden lastes.",
+            "hints": [
+                "Forespørselen fra PC-Sales kommer ikke forbi Router-Tokyo — den når aldri Osaka-siden i det hele tatt.",
+                "Router-Tokyo har en statisk rute til Web-Servers nettverk, men sender trafikk ut på feil port i stedet for mot Router-Osaka.",
+                "Slett den eksisterende ruten til 10.0.17.0/255.255.255.0 på Router-Tokyo, og legg til en ny rute via 10.0.22.2 på port 1."
+            ],
+            "explanation": "En statisk rute må sende trafikk ut på porten som faktisk leder mot neste hopp-router. Her var rutens neste hopp korrekt i adressen, men bundet til feil utgående port, så Router-Tokyo kastet alle pakker før de kunne krysse WAN-lenken til Router-Osaka."
+        },
+        "pa": {
+            "title": "ਵਲੋ ਅਟਕੀ ਗਈ: ਗੋਦਾਮ ਵੈੱਬ-ਸਰਵਰ ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ",
+            "story": "ਟੋਕੀਓ ਦਫ਼ਤਰ ਦੀ ਲਾਜਿਸਟਿਕਸ ਟੀਮ ਕਹਿ ਰਹੀ ਹੈ ਕਿ PC-Sales ਅੱਜ ਸਵੇਰ ਗੋਦਾਮ ਦਾ Web-Server ਪੰਨਾ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦਾ। ਵਲੋ ਡਾਟਾ ਦੇ ਇਤਜ਼ਾਰ ਵਿੱਚ ਅਟਕੀ ਗਈ ਹੈ, ਅਤੇ ਕਿਸੇ ਨੇ ਕੱਲ ਤੋਂ ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ।",
+            "objective": "PC-Sales ਤੋਂ Web-Server ਤੱਕ ਇੱਕ HTTP GET ਮੁੜ-ਸ਼ੁਰੂ ਕਰੋ ਤਾਂ ਜੋ ਪੰਨਾ ਲੋਡ ਹੋ ਜਾਵੇ।",
+            "hints": [
+                "PC-Sales ਤੋਂ ਬੇਨਤੀ Router-Tokyo ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ — ਇਹ ਓਸਾਕਾ ਵਲ ਪੌੜ ਹੀ ਨਹੀਂ ਪੁੱਜਦੀ।",
+                "Router-Tokyo ਕੋਲ Web-Server ਦੇ ਨੈੱਟਵਰਕ ਲਈ ਸਥਿਰ ਮਾਰਗ ਹੈ, ਪਰ ਇਹ ਟ੍ਰਾਫ਼ਿਕ Router-Osaka ਵੱਲ ਜਾਣ ਦੀ ਜਗ ਗਲਤ ਪੋਰਟ ਵਿੱਚੋਂ ਭੇਜਦਾ ਹੈ।",
+                "Router-Tokyo ਉੱਤੇ, 10.0.17.0/255.255.255.0 ਨੂੰ ਮੌਜੂਦਾ ਮਾਰਗ ਮਿਟਾਓ ਅਤੇ ਪੋਰਟ 1 ਉੱਤੇ ਨੈਕਸਟ ਹੌਪ 10.0.22.2 ਦੇ ਨਾਲ ਨਵਾਂ ਮਾਰਗ ਜੋੜੋ।"
+            ],
+            "explanation": "ਸਥਿਰ ਮਾਰਗ ਟ੍ਰਾਫ਼ਿਕ ਉਸ ਪੋਰਟ ਵਿੱਚੋਂ ਭੇਜਣਾ ਜ਼ਰੂਰੀ ਹੈ ਜੋ ਅਸਲ ਵਿੱਚ ਨੈਕਸਟ-ਹੌਪ ਰਾਊਟਰ ਵਲ ਜਾਂਦਾ ਹੈ। ਇਥੇ ਮਾਰਗ ਦਾ ਨੈਕਸਟ ਹੌਪ ਪਤੇ ਵਿੱਚ ਸਠੀਕ ਸੀ ਪਰ ਗਲਤ ਆਉਟਗਾਈ ਪੋਰਟ ਨਾਲ ਜੁੜਿਆ ਹੋਇਆ ਸੀ, ਇਸ ਲਈ Router-Tokyo ਨੇ ਹਰ ਪੈਕਟ ਨੂੰ WAN ਲਿੰਕ ਤੇ Router-Osaka ਪਾਰ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹੀ ਮਾਰ ਦਿੱਤਾ।"
+        },
+        "pl": {
+            "title": "Przesyłki utknęłe: Serwer magazynu niedostępny",
+            "story": "Zespół logistyki w biurze Tokio mówi, że PC-Sales nie może otworzyć strony magazynu Web-Server dziś rano. Przesyłki utknęły czekając na dane, a nikt nic nie zmieniał od wczoraj.",
+            "objective": "Przywróć HTTP GET z PC-Sales do Web-Server, aby strona się załadowała.",
+            "hints": [
+                "Żądanie z PC-Sales nigdy nie przechodzi dalej Router-Tokyo — nigdy nie dociera na stronę Osaka.",
+                "Router-Tokyo ma trasę statyczną dla sieci Web-Server, ale wysyła ruch z niewłaściwego portu zamiast w kierunku Router-Osaka.",
+                "Na Router-Tokyo usuń istniejącą trasę do 10.0.17.0/255.255.255.0 i dodaj nową trasę przez 10.0.22.2 na porcie 1."
+            ],
+            "explanation": "Trasa statyczna musi wysyłać ruch przez port, który faktycznie prowadzi do routera następnego skoku. Tutaj następny skok trasy był prawidłowy w adresie, ale powiązany ze złym portem wychodzącym, więc Router-Tokyo porzucał każdy pakiet zanim mógł przekroczyć łącze WAN do Router-Osaka."
+        },
+        "pt-PT": {
+            "title": "Envios Presos: Servidor Web de Armazém Inacessível",
+            "story": "A equipa de logística do escritório de Tóquio diz que PC-Sales não consegue abrir a página Web-Server do armazém esta manhã. Os envios estão presos à espera dos dados, e ninguém mexeu em nada desde ontem.",
+            "objective": "Restaurar um HTTP GET de PC-Sales para Web-Server para que a página carregue.",
+            "hints": [
+                "O pedido de PC-Sales nunca passa Router-Tokyo — nunca chega ao lado de Osaka.",
+                "Router-Tokyo tem uma rota estática para a rede de Web-Server, mas envia o tráfego pela porta errada em vez de em direção a Router-Osaka.",
+                "Em Router-Tokyo, elimine a rota existente para 10.0.17.0/255.255.255.0 e adicione uma nova através de 10.0.22.2 na porta 1."
+            ],
+            "explanation": "Uma rota estática deve enviar tráfego pela porta que realmente leva ao router do próximo salto. Aqui o próximo salto da rota estava correto no endereço mas vinculado à porta de saída errada, portanto Router-Tokyo descartava cada pacote antes de conseguir atravessar a ligação WAN para Router-Osaka."
+        },
+        "rm": {
+            "title": "Envivas restadas: Server Web dal gudaun betg sa raschur",
+            "story": "L'equipa da logistica dall'uffizi da Tokio di che PC-Sales n'è betg capabel d'avrir la pagina dal Web-Server dal gudaun questa mattalina. Las envivas stattan bloccadas en spetga da datas, e nimagin ha tschertga nagut dapi el di d'ier.",
+            "objective": "Restaurar in HTTP GET da PC-Sales al Web-Server per che la pagina sa chargias.",
+            "hints": [
+                "La dumonda da PC-Sales n'arriva mai pli engadal da Router-Tokyo — n'arriva betg pli tuts al di d'Osaka.",
+                "Router-Tokyo ha in rait static per la rait dal Web-Server, ma monda il traffic ina fora dal port destinà cun chaunt a Router-Osaka.",
+                "Sül Router-Tokyo, stizzar la rait existenta per 10.0.17.0/255.255.255.0 ed agiuntar ina nova per 10.0.22.2 sin il port 1."
+            ],
+            "explanation": "In rait static sto mandur il traffic ora dal port che reala porta al router dal rait sequent. Qua sas il rait sequent dal rait sco address juscht, ma legà ad in port fals, perquai che Router-Tokyo ha blerà tuts ils packets avant ch'els vegnan ad traversar la conexiun WAN a Router-Osaka."
+        },
+        "ro": {
+            "title": "Livrări blocate: Server Web depozit inaccesibil",
+            "story": "Echipa de logistică din biroul Tokyo spune că PC-Sales nu poate deschide pagina Web-Server a depozitului diseară. Livrările sunt blocate în așteptarea datelor, iar nimeni nu a schimbat nimic de ieri.",
+            "objective": "Restabiliți un HTTP GET de la PC-Sales la Web-Server pentru ca pagina să se încărceze.",
+            "hints": [
+                "Cererea de la PC-Sales nu trece niciodată dincolo de Router-Tokyo — nu ajunge niciodată la partea Osaka.",
+                "Router-Tokyo are o rută statică pentru rețeaua Web-Server, dar trimite traficul pe portul greșit în loc să îl trimită către Router-Osaka.",
+                "Pe Router-Tokyo, ștergeți ruta existentă către 10.0.17.0/255.255.255.0 și adăugați una nouă prin 10.0.22.2 pe portul 1."
+            ],
+            "explanation": "O rută statică trebuie să trimită traficul prin portul care duce efectiv la routerul următorului salt. Aici următorul salt al rutei era corect în adresă, dar legat la portul greșit de ieșire, deci Router-Tokyo a scăpat fiecare pachet înainte ca acesta să putea traversa legătura WAN către Router-Osaka."
+        },
+        "si": {
+            "title": "යැවුම් ග갢ින්න: ගබඩා සර්වරය ඉක්මන් කළ නොහැක",
+            "story": "ටෝකියෝ කාර්යාලයේ ලොජිස්టිකස් කණ්ඩායම සඳහන් කරයි PC-Sales හට අද උදෑUUID ගබඩා Web-Server පිටුව ඇඳීමට හැකි නැත. යැවුම් දත්ත සඳහා පොරබඩුවෙන් ඉඩ ගිලිසිටින අතර, ඊයෙ සිට කිසිවෙකු කිසිවක් ස්පර්ශ කර නැත.",
+            "objective": "PC-Sales සිට Web-Server සඳහා HTTP GET복원 කරන්න එවිට පිටුව පටවනු ලැබේ.",
+            "hints": [
+                "PC-Sales වෙතින් ඉල්ලීම කිසි විටෙකත් Router-Tokyo ඉක්මන් නොවේ — එය ඔසාකා පැත්තට සම්පූර්ණයෙන් ළඟා නොවේ.",
+                "Router-Tokyo හට Web-Server ජාලය සඳහා ස්ථිතික ලඟ ඉල්ලීම ඇත, නමුත් එය Router-Osaka දෙසට නොවෙයි පෙරට එකතු කිරීමට එක්‍ය ගෙයුම් පෝට් බිඳුම් කිරීම.",
+                "Router-Tokyo සඳහා, 10.0.17.0/255.255.255.0 ට පවතින ලඟ පිටුවලින් ඉවත් කරන්න සහ 10.0.22.2 හරහා පෝට් 1 හි නව එකක් එකතු කරන්න."
+            ],
+            "explanation": "ස්ථිතික ලඟ නිශ්චිතයි එකතු කිරීම සිටින තවත් එකතු කිරීම ඉක්මන් බිඳුම් කිරීම. මෙතැන ලඟ ඉල්ලීම ඉක්මන් බිඳුම් කිරීම සඳහා නිවැරදි නමුත් ගෙයුම් එකතු කිරීම පෝට් බිඳුම් කිරීම සඳහා බැඳි ඇත, එම නිසා Router-Tokyo හතින් සෙසු ගැඹුරු දිගින්: WAN බිඳුම් කිරීම සඳහා Router-Osaka පිටුවට ඉඩ ගිලිසිටිනු ඇත."
+        },
+        "sk": {
+            "title": "Zásielky застревают: Sklad sieť Nediostupný",
+            "story": "Logistický tím z Tokijskej kancelárie hlási, že PC-Sales nemôže dnes ráno zaradiť stranu Web-Server z skladu. Zásielky застревают čakajúc na údaje a nikto nič neznamenal od včera.",
+            "objective": "Obnovte HTTP GET z PC-Sales do Web-Server, aby sa stránka načítala.",
+            "hints": [
+                "Požiadavka z PC-Sales nikdy neprejde cez Router-Tokyo — vôbec sa nedostane na stranu Osaky.",
+                "Router-Tokyo má statickú cestu pre sieť Web-Server, ale posiela premávku na nesprávny port namiesto smerom k Router-Osaka.",
+                "Na Router-Tokyo odstráňte existujúcu cestu na 10.0.17.0/255.255.255.0 a pridajte novú cestu cez 10.0.22.2 na porte 1."
+            ],
+            "explanation": "Statická cesta musí posielať premávku na port, ktorý skutočne vedie k smerujúcemu routeru. Tu bola cesta ďalšieho skoku správna v adrese, ale viazaná na nesprávny výstupný port, preto Router-Tokyo zavrhol každý paket predtým, ako mohol prejsť cez WAN linku k Router-Osaka."
+        },
+        "sl": {
+            "title": "Pošiljke Zastonjene: Skladiščni Strežnik Nedostopen",
+            "story": "Logistična skupina tokijske pisarne poroča, da PC-Sales danes zjutraj ne more prebrati strani Web-Server iz skladišča. Pošiljke so zastonjene in čakajo na podatke, nihče pa od včeraj ni ničesar spremenil.",
+            "objective": "Obnovite HTTP GET iz PC-Sales do Web-Server, da se stran naloži.",
+            "hints": [
+                "Zahtevek iz PC-Sales nikoli ne gre naprej skozi Router-Tokyo — sploh se ne doseže stranko Osake.",
+                "Router-Tokyo ima statično pot za omrežje Web-Server, vendar pošilja promet na napačna vrata namesto proti Router-Osaka.",
+                "Na Router-Tokyo izbrišite obstoječo pot do 10.0.17.0/255.255.255.0 in dodajte novo pot prek 10.0.22.2 na vratih 1."
+            ],
+            "explanation": "Statična pot mora poslati promet na vrata, ki res vodijo k naslednjem usmerjevalniku. Tu je bil naslednji skok poti pravilen na naslovu, vendar vezan na napačna odhodna vrata, zato je Router-Tokyo zavrgel vsak paket, preden je lahko prešel čez WAN povezavo k Router-Osaka."
+        },
+        "sq": {
+            "title": "Dërgesa të bllokuara: Serveri i Magazinës Nuk Është në Përputhje",
+            "story": "Ekipi i logjistikës në zyrën e Tokios raporton se PC-Sales nuk mund të hapë faqen e Web-Server të magazinës këtë mëngjes. Dërgesat janë të bllokuara duke pritur të dhënat, dhe askush nuk ka prekur asgjë që dje.",
+            "objective": "Riktheni HTTP GET nga PC-Sales në Web-Server në mënyrë që faqja të ngarkohet.",
+            "hints": [
+                "Kërkesa nga PC-Sales nuk kalon kurrë nëpër Router-Tokyo — nuk arrin aspak në anën e Osakës.",
+                "Router-Tokyo ka një rrugë statike për rrjetin e Web-Server, por dërgon trafikun në portin e gabuar në vend të Router-Osaka.",
+                "Në Router-Tokyo, fshini rrugën ekzistuese në 10.0.17.0/255.255.255.0 dhe shtoni një të re përmes 10.0.22.2 në portin 1."
+            ],
+            "explanation": "Një rrugë statike duhet të dërgojë trafikun në portin që vërtet çon drejt router-it tjetër. Këtu hapi tjetër i rrugës ishte i saktë në adresë, por i lidhur me portin e gabuar dalës, kështu që Router-Tokyo hodhi çdo paketë para se të mund të kalonte përmes lidhjes WAN tek Router-Osaka."
+        },
+        "sr": {
+            "title": "Пошиљке Застале: Складишни Сервер Недостижан",
+            "story": "Логистички тим из Токијског офиса извештава да PC-Sales не може отворити странице Web-Server из складишта овог јутра. Пошиљке су заглављене чекајући податке, а нико није ничега дотакнуо од јучер.",
+            "objective": "Обновите HTTP GET од PC-Sales до Web-Server како би се страница учитала.",
+            "hints": [
+                "Захтев од PC-Sales никада не пролази кроз Router-Tokyo — уопште не стиже до Осака стране.",
+                "Router-Tokyo има статичку руту за мрежу Web-Server, али шаље саобраћај на погрешну порту умјесто према Router-Osaka.",
+                "На Router-Tokyo, избришите постојећу руту за 10.0.17.0/255.255.255.0 и додајте нову путем 10.0.22.2 на порту 1."
+            ],
+            "explanation": "Статичка рута мора послати саобраћај на порту која заиста води ка следећем рутеру. Овде је следећи скок руте био тачан у адреси, али везан на погрешну одлазну порту, па је Router-Tokyo одбио сваки пакет пре него што је могао прећи преко WAN везe ка Router-Osaka."
+        },
+        "sv": {
+            "title": "Leveranser fastnade: lagerserver otillgänglig",
+            "story": "Logistikteamet på Tokyokontoret säger att PC-Sales inte kan öppna Web-Server-sidan på lagret i morse. Leveranser ligger fast och väntar på data, och ingen har rört något sedan igår.",
+            "objective": "Återställ en HTTP GET från PC-Sales till Web-Server så att sidan läses in.",
+            "hints": [
+                "Begäran från PC-Sales kommer aldrig förbi Router-Tokyo — den når aldrig Osaka-sidan alls.",
+                "Router-Tokyo har en statisk rutt för Web-Servers nätverk, men den skickar trafik ut på fel portnummer istället för mot Router-Osaka.",
+                "På Router-Tokyo, ta bort den befintliga rutten till 10.0.17.0/255.255.255.0 och lägg till en ny via 10.0.22.2 på portnummer 1."
+            ],
+            "explanation": "En statisk rutt måste skicka trafik ut på den port som faktiskt leder mot nästa hopps router. Här var rutterns nästa hopp korrekt i adress men bunden till fel utgående port, så Router-Tokyo slängde varje paket innan det kunde korsa WAN-länken till Router-Osaka."
+        },
+        "sw": {
+            "title": "Mizigo iliyobaki: Hifadhi Server Haiwezi kufikia",
+            "story": "Timu ya logistiki katika ofisi ya Tokyo inasema kwamba PC-Sales haiwezi kuonyesha ukurasa wa Web-Server wa hifadhi asubuhi hii. Mizigo inabaki na kusubiri data, na hakuna aliyegusa kitu chochote tangu Jana.",
+            "objective": "Rejesha HTTP GET kutoka PC-Sales hadi Web-Server ili ukurasa upakike.",
+            "hints": [
+                "Ombi kutoka PC-Sales halina hata kupita Router-Tokyo — haiwezi kufikia upande wa Osaka kabisa.",
+                "Router-Tokyo ina njia tuli kwa mtandao wa Web-Server, lakini inatuma trafiki kupitia port isiyofaa badala ya kumuelekeza Router-Osaka.",
+                "Kwenye Router-Tokyo, futa njia iliyopo kwa 10.0.17.0/255.255.255.0 na ongeza mpya kupitia 10.0.22.2 kwenye nambari ya port 1."
+            ],
+            "explanation": "Njia tuli lazima itume trafiki kupitia port ambayo inaelekeza kwa kweli kwa hop inayofuata router. Hapa hop inayofuata ya njia ilikuwa sahihi katika anwani lakini iliunganishwa na port isiyofaa ya kutoka, kwa hivyo Router-Tokyo ikaondoa kila packet kabla ya kukatiza kiungo cha WAN hadi Router-Osaka."
+        },
+        "ta": {
+            "title": "கப்பல்கள் சிக்குண்டுள்ளன: களஞ்சிய சர்வர் அணுகலிக்கு அரியது",
+            "story": "டோக்கியோ அலுவலகத்தில் உள்ள தளவாய்ப்பு குழு PC-Sales இன்று காலை களஞ்சிய Web-Server பக்கத்தை திறக்க முடியாது என்கிறது. கப்பல்கள் தரவுக்காக காத்திருப்பதில் சிக்கியுள்ளன, மேலும் நேற்று முதல் யாரும் எதையும் தொடவில்லை.",
+            "objective": "PC-Sales இலிருந்து Web-Server க்கு HTTP GET மீட்டெடுத்து பக்கம் ஏற்றவேண்டும்.",
+            "hints": [
+                "PC-Sales இலிருந்து அனுப்பப்பட்ட கோரிக்கை Router-Tokyo ஐ கடக்கவேயில்லை — ஒசாகா பக்கத்திற்கு எப்போதும் சென்றடையாது.",
+                "Router-Tokyo இற்கு Web-Server நெட்வொர்க்குக்கான நிலையான ரூட்டு உள்ளது, ஆனால் அது Router-Osaka ஆக செல்லலாம் என்பதற்கு பதிலாக தவறான போர்ட் வழியாக ட்ராஃபிக்கை அனுப்புகிறது.",
+                "Router-Tokyo இல், 10.0.17.0/255.255.255.0 க்கான বিদ்யমான ரூட்டை நீக்கி, 10.0.22.2 வழியாக போர்ட் 1 இல் புதிய ரூட்டு சேர்க்கவும்."
+            ],
+            "explanation": "நிலையான ரூட்டு அடுத்த ஹாப் ரூட்டருக்கு உண்மையில் வழிநடத்தும் போர்ட் மூலம் ட்ராஃபிக் அனுப்ப வேண்டும். இங்கே ரூட்டின் அடுத்த ஹாப் முகவரியில் சரியாக இருந்தாலும் தவறான வெளிச்செல்லும் போர்ட்டுக்கு பிணைக்கப்பட்டிருந்தது, எனவே Router-Tokyo WAN இணைப்பை Router-Osaka க்கு கடக்கும் முன் ஒவ்வொரு பாக்கெட்டையும் நீக்கிவிட்டது."
+        },
+        "te": {
+            "title": "డెలివరీలు చిక్కుకున్నాయి: గిడ్డంగి సర్వర్ చేరుకోలేనిది",
+            "story": "టోక్యో కార్యాలయంలో లాజిస్టిక్‌ల బృందం PC-Sales ఈ ఉదయం గిడ్డంగి Web-Server పేజీని కాపాడలేమని చెబుతోంది. డెలివరీలు డేటా కోసం సేవుబడుతున్నాయి, మరియు నిన్న నుండి ఎవరూ ఏదీ తాకలేదు.",
+            "objective": "PC-Sales నుండి Web-Server కు HTTP GET పునరుద్ధరించండి, తద్వారా పేజీ లోడ్ అవుతుంది.",
+            "hints": [
+                "PC-Sales నుండి రిక్వెస్ట్ Router-Tokyo ను దాటదు — ఇది ఒసాకా భాగానికి చేరుకోదు.",
+                "Router-Tokyo కు Web-Server నెట్‌వర్క్ కోసం స్టాటిక్ రూట్ ఉంది, కానీ ఇది Router-Osaka వైపుకు బదులుగా సరికాని పోర్ట్‌లో ట్రాఫిక్‌ను పంపుతుంది.",
+                "Router-Tokyo పై, 10.0.17.0/255.255.255.0 కు ఉన్న రూట్‌ను తీసివేసి, 10.0.22.2 ద్వారా పోర్ట్ 1 వద్ద కొత్త రూట్‌ను జోడించండి."
+            ],
+            "explanation": "స్టాటిక్ రూట్ నెక్స్ట్-హాప్ రూటర్‌ कు నిజానికి దారితీసే పోర్ట్ ద్వారా ట్రాఫిక్‌ను పంపాలి. ఇక్కడ రూట్ యొక్క నెక్స్ట్ హాప్ చిరునామలో సరిగ్గా ఉన్నప్పటికీ, తప్పు పోర్ట్‌కు బంధించబడింది, కాబట్టి Router-Tokyo WAN లింక్ నుండి Router-Osaka కు దాటిపోయే ముందు ప్రతిটి ప్యాకెట్‌ను విస్మరించింది."
+        },
+        "uk": {
+            "title": "Поставки застрягли: сервер складу недоступний",
+            "story": "Команда логістики офісу Токіо каже, що PC-Sales не може завантажити сторінку складського Web-Server цього ранку. Поставки застрягли в очікуванні даних, і ніхто нічого не чіпав з вчора.",
+            "objective": "Відновіть HTTP GET від PC-Sales до Web-Server, щоб сторінка завантажилася.",
+            "hints": [
+                "Запит від PC-Sales ніколи не проходить Router-Tokyo — він взагалі не досягає сторони Осаки.",
+                "Router-Tokyo має статичний маршрут для мережі Web-Server, але відправляє трафік неправильним портом замість напрямку до Router-Osaka.",
+                "На Router-Tokyo видаліть існуючий маршрут до 10.0.17.0/255.255.255.0 та додайте новий через 10.0.22.2 на порту 1."
+            ],
+            "explanation": "Статичний маршрут повинен відправляти трафік портом, який насправді веде до маршрутизатора наступного переходу. Тут наступний перехід маршруту був правильним за адресою, але прив'язаний до неправильного вихідного порту, тому Router-Tokyo відкидав кожен пакет, перш ніж він міг перетнути WAN-канал до Router-Osaka."
+        },
+        "ur": {
+            "title": "ڈیلیوریاں رکی ہوئی: ویئر ہاؤس Web-Server تک رسائی ناممکن",
+            "story": "ٹوکیو آفس کی لاجسٹکس ٹیم کہہ رہی ہے کہ PC-Sales آج صبح ویئر ہاؤس Web-Server کا صفحہ نہیں کھول سکتا۔ ڈیلیوریاں ڈیٹا کے انتظار میں رکی ہوئی ہیں، اور کل سے کسی نے کچھ نہیں بدلا۔",
+            "objective": "PC-Sales سے Web-Server تک HTTP GET بحال کریں تاکہ صفحہ لوڈ ہو۔",
+            "hints": [
+                "PC-Sales کی درخواست Router-Tokyo سے آگے نہیں جاتی — یہ اوساکا کی طرف بالکل نہیں پہنچتی۔",
+                "Router-Tokyo کے پاس Web-Server کے نیٹ ورک کے لیے ایک static route ہے، لیکن یہ ٹریفک غلط پورٹ سے Router-Osaka کی طرف بھیجتا ہے۔",
+                "Router-Tokyo پر، 10.0.17.0/255.255.255.0 کے موجودہ route کو حذف کریں اور نیکسٹ ہاپ 10.0.22.2 اور پورٹ 1 کے ذریعے ایک نیا route شامل کریں۔"
+            ],
+            "explanation": "ایک static route ٹریفک کو اس پورٹ سے بھیجنا ہے جو اصل میں نیکسٹ ہاپ Router کی طرف جاتا ہے۔ یہاں route کا نیکسٹ ہاپ ایڈریس تو درست تھا لیکن غلط outgoing پورٹ سے جڑا ہوا تھا، اس لیے Router-Tokyo نے ہر packet کو WAN لنک پار کرنے سے پہلے Router-Osaka کی طرف ڈال دیا۔"
+        },
+        "zu": {
+            "title": "Izibalo Zimisile: I-Web-Server Yepapo Lingakwazi Ukutholakala",
+            "story": "Iqembu le-logistics esisikweni seTokyo lithi i-PC-Sales ayikwazi khulu ukuvula ikhasi le-warehouse Web-Server ngumhlangano. Izibalo zimisile, zilindela idatha, futhi akekho umuntu owenzile into kusukela izolo.",
+            "objective": "Buyisela i-HTTP GET esuka ku-PC-Sales kuya ku-Web-Server ukuze ikhasi liloade.",
+            "hints": [
+                "Isicelo esisuka ku-PC-Sales akusho i-Router-Tokyo — alikagxali neze eOsaka.",
+                "I-Router-Tokyo inesethi ye-static route yenethiwekhi ye-Web-Server, kodwa ithumela ithrafikhi ngephothi elingile enye i-Router-Osaka.",
+                "Ku-Router-Tokyo, susa iroute esikhona ku-10.0.17.0/255.255.255.0 futhi engeza eyomsha ngomuxhosi 10.0.22.2 ephothi 1."
+            ],
+            "explanation": "Iroute ye-static kufanele ithumele ithrafikhi ephothi elifika ku-next-hop Router. Lapha, i-next hop yeroute yayilungile ezindinganweni kodwa ibotshwe kwephothi elingile, ngakho i-Router-Tokyo yawisile ipakiti ngayinye ngaphambi kokuba ikala i-WAN link kuya ku-Router-Osaka."
+        },
+        "am": {
+            "title": "መጓጓዣ ታስተክልቶ-ሸርቆ ዳታቤስ ወደ መድረሻ ያልተደረሰ",
+            "story": "በቶክዮ ቢሮ ውስጥ ያለው ሎጅስቲክስ ቡድን፡ PC-Sales ዛሬ ጠዋት ሸርቆ Web-Server ገጽ ሊያነብ አልቻለም። መጓጓዣዎች ውሂብ ለመቀበል ታስተክላለች፣ ትላንትናም ስላ አንም ምንም ነገር አላንቀሳቅሠ።",
+            "objective": "HTTP GET ከ PC-Sales ወደ Web-Server ወደምታገናኝ፣ ገጹ እንዲጫን ተደርግ።",
+            "hints": [
+                "PC-Sales ከሚሰጠው ጥያቄ Router-Tokyo አያልፈውም — ወደ ኦሳካ ወገን ምንም ጊዜ አይደርስም።",
+                "Router-Tokyo ለ Web-Server አውታረመረብ ለ static route አለበት፣ ግን ትራፊክን Router-Osaka ወደ ሳይሆን የተሳሳተ ፖርት ወደ ያላክላታ።",
+                "Router-Tokyo ላይ ወደ 10.0.17.0/255.255.255.0 ያለውን መንገድ ደምሥ፣ ሳዲስ ደግሞ via 10.0.22.2 ነው በ port 1 አክል።"
+            ],
+            "explanation": "Static route ትራፊክ ወደ ሚሳቅ ፖርት ወደሚሄድ ቀጣይ-hop router ወደሚሪከብ ሪወር ፖርት ማስተላለፍ አለበት። እዚህ ወደ route ቀጣይ hop address ውስጥ ትክክል ነበር ግን ወደ ሚሳተ የወጡ ፖርት ታስቅሞ ነበር፣ ስለዚህ Router-Tokyo በ WAN link ወደ Router-Osaka ሊሻገር ቀዳሚ ሁሉንም packet ደምሰዋል።"
+        },
+        "et": {
+            "title": "Lähetused Kinni: Lao Server Kättesaamatu",
+            "story": "Tökiost pärit logistikameeskond ütleb, et PC-Sales ei saa täna hommikul lao Web-Server lehte üles laadida. Lähetused jäävad andmete ootele ja keegi ei ole alates eile millegi külge puutunud.",
+            "objective": "Taastage HTTP GET PC-Sales'ist Web-Server'isse, et leht laadiks.",
+            "hints": [
+                "Päring PC-Sales'ist ei jõua kunagi Router-Tokyo edasi — see ei jõua kaugele Osakasse.",
+                "Router-Tokyo'l on staatne marsruut Web-Server võrgu jaoks, kuid see saadab liikluse väärast pordist Router-Osaka poole asemel.",
+                "Router-Tokyo'l kustutage olemasolev marsruut aadressile 10.0.17.0/255.255.255.0 ja lisage uus via 10.0.22.2 pordil 1."
+            ],
+            "explanation": "Staatne marsruut peab saatma liikluse pordi kaudu, mis tegelikult viib järgmise hüppe ruuterini. Siin oli marsruudi järgmise hüppe aadress õige, kuid see oli seotud vale väljamineva pordiga, nii et Router-Tokyo kaotas iga paketi, enne kui see sai WAN lingi kaudu Router-Osaka'sse üle kanduda."
+        },
+        "eu": {
+            "title": "Bidalketa Traba: Sortzea Zerbitzaria Eskuraezina",
+            "story": "Tokyoko bulegoko logistika taldea dioen bezala, PC-Sales ezin ditu eguenean Web-Server orrialdea kargatu. Bidalketa sorrak datuak zain dago, eta inork ez du ezer ukitu atzo ordutik.",
+            "objective": "Berreskuratu HTTP GET PC-Sales'etik Web-Server'era, horrela orrialdea kargatzen den.",
+            "hints": [
+                "PC-Sales'etik datorren eskaera ez da inoiz Router-Tokyo gainditzen — Osaka aldea jartzen ez da inoiz.",
+                "Router-Tokyo'k bide estatikoa du Web-Server sarearen zerbitzariak, baina trafiko okerra atakari bidaltzen du Router-Osaka alde beharrean.",
+                "Router-Tokyo'n ezabatu Web-Server 10.0.17.0/255.255.255.0 bide nagusia, eta sortu berria via 10.0.22.2 ataka 1-an."
+            ],
+            "explanation": "Bide estatikoak trafiko baliogarri atera behar du ataka baten bidez, honela aurkitzen da hurrengo jauzia zerbitzaria. Hemen bide-ari hurrengo jauzia helbidea zuzen zeuden baina okerra kanpoko atabari loturik zeuden, halarik ere Router-Tokyo botako zuen paketea dena, aurretik WAN loturan Router-Osaka'ra iritsi baino."
+        },
+        "fa": {
+            "title": "بارها در بند: سرور انبار در دسترس نیست",
+            "story": "تیم لجستیک در دفتر توکیو می‌گوید PC-Sales نمی‌تواند صفحه Web-Server انبار را امروز صبح باز کند. بارهای حمل‌ونقل منتظر داده‌ها هستند و از دیروز کسی چیزی را تغییر نداده است.",
+            "objective": "HTTP GET را از PC-Sales به Web-Server بازیابی کنید تا صفحه بارگیری شود.",
+            "hints": [
+                "درخواست از PC-Sales هرگز از Router-Tokyo عبور نمی‌کند — به طرف اوساکا دستیابی ندارد.",
+                "Router-Tokyo یک مسیر ایستا برای شبکه Web-Server دارد، اما ترافیک را به جای Router-Osaka از درگاه اشتباه می‌فرستد.",
+                "در Router-Tokyo، مسیر موجود به 10.0.17.0/255.255.255.0 را حذف کنید و یکی جدید از طریق 10.0.22.2 بر روی درگاه 1 اضافه کنید."
+            ],
+            "explanation": "یک مسیر ایستا باید ترافیک را از درگاهی ارسال کند که واقعاً به سمت روتر هاپ بعدی است. در اینجا هاپ بعدی مسیر در آدرس صحیح بود اما به درگاه خروجی اشتباه متصل بود، بنابراین Router-Tokyo هر بسته را قبل از اینکه بتواند از طریق پیوند WAN به Router-Osaka برسد حذف کرد."
+        },
+        "fi": {
+            "title": "Lähetykset Pysähtyneet: Varaston Palvelin Tavoittamaton",
+            "story": "Tokion toimiston logistiikkatiimi kertoo, että PC-Sales ei pysty avaamaan varaston Web-Server sivua tänä aamuna. Lähetykset odottavat tietoja, eikä kukaan ole koskenut mihinkään eilen jälkeen.",
+            "objective": "Palauta HTTP GET -pyyntö PC-Sales'ista Web-Server'iin, jotta sivu latautuu.",
+            "hints": [
+                "PC-Sales'ista lähtevä pyyntö ei koskaan mene Router-Tokyo'n yli — se ei pääse Osakaan puolelle lainkaan.",
+                "Router-Tokyo'lla on staatinen reitti Web-Server verkolle, mutta se lähettää liikenteen väärästä portista Router-Osaka suuntaan.",
+                "Router-Tokyo'ssa poista olemassa oleva reitti kohteeseen 10.0.17.0/255.255.255.0 ja lisää uusi via 10.0.22.2 portissa 1."
+            ],
+            "explanation": "Staatisen reitin tulee lähettää liikenne portista, joka todella johtaa seuraavaan hyppyyn. Tässä reitin seuraavan hypyn osoite oli oikea mutta sidottu väärään lähtevään porttiin, joten Router-Tokyo pudotti jokaisen paketin ennen kuin se pystyi ylittämään WAN-linkin Router-Osaka'lle."
+        },
+        "fil": {
+            "title": "Shipments Stuck: Warehouse Server Unreachable",
+            "story": "Ang logistics team sa Tokyo office ay nagsabi na ang PC-Sales ay hindi makakakuha ng warehouse Web-Server page ngayong umaga. Ang shipments ay nakatigil dahil naghihintay sa data, at walang sinumusubok na gumawa ng pagbabago mula kahapon.",
+            "objective": "Ibalik ang HTTP GET mula PC-Sales tungo sa Web-Server para ma-load ang pahina.",
+            "hints": [
+                "Ang request mula PC-Sales ay hindi dumadaan pa lang sa Router-Tokyo — hindi ito umaabot sa Osaka side.",
+                "Router-Tokyo ay may static route para sa network ng Web-Server, ngunit ipinapadala nito ang traffic sa maling port sa halip na papunta sa Router-Osaka.",
+                "Sa Router-Tokyo, alisin ang kasalukuyang route sa 10.0.17.0/255.255.255.0 at magdagdag ng bagong route gamit ang 10.0.22.2 sa port 1."
+            ],
+            "explanation": "Ang static route ay dapat magpadala ng traffic sa port na tunay na humahantong sa susunod na Router. Dito ang next hop ng route ay tama ang address ngunit nakalagay sa maling outgoing port, kaya ang Router-Tokyo ay itinaya ang bawat packet bago ito makarating sa WAN link papunta sa Router-Osaka."
+        },
+        "kk": {
+            "title": "Жіберілістер Ілінді: Ангар Серверіне Қол Жеткізуге Болмады",
+            "story": "Тойо офисындағы логистика командасы PC-Sales ангар Web-Server бетін бүгін ертең көре алмайтынын айтты. Жіберілістер деректер үшін күтіп тұрған ілінді қалыпта және кеше бері ешқайсы ешнәрсе ұстарымына қол салмаған.",
+            "objective": "PC-Sales ішінен Web-Server дәрісіне HTTP GET қалпына келтіргіңіз, сонда бет жүктеледі.",
+            "hints": [
+                "PC-Sales-тағы сұрау Router-Tokyo өтіп бара алмайды — ол Osaka жағына мүлдем жетпейді.",
+                "Router-Tokyo-да Web-Server желісіне арналған статикалық маршрут бар, бірақ ол трафиктерді Router-Osaka ұстына орын алмастырып қате портқа жібереді.",
+                "Router-Tokyo-та 10.0.17.0/255.255.255.0 бағасындағы болып қалған маршруттауды өшіріңіз және 10.0.22.2 нәтижесіндегі 1 портына жаңа маршрут қосыңыз."
+            ],
+            "explanation": "Статикалық маршрут трафиктерді келесі хоптар маршрутына әрі қарай барлық портқа жібермейді. Мұнда маршрут келесі хобының мекенжайы дұрыс болды, бірақ қате шығар портына байланған болды, сондықтан Router-Tokyo WAN сілтемесіне Router-Osaka ұстына өте алмас бұрын бәрінің пакетін құлатты."
+        },
+        "my": {
+            "title": "ပို့ဆောင်ခွင့်များ ကျန်ရှိ - ကိုင်တွယ်မှု ဆာဗာ မရောက်သည်",
+            "story": "တိုကျို ရုံးခွဲရှိ လူကြီးစီမံခန့်ခွဲမှုအဖွဲ့က PC-Sales သည် ကိုင်တွယ်မှု Web-Server စာမျက်နှာကို ယနေ့ နံနက်မှာ ကြည့်ရှုမရပြီး ပြောဆိုခဲ့သည်။ ပို့ဆောင်ခွင့်များ ကျန်ရှိထားပြီး အချက်အလက်ကို စောင့်ဆိုင်းနေသည့်အခါ မနေ့က ပြီးတlancaster့ ကုန်သွယ်မှုမျ ကြည့်ရှုမရပြီး ကြည့်ရှုမရပြီး သည့်အခါ မနေ့က ပြီးတ့်အရာမျ ကြည့်ရှုမရပြီး ကြည့်ရှုမရပြီး သည့်အခါ မနေ့က ပြီးတ့်အရာမျ ကြည့်ရှုမရပြီး ကြည့်ရှုမရပြီး သည့်အခါ မနေ့က ပြီးတ့်အရာမျ။",
+            "objective": "PC-Sales ထံမှ Web-Server သို့ HTTP GET ကို ပြန်လည်ရယူပြီး စာမျက်နှာ မည်သည်ကို စတင်သည်။",
+            "hints": [
+                "PC-Sales ကနေ Request သည် Router-Tokyo ကို မက်ကမ်းခွင့်မရ — Osaka အခွင့်သို့ ရောက်ရှိမည်မဟုတ်သည်။",
+                "Router-Tokyo သည် Web-Server network အတွက် static route ရှိသည်။ သို့သော် ၎င်းသည် traffic ကို Router-Osaka သို့ အစား ပလီ port သို့ ပို့ဆောင်သည်။",
+                "Router-Tokyo တွင် 10.0.17.0/255.255.255.0 ရှိ သိမ်းဆည်းထားသော route ကို ဖျက်သိမ်းပြီး 10.0.22.2 နှင့် Port နံပါတ် 1 ပါ သတ်မှတ်ရန်။"
+            ],
+            "explanation": "Static route သည် traffic ကို next-hop Router အဆင့်သို့ အပြီးအပြတ် ပို့ဆောင်ရန် port ကို ပို့ဆောင်ရမည်ဖြစ်သည်။ ဤတွင် route ၏ next hop သည် လိပ်စာ အခွင့်အရ မှန်ကန်သည့်သော် မှားလွဲ port သို့ ချည်နှောင်ထားသည်၊ ထို့ကြောင့် Router-Tokyo သည် WAN link မှ Router-Osaka သို့ ကြည့်ရှုမရ့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့့½။"
+        },
+        "or": {
+            "title": "ପଠାଣୋତ୍ତର ଅଟକି ରହିଛି - ଗୋଦାମ ସର୍ଭର ପହଞ୍ଚିବା ଯୋଗ୍ୟ ନୁହେଁ",
+            "story": "ଟୋକିଓ ଅଫିସରେ ଥିବା ଲଜିସ୍ଟିକ୍ସ ଦଳ କହିଛି ଯେ PC-Sales ଆଜ ସକାଳରେ ଗୋଦାମ Web-Server ପୃଷ୍ଠା ଖୋଲିପାରିବ ନାହିଁ। ପଠାଣୋତ୍ତର ତଥ୍ୟ ପାଇବାକୁ ଅପେକ୍ଷାରତ ରହିଛି, ଏବଂ ଆଦିକାଲ ଠାରୁ ଯିଏ କିଛି ସୁଧାରିନି।",
+            "objective": "PC-Sales ରୁ Web-Server କୁ HTTP GET ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ଯାହାଦ୍ୱାରା ପୃଷ୍ଠା ଲୋଡ ହୋଇଯାଏ।",
+            "hints": [
+                "PC-Sales ରୁ ଅନୁରୋଧ Router-Tokyo ଦେଇ ଦୂରକୁ ନଯାଏ — ଏହା Osaka ପାଖରେ ଆସେ ନାହିଁ।",
+                "Router-Tokyo ରେ Web-Server ନେଟୱର୍କ ପାଇଁ ଏକ static route ଅଛି, ମାତ୍ର ଏହା Router-Osaka ତରଫକୁ ନ ଥାଏ ଭୁଲ port ରେ ଟ୍ରାଫିକ ପଠାଏ।",
+                "Router-Tokyo ରେ, 10.0.17.0/255.255.255.0 ରେ ଥିବା ବିଦ୍ୟମାନ route ଅପସାରଣ କରନ୍ତୁ ଏବଂ 10.0.22.2 ନେକ୍ସଟ ହପ ସହ port 1 ରେ ନୂତନ route ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ static route ନିଶ୍ଚିତ ଭାବେ traffic କୁ ଏକ port ରେ ପଠାଇବେ ଯାହା ନେକ୍ସଟ ହପ Router ତରଫେ ଯାଏ। ଏଠାରେ route ର ନେକ୍ସଟ ହପ ଠିକାଣା ସଠିକ ଥିଲା କିନ୍ତୁ ଭୁଲ ଆଉଟଗୋଇଂ port ରେ ବାନ୍ଧାଯାଇଥିଲା, ତେଣୁ Router-Tokyo WAN link ଦେଇ Router-Osaka ତରଫେ ଯାଇ ପାରିବା ପୂର୍ବରୁ ପ୍ରତ୍ୟେକ packet ଫେଳି ଦେଇଥିଲା।"
+        }
+    }
+}
