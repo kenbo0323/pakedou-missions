@@ -1,0 +1,1328 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-26",
+    "number": 97,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": true,
+    "archetype": "vlan_floor",
+    "faultIds": [
+        "cable_unplugged",
+        "vlan_mismatch"
+    ],
+    "concepts": [
+        "physical-link",
+        "vlan"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Finance",
+                "x": 80.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.22.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.22.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client2": {
+                "id": "dev-client2",
+                "type": "CLIENT",
+                "name": "PC-Sales",
+                "x": 320.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client2-p0",
+                        "index": 0,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.22.12",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p1",
+                        "index": 1,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p2",
+                        "index": 2,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p3",
+                        "index": 3,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.22.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client3": {
+                "id": "dev-client3",
+                "type": "CLIENT",
+                "name": "PC-Lab",
+                "x": 80.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-client3-p0",
+                        "index": 0,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.29.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p1",
+                        "index": 1,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p2",
+                        "index": 2,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p3",
+                        "index": 3,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client4": {
+                "id": "dev-client4",
+                "type": "CLIENT",
+                "name": "PC-Dev",
+                "x": 320.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-client4-p0",
+                        "index": 0,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.29.12",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p1",
+                        "index": 1,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p2",
+                        "index": 2,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p3",
+                        "index": 3,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-vlan1": {
+                "id": "dev-vlan1",
+                "type": "VLAN_SWITCH",
+                "name": "VLAN-Switch-1F",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-vlan1-p0",
+                        "index": 0,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p1",
+                        "index": 1,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p2",
+                        "index": 2,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p3",
+                        "index": 3,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 30
+                    },
+                    {
+                        "id": "dev-vlan1-p4",
+                        "index": 4,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:04",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p5",
+                        "index": 5,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:05",
+                        "connectedLinkId": "link-6",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p6",
+                        "index": 6,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p7",
+                        "index": 7,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 20
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.22.254",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "ipAddress": "10.0.29.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-6",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "ipAddress": "10.0.28.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-7",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "File-Server",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:00",
+                        "ipAddress": "10.0.28.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-7",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.28.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-vlan1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-client2-p0",
+                "targetPortId": "dev-vlan1-p1",
+                "sourceDeviceId": "dev-client2",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-client3-p0",
+                "targetPortId": "dev-vlan1-p3",
+                "sourceDeviceId": "dev-client3",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-client4-p0",
+                "targetPortId": "dev-vlan1-p4",
+                "sourceDeviceId": "dev-client4",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-6": {
+                "id": "link-6",
+                "sourcePortId": "dev-vlan1-p5",
+                "targetPortId": "dev-router1-p1",
+                "sourceDeviceId": "dev-vlan1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-7": {
+                "id": "link-7",
+                "sourcePortId": "dev-router1-p2",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        },
+        {
+            "id": "c2",
+            "kind": "send",
+            "sourceDeviceId": "dev-client3",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "icmp",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1",
+            "dev-router1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "ja": {
+            "title": "フロアスイッチの通信断",
+            "story": "Financeから、File-Serverへのファイルリクエストが読み込まれないと報告がありました。別件で、Labチームも今朝からFile-Serverへのpingができないと報告しています。",
+            "objective": "PC-FinanceからFile-ServerへのHTTP通信と、PC-LabからFile-ServerへのICMP pingを復旧させます。",
+            "hints": [
+                "PC-Financeのリクエストは、デフォルトゲートウェイであるVLAN-Switch-1F/Router-HQから応答がありません。PC-Labのpingも、Router-HQに届く前にVLAN-Switch-1Fの時点で途絶えています。",
+                "VLAN-Switch-1FとRouter-HQ間のケーブルが抜けており、ルーティングされる通信すべてがブロックされています。別件として、PC-Labのスイッチポートが、同じサブネットの他の機器と異なるVLAN 30に設定されています(本来はVLAN 20であるべきです)。",
+                "VLAN-Switch-1Fで、Router-HQへケーブルを接続し、ポート3(PC-Lab)をVLAN 20に設定してください。"
+            ],
+            "explanation": "無関係な2つの不具合が重なることがあります。物理ケーブルの抜けはルーティングされる通信すべてを止め、誤ったVLANに割り当てられたポートはそのクライアントだけを自分のサブネットから切り離します。ゲートウェイへの通信が何の応答もなく消えてしまう場合は、ケーブルの接続状況と各ポートのVLAN所属の両方を確認しましょう。"
+        },
+        "zh-CN": {
+            "title": "楼层交换机中断",
+            "story": "财务部门报告他们对 File-Server 的文件请求无法加载。同时，实验室团队说从今早开始，对 File-Server 的 ping 操作也一直失败。",
+            "objective": "恢复从 PC-Finance 到 File-Server 的 HTTP 通信，以及从 PC-Lab 到 File-Server 的 ICMP ping。",
+            "hints": [
+                "PC-Finance 的请求无法从其网关 VLAN-Switch-1F/Router-HQ 获得回复；PC-Lab 的 ping 也在 VLAN-Switch-1F 处立即失败，未能到达 Router-HQ。",
+                "VLAN-Switch-1F 和 Router-HQ 之间的链路已断开，阻断所有路由流量；同时，PC-Lab 的交换机端口被设置在 VLAN 30，而不是与其子网其他部分相同的 VLAN 20。",
+                "在 VLAN-Switch-1F 上，插入一根到 Router-HQ 的网线，并将端口 3（PC-Lab）设置为 VLAN 20。"
+            ],
+            "explanation": "两个不相关的故障可能同时发生：缺失的物理网线会中断所有路由流量，而分配给错误 VLAN 的端口会隔离客户端与其自身子网的连接。当网关流量无声消失时，请同时检查网线拓扑和每个端口的 VLAN 成员身份。"
+        },
+        "zh-TW": {
+            "title": "樓層交換機中斷",
+            "story": "財務部門報告他們對 File-Server 的檔案請求無法載入。同時，實驗室團隊說從今早開始，對 File-Server 的 ping 操作也一直失敗。",
+            "objective": "恢復從 PC-Finance 到 File-Server 的 HTTP 通訊，以及從 PC-Lab 到 File-Server 的 ICMP ping。",
+            "hints": [
+                "PC-Finance 的請求無法從其閘道 VLAN-Switch-1F/Router-HQ 獲得回覆；PC-Lab 的 ping 也在 VLAN-Switch-1F 處立即失敗，未能到達 Router-HQ。",
+                "VLAN-Switch-1F 和 Router-HQ 之間的連結已斷開，阻斷所有路由流量；同時，PC-Lab 的交換機連接埠被設置在 VLAN 30，而不是與其子網其他部分相同的 VLAN 20。",
+                "在 VLAN-Switch-1F 上，插入一根到 Router-HQ 的網線，並將連接埠 3（PC-Lab）設置為 VLAN 20。"
+            ],
+            "explanation": "兩個不相關的故障可能同時發生：缺失的實體網線會中斷所有路由流量，而分配給錯誤 VLAN 的連接埠會隔離客戶端與其自身子網的連線。當閘道流量無聲消失時，請同時檢查網線拓撲和每個連接埠的 VLAN 成員身份。"
+        },
+        "ko": {
+            "title": "층 스위치 중단",
+            "story": "재무팀이 File-Server에 대한 파일 요청이 로드되지 않는다고 보고했습니다. 별개로 실험실 팀은 오늘 아침부터 File-Server에 대한 ping이 계속 실패한다고 합니다.",
+            "objective": "PC-Finance에서 File-Server로의 HTTP 통신과 PC-Lab에서 File-Server로의 ICMP ping을 복구합니다.",
+            "hints": [
+                "PC-Finance의 요청이 게이트웨이 VLAN-Switch-1F/Router-HQ로부터 답변을 받지 못합니다. PC-Lab의 ping도 VLAN-Switch-1F에서 Router-HQ에 도달하기 전에 중단됩니다.",
+                "VLAN-Switch-1F와 Router-HQ 간 링크가 연결 해제되어 모든 라우팅 트래픽이 차단되었습니다. 동시에 PC-Lab의 스위치 포트가 서브넷의 나머지 부분과 같은 VLAN 20이 아닌 VLAN 30으로 설정되어 있습니다.",
+                "VLAN-Switch-1F에서 Router-HQ로의 케이블을 연결하고 포트 3(PC-Lab)을 VLAN 20으로 설정하세요."
+            ],
+            "explanation": "두 가지 무관한 결함이 겹칠 수 있습니다. 누락된 물리적 케이블은 모든 라우팅 트래픽을 차단하고, 잘못된 VLAN에 할당된 포트는 하나의 클라이언트를 자신의 서브넷으로부터 격리합니다. 게이트웨이 트래픽이 조용히 사라질 때는 케이블 토폴로지와 각 포트의 VLAN 멤버십을 모두 확인하세요."
+        },
+        "es": {
+            "title": "Apagón del Conmutador de Piso",
+            "story": "El departamento de Finanzas reporta que sus solicitudes de archivo al File-Server nunca se cargan. Por separado, el equipo de Laboratorio dice que los ping al File-Server han estado fallando desde esta mañana.",
+            "objective": "Restaurar HTTP desde PC-Finance a File-Server e ICMP ping desde PC-Lab a File-Server.",
+            "hints": [
+                "La solicitud de PC-Finance nunca obtiene respuesta de su gateway VLAN-Switch-1F/Router-HQ; el ping de PC-Lab también falla en VLAN-Switch-1F antes de llegar a Router-HQ.",
+                "El enlace entre VLAN-Switch-1F y Router-HQ está desconectado, bloqueando todo tráfico enrutado; además, el puerto del conmutador de PC-Lab está en VLAN 30 en lugar de VLAN 20 con el resto de su subred.",
+                "En VLAN-Switch-1F, conecte un cable a Router-HQ, y configure el puerto 3 (PC-Lab) a VLAN 20."
+            ],
+            "explanation": "Dos fallos no relacionados pueden superponerse: un cable físico faltante interrumpe todo el tráfico enrutado, mientras que un puerto asignado a la VLAN incorrecta aísla un cliente de su propia subred. Cuando el tráfico de gateway desaparece silenciosamente, verifique tanto la topología de cables como la pertenencia a VLAN de cada puerto."
+        },
+        "pt-BR": {
+            "title": "Apagão do Comutador de Andar",
+            "story": "O departamento de Finanças relata que suas solicitações de arquivo para o File-Server nunca carregam. Separadamente, a equipe do Laboratório diz que o ping para o File-Server falha desde esta manhã.",
+            "objective": "Restaurar HTTP de PC-Finance para File-Server e ICMP ping de PC-Lab para File-Server.",
+            "hints": [
+                "A solicitação de PC-Finance nunca recebe resposta do gateway VLAN-Switch-1F/Router-HQ; o ping de PC-Lab também falha imediatamente em VLAN-Switch-1F antes de chegar a Router-HQ.",
+                "O link entre VLAN-Switch-1F e Router-HQ está desconectado, bloqueando todo o tráfego roteado; além disso, a porta do comutador de PC-Lab está na VLAN 30 em vez de VLAN 20 com o resto de sua subrede.",
+                "Em VLAN-Switch-1F, conecte um cabo a Router-HQ, e defina a porta 3 (PC-Lab) para VLAN 20."
+            ],
+            "explanation": "Duas falhas não relacionadas podem se acumular: um cabo físico faltante interrompe todo o tráfego roteado, enquanto uma porta atribuída à VLAN incorreta isola um cliente de sua própria subrede. Quando o tráfego do gateway desaparece silenciosamente, verifique a topologia de cabos e a associação VLAN de cada porta."
+        },
+        "de": {
+            "title": "Verteiler-Blackout",
+            "story": "Die Finanz-Abteilung meldet, dass ihre Dateianfragen an den File-Server nie geladen werden. Zusätzlich sagt das Labor-Team, dass Pings an den File-Server seit heute Morgen ausfallen.",
+            "objective": "Stellen Sie HTTP von PC-Finance zum File-Server und ICMP-Ping von PC-Lab zum File-Server wieder her.",
+            "hints": [
+                "Die Anfrage von PC-Finance erhält keine Antwort von seinem Standard-Gateway bei VLAN-Switch-1F/Router-HQ; der Ping von PC-Lab stoppt auch gleich bei VLAN-Switch-1F, bevor er Router-HQ erreicht.",
+                "Die Verbindung zwischen VLAN-Switch-1F und Router-HQ ist unterbrochen und blockiert den gesamten Routing-Verkehr. Gleichzeitig sitzt der Switch-Port von PC-Lab in VLAN 30 statt in VLAN 20 mit dem Rest seines Subnetzes.",
+                "Verbinden Sie auf VLAN-Switch-1F ein Kabel mit Router-HQ und setzen Sie Port 3 (PC-Lab) auf VLAN 20."
+            ],
+            "explanation": "Zwei unabhängige Fehler können sich stapeln: Ein fehlende physische Leitung blockiert den gesamten Routing-Verkehr, während ein Port, der dem falschen VLAN zugeordnet ist, einen Client von seinem eigenen Subnetz isoliert. Überprüfen Sie sowohl die Kabel-Topologie als auch die VLAN-Zugehörigkeit jedes Ports, wenn das Standard-Gateway-Verkehr stillschweigend verschwindet."
+        },
+        "fr": {
+            "title": "Panne du Commutateur d'Étage",
+            "story": "La Finance signale que ses demandes de fichier au File-Server ne se chargent jamais. Séparément, l'équipe du Labo indique que les pings vers le File-Server échouent depuis ce matin.",
+            "objective": "Restaurer HTTP entre PC-Finance et File-Server, et le ping ICMP entre PC-Lab et File-Server.",
+            "hints": [
+                "La demande de PC-Finance n'obtient pas de réponse de sa passerelle à VLAN-Switch-1F/Router-HQ ; le ping de PC-Lab s'arrête aussi juste à VLAN-Switch-1F avant d'atteindre Router-HQ.",
+                "La liaison entre VLAN-Switch-1F et Router-HQ est débanchée, bloquant tout trafic routé ; de plus, le port du commutateur de PC-Lab se trouve en VLAN 30 au lieu de VLAN 20 avec le reste de son sous-réseau.",
+                "Sur VLAN-Switch-1F, branchez un câble vers Router-HQ et définissez le port 3 (PC-Lab) sur VLAN 20."
+            ],
+            "explanation": "Deux défauts sans rapport peuvent s'empiler : un câble physique manquant bloque tout trafic routé, tandis qu'un port assigné au mauvais VLAN isole un client de son propre sous-réseau. Vérifiez à la fois la topologie des câbles et l'appartenance VLAN de chaque port lorsque le trafic de passerelle disparaît silencieusement."
+        },
+        "hi": {
+            "title": "फ्लोर स्विच ब्लैकआउट",
+            "story": "Finance की रिपोर्ट है कि File-Server को भेजे गए फाइल अनुरोध कभी लोड नहीं होते। अलग से, Lab टीम कहती है कि File-Server को ping करना आज सुबह से विफल हो रहा है।",
+            "objective": "PC-Finance से File-Server तक HTTP और PC-Lab से File-Server तक ICMP ping को बहाल करें।",
+            "hints": [
+                "PC-Finance का अनुरोध अपने गेटवे VLAN-Switch-1F/Router-HQ से कोई जवाब नहीं पाता; PC-Lab की ping भी VLAN-Switch-1F पर ही रुक जाती है Router-HQ तक पहुंचने से पहले।",
+                "VLAN-Switch-1F और Router-HQ के बीच की कड़ी अलग है, जो सभी राउटेड ट्रैफिक को ब्लॉक करती है; अलग से, PC-Lab की स्विच पोर्ट VLAN 20 की जगह VLAN 30 में है।",
+                "VLAN-Switch-1F पर, Router-HQ के लिए एक केबल प्लग करें और पोर्ट 3 (PC-Lab) को VLAN 20 में सेट करें।"
+            ],
+            "explanation": "दो असंबंधित दोष ढेर हो सकते हैं: एक लापता भौतिक केबल सभी राउटेड ट्रैफिक को तोड़ देती है, जबकि गलत VLAN में सेट की गई पोर्ट एक क्लाइंट को अपने ही सबनेट से अलग कर देती है। जब गेटवे ट्रैफिक चुप-चाप गायब हो जाए, तो केबल topology और प्रत्येक पोर्ट की VLAN membership दोनों की जांच करें।"
+        },
+        "id": {
+            "title": "Pemadaman Saklar Lantai",
+            "story": "Finance melaporkan bahwa permintaan file mereka ke File-Server tidak pernah dimuat. Secara terpisah, tim Lab mengatakan bahwa ping ke File-Server telah gagal sejak pagi ini.",
+            "objective": "Pulihkan HTTP dari PC-Finance ke File-Server dan ping ICMP dari PC-Lab ke File-Server.",
+            "hints": [
+                "Permintaan PC-Finance tidak mendapat respons dari gateway-nya di VLAN-Switch-1F/Router-HQ; ping PC-Lab juga mati tepat di VLAN-Switch-1F sebelum mencapai Router-HQ.",
+                "Tautan antara VLAN-Switch-1F dan Router-HQ tidak tersambung, memblokir semua lalu lintas yang dirutingkan; secara terpisah, port saklar PC-Lab berada di VLAN 30 bukan VLAN 20 dengan sisa subnet-nya.",
+                "Di VLAN-Switch-1F, sambungkan kabel ke Router-HQ, dan atur port 3 (PC-Lab) ke VLAN 20."
+            ],
+            "explanation": "Dua kerusakan yang tidak terkait dapat bertumpuk: kabel fisik yang hilang memutus semua lalu lintas yang dirutingkan, sementara port yang ditetapkan ke VLAN yang salah mengisolasi satu klien dari subnet-nya sendiri. Periksa topologi kabel dan keanggotaan VLAN setiap port saat lalu lintas gateway hilang secara diam-diam."
+        },
+        "ru": {
+            "title": "Отключение коммутатора этажа",
+            "story": "Finance сообщает, что их запросы файлов к File-Server никогда не загружаются. Отдельно команда Lab говорит, что ping на File-Server не срабатывает с этого утра.",
+            "objective": "Восстановите HTTP от PC-Finance к File-Server и ICMP ping от PC-Lab к File-Server.",
+            "hints": [
+                "Запрос PC-Finance не получает ответ от своего шлюза на VLAN-Switch-1F/Router-HQ; ping PC-Lab также прерывается прямо на VLAN-Switch-1F перед тем, как достичь Router-HQ.",
+                "Канал между VLAN-Switch-1F и Router-HQ отключён, блокируя весь маршрутизируемый трафик; отдельно, порт коммутатора PC-Lab находится в VLAN 30 вместо VLAN 20 со своей подсетью.",
+                "На VLAN-Switch-1F подключите кабель к Router-HQ и установите порт 3 (PC-Lab) на VLAN 20."
+            ],
+            "explanation": "Две не связанные с собой ошибки могут наслаиваться: отсутствие физического кабеля блокирует весь маршрутизируемый трафик, а порт, назначенный неправильному VLAN, изолирует одного клиента от собственной подсети. При бесшумном исчезновении трафика шлюза проверьте как топологию кабелей, так и членство каждого порта в VLAN."
+        },
+        "it": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "tr": {
+            "title": "Switch Katı Kesintisi",
+            "story": "Finance, File-Server'a yönelik dosya isteklerinin hiçbirinin yüklenmediğini bildiriyor. Ayrıca Lab ekibi, File-Server'ı pinglemesinin bu sabahtan beri başarısız olduğunu söylüyor.",
+            "objective": "PC-Finance'ten File-Server'a HTTP'yi ve PC-Lab'dan File-Server'a ICMP ping'i geri yükleyin.",
+            "hints": [
+                "PC-Finance'in isteği, VLAN-Switch-1F/Router-HQ'daki ağ geçidinden hiçbir zaman yanıt alamaz; PC-Lab'ın ping'i de VLAN-Switch-1F'de Router-HQ'ya ulaşmadan önce kalır.",
+                "VLAN-Switch-1F ve Router-HQ arasındaki bağlantı çıkarılmış, tüm yönlendirilmiş trafiği engelliyor; ayrıca PC-Lab'ın switch portu, alt ağının geri kalanıyla VLAN 20 yerine VLAN 30'da yer alıyor.",
+                "VLAN-Switch-1F'de Router-HQ'ya bir kablo takın ve port 3 (PC-Lab) için Varsayılan ağ geçidi değerini VLAN 20 olarak ayarlayın."
+            ],
+            "explanation": "İlişkisiz iki hata yığılabilir: eksik bir fiziksel kablo tüm yönlendirilmiş trafiği koparken, yanlış VLAN'a atanmış bir port bir müşteriyi kendi alt ağından izole eder. Ağ geçidi trafiği sessizce kaybolduğunda hem kablo topolojisini hem de her bir portun VLAN üyeliğini kontrol edin."
+        },
+        "th": {
+            "title": "ไฟสวิตช์ดับลง",
+            "story": "Finance รายงานว่าคำขอไฟล์ไปยัง File-Server ไม่มีการโหลด Lab ทีมยังกล่าวว่าการ ping File-Server ล้มเหลวตั้งแต่เช้านี้",
+            "objective": "คืนค่า HTTP จาก PC-Finance ไป File-Server และ ICMP ping จาก PC-Lab ไป File-Server",
+            "hints": [
+                "คำขอของ PC-Finance ไม่ได้รับคำตอบจากเกตเวย์เริ่มต้นที่ VLAN-Switch-1F/Router-HQ; ping ของ PC-Lab ก็ตายลงที่ VLAN-Switch-1F ก่อนถึง Router-HQ",
+                "ลิงก์ระหว่าง VLAN-Switch-1F และ Router-HQ ถูกถอดออก จึงบล็อกทราฟิกทั้งหมดที่ส่งต่อ นอกจากนี้พอร์ต switch ของ PC-Lab ยังคงอยู่ใน VLAN 30 แทนที่จะเป็น VLAN 20 กับส่วนที่เหลือของ subnet",
+                "บน VLAN-Switch-1F ให้เชื่อมต่อสายเคเบิลไปยัง Router-HQ และตั้งค่าพอร์ต 3 (PC-Lab) เป็น VLAN 20"
+            ],
+            "explanation": "ความเสียหายสองประการที่ไม่เกี่ยวข้องกันสามารถซ้อนกันได้ สายเคเบิลทางกายภาพที่ขาดหายไปจะทำให้ทราฟิกแบบ routed ทั้งหมดขาดลง ขณะที่พอร์ตที่กำหนดให้กับ VLAN ที่ผิดจะแยกไคลเอนต์หนึ่งออกจากสไตล์ของมัน เมื่อการรับส่งข้อมูลเกตเวย์หายไปโดยเงียบ ให้ตรวจสอบทั้งโครงสร้างเคเบิลและการเป็นสมาชิก VLAN ของแต่ละพอร์ต"
+        },
+        "vi": {
+            "title": "Điểm Tắt Công Tắc Tầng",
+            "story": "Finance báo cáo rằng các yêu cầu tệp của họ tới File-Server không bao giờ tải. Riêng biệt, nhóm Lab nói rằng ping File-Server đã thất bại kể từ sáng nay.",
+            "objective": "Khôi phục HTTP từ PC-Finance tới File-Server và ICMP ping từ PC-Lab tới File-Server.",
+            "hints": [
+                "Yêu cầu của PC-Finance không bao giờ nhận được câu trả lời từ cổng mặc định của nó tại VLAN-Switch-1F/Router-HQ; ping của PC-Lab cũng chết ngay tại VLAN-Switch-1F trước khi đến Router-HQ.",
+                "Liên kết giữa VLAN-Switch-1F và Router-HQ bị rút phích, chặn tất cả lưu lượng được định tuyến; riêng biệt, cổng switch của PC-Lab nằm ở VLAN 30 thay vì VLAN 20 với phần còn lại của mạng con của nó.",
+                "Trên VLAN-Switch-1F, cắm cáp vào Router-HQ và đặt cổng 3 (PC-Lab) thành VLAN 20."
+            ],
+            "explanation": "Hai lỗi không liên quan có thể xếp chồng lên nhau: cáp vật lý bị mất hỏng sẽ làm hỏng tất cả lưu lượng được định tuyến, trong khi một cổng được gán cho VLAN sai sẽ cô lập một khách hàng khỏi mạng con của nó. Kiểm tra cả cấu trúc liên kết cáp và kỹ thuật số thành viên VLAN của từng cổng khi lưu lượng cổng mặc định biến mất một cách im lặng."
+        },
+        "af": {
+            "title": "Toestel Swakout",
+            "story": "Finansies rapporteer dat hul lêer-versoeke na die File-Server nooit laai. Afsonderlik sê die Lab-span dat ping na die File-Server sedert hierdie môre reeds misluk.",
+            "objective": "Herstel HTTP van PC-Finance na File-Server en ICMP ping van PC-Lab na File-Server.",
+            "hints": [
+                "PC-Finance se versoek kry nooit 'n antwoord van sy verstek-gateway by VLAN-Switch-1F/Router-HQ nie; PC-Lab se ping sterf ook net by VLAN-Switch-1F voordat dit Router-HQ bereik.",
+                "Die skakel tussen VLAN-Switch-1F en Router-HQ is ontkoppel en blokeer alle gerouteerde verkeer; apart sit PC-Lab se skakelpoort in VLAN 30 in plaas van VLAN 20 saam met die res van sy subnet.",
+                "Op VLAN-Switch-1F, prop 'n kabel in Router-HQ in, en stel poort 3 (PC-Lab) op VLAN 20 in."
+            ],
+            "explanation": "Twee onverwante foute kan opgestapel raak: 'n ontbrekende fisiese kabel breek alle gerouteerde verkeer, terwyl 'n poort wat aan die verkeerde VLAN toegewys is, een kliënt van sy eie subnet isoleer. Kontroleer beide die kabeltopoalgie en elke poort se VLAN-lidmaatskap wanneer verstek-gateway-verkeer stilswyend verdwyn."
+        },
+        "ar": {
+            "title": "انقطاع مفتاح الأرضية",
+            "story": "تقرير التمويل أن طلبات الملفات الخاصة بهم إلى File-Server لا تحميل أبداً. بشكل منفصل، يقول فريق Lab أن ping إلى File-Server قد فشل منذ هذا الصباح أيضاً.",
+            "objective": "استعادة HTTP من PC-Finance إلى File-Server و ICMP ping من PC-Lab إلى File-Server.",
+            "hints": [
+                "طلب PC-Finance لا يحصل على إجابة من البوابة الافتراضية VLAN-Switch-1F/Router-HQ؛ ping PC-Lab يموت أيضاً عند VLAN-Switch-1F قبل الوصول إلى Router-HQ.",
+                "الوصلة بين VLAN-Switch-1F و Router-HQ غير موصولة، تحجب كل حركة موجهة؛ بشكل منفصل، منفذ مفتاح PC-Lab يقع في VLAN 30 بدلاً من VLAN 20 مع بقية الشبكة الفرعية.",
+                "على VLAN-Switch-1F، قم بتوصيل كابل إلى Router-HQ، وعيّن المنفذ 3 (PC-Lab) إلى VLAN 20."
+            ],
+            "explanation": "يمكن أن تتراكم عطلان غير مرتبطان: كابل فيزيائي مفقود يقطع كل حركة موجهة، بينما ينعزل منفذ مخصص لـ VLAN الخطأ عميل واحد من شبكته الفرعية الخاصة. تحقق من كل من طوبولوجيا الكابل وعضوية VLAN لكل منفذ عندما تختفي حركة البوابة الافتراضية بصمت."
+        },
+        "az": {
+            "title": "Mərtəbə Anahtarı Qapanması",
+            "story": "Maliyyə şirkəti File-Server-ə olan fayllarının sorğularının heç vaxt yüklənmədiyini bildirir. Ayrıca Lab komandası bu sabahdan bəri File-Server-ə ping atılması uğursuz olmuşdur.",
+            "objective": "PC-Finance-dən File-Server-ə HTTP və PC-Lab-dan File-Server-ə ICMP ping-i bərpa edin.",
+            "hints": [
+                "PC-Finance sorğusu VLAN-Switch-1F/Router-HQ-dən cavab almır; PC-Lab ping-i də VLAN-Switch-1F-də Router-HQ-ya çatmadan ölür.",
+                "VLAN-Switch-1F və Router-HQ arasındakı əlaqə kəsilib, bütün marşrutlandırılmış trafikini bloklaşdırır; ayrıca PC-Lab-ın anahtarının portu altsubnet ilə VLAN 20 əvəzinə VLAN 30-a qoşulur.",
+                "VLAN-Switch-1F-də Router-HQ-ya kabel bağlayın və port 3 (PC-Lab) VLAN 20-yə təyin edin."
+            ],
+            "explanation": "İki əlaqəsiz xəta yığılabilir: itkin fiziki kabel bütün marşrutlandırılmış trafikini kəsir, halbuki yanış VLAN-ə verilən port bir klienti öz subnətindən izola edir. Gateway trafiki səssiz şəkildə yoxa çıxdığında kabel topologiyasını və hər bir portun VLAN üzvlüyünü yoxlayın."
+        },
+        "be": {
+            "title": "Адключэнне перамыкача паверхаў",
+            "story": "Вiддзел фінансаў паведамляе, што запыты файлаў да File-Server ніколі не загружаюцца. Асобна, каманда Lab кажа, што ping да File-Server завалiўся пачынаючы з гэтай раніцы.",
+            "objective": "Прывесці назад HTTP з PC-Finance да File-Server i ICMP ping з PC-Lab да File-Server.",
+            "hints": [
+                "Запыт PC-Finance не атрымлівае адказ ад Шлюза па змаўчанні VLAN-Switch-1F/Router-HQ; ping PC-Lab таксама ўмiрає прама ў VLAN-Switch-1F да Router-HQ.",
+                "Канал паміж VLAN-Switch-1F i Router-HQ адключаны, блокіруючы весь маршрутызаваны трафік; асобна, порт перамыкача PC-Lab знаходзіцца ў VLAN 30 замест VLAN 20 з астатніміі паўноцеды.",
+                "На VLAN-Switch-1F падключыце кабель да Router-HQ, i выстаўце порт 3 (PC-Lab) на VLAN 20."
+            ],
+            "explanation": "Два не звязаных адмовы могуць складацца: адсутнічаны фізічны кабель перарывае весь маршрутызаваны трафік, а порт, вызначаны для няправільнага VLAN, ізаляваньнад адзін кліента ад яго ўласнай паўноцеды. Праверце кабельную тапалогію i чланства VLAN кожнага порта, калі трафік шлюза цаху памірае."
+        },
+        "bg": {
+            "title": "Мрежов Прекъсвач - Пълна Поява",
+            "story": "Финансовият отдел докладва, че техните файлови заявки към File-Server никога не се зарежда. Отделно, екипът на Lab казва, че ping към File-Server се е провал от тази сутрин.",
+            "objective": "Възстановяване на HTTP от PC-Finance към File-Server и ICMP ping от PC-Lab към File-Server.",
+            "hints": [
+                "Заявката на PC-Finance не получава отговор от Шлюз по подразбиране VLAN-Switch-1F/Router-HQ; ping на PC-Lab също умира в VLAN-Switch-1F преди достигане до Router-HQ.",
+                "Връзката между VLAN-Switch-1F и Router-HQ е разкачена, блокирайки целия маршрутизиран трафик; отделно, портът на превключвача на PC-Lab е в VLAN 30 вместо VLAN 20 с остатъка от подмрежата си.",
+                "На VLAN-Switch-1F свържете кабел към Router-HQ и настройте порт 3 (PC-Lab) на VLAN 20."
+            ],
+            "explanation": "Две несвързани неуспехи могат да се натрупат: липсващ физически кабел нарушава целия маршрутизиран трафик, докато портът, отнесен към неправилния VLAN, изолира един клиент от собствената му подмрежа. Проверете както топологията на кабелите, така и членството на VLAN на всеки порт когато трафикът на шлюза мълчаливо исчезне."
+        },
+        "bn": {
+            "title": "ফ্লোর সুইচ ব্ল্যাকআউট",
+            "story": "ফিনান্স বিভাগ রিপোর্ট করছে যে তাদের ফাইল অনুরোধ File-Server এ কখনো লোড হয় না। আলাদাভাবে, ল্যাব টিম বলছে যে File-Server এ পিং করা আজ সকাল থেকেই ব্যর্থ হচ্ছে।",
+            "objective": "PC-Finance থেকে File-Server এ HTTP এবং PC-Lab থেকে File-Server এ ICMP ping পুনরুদ্ধার করুন।",
+            "hints": [
+                "PC-Finance এর অনুরোধ কখনো VLAN-Switch-1F/Router-HQ তে তার গেটওয়ে থেকে উত্তর পায় না; PC-Lab এর পিংও VLAN-Switch-1F তেই শেষ হয়ে যায় এবং Router-HQ এ পৌঁছায় না।",
+                "VLAN-Switch-1F এবং Router-HQ এর মধ্যে লিঙ্ক আনপ্লাগড, সমস্ত রাউটেড ট্রাফিক ব্লক করছে; আলাদাভাবে, PC-Lab এর সুইচ পোর্ট VLAN 20 এর পরিবর্তে VLAN 30 তে আছে।",
+                "VLAN-Switch-1F তে Router-HQ এ একটি ক্যাবল প্লাগ করুন এবং পোর্ট 3 (PC-Lab) কে VLAN 20 এ সেট করুন।"
+            ],
+            "explanation": "দুটি সম্পর্কহীন ত্রুটি স্ট্যাক হতে পারে: একটি অনুপস্থিত ফিজিক্যাল ক্যাবল সমস্ত রাউটেড ট্রাফিক ভেঙে দেয়, যখন একটি পোর্ট ভুল VLAN এ নির্ধারিত থাকলে একটি ক্লায়েন্টকে তার নিজস্ব সাবনেট থেকে বিচ্ছিন্ন করে। গেটওয়ে ট্রাফিক চুপচাপ অদৃশ্য হয়ে গেলে ক্যাবল টোপোলজি এবং প্রতিটি পোর্টের VLAN সদস্যপদ উভয়ই পরীক্ষা করুন।"
+        },
+        "ca": {
+            "title": "Apagada al swich de planta",
+            "story": "Finances informa que les seves sol·licituds de fitxers al File-Server mai no es carreguen. Per separat, l'equip de Lab diu que fer ping al File-Server ha fallat des d'aquesta matinada.",
+            "objective": "Restaura HTTP desde PC-Finance a File-Server i ICMP ping desde PC-Lab a File-Server.",
+            "hints": [
+                "La sol·licitud de PC-Finance mai no obté una resposta del seu gateway a VLAN-Switch-1F/Router-HQ; el ping de PC-Lab també mor just a VLAN-Switch-1F abans d'arribar a Router-HQ.",
+                "L'enllaç entre VLAN-Switch-1F i Router-HQ està desconnectat, bloqueant tot el tràfic encaminat; per separat, el port del swich de PC-Lab es troba a VLAN 30 en lloc de VLAN 20 amb la resta de la seva subxarxa.",
+                "A VLAN-Switch-1F, connecta un cable a Router-HQ i estableix el port 3 (PC-Lab) a VLAN 20."
+            ],
+            "explanation": "Dos errors no relacionats poden apilar-se: un cable físic desaparegut trenca tot el tràfic encaminat, mentre que un port assignat a la VLAN incorrecta aïlla un client de la seva pròpia subxarxa. Comprova tant la topologia del cable com l'afiliació VLAN de cada port quan el tràfic del gateway desapareix silenciosament."
+        },
+        "cs": {
+            "title": "Výpadek podlaží Switch",
+            "story": "Finance hlásí, že jejich požadavky na soubory na File-Server se nikdy nenačtou. Samostatně tým Lab uvádí, že ping na File-Server od dnešního rána selhal.",
+            "objective": "Obnovte HTTP z PC-Finance na File-Server a ICMP ping z PC-Lab na File-Server.",
+            "hints": [
+                "Požadavek PC-Finance nikdy nedostane odpověď od své brány na VLAN-Switch-1F/Router-HQ; ping PC-Lab také zemře přímo na VLAN-Switch-1F před dosažením Router-HQ.",
+                "Propojení mezi VLAN-Switch-1F a Router-HQ je odpojeno, což blokuje veškerou směrovanou dopravu; samostatně port přepínače PC-Lab je ve VLAN 30 místo VLAN 20 se zbytkem své podsítě.",
+                "Na VLAN-Switch-1F připojte kabel k Router-HQ a nastavte port 3 (PC-Lab) na VLAN 20."
+            ],
+            "explanation": "Dvě nesouvisející chyby se mohou hromadit: chybějící fyzický kabel zničí veškerou směrovanou dopravu, zatímco port přiřazený do nesprávné VLAN izoluje jednoho klienta od jeho vlastní podsítě. Zkontrolujte topologii kabelů a příslušnost VLAN každého portu, když provoz brány tiše zmizí."
+        },
+        "da": {
+            "title": "Gulvswitch-blackout",
+            "story": "Finance rapporterer, at deres filforespørgsler til File-Server aldrig indlæses. Separat siger Lab-teamet, at ping til File-Server er mislykket siden i morges.",
+            "objective": "Gendan HTTP fra PC-Finance til File-Server og ICMP ping fra PC-Lab til File-Server.",
+            "hints": [
+                "PC-Finance's forespørgsel får aldrig svar fra dens gateway på VLAN-Switch-1F/Router-HQ; PC-Lab's ping dør også lige på VLAN-Switch-1F før den når Router-HQ.",
+                "Forbindelsen mellem VLAN-Switch-1F og Router-HQ er frakoblet, hvilket blokerer al ruteret trafik; separat sidder PC-Lab's switch-port i VLAN 30 i stedet for VLAN 20 med resten af dens undernetkork.",
+                "På VLAN-Switch-1F skal du tilslutte et kabel til Router-HQ og indstille port 3 (PC-Lab) til VLAN 20."
+            ],
+            "explanation": "To ikke-relaterede fejl kan stables: et manglende fysisk kabel bryder al ruteret trafik, mens en port tildelt forkert VLAN isolerer en klient fra dens eget undernet. Kontroller både kabelopologien og hver ports VLAN-medlemskab, når gateway-trafik udbyder stille."
+        },
+        "el": {
+            "title": "Διακοπή Διακόπτη Ορόφου",
+            "story": "Τα Χρηματοοικονομικά αναφέρουν ότι τα αιτήματα αρχείων τους στο File-Server δεν φορτώνονται ποτέ. Χωριστά, η ομάδα Lab λέει ότι το ping στο File-Server έχει αποτύχει από σήμερα το πρωί.",
+            "objective": "Επαναφέρετε HTTP από PC-Finance σε File-Server και ICMP ping από PC-Lab σε File-Server.",
+            "hints": [
+                "Το αίτημα του PC-Finance δεν λαμβάνει ποτέ απάντηση από την πύλη του στο VLAN-Switch-1F/Router-HQ· το ping του PC-Lab πεθαίνει επίσης ακριβώς στο VLAN-Switch-1F πριν φτάσει στο Router-HQ.",
+                "Η σύνδεση μεταξύ VLAN-Switch-1F και Router-HQ είναι αποσυνδεδεμένη, αποκλείοντας όλη τη δρομολογημένη κίνηση· χωριστά, η θύρα διακόπτη του PC-Lab βρίσκεται στο VLAN 30 αντί του VLAN 20 με το υπόλοιπο του υποδικτύου του.",
+                "Στο VLAN-Switch-1F, συνδέστε ένα καλώδιο στο Router-HQ και ορίστε τη θύρα 3 (PC-Lab) σε VLAN 20."
+            ],
+            "explanation": "Δύο ασχέτα σφάλματα μπορούν να συσσωρευτούν: ένα χαμένο φυσικό καλώδιο διακόπτει όλη τη δρομολογημένη κίνηση, ενώ μια θύρα εκχωρημένη στο λάθος VLAN απομονώνει έναν πελάτη από το δικό του υποδίκτυο. Ελέγξτε τόσο τη τοπολογία των καλωδίων όσο και τη συνδρομή VLAN κάθε θύρας όταν η κίνηση πύλης εξαφανίζεται σιωπηλά."
+        },
+        "et": {
+            "title": "Korrusolev lüliti põhimõtetu",
+            "story": "Finants teatas, et nende failipäringud File-Serverisse kunagi ei laadi. Eraldi teatas Lab meeskond, et File-Serverisse pingmine on tänasest hommikust alates ebaõnnestunud.",
+            "objective": "Taastada HTTP PC-Financest File-Serverisse ja ICMP ping PC-Labist File-Serverisse.",
+            "hints": [
+                "PC-Finance'i päring ei saa kunagi vastust oma Vaikelüüsist VLAN-Switch-1F/Router-HQ juures; PC-Lab'i ping hukkub ka kohe VLAN-Switch-1F juures enne Router-HQ'sse jõudmist.",
+                "Ühendus VLAN-Switch-1F ja Router-HQ vahel on lahtiühendatud, blokeerides kogu marsruuditud liikluse; eraldi asub PC-Lab'i lüliti port VLAN-30-s VLAN-20 asemel koos selle ülejäänud alamvõrguga.",
+                "VLAN-Switch-1F juures ühendage kaabel Router-HQ'sse ja määrake port 3 (PC-Lab) VLAN-iks 20."
+            ],
+            "explanation": "Kaks seostamata viga võivad kogunemisena toimida: puuduv füüsiline kaabel katkestab kogu marsruuditud liikluse, samas kui valesse VLAN-i määratud port eraldab ühe kliendi oma alamvõrgust. Kontrollige nii kaabli topoloogiat kui ka iga pordi VLAN-kuuluvust, kui lüüsiliiklus vaikselt kaob."
+        },
+        "eu": {
+            "title": "Lan baten Itzalaren apagoa",
+            "story": "Finantzak zehazten dute beren File-Server-erako datalen eskariak inoiz ez direla kargatzen. Bereizita, Lab taldeak esaten dute File-Server-en pingina ohi ez dela funtzionatzen goizean.",
+            "objective": "Berreskuratu HTTP PC-Finance-tik File-Server-era eta ICMP ping PC-Lab-etik File-Server-era.",
+            "hints": [
+                "PC-Finance-ren eskaera ez du inoiz erantzunik lortzen bere Atebide lehenetsia VLAN-Switch-1F/Router-HQ-ean; PC-Lab-ren ping ere hiltzen da zuzenean VLAN-Switch-1F-an Router-HQ-ra iritsi baino lehen.",
+                "VLAN-Switch-1F eta Router-HQ bitarteko lotura deskonektatuta dago, enrutatu trafikoa oztopatuz; bereizita, PC-Lab-ren etxea portua VLAN 30-ean dago VLAN 20-ean beharrean, bere azpinetaren gainerakoarekin.",
+                "VLAN-Switch-1F-an, konektatu kablea Router-HQ-ra, eta ezarri 3. portua (PC-Lab) VLAN 20-an."
+            ],
+            "explanation": "Bi errelalazio gabeko akatsa metatu daitezke: kable fisiko faltatzea enrutatu trafiko guztia oztopatzen du, eta port bat VLAN okerrera esleitzea bere azpinetako kliente bat isolatzen du. Egiaztatu kable topologia eta ataka bakoitzaren VLAN kide-denbora gailurtraffiko isila desagertzen denean."
+        },
+        "fa": {
+            "title": "قطع برق سوئیچ کف",
+            "story": "بخش مالی گزارش می‌دهد که درخواست‌های فایل آن‌ها برای File-Server هرگز بارگذاری نمی‌شوند. جداگانه، تیم آزمایشگاه می‌گوید که ping کردن File-Server از صبح امروز ناموفق بوده است.",
+            "objective": "بازیابی HTTP از PC-Finance به File-Server و ping ICMP از PC-Lab به File-Server.",
+            "hints": [
+                "درخواست PC-Finance هرگز پاسخی از دروازه پیش‌فرض خود در VLAN-Switch-1F/Router-HQ نمی‌گیرد؛ ping PC-Lab نیز درست در VLAN-Switch-1F قبل از رسیدن به Router-HQ از بین می‌رود.",
+                "پیوند بین VLAN-Switch-1F و Router-HQ قطع شده است و تمام ترافیک مسیریافته را مسدود می‌کند؛ جداگانه، پورت سوئیچ PC-Lab در VLAN 30 به جای VLAN 20 با بقیه زیرشبکه خود قرار دارد.",
+                "در VLAN-Switch-1F، کابل را به Router-HQ وصل کنید و پورت 3 (PC-Lab) را به VLAN 20 تنظیم کنید."
+            ],
+            "explanation": "دو خرابی نامرتبط می‌توانند انباشته شوند: کابل فیزیکی گم شده تمام ترافیک مسیریافته را قطع می‌کند، در حالی که پورت اختصاص داده شده به VLAN اشتباه، یک کلاینت را از زیرشبکه خود جدا می‌کند. هنگامی که ترافیک دروازه بی‌سر و صدا ناپدید می‌شود، تاپولوژی کابل و عضویت VLAN هر پورت را بررسی کنید."
+        },
+        "fi": {
+            "title": "Kerroksen kytkin kuolleena",
+            "story": "Rahoitus ilmoittaa, että heidän File-Server-pyyntönsä eivät koskaan lataudu. Erikseen Lab-tiimi sanoo, että File-Serverin pingaus on epäonnistunut tänä aamuna lähtien.",
+            "objective": "Palauta HTTP PC-Financesta File-Serveriin ja ICMP ping PC-Labista File-Serveriin.",
+            "hints": [
+                "PC-Financen pyyntö ei koskaan saa vastausta sen Oletusyhdyskäytävästä VLAN-Switch-1F/Router-HQ-osoitteessa; PC-Labin ping kuolee myös suoraan VLAN-Switch-1F-ssa ennen kuin saavuttaa Router-HQ:n.",
+                "Yhteys VLAN-Switch-1F:n ja Router-HQ:n välillä on irrotettu, mikä estää kaiken reititetyn liikenteen; erikseen PC-Labin kytkimen portti on VLAN 30-ssa VLAN 20:n sijaan loput sen aliverkon kanssa.",
+                "Liitä kaapeli VLAN-Switch-1F:stä Router-HQ:hun ja aseta portti 3 (PC-Lab) VLAN 20:ksi."
+            ],
+            "explanation": "Kaksi erillistä virhettä voi kasautua: puuttuva fyysinen kaapeli katkaistee kaiken reititetyn liikenteen, kun taas väärään VLAN:iin määritetty portti eristää yhden asiakkaan sen omasta aliverkosta. Tarkista sekä kaapeliverkko että kunkin portin VLAN-jäsenyys, kun yhdyskäytäväliikennekin katoaa hiljakseen."
+        },
+        "fil": {
+            "title": "Lumad ang Lantay ng Palapag",
+            "story": "Ang Pananalapi ay nag-ulat na ang kanilang mga pagsuhot ng File-Server ay hindi kailanman nag-load. Nang hiwalay, ang Lab team ay nagsabi na ang pag-ping sa File-Server ay nabigo simula ngayong umaga.",
+            "objective": "Ibalik ang HTTP mula sa PC-Finance tungo sa File-Server at ICMP ping mula sa PC-Lab tungo sa File-Server.",
+            "hints": [
+                "Ang kahilingan ng PC-Finance ay hindi kailanman nakakatanggap ng sagot mula sa dama ay gateway nito sa VLAN-Switch-1F/Router-HQ; ang ping ng PC-Lab ay nagsasang-ayon din kaagad sa VLAN-Switch-1F bago umaabot sa Router-HQ.",
+                "Ang link sa pagitan ng VLAN-Switch-1F at Router-HQ ay naka-disconnect, na humihigil sa lahat ng routed traffic; nang hiwalay, ang port ng switch ng PC-Lab ay nasa VLAN 30 sa halip na sa VLAN 20 kasama ang natitirang bahagi ng subnet nito.",
+                "Sa VLAN-Switch-1F, i-plug sa isang cable tungo sa Router-HQ, at itakda ang port 3 (PC-Lab) sa VLAN 20."
+            ],
+            "explanation": "Ang dalawang walang kaugnayan na pabago ay maaaring mangyari: ang isang nawawalang pisikal na cable ay pumapigil sa lahat ng routed traffic, habang ang isang port na nakatalagang sa maling VLAN ay nag-isolate ng isang client mula sa sariling subnet nito. Tanggapin ang parehong topology ng cable at bawat VLAN membership ng port kapag ang gateway traffic ay tahimik na nawawala."
+        },
+        "gl": {
+            "title": "Apagón do Switch do Piso",
+            "story": "Finanzas informan de que as súas solicitudes de arquivo ao File-Server nunca cargan. Separadamente, o equipo de Lab di que facer ping ao File-Server tamén está fallando desde esta mañá.",
+            "objective": "Restaurar HTTP desde PC-Finance ao File-Server e ping ICMP desde PC-Lab ao File-Server.",
+            "hints": [
+                "A solicitude de PC-Finance nunca obtén resposta do seu pasarela en VLAN-Switch-1F/Router-HQ; o ping de PC-Lab tamén morre xusto en VLAN-Switch-1F antes de chegar a Router-HQ.",
+                "O enlace entre VLAN-Switch-1F e Router-HQ está desconectado, bloqueando todo o tráfico enrutado; separadamente, o porto do switch de PC-Lab está en VLAN 30 en lugar de VLAN 20 co resto da súa subred.",
+                "En VLAN-Switch-1F, conecta un cable a Router-HQ, e establece o porto 3 (PC-Lab) en VLAN 20."
+            ],
+            "explanation": "Dous fallos non relacionados pueden acumularse: un cable físico faltante rompe todo o tráfico enrutado, mentres que un porto asignado a VLAN incorrecto illúa un cliente da súa propia subred. Comproba a topoloxía do cable e a pertenza de VLAN de cada porto cando o tráfico da pasarela desaparece silenciosamente."
+        },
+        "gu": {
+            "title": "ફ્લોર સ્વિચ બ્લેકઆઉટ",
+            "story": "ફાઇનાન્સ રિપોર્ટ કરે છે કે તેમની ફાઇલ વિનંતીઓ File-Server પર ક્યારેય લોડ નથી થતી. અલગથી, લેબ ટીમ કહે છે કે File-Server ને પિંગ કરવું આજ સવારથી નિષ્ફળ રહ્યું છે.",
+            "objective": "PC-Finance થી File-Server તરફ HTTP અને PC-Lab થી File-Server તરફ ICMP પિંગ પુનઃસ્થાપિત કરો.",
+            "hints": [
+                "PC-Finance ની વિનંતી તેના ડિફૉલ્ટ ગેટવે VLAN-Switch-1F/Router-HQ પાસેથી જવાબ પ્રાપ્ત કરતી નથી; PC-Lab ની પિંગ પણ VLAN-Switch-1F ખાતે જ મૃત્યુ પામે છે Router-HQ સુધી પહોંચતાં પહેલા.",
+                "VLAN-Switch-1F અને Router-HQ વચ્ચેની લિંક અણ-પ્લગ કરેલી છે, જે તમામ રૂટેડ ટ્રાફિક અવરોધે છે; અલગથી, PC-Lab ની સ્વિચ પોર્ટ VLAN 20 ની જગાએ VLAN 30 માં બેઠી છે તેના સબનેટ સાથે.",
+                "VLAN-Switch-1F પર, Router-HQ તરફ એક કેબલ પ્લગ કરો, અને પોર્ટ 3 (PC-Lab) ને VLAN 20 પર સેટ કરો."
+            ],
+            "explanation": "બે અસંબંધિત ખામીઓ સ્તરાવરણ કરી શકે છે: એક લાવણી ભૌતિક કેબલ બધું રૂટેડ ટ્રાફિક તોડે છે, જ્યારે ખોટા VLAN માં સોંપેલી પોર્ટ એક ક્લાયંટને તેના પોતાના સબનેટથી અલગ કરે છે. જ્યારે ગેટવે ટ્રાફિક શાંતિપૂર્વક અદૃશ્ય થાય તો કેબલ ટોપોલોજી અને દરેક પોર્ટની VLAN સદસ્યતા ચકાસો."
+        },
+        "he": {
+            "title": "הפסקת זרם של Switch בקומה",
+            "story": "הכספים מדווחים כי בקשות הקובץ שלהם ל-File-Server לעולם לא נטענות. בנפרד, צוות המעבדה אומר שפינג ל-File-Server גם נכשל מאז הבוקר.",
+            "objective": "שחזר HTTP מ-PC-Finance ל-File-Server וב-ping ICMP מ-PC-Lab ל-File-Server.",
+            "hints": [
+                "הבקשה של PC-Finance לעולם לא מקבלת תשובה מהשער שלה ב-VLAN-Switch-1F/Router-HQ; פינג PC-Lab גם מת ממש ב-VLAN-Switch-1F לפני שהוא מגיע ל-Router-HQ.",
+                "הקישור בין VLAN-Switch-1F ל-Router-HQ מנותק, מה שחוסם את כל התנועה המנוטבת; בנפרד, יציאת ה-switch של PC-Lab יושבת ב-VLAN 30 במקום VLAN 20 עם שאר התת-רשת שלה.",
+                "ב-VLAN-Switch-1F, חבר כבל ל-Router-HQ, והגדר יציאה 3 (PC-Lab) ל-VLAN 20."
+            ],
+            "explanation": "שני תקלות שאינן קשורות יכולות להצטבר: כבל פיזי חסר שובר את כל התנועה המנותבת, בעוד שיציאה שהוקצתה ל-VLAN שגוי מבודדת לקוח אחד מהתת-רשת שלו. בדוק הן את טופולוגיית הכבלים והן את חברות ה-VLAN של כל יציאה כאשר תנועה של gateway נעלמת בשקט."
+        },
+        "hr": {
+            "title": "Ispad rasvete L2 Switch-a",
+            "story": "Financije izvještavaju da se njihovi zahtjevi za datotekama na File-Server nikad ne učitavaju. Odvojeno, Lab tim kaže da je ping na File-Server također neuspješan od jutros.",
+            "objective": "Obnoviti HTTP s PC-Finance na File-Server i ICMP ping s PC-Lab na File-Server.",
+            "hints": [
+                "Zahtjev PC-Finance nikad ne dobija odgovor od svog pristupnika na VLAN-Switch-1F/Router-HQ; ping s PC-Lab također pada upravo na VLAN-Switch-1F prije nego što dosegne Router-HQ.",
+                "Veza između VLAN-Switch-1F i Router-HQ je iskopčana, blokirajući sav rutiranog prometa; odvojeno, port switch-a PC-Lab je u VLAN 30 umjesto VLAN 20 s ostatkom njegove podstiže.",
+                "Na VLAN-Switch-1F, spojite kabel na Router-HQ, i postavite port 3 (PC-Lab) u VLAN 20."
+            ],
+            "explanation": "Dva nepovezana kvar mogu se nakupiti: nedostaje fizički kabel prekida sav rutiranog prometa, dok je port dodijeljen pogrešnom VLAN-u izolira jednog klijenta od vlastite podstiže. Provjerite kako topologiju kabela tako i pripadnost VLAN-u svakog porta kada promet pristupnika tiho nestane."
+        },
+        "hu": {
+            "title": "Emelet Switch Áramszünet",
+            "story": "A Pénzügyek jelenti, hogy az File-Server felé küldött fájlkérések soha nem töltődnek be. Külön a Lab csapat azt mondja, hogy az File-Server pingelése ma reggel óta szintén meghiúsult.",
+            "objective": "Állítsa vissza a HTTP-t a PC-Finance-tól az File-Server felé és az ICMP ping-et a PC-Lab-tól az File-Server felé.",
+            "hints": [
+                "A PC-Finance kérése soha nem kap választ az átjárójától a VLAN-Switch-1F/Router-HQ címen; a PC-Lab ping-je szintén éppen a VLAN-Switch-1F-en hal meg, mielőtt elérné a Router-HQ-t.",
+                "A VLAN-Switch-1F és a Router-HQ közötti kapcsolat nincs csatlakoztatva, blokkolva az összes útválasztott forgalmat; külön a PC-Lab switch portja a VLAN 30-ban van az alhálózatának többi részével szemben a VLAN 20 helyett.",
+                "A VLAN-Switch-1F-en csatlakoztasson egy kábelt a Router-HQ-hoz, és állítsa a 3-as portot (PC-Lab) VLAN 20-ra."
+            ],
+            "explanation": "Két független hiba összeadódhat: egy hiányzó fizikai kábel az összes útválasztott forgalmat megtöri, míg egy helytelen VLAN-hoz rendelt port egy ügyfelet elkülönít a saját alhálózatától. Ellenőrizze a kábel topológiáját és az egyes portok VLAN-tagságát, amikor az átjáró forgalma csendesen eltűnik."
+        },
+        "hy": {
+            "title": "Հատակի անջատման լուսաբացում",
+            "story": "Finance-ը հաղորդում է, որ նրանց ֆայլի հարցումները File-Server-ին երբեք չեն բեռնվում: Առանձին, Lab թիմը ասում է, որ File-Server-ին ping-ը այս առավոտից ձախողվել է:",
+            "objective": "Վերականգնել HTTP PC-Finance-ից File-Server-ին և ICMP ping PC-Lab-ից File-Server-ին:",
+            "hints": [
+                "PC-Finance-ի հարցումը երբեք չի ստանում պատասխան իր դարպասից VLAN-Switch-1F/Router-HQ; PC-Lab-ի ping-ն նույնպես մահանում է VLAN-Switch-1F-ում, Router-HQ-ի չհասնելուց առաջ:",
+                "VLAN-Switch-1F-ի և Router-HQ-ի միջև հաղորդակցման գիծը անջատված է, ինչը կանխում է բոլոր երթուղավորված տրաֆիկը; առանձին, PC-Lab-ի անջատիչ պորտը VLAN 30-ում է, իսկ մյուս ենթացանցի մնացած մասի հետ VLAN 20-ում:",
+                "VLAN-Switch-1F-ում միացրեք մալուխը Router-HQ-ին և 3-րդ պորտը (PC-Lab) կարգավորեք VLAN 20-ին:"
+            ],
+            "explanation": "Երկու անկապ խափանումներ կարող են կուտակվել՝ բացակայող ֆիզիկական մալուխը կոտրում է բոլոր երթուղավորված տրաֆիկը, մինչդեռ պորտը սխալ VLAN-ին նշանակվածը մեկուսացնում է մեկ Client-ը իր սեփական ենթացանցից: Ստուգեք թե՛ մալուխային տոպոլոգիան, թե՛ յուրաքանչյուր պորտի VLAN անդամակցությունը, երբ դարպասի տրաֆիկը մեղմ անցքից անհետանում է:"
+        },
+        "is": {
+            "title": "Skrautir Fall Switcha",
+            "story": "Finance deilir því að skrársóknir þeirra til File-Server hlaðast aldrei. Fyrir sitt leyti segir Lab teymið að ping á File-Server hefur brugðist síðan þessa morgna.",
+            "objective": "Endurheimta HTTP frá PC-Finance til File-Server og ICMP ping frá PC-Lab til File-Server.",
+            "hints": [
+                "Beiðni PC-Finance fær aldrei svar frá gátt sinni á VLAN-Switch-1F/Router-HQ; ping PC-Lab deyr einnig rétt á VLAN-Switch-1F áður en Router-HQ nær.",
+                "Tenging milli VLAN-Switch-1F og Router-HQ er útflutt og lokar öllu beinum gangi; fyrir sig sitja tengir PC-Lab í VLAN 30 í stað VLAN 20 með restin af hnetu sínu.",
+                "Á VLAN-Switch-1F skaltu tengja streng við Router-HQ og stilla tengja 3 (PC-Lab) í VLAN 20."
+            ],
+            "explanation": "Tvö ótengd bilun geta safnast: vantar raunverulega kapla brjóta alla beina ganga, en tengir sem settur er í ranga VLAN einangra einn Client frá eigin neti hans. Athugaðu bæði snúrunarfræði kapla og VLAN-aðild hvers tengis þegar gáttaumferð hverfur hljóðlaust."
+        },
+        "ka": {
+            "title": "სართულის სმიტჩის გაუქმება",
+            "story": "Finance ცნობობს, რომ მათი ფაილის მოთხოვნები File-Server-ში ვერასდროს იტვირთება. ცალკე, Lab გუნდი ამბობს, რომ ping File-Server-ზე დღე დილიდან მარცხდება.",
+            "objective": "აღუდგინეთ HTTP PC-Finance-დან File-Server-ზე და ICMP ping PC-Lab-დან File-Server-ზე.",
+            "hints": [
+                "PC-Finance-ის მოთხოვნა არა პოულობს პასუხს მის შლუზიდან VLAN-Switch-1F/Router-HQ; PC-Lab-ის ping ასევე იღუნება უბრალოდ VLAN-Switch-1F-ზე Router-HQ-ზე წასვლის წინ.",
+                "კავშირი VLAN-Switch-1F-სა და Router-HQ-ს შორის გამორთულია, რომელიც აკრძალავს ყველა მარშრუტირებული ტრაფიკი; ცალკე, PC-Lab-ის სმიტჩ პორტი VLAN 30-ში აწყობილია ნაცვლად VLAN 20-ის თავის ქვესახელთან.",
+                "VLAN-Switch-1F-ზე, პაკეტის დაკავშირება Router-HQ-ზე და პორტი 3 (PC-Lab) დააყენეთ VLAN 20-ზე."
+            ],
+            "explanation": "ორი დაკავშირებული უკმარი შეიძლება დაგროვილი იყოს: აკლია ფიზიკური კაბელი ლებს ყველა მარშრუტირებული ტრაფიკი, ხოლო პორტი თავის შლუზიში ცდებული VLAN მიკუთვნებული ერთი Client-ი თავის საკუთარი ქვესახელიდან. შეამოწმეთ კაბელის ტოპოლოგია და თითოეული პორტის VLAN წევრობა, როდესაც შლუზის ტრაფიკი ჩუმად ქრება."
+        },
+        "kk": {
+            "title": "Қабат Коммутаторы Сөндіру",
+            "story": "Finance бөлімі өзінің файл сұрауларының File-Server-ге ешқашан жүктелмейтінін хабарлайды. Бөлек жағдайда, Lab командасы File-Server-ге ping істегені бүгін таңдай бастағанын айтады.",
+            "objective": "PC-Finance-тен File-Server-ге HTTP және PC-Lab-тан File-Server-ге ICMP ping-ді қалпына келтіріңіз.",
+            "hints": [
+                "PC-Finance сұрауы оның шлюзінен VLAN-Switch-1F/Router-HQ-дегі жауапқа ешқашан жетпейді; PC-Lab ping-і де Router-HQ-ға жетпейтін бұрын VLAN-Switch-1F-те өлімге ұшырайды.",
+                "VLAN-Switch-1F пен Router-HQ арасындағы байланыс ажыратылып тұр, бұл барлық маршруттақы трафикті тоқтатады; бөлек жағдайда, PC-Lab коммутатор порты өзінің ұлттық сегментінің қалған бөлігі сияқты VLAN 20-де емес, VLAN 30-да орнатылған.",
+                "VLAN-Switch-1F-те Router-HQ-ке кабель қосыңыз және 3-ші портты (PC-Lab) VLAN 20-ге орнатыңыз."
+            ],
+            "explanation": "Екі тәуелсіз ақау жиынтықталуы мүмкін: жетіспейтін физикалық кабель барлық маршруттақы трафикті бұзады, ал ұрықты VLAN-ға орнатылған порт бір Client-ті өзінің желісінен оқшау қылады. Кабель топологиясын және әрбір портының VLAN мүшелігін тексеріңіз, егер шлюз трафигі өңесінде жоғалса."
+        },
+        "km": {
+            "title": "ការផ្ទុះនៃកូនកម្មង់ជាន់",
+            "story": "Finance របាយការណ៍ថាសំណើឯកសាររបស់ពួកគេទៅ File-Server មិនដែលផ្ទុកទេ។ ដាច់ដោយឡែក, ក្រុម Lab និយាយថា ping ទៅ File-Server បានបរាជ័យចាប់តាំងពេលព្រឹក។",
+            "objective": "ស្ដារ HTTP ពី PC-Finance ទៅ File-Server និង ICMP ping ពី PC-Lab ទៅ File-Server។",
+            "hints": [
+                "សំណើរបស់ PC-Finance មិនដែលទទួលបានចម្លើយពីច្រក Router-HQ របស់វាទេ VLAN-Switch-1F; ping របស់ PC-Lab ក៏ស្លាប់នៅ VLAN-Switch-1F មុនពេលឈានដល់ Router-HQ។",
+                "ឆានែលរវាង VLAN-Switch-1F និង Router-HQ ត្រូវបានផ្ដាច់ ដែលហាមឃាត់ចរាចរណ៍ដែលបានផ្លូវការទាំងអស់; ដាច់ដោយឡែក, ច្រក Switch របស់ PC-Lab ស្ថិតក្នុង VLAN 30 ជំនួសឱ្យ VLAN 20 ដែលមាននៅសល់នៃបណ្ដាញរបស់វា។",
+                "នៅលើ VLAN-Switch-1F សូមតភ្ជាប់ខ្សែលើ Router-HQ ហើយកំណត់ច្រក 3 (PC-Lab) ទៅ VLAN 20។"
+            ],
+            "explanation": "ការខូចខាតពីរដែលមិនពាក់ព័ន្ធគ្នាអាចកើតឡើង៖ ខ្សែរូបវន្តដែលបាត់បង់ធ្វើឱ្យខូច ចរាចរណ៍ដែលបានផ្លូវការទាំងអស់ ខណៈពេលដែលច្រកដែលផ្តល់ដល់ VLAN ខុសឆ្ងាយឈម្ងាយ Client មួយពីបណ្ដាញរបស់វា។ ពិនិត្យមើលលក្ខណៈផ្នែកខ្សែ និងលក្ខណៈសម្পាតិក VLAN នៃច្រកនីមួយៗ នៅពេលចរាចរណ៍ច្រកលេចឡើងក្រោយលក់។"
+        },
+        "kn": {
+            "title": "ಫ್ಲೋರ್ ಸ್ವಿಚ್ ಬ್ಲ್ಯಾಕ್‌ಔಟ್",
+            "story": "ಫೈನಾನ್ಸ್ ತಂಡವು File-Server ಗೆ ಸಂರಕ್ಷಿಸಲಾದ ಫೈಲ್ ವಿನಂತಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ ಎಂದು ವರದಿ ಮಾಡುತ್ತಿದೆ. ಪ್ರತ್ಯೇಕವಾಗಿ, ಲ್ಯಾಬ್ ತಂಡವು ಹೇಳುತ್ತದೆ ಫೈಲ್ ಸರ್ವರ್ ಗೆ ಪಿಂಗ್ ಮಾಡುವುದು ಈ ಬೆಳಿಗ್ಗೆ ಮೊದಲಿನಿಂದ ವಿಫಲವಾಗಿದೆ.",
+            "objective": "PC-Finance ನಿಂದ File-Server ಗೆ HTTP ಪುನಃಸ್ಥಾಪಿಸಿ ಮತ್ತು PC-Lab ನಿಂದ File-Server ಗೆ ICMP ಪಿಂಗ್ ಪುನಃಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Finance ನ ವಿನಂತಿ VLAN-Switch-1F/Router-HQ ನ ಅದರ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಇಂದ ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯುತ್ತಿಲ್ಲ; PC-Lab ನ ಪಿಂಗ್ ಸಹ VLAN-Switch-1F ನಲ್ಲಿ ಸರಿಯಾಗಿ Router-HQ ನಿಗಮನಕ್ಕೆ ಹೋಗುವ ಮೊದಲೇ ಸಾಯಿಸುತ್ತಿದೆ.",
+                "VLAN-Switch-1F ಮತ್ತು Router-HQ ನ ನಡುವಿನ ಲಿಂಕ್ ಸಂಪರ್ಕ ಕಡಿತ ಆಗಿದೆ, ಎಲ್ಲಾ ರೂಟೆಡ್ ಟ್ರಾಫಿಕ್ ನಿರ್ವಹಿಸುತ್ತಿಲ್ಲ; ಪ್ರತ್ಯೇಕವಾಗಿ, PC-Lab ನ ಸ್ವಿಚ್ ಪೋರ್ಟ್ ಸಹ ಅದರ ಸಬ್‌ನೆಟ್ ನ ಉಳಿದ VLAN 20 ರ ಬದಲಿಗೆ VLAN 30 ನಲ್ಲಿ ಇದೆ.",
+                "VLAN-Switch-1F ನಲ್ಲಿ, Router-HQ ಗೆ ಕೇಬಲ್ ಪ್ಲಗ್ ಇನ್ ಮಾಡಿ, ಮತ್ತು ಪೋರ್ಟ್ 3 (PC-Lab) ನನ್ನು VLAN 20 ಗೆ ಸೆಟ್ ಮಾಡಿ."
+            ],
+            "explanation": "ಎರಡು ಸಂಬಂಧವಿಲ್ಲದ ಫಾಲ್ಟ್ ಸ್ಟ್ಯಾಕ್ ಆಗಬಹುದು: ಕಾಣೆಯಾದ ಭೌತಿಕ ಕೇಬಲ್ ಎಲ್ಲಾ ರೂಟೆಡ್ ಟ್ರಾಫಿಕ್ ಅನ್ನು ಭಾಗಿಸುತ್ತದೆ, ಆದರೆ ತಪ್ಪು VLAN ಗೆ ನಿಯೋಜಿತ ಒಂದು ಪೋರ್ಟ್ ಅದರ ಸ್ವಂತ ಸಬ್‌ನೆಟ್ ನಿಂದ ಒಂದು ಕ್ಲೈಂಟ್ ಅನ್ನು ಪ್ರತ್ಯೇಕ ಮಾಡುತ್ತದೆ. ಗೇಟ್‌ವೇ ಟ್ರಾಫಿಕ್ ಸ್ಫುಟವಾಗಿ ಕಣ್ಮರೆಯಾದಾಗ ಕೇಬಲ್ ಟೋಪೋಲಜಿ ಮತ್ತು ಪ್ರತಿ ಪೋರ್ಟ್ ನ VLAN ಸದಸ್ಯತೆ ನಿರ್ಧರಿಸುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "Этажтук коммутатордун өчүгү",
+            "story": "Финансы тобу File-Server ге файлдык сурамчылык жүктөлбөйт деп билдирүүдө. Өзүнчө, Lab командасы File-Server га ping жөнөтүү бүгүн эртен көчүнөн тартып ишке ашпай жүрөт деп айтышат.",
+            "objective": "PC-Finance дан File-Server ге HTTP калыбына келтирүүнү жана PC-Lab дан File-Server ге ICMP ping калыбына келтирүүнү байлап коюңуз.",
+            "hints": [
+                "PC-Finance сурамчылыгы VLAN-Switch-1F/Router-HQ дагы анын Демейки шлюз тан жооп ала албай жүрөт; PC-Lab ping Router-HQ ге жетүүдөн мурун VLAN-Switch-1F де туура өлөт.",
+                "VLAN-Switch-1F жана Router-HQ ортосундагы байланыш ажыратылган, бүтүндөй маршруттолгон трафик бөлүнүп жүрүүдө; өзүнчө PC-Lab коммутатор порту VLAN 20 орун вместоVLAN 30 орун жайгашкан.",
+                "VLAN-Switch-1F де Router-HQ га кабель туташтырыңыз жана 3-порттун (PC-Lab) орнотуусун VLAN 20 орун чейин өргөтүңүз."
+            ],
+            "explanation": "Эки байланышсыз мүмкүндүк иштесе жүрөт: жетпеген физикалык кабель бүтүндөй маршруттолгон трафикти бөлүүдө, ката VLAN орун белгиленген порт анын өз подсетинен биткі станцияны обособляет. Демейки шлюз трафигин чымчызсыз жоюу учурунда кабель топологиясын жана ар бир портун VLAN дүрсөтүлүштүн жанындалуулугун карап батыңыз."
+        },
+        "lo": {
+            "title": "停電ຢາ Layer 2 Switch",
+            "story": "ທີມ Finance ລາຍງານວ່າຄຳຂໍລະຫວ່າງໄຟລ໌ໄປຫາ File-Server ບໍ່ໂຫຼດ. ແຍກຫ່າງກັນ, ທີມ Lab ເວົ້າວ່າ ping ໄປ File-Server ບໍ່ສາມາດໄດ້ຕັ້ງແຕ່ເມື່ອ​ເຊ້າ​ນີ້.",
+            "objective": "ກູ້ຄືນ HTTP ຈາກ PC-Finance ໄປຫາ File-Server ແລະ ICMP ping ຈາກ PC-Lab ໄປຫາ File-Server.",
+            "hints": [
+                "ຄຳຂໍຂອງ PC-Finance ບໍ່ໄດ້ຮັບຄໍາຕອບຈາກ default gateway ຂອງມັນຢູ່ VLAN-Switch-1F/Router-HQ; ping ຂອງ PC-Lab ກໍຊາຍອາຍຸບາງອັນຂາຍກັບໄປກ່ອນ Router-HQ ກະ VLAN-Switch-1F.",
+                "ລິ້ງມະຫາວິທະຍາລັຍລະຫວ່າງ VLAN-Switch-1F ແລະ Router-HQ ບໍ່ໄດ້ເກັບສະກັດ, ກີດກັ້ນການສົ່ງຜ່ານຂໍ້ມູນທີ່ເດີນທາງ; ແຍກອອກ, ພອດ switch ຂອງ PC-Lab ນອນຢູ່ໃນ VLAN 30 ແທນທີ່ຈະ VLAN 20 ກັບສ່ວນທີ່ເຫລືອຂອງ subnet ຂອງມັນ.",
+                "ໃນ VLAN-Switch-1F, ສາຍໃຊ້ໄຟກາຍເຂົ້າໄປໃສ່ Router-HQ, ແລະ ກໍານົດໃຫ້ port 3 (PC-Lab) ກໍ່ VLAN 20."
+            ],
+            "explanation": "ສອງຄວາມຜິດພາດທີ່ບໍ່ກ່ຽວຂ້ອງກັນສາມາດກອບກໍາ: ສາຍໄຟທີ່ຫາຍົ້ຫາຍບາງລາຍກີດກັ້ນການສົ່ງຜ່ານຂໍ້ມູນທີ່ເດີນທາງທັງໝົດ, ໃນຂະນະທີ່ໂຄສະລັບກີດກັ້ນອຸປະກອນເດີມກໍາກັ້ມວລາຄົນໃຈ VLAN ທີ່ບໍ່ຖືກຕ້ອງ. ກວດເບິ່ງທາງອາກາດກະເບົາໄຟ ແລະ ການເປັນສະມາຊິກ VLAN ຂອງແຕ່ລະ port ເມື່ອ default gateway ການສົ່ງຜ່ານຂໍ້ມູນ disappears ຢ່າງງຽບສະຫຼາດ."
+        },
+        "lt": {
+            "title": "Aukšto šaltininio keliuko atjungimas",
+            "story": "Finansų skyrius praneša, kad File-Server failo užklausos neįkeliamos. Atskairai Lab komanda sako, kad ping į File-Server nuo šito ryto nepavyksta.",
+            "objective": "Atkurti HTTP iš PC-Finance į File-Server ir ICMP ping iš PC-Lab į File-Server.",
+            "hints": [
+                "PC-Finance užklausa negauna atsakymo iš savo numatytojo šliuzo VLAN-Switch-1F/Router-HQ; PC-Lab ping irgi pasiklysta per VLAN-Switch-1F prieš pasiektant Router-HQ.",
+                "Ryšys tarp VLAN-Switch-1F ir Router-HQ neatjungtas, blokuojant visą maršrutizuotą srautą; atskirai, PC-Lab jungties prievadas yra VLAN 30 vietoj VLAN 20 su likusia jo tinklalapio dalimi.",
+                "VLAN-Switch-1F prijunkite kabelį į Router-HQ ir nustatykite prievadą 3 (PC-Lab) į VLAN 20."
+            ],
+            "explanation": "Du neišoriniai sutrikiai gali krūvėti: trūkstamas fizinis kabelis nutraukia visą maršrutizuotą srautą, o prievadas priskirtas neteisingu VLAN izoliuoja klientą iš jo paties tinklalapio. Patikrinkite kabelio topologiją ir kiekvieno prievado VLAN narystę, kai šliuzo srautas tyliai išnyksta."
+        },
+        "lv": {
+            "title": "Stāva kommutatora izslēgšana",
+            "story": "Finansu nodaļa ziņo, ka failu pieprasījumi uz File-Server netiek ielādēti. Atsevišķi Lab komanda paziņo, ka ping uz File-Server neizdodas kopš šī rīta.",
+            "objective": "Atjaunojiet HTTP no PC-Finance uz File-Server un ICMP ping no PC-Lab uz File-Server.",
+            "hints": [
+                "PC-Finance pieprasījums nesaņem atbildi no tā noklusējuma vārtejā VLAN-Switch-1F/Router-HQ; PC-Lab ping arī nomiruši tieši VLAN-Switch-1F pirms sasniegt Router-HQ.",
+                "Saite starp VLAN-Switch-1F un Router-HQ ir atvienota, bloķējot visu maršrutēto trafikumu; atsevišķi, PC-Lab kommutatora ports ir VLAN 30 vietā VLAN 20 ar pārējo tīkla daļu.",
+                "VLAN-Switch-1F pievienojiet kabeļa pēc tam uz Router-HQ un iestatīt porti 3 (PC-Lab) uz VLAN 20."
+            ],
+            "explanation": "Divi nesaistīti defekti var uzrādīties kopā: trūkstošs fizisks kabelis pārtrauc visu maršrutēto trafikumu, bet ports, kas piešķirts nepareizam VLAN, izolē klientu no tā paša tīkla. Pārbaudiet kabeļa topologiju un katra porta VLAN dalību, ja noklusējuma vārteja trafiks klusumā pazūd."
+        },
+        "mk": {
+            "title": "Исклучување на Прекинувач",
+            "story": "Финансија пријави дека нивните барања за датотеки до File-Server никогаш не се вчитуваат. Одделно, тимот од Лаб вели дека пингирањето на File-Server исто така неуспешно е од утро.",
+            "objective": "Врати HTTP од PC-Finance до File-Server и ICMP пинг од PC-Lab до File-Server.",
+            "hints": [
+                "Барањето на PC-Finance никогаш не добива одговор од неговиот Default gateway во VLAN-Switch-1F/Router-HQ; пингирањето на PC-Lab исто така умира во VLAN-Switch-1F пред да стигне до Router-HQ.",
+                "Врската помеѓу VLAN-Switch-1F и Router-HQ е исклучена, блокирајќи сав маршрутиран тра‌фик; одделно, портата на прекинувач на PC-Lab е во VLAN 30 наместо VLAN 20 со остатокот од неговата подмрежа.",
+                "На VLAN-Switch-1F, приклучи кабел кон Router-HQ и постави порта 3 (PC-Lab) во VLAN 20."
+            ],
+            "explanation": "Две независни грешки може да се нагомилаат: недостасување на физички кабел блокира сав маршрутиран тра‌фик, додека портата доделена на погрешна VLAN ја изолира еден клиент од своја сопствена подмрежа. Проверете ја топологијата на кабелски системи и членството на VLAN на секоја порта кога тра‌фикот преку Default gateway бесумно исчезнува."
+        },
+        "ml": {
+            "title": "ഫ്ലോർ സ്വിച്ച് ബ്ലാക്കআউട്ട്",
+            "story": "ഫിൻസ്, അവരുടെ ഫയൽ അഭ്യർത്ഥനകൾ File-Server-ലേക്ക് ഒരിക്കലും ലോഡ് ചെയ്യപ്പെടുന്നില്ലെന്ന് റിപ്പോർട്ട് ചെയ്തു. മറിച്ച്, ലാബ് ടീം പറയുന്നതു് File-Server-ലെ പിംഗ് ഇന്നലെ പ്രാതഃകാലം മുതൽ പരാജയപ്പെട്ടിരിക്കുന്നു എന്നാണ്.",
+            "objective": "PC-Finance ൽ നിന്ന് File-Server-ലേക്ക് HTTP പുനഃസ്ഥാപിക്കുകയും PC-Lab ൽ നിന്ന് File-Server-ലേക്ക് ICMP പിംഗ് പുനഃസ്ഥാപിക്കുകയും ചെയ്യുക.",
+            "hints": [
+                "PC-Finance-ന്റെ അഭ്യർത്ഥന VLAN-Switch-1F/Router-HQ-യിലെ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ-യിൽ നിന്ന് ഒരിക്കലും ഉത്തരം ലഭിക്കുന്നില്ല; PC-Lab-ന്റെ പിംഗ് കൂടെ VLAN-Switch-1F-ൽ തന്നെ നിലയ്‌ക്കുന്നു, Router-HQ-യിലെത്തിയേ നിലെ.",
+                "VLAN-Switch-1F-യിലെ Router-HQ-നുള്ള ബന്ധം വിച്ഛേദിതമാണ്, എല്ലാ റൂട്ട് ചെയ്ത ട്രാഫിക് നിരോധിക്കുന്നു; പൃഥകമായി, PC-Lab-ന്റെ സ്വിച്ച് പോർട്ട് അതിന്റെ സബ്‌നെറ്റിന്റെ മറ്റ് ഭാഗമായ VLAN 20-ന് പകരം VLAN 30-ൽ ആയി നിൽക്കുന്നു.",
+                "VLAN-Switch-1F-ൽ, Router-HQ-നും കേബിൾ ബന്ധിപ്പിക്കുക, കൂടാതെ പോർട്ട് 3 (PC-Lab) VLAN 20-ലേക്ക് സജ്ജമാക്കുക."
+            ],
+            "explanation": "രണ്ട് സ്വതന്ത്ര വൈകല്യങ്ങൾ കൂടി വരാം: ഭൗതിക കേബിൾ നഷ്ടം എല്ലാ റൂട്ട് ചെയ്ത ട്രാഫിക് നിരോധിക്കുന്നു, അതേസമയം തെറ്റായ VLAN-ൽ നിയോഗിതമായ പോർട്ട് ഒരു ക്ലയന്റിനെ അതിന്റെ സ്വന്ത സബ്‌നെറ്റിൽ നിന്ന് വേർപെടുത്തുന്നു. ഡിഫോൾട്ട് ഗേറ്റ്‌വേ ട്രാഫിക് നിശബ്ദമായി അപ്രത്യക്ഷമാകുമ്പോൾ കേബിൾ ടോപോളജിയും ഓരോ പോർട്ടിന്റെയും VLAN അംഗീകാരവും പരിശോധിക്കുക."
+        },
+        "mn": {
+            "title": "Давхарын Солих Эвдрэл",
+            "story": "Санхүүгийн хэлтэй файл хүсэлтүүд File-Server руу хэзээ ч ачаалаггүй гэж мэдээлэв. Тусдаа, лаб баг File-Server-т пинг хийх үйл ажиллагаа өнөөдрийн сарнайхаас эхлэн бүтэлгүйтэж байгаа гэж хэлсэн.",
+            "objective": "PC-Finance-аас File-Server руу HTTP сэргээх, мөн PC-Lab-аас File-Server руу ICMP пинг сэргээх.",
+            "hints": [
+                "PC-Finance-ын хүсэлт VLAN-Switch-1F/Router-HQ-ийн Default gateway-с хэзээ ч хариулт авдаггүй; PC-Lab-ын пинг Router-HQ-т хүрэхээс өмнө VLAN-Switch-1F-ийн чинь үхэж байна.",
+                "VLAN-Switch-1F ба Router-HQ-ийн хоорондох холбоо тасалдсан, бүх маршрутчилсан трафик саадалдаж байна; тусдаа, PC-Lab-ын солихын порт нь түүний дэд сүлжээнийн үлдэлтэй VLAN 20 биш харин VLAN 30-д байрлалтай байна.",
+                "VLAN-Switch-1F-ийн дээр Router-HQ руу кабель залгаж, 3-р портыг (PC-Lab) VLAN 20 руу тохируул."
+            ],
+            "explanation": "Хоёр эвлэрлээгүй гэмтэл нэмэгдэх боломжтой: физик кабель дутаж байгаа нь бүх маршрутчилсан трафик саадалдаж, портыг буруу VLAN-д хуваарилсан нь нэг клиентийг түүний өөрийн дэд сүлжээнээс обогдож өгдөг. Default gateway трафик чимээгүйхэн алга болоход кабель топологи болон тоо хэмжээ портын VLAN гишүүнчлэлийг шалгаж үзээрэй."
+        },
+        "mr": {
+            "title": "फ्लोर स्विच ब्लॅकआउट",
+            "story": "ファイनान्सने अहवाल दिला की त्यांच्या फाईल विनंत्या File-Server-ला कधीही लोड होत नाहीत. वेगळ्याभाবे, लॅब टीम म्हणते की File-Server-ला पिंग करणे आज सकाळपासून अयशस्वी होत आहे.",
+            "objective": "PC-Finance ते File-Server पर्यंत HTTP पुनर्संचय करा आणि PC-Lab ते File-Server पर्यंत ICMP पिंग पुनर्संचय करा.",
+            "hints": [
+                "PC-Finance ची विनंती VLAN-Switch-1F/Router-HQ-येथील डिफॉल्ट गेटवे-पासून कधीही उत्तर मिळत नाही; PC-Lab-ची पिंग कूल Router-HQ पर्यंत पोहोचण्यापूर्वी VLAN-Switch-1F-येथे मरते.",
+                "VLAN-Switch-1F आणि Router-HQ मधील दुवा अनप्लग केला आहे, सर्व राउट केलेला ट्रॅफिक ब्लॉक करत आहे; वेगळ्याभाबे, PC-Lab-चा स्विच पोर्ट त्याच्या सबनेटच्या बाकी भागासह VLAN 20 ऐवजी VLAN 30 मध्ये आहे.",
+                "VLAN-Switch-1F-वर, Router-HQ-ला केबल प्लग करा आणि पोर्ट 3 (PC-Lab) ला VLAN 20-वर सेट करा."
+            ],
+            "explanation": "दोन संबंधित नसलेले दोष जमा होऊ शकतात: भौतिक केबल गहाळ सर्व राउट केलेला ट्रॅफिक ब्लॉक करते, तर चुकीच्या VLAN-ला नियुक्त पोर्ट एक क्लायंट-ला त्याच्या स्वतःच्या सबनेटपासून वेगळा करते. डिफॉल्ट गेटवे ट्रॅफिक निरोप अदृश्य होतो तेव्हा केबल टोपोलॉजी आणि प्रत्येक पोर्ट-ची VLAN सदस्यता तपासा."
+        },
+        "ms": {
+            "title": "Pemadaman Suis Lantai",
+            "story": "Keuangan melaporkan permintaan fail mereka ke File-Server tidak pernah dimuat. Secara terpisah, pasukan Lab mengatakan ping ke File-Server telah gagal sejak pagi ini juga.",
+            "objective": "Pulihkan HTTP dari PC-Finance ke File-Server dan ping ICMP dari PC-Lab ke File-Server.",
+            "hints": [
+                "Permintaan PC-Finance tidak pernah menerima jawaban dari get laluan lalai-nya di VLAN-Switch-1F/Router-HQ; ping PC-Lab juga mati di VLAN-Switch-1F sebelum mencapai Router-HQ.",
+                "Pautan antara VLAN-Switch-1F dan Router-HQ tidak tersambung, menyekat semua trafik yang dihalakan; secara terpisah, port suis PC-Lab terletak di VLAN 30 bukannya VLAN 20 dengan seluruh subnet-nya.",
+                "Pada VLAN-Switch-1F, sambungkan kabel ke Router-HQ, dan tetapkan port 3 (PC-Lab) ke VLAN 20."
+            ],
+            "explanation": "Dua kecacatan yang tidak berkaitan boleh bertindan: kabel fizikal yang hilang menyekat semua trafik yang dihalakan, manakala port yang diberikan ke VLAN yang salah mengasingkan satu klien daripada subnetnya sendiri. Semak topologi kabel dan keahlian VLAN setiap port apabila trafik get laluan lalai senyap-senyap hilang."
+        },
+        "my": {
+            "title": "ကွန်ရက်ခွဲ အုပ်စုချက်",
+            "story": "ဘဏ္ဍာ အပ်နှင်းထုတ်ပြန်သူများ သည် File-Server သို့ သူတို့ ဖိုင်တောင်းခံမှု များ ဆက်မည်မဟုတ်ကြောင်း အစီရင်ခံ လုပ်နေကြသည်။ ခွဲခြားစီးပွားရောင်း ရှင်းလင်းစွာ Lab အဖွဲ့များ က File-Server ကို ping လုပ်ခြင်း သည် ယနေ့ မနက်ပိုင်းကစ သော်လည်း ချက်မှတ်ပွားလျက်ရှိသည်။",
+            "objective": "PC-Finance မှ File-Server သို့ HTTP ပြန်လည်သည်းခြင်း နှင့် PC-Lab မှ File-Server သို့ ICMP ping တည်ဆောက်ပြန်လည်သည်းခြင်း။",
+            "hints": [
+                "PC-Finance ၏ တောင်းခံမှု မည်သည့်အခါမျှ VLAN-Switch-1F/Router-HQ တွင်ရှိသည့် gateway မှ အဖြေ မရရှိသည်။ PC-Lab ၏ ping သည်လည်း ရေခွဲခြင်း အစ VLAN-Switch-1F တွင် ကွေးပြီးတွေ့ရှိသည့် Router-HQ သို့ မည်သည့်အခါမျှ မရောက်ကြောင်း။",
+                "VLAN-Switch-1F နှင့် Router-HQ အကြား ချိတ်ဆက်မှု ကြိုးမျိုး လုံးဝ ချိတ်ဆက်အားဖြတ်သည့်အခါ သမားလုံးဝ ကွန်ရက်အားဖြတ်သည့်ကြောင်း။ သီးခြားစီ PC-Lab ၏ switch port သည် ၎င်း၏ subnet ၏ အစိတ်အပိုင်း VLAN 20 အစား VLAN 30 တွင် တည်ရှိသည့်ကြောင်း။",
+                "VLAN-Switch-1F တွင် Router-HQ သို့ ကြိုးချိတ်ဆက်ပြီးသည့်နောက် port 3 (PC-Lab) ကို VLAN 20 သို့ သတ်မှတ်ပါ။"
+            ],
+            "explanation": "အသုံးမဝင်သည့် ချိတ်ဆက်မှုများ နှစ်ခု မိတ်ဆက်သည့်အခါ အရာအားလုံးတွေအားဖြတ်အမှုပြဆိုင်းကြောင်း။ ရုံးခန်းတွင်ရှိသည့် ကြိုးမျိုး လုံးဝ ချိတ်ဆက်အားဖြတ်သည့်အခါ သမားလုံးဝ ကွန်ရက်အားဖြတ်သည့်ကြောင်း။ သီးခြားစီ port VLAN membership အဖွဲ့တွင်တည်ရှိသည့်အခါ သမားလုံးဝ ကွန်ရက်အားဖြတ်သည့်ကြောင်း။ gateway အသွေးအခွင့်တွေ သတ်တည်သည့်အခါ ကြိုးမျိုး topology နှင့် port VLAN membership အဖွဲ့တွေ စစ်ဆေးပါ။"
+        },
+        "ne": {
+            "title": "तल स्विच ब्ल्याकआउट",
+            "story": "वित्त विभागले रिपोर्ट गरेको छ कि तिनीहरूको File-Server को फाइल अनुरोधहरू कहिल्यै लोड हुँदैनन्। अलगै, Lab टीमले भनेको छ कि File-Server लाई ping गरिरहेको अबिरल सकाल यो साँझ देखि असफल भएको छ।",
+            "objective": "PC-Finance बाट File-Server सम्मको HTTP पुनर्स्थापना गर्नुहोस् र PC-Lab बाट File-Server सम्मको ICMP ping पुनर्स्थापना गर्नुहोस्।",
+            "hints": [
+                "PC-Finance को अनुरोध VLAN-Switch-1F/Router-HQ मा आफ्नो gateway बाट कहिल्यै जवाफ पाउँदैन; PC-Lab को ping पनि Router-HQ सम्म पुग्नु अघि VLAN-Switch-1F मा नै समाप्त हुन्छ।",
+                "VLAN-Switch-1F र Router-HQ बीचको लिङ्क अनप्लग गरिएको छ, सबै राउटेड ट्राफिक अवरुद्ध गरिएको छ; अलगै, PC-Lab को स्विच पोर्ट आफ्नो सबनेटको बाकी भागसँग रहेको VLAN 20 को सट्टा VLAN 30 मा छ।",
+                "VLAN-Switch-1F मा Router-HQ को लागि केबल प्लग गर्नुहोस्, र पोर्ट 3 (PC-Lab) लाई VLAN 20 मा सेट गर्नुहोस्।"
+            ],
+            "explanation": "दुई असम्बन्धित खराबीहरू ढेरिन सक्छन्: हराइएको भौतिक केबलले सबै राउटेड ट्राफिक तोड्छ, जबकि गलत VLAN मा नियुक्त पोर्टले एक क्लाइन्टलाई आफ्नै सबनेटबाट अलग गर्छ। gateway ट्राफिक साँचो नहुँदा केबल टोपोलोजी र प्रत्येक पोर्टको VLAN सदस्यता दुवै जाँच गर्नुहोस्।"
+        },
+        "nl": {
+            "title": "Verdiepingsschakelaar Blackout",
+            "story": "Financiën meldt dat bestandsaanvragen naar File-Server nooit laden. Afzonderlijk zegt het Lab-team dat ping naar File-Server sinds vanochtend ook mislukt.",
+            "objective": "HTTP van PC-Finance naar File-Server en ICMP ping van PC-Lab naar File-Server herstellen.",
+            "hints": [
+                "De aanvraag van PC-Finance krijgt nooit antwoord van zijn gateway op VLAN-Switch-1F/Router-HQ; de ping van PC-Lab sterft ook meteen af op VLAN-Switch-1F voordat het Router-HQ bereikt.",
+                "De kabel tussen VLAN-Switch-1F en Router-HQ is losgekoppeld, wat al het gerouteerde verkeer blokkeert; daarnaast zit de switchpoort van PC-Lab in VLAN 30 in plaats van VLAN 20 met de rest van het subnet.",
+                "Plug op VLAN-Switch-1F een kabel in naar Router-HQ en stel poort 3 (PC-Lab) in op VLAN 20."
+            ],
+            "explanation": "Twee onafhankelijke fouten kunnen zich stapelen: een ontbrekende fysieke kabel verbreekt al het gerouteerde verkeer, terwijl een poort die aan de verkeerde VLAN is toegewezen één client isoleert van zijn eigen subnet. Controleer zowel de kabeltopologie als het VLAN-lidmaatschap van elke poort wanneer gatewayverk eer geruisloos verdwijnt."
+        },
+        "no": {
+            "title": "Etasjebryteravbrudd",
+            "story": "Finans rapporterer at filforespørsler til File-Server aldri lastes inn. Separat sier Lab-teamet at ping til File-Server også har mislyktes siden i morges.",
+            "objective": "Gjenopprett HTTP fra PC-Finance til File-Server og ICMP ping fra PC-Lab til File-Server.",
+            "hints": [
+                "Forespørselen fra PC-Finance får aldri svar fra sin gateway på VLAN-Switch-1F/Router-HQ; ping fra PC-Lab dør også rett ved VLAN-Switch-1F før den når Router-HQ.",
+                "Forbindelsen mellom VLAN-Switch-1F og Router-HQ er frakoblet, noe som blokkerer all rutet trafikk; separat sitterPC-Lab sin bryterport i VLAN 30 i stedet for VLAN 20 med resten av subnett.",
+                "Plugg inn en kabel til Router-HQ på VLAN-Switch-1F, og sett port 3 (PC-Lab) til VLAN 20."
+            ],
+            "explanation": "To urelaterte feil kan stable seg: en manglende fysisk kabel bryter all rutet trafikk, mens en port tildelt feil VLAN isolerer en klient fra sitt eget subnett. Kontroller både kabeloppbygging og hver ports VLAN-medlemskap når gateway-trafikk forsvinner stille."
+        },
+        "or": {
+            "title": "ଫ୍ଲୋର ସୁଇଚ ବ୍ଲ୍ୟାକଆଉଟ",
+            "story": "ଫିନାନ୍ସ ରିପୋର୍ଟ କରେ ଯେ File-Server କୁ ସେମାନଙ୍କ ଫାଇଲ ଅନୁରୋଧ କଦାପି ଲୋଡ ହୁଏ ନାହିଁ। ଅଲଗା ଭାବେ, Lab ଟିମ କହୁଛି ଯେ File-Server ଏ ping କରିବା ଆଜ ସକାଳ ଠାରୁ ବିଫଳ ହୋଇଛି।",
+            "objective": "PC-Finance ରୁ File-Server ପର୍ଯ୍ୟନ୍ତ HTTP ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ଏବଂ PC-Lab ରୁ File-Server ପର୍ଯ୍ୟନ୍ତ ICMP ping ପୁନରୁଦ୍ଧାର କରନ୍ତୁ।",
+            "hints": [
+                "PC-Finance ର ଅନୁରୋଧ VLAN-Switch-1F/Router-HQ ରେ ଥିବା ଏହାର gateway ରୁ କଦାପି ଉତ୍ତର ପାଏ ନାହିଁ; PC-Lab ର ping ମଧ୍ୟ Router-HQ ରେ ପହଞ୍ଚିବା ପୂର୍ବେ VLAN-Switch-1F ରେ ଶେଷ ହୋଇଯାଏ।",
+                "VLAN-Switch-1F ଏବଂ Router-HQ ମଧ୍ୟରେ ଥିବା ଲିଙ୍କ ଅଚିରିତ ରହିଛି, ସମସ୍ତ ରୁଟେଡ ଟ୍ରାଫିକ ବ୍ଲକ ହୋଇଛି; ଅଲଗା ଭାବେ, PC-Lab ର ସୁଇଚ ପୋର୍ଟ ଏହାର ସବନେଟର ବାକି ଅଂଶ ସହ VLAN 20 ରେ ନ ରଖି VLAN 30 ରେ ଅଛି।",
+                "VLAN-Switch-1F ରେ Router-HQ ର ପାଇଁ ଏକ କେବୁଲ ପ୍ଲଗ ଇନ କରନ୍ତୁ, ଏବଂ ପୋର୍ଟ 3 (PC-Lab) କୁ VLAN 20 ରେ ସେଟ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଦୁଇଟି ଅସମ୍ବନ୍ଧିତ ତ୍ରୁଟି ଏକତ୍ରିତ ହୋଇ ପାରେ: ଏକ ନିଖୋଜ ଭୌତିକ କେବୁଲ ସମସ୍ତ ରୁଟେଡ ଟ୍ରାଫିକ ଭାଙ୍ଗିଦେଏ, ଯେତେବେଳେ ଏକ ଭୁଲ VLAN ରେ ନିଯୁକ୍ତ ପୋର୍ଟ ଏକ କ୍ଲାଏଣ୍ଟକୁ ଏହାର ନିଜସ୍ব ସବନେଟ ଠାରୁ ଅଲଗା କରେ। gateway ଟ୍ରାଫିକ ନୀରବରେ ଅଦୃଶ୍ୟ ହୋଇଯାଏ ଏବଂ ପ୍ରତ୍ୟେକ ପୋର୍ଟର VLAN ସଦସ୍ୟତା ଯାଞ୍ଚ କରନ୍ତୁ।"
+        },
+        "pa": {
+            "title": "ਫਲੋਰ ਸਵਿੱਚ ਬਲੈਕਆਊਟ",
+            "story": "ਫਾਈਨੈਂਸ ਦੱਸ ਰਿਹਾ ਹੈ ਕਿ ਉਹਨਾਂ ਦੀਆਂ File-Server ਨੂੰ ਫਾਈਲ ਦੀਆਂ ਬੇਨਤੀਆਂ ਕਦੀ ਲੋਡ ਨਹੀਂ ਹੁੰਦੀਆਂ। ਵੱਖ ਤੋਂ, ਲੈਬ ਟੀਮ ਕਹਿ ਰਹੀ ਹੈ ਕਿ File-Server ਨੂੰ ping ਕਰਨਾ ਅੱਜ ਸਵੇਰ ਤੋਂ ਵਿਫਲ ਹੋ ਗਿਆ ਹੈ।",
+            "objective": "PC-Finance ਤੋਂ File-Server ਤੱਕ HTTP ਅਤੇ PC-Lab ਤੋਂ File-Server ਤੱਕ ICMP ping ਨੂੰ ਬਹਾਲ ਕਰੋ।",
+            "hints": [
+                "PC-Finance ਦੀ ਬੇਨਤੀ ਨੂੰ VLAN-Switch-1F/Router-HQ ਉਸ ਦੇ ਗੇਟਵੇ ਤੋਂ ਕੋਈ ਜਵਾਬ ਨਹੀਂ ਮਿਲਦਾ; PC-Lab ਦਾ ping ਵੀ VLAN-Switch-1F ਤੇ ਹੀ ਮਰ ਜਾਂਦਾ ਹੈ Router-HQ ਤੱਕ ਪਹੁੰਚਣ ਤੋਂ ਪਹਿਲੇ।",
+                "VLAN-Switch-1F ਅਤੇ Router-HQ ਦੇ ਵਿਚਕਾਰ ਲਿੰਕ ਖੁਦਰਾ ਹੈ, ਸਾਰੀ ਰੂਟ ਕੀਤੀ ਗਈ ਟਰੈਫਿਕ ਨੂੰ ਰੋਕ ਰਿਹਾ ਹੈ; ਵੱਖ ਤੋਂ, PC-Lab ਦੀ ਸਵਿੱਚ ਪੋਰਟ VLAN 20 ਦੀ ਜਗ੍ਹਾ VLAN 30 ਵਿੱਚ ਹੈ।",
+                "VLAN-Switch-1F ਤੇ, Router-HQ ਦੇ ਲਈ ਇੱਕ ਕੇਬਲ ਲਗਾਓ, ਅਤੇ ਪੋਰਟ 3 (PC-Lab) ਨੂੰ VLAN 20 ਤੇ ਸੈਟ ਕਰੋ।"
+            ],
+            "explanation": "ਦੋ ਅਸੰਬੰਧਿਤ ਖਰਾਬੀਆਂ ਇਕੱਠੀ ਹੋ ਸਕਦੀਆਂ ਹਨ: ਗੁਆਚੀ ਹੋਈ ਭੌਤਿਕ ਕੇਬਲ ਸਾਰੀ ਰੂਟ ਕੀਤੀ ਗਈ ਟਰੈਫਿਕ ਨੂੰ ਤੋੜ ਦਿੰਦੀ ਹੈ, ਜਦ ਕਿ ਇੱਕ ਪੋਰਟ ਜੋ ਗਲਤ VLAN ਵਿੱਚ ਹੈ ਇੱਕ ਕਲਾਇੰਟ ਨੂੰ ਆਪਣੇ ਸਬਨੈੱਟ ਤੋਂ ਵੱਖ ਕਰ ਦਿੰਦੀ ਹੈ। ਜਦ ਗੇਟਵੇ ਟਰੈਫਿਕ ਖਮੋਸ਼ੀ ਨਾਲ ਗਾਇਬ ਹੋ ਜਾਏ ਤਾ ਕੇਬਲ ਟੌਪੋਲੋਜੀ ਅਤੇ ਹਰੇਕ ਪੋਰਟ ਦੀ VLAN ਮੈਂਬਰਸ਼ਿਪ ਦੀ ਜਾਂਚ ਕਰੋ।"
+        },
+        "pl": {
+            "title": "Przerwa w pracy przełącznika piętra",
+            "story": "Finanse zgłaszają, że ich żądania plików do File-Server nigdy się nie załadują. Niezależnie, zespół Lab mówi, że ping do File-Server nie powiódł się od rana.",
+            "objective": "Przywróć HTTP z PC-Finance do File-Server i ICMP ping z PC-Lab do File-Server.",
+            "hints": [
+                "Żądanie PC-Finance nigdy nie otrzymuje odpowiedzi od swojej bramy na VLAN-Switch-1F/Router-HQ; ping PC-Lab również umiera na VLAN-Switch-1F przed osiągnięciem Router-HQ.",
+                "Łącze między VLAN-Switch-1F i Router-HQ jest niepodłączone, blokując cały ruch routowany; niezależnie, port przełącznika PC-Lab znajduje się w VLAN 30 zamiast VLAN 20 z resztą swojej podsieci.",
+                "Na VLAN-Switch-1F podłącz kabel do Router-HQ i ustaw port 3 (PC-Lab) na VLAN 20."
+            ],
+            "explanation": "Dwa niepowiązane problemy mogą się kumulować: brakujący kabel fizyczny przerywa cały ruch routowany, podczas gdy port przydzielony do złej VLAN izoluje jednego klienta od jego własnej podsieci. Sprawdź zarówno topologię kabli, jak i członkostwo VLAN każdego portu, gdy ruch bramy znika bezgłośnie."
+        },
+        "pt-PT": {
+            "title": "Apagão do Comutador do Piso",
+            "story": "Finanças relata que os pedidos de ficheiros para File-Server nunca carregam. Separadamente, a equipa Lab diz que o ping para File-Server falhou desde esta manhã.",
+            "objective": "Restaurar HTTP de PC-Finance para File-Server e ping ICMP de PC-Lab para File-Server.",
+            "hints": [
+                "O pedido de PC-Finance nunca obtém resposta do seu gateway em VLAN-Switch-1F/Router-HQ; o ping de PC-Lab também morre em VLAN-Switch-1F antes de atingir Router-HQ.",
+                "A ligação entre VLAN-Switch-1F e Router-HQ está desligada, bloqueando todo o tráfego encaminhado; separadamente, a porta do comutador de PC-Lab está em VLAN 30 em vez de VLAN 20 com o resto da sua sub-rede.",
+                "Em VLAN-Switch-1F, ligue um cabo a Router-HQ e defina a porta 3 (PC-Lab) para VLAN 20."
+            ],
+            "explanation": "Dois problemas não relacionados podem acumular-se: um cabo físico em falta quebra todo o tráfego encaminhado, enquanto uma porta atribuída à VLAN errada isola um cliente da sua própria sub-rede. Verifique a topologia de cabos e a adesão VLAN de cada porta quando o tráfego de gateway desaparecer silenciosamente."
+        },
+        "rm": {
+            "title": "Interruziun dil switch dal plan",
+            "story": "Finantsas rapportescha che lur dumondas da datotecas al File-Server nunquai na caregian. Separadamain, il team Lab disch che il ping al File-Server n'è betg reussì dapi questa matgan.",
+            "objective": "Restaur HTTP da PC-Finance al File-Server e ICMP ping da PC-Lab al File-Server.",
+            "hints": [
+                "La dumonda da PC-Finance n'obtegna mai ina risposta da sia gateway la VLAN-Switch-1F/Router-HQ; il ping da PC-Lab muir era directamain la VLAN-Switch-1F avant che sa garra al Router-HQ.",
+                "La connexiun entre VLAN-Switch-1F e Router-HQ n'è betg connectada, blochescha tut il traffic routà; separadamain, la port dal switch da PC-Lab stat en VLAN 30 empè da VLAN 20 cun il rest da sia subnet.",
+                "La VLAN-Switch-1F, connectescha in cavel al Router-HQ, e fixescha la port 3 (PC-Lab) a VLAN 20."
+            ],
+            "explanation": "Dus defects betg relats pon s'accumular: in cavel fizic punschaivel ruptura tut il traffic routà, menzad che ina port assignada a la fausa VLAN isolescha in client da sia propria subnet. Controllescha la topologia dals cavels e l'appartegna dals VLAN da mintga port, sch'il traffic dal gateway disparescha senza sün."
+        },
+        "ro": {
+            "title": "Întreruperea comutatorului de etaj",
+            "story": "Finanțe raportează că cererile lor de fișiere către File-Server nu se încarcă niciodată. Separat, echipa Lab spune că ping-ul la File-Server a eșuat de dimineață.",
+            "objective": "Restabiliți HTTP de la PC-Finance la File-Server și ping ICMP de la PC-Lab la File-Server.",
+            "hints": [
+                "Cererea PC-Finance nu primește niciodată răspuns de la gateway-ul său la VLAN-Switch-1F/Router-HQ; ping-ul PC-Lab moare și el direct la VLAN-Switch-1F înainte de a atinge Router-HQ.",
+                "Legătura dintre VLAN-Switch-1F și Router-HQ nu este conectată, blocând tot traficul ruttat; separat, portul comutatorului PC-Lab se află în VLAN 30 în loc de VLAN 20 cu restul subrețelei sale.",
+                "Pe VLAN-Switch-1F, conectați un cablu la Router-HQ și setați portul 3 (PC-Lab) la VLAN 20."
+            ],
+            "explanation": "Două defecte neînrudite pot se cumula: un cablu fizic lipsă blochează tot traficul ruttat, în timp ce un port atribuit VLAN-ului greșit izolează un client de propria sa subrețea. Verificați topologia cablurilor și apartenența VLAN a fiecărui port atunci când traficul gateway dispare în liniște."
+        },
+        "si": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "sk": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "sl": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "sq": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "sr": {
+            "title": "Floor Switch Blackout",
+            "story": "Finance reports their file requests to the File-Server never load. Separately, the Lab team says pinging the File-Server has been failing since this morning too.",
+            "objective": "Restore HTTP from PC-Finance to File-Server and ICMP ping from PC-Lab to File-Server.",
+            "hints": [
+                "PC-Finance's request never gets an answer from its gateway at VLAN-Switch-1F/Router-HQ; PC-Lab's ping also dies right at VLAN-Switch-1F before reaching Router-HQ.",
+                "The link between VLAN-Switch-1F and Router-HQ is unplugged, blocking all routed traffic; separately, PC-Lab's switch port sits in VLAN 30 instead of VLAN 20 with the rest of its subnet.",
+                "On VLAN-Switch-1F, plug in a cable to Router-HQ, and set port 3 (PC-Lab) to VLAN 20."
+            ],
+            "explanation": "Two unrelated faults can stack: a missing physical cable breaks all routed traffic, while a port assigned to the wrong VLAN isolates one client from its own subnet. Check both the cable topology and each port's VLAN membership when gateway traffic silently disappears."
+        },
+        "sv": {
+            "title": "Växelstationens strömavbrott",
+            "story": "Ekonomi rapporterar att filförfrågningar till File-Server aldrig läses in. Separat säger Lab-teamet att ping till File-Server också har misslyckats sedan i morse.",
+            "objective": "Återställ HTTP från PC-Finance till File-Server och ICMP ping från PC-Lab till File-Server.",
+            "hints": [
+                "PC-Finance:s förfrågan får aldrig svar från dess gateway på VLAN-Switch-1F/Router-HQ; PC-Lab:s ping dör också direkt på VLAN-Switch-1F innan det når Router-HQ.",
+                "Länken mellan VLAN-Switch-1F och Router-HQ är opluggad och blockerar all routad trafik; dessutom sitter PC-Lab:s switchport i VLAN 30 istället för VLAN 20 med resten av sitt undernät.",
+                "På VLAN-Switch-1F kopplar du in en kabel till Router-HQ och ställer port 3 (PC-Lab) på VLAN 20."
+            ],
+            "explanation": "Två orelaterade fel kan stackas: en saknad fysisk kabel bryter all routad trafik, medan en port tilldelad fel VLAN isolerar en klient från sitt eget undernät. Kontrollera både kabelns topologi och varje ports VLAN-medlemskap när gatewaytrafiken tyst försvinner."
+        },
+        "sw": {
+            "title": "Mablackout ya Kituo cha Kubadilisha",
+            "story": "Fedha inajulisha kuwa ombi la faili kwa File-Server haijapakii kamwe. Kando, timu ya Lab inasema kuwa kupinga File-Server kumefeli tangu asubuhi hii pia.",
+            "objective": "Rejesha HTTP kutoka PC-Finance kwa File-Server na ICMP ping kutoka PC-Lab kwa File-Server.",
+            "hints": [
+                "Ombi la PC-Finance haiwezi kupokea jibu kutoka kwa lango lake kwenye VLAN-Switch-1F/Router-HQ; ping ya PC-Lab pia inakamatia haki kwenye VLAN-Switch-1F kabla ya kufikia Router-HQ.",
+                "Nanga kati ya VLAN-Switch-1F na Router-HQ imeachwa bila kuunganishwa, inazuia trafiki yote iliyoelekezwa; kando, bandari ya kituo cha PC-Lab iko katika VLAN 30 badala ya VLAN 20 na wanachama wengine wa subnet yake.",
+                "Kwenye VLAN-Switch-1F, unganisha kabel kwa Router-HQ, na weka bandari 3 (PC-Lab) kwenye VLAN 20."
+            ],
+            "explanation": "Mabaya mawili yasiyo na uhusiano yanaweza kusongana: kabel ya kimwili inayokosekana inabomoa trafiki yote iliyoelekezwa, wakati bandari iliyotengana na VLAN isiyo sahihi inatenganisha mteja kutoka subnetini yake mwenyewe. Angalia topolojia ya kabel na uanachama wa VLAN wa kila bandari wakati trafiki ya lango zisiondoka bila kelele."
+        },
+        "ta": {
+            "title": "தளம் சுவிட்ச் பிரமாணம்",
+            "story": "நிதியம் அறிக்கைகள் File-Server க்கான கோப்பு கோரிக்கைகள் ஒருபோதும் பதிவேற்றப்படுவதில்லை. தனிதரமாக, ল்যாப் குழு பலித்தபடி File-Server க்கு பிங் செய்வது இன்று காலை முதல் தோல்வியடைந்துவிட்டுள்ளது என்று கூறுகிறது.",
+            "objective": "PC-Finance லிருந்து File-Server க்கு HTTP மற்றும் PC-Lab லிருந்து File-Server க்கு ICMP பிங் ஐ மீட்டெடுக்கவும்.",
+            "hints": [
+                "PC-Finance இன் கோரிக்கை VLAN-Switch-1F/Router-HQ இல் அதன் இயல்புநிலை கேட்வே இலிருந்து பதிலை பெறுவதே இல்லை; PC-Lab இன் பிங் Router-HQ ஐ அடைய முன் VLAN-Switch-1F இல் வெறுமனே இறந்துவிடும்.",
+                "VLAN-Switch-1F மற்றும் Router-HQ இடையேயான இணைப்பு நீக்கப்பட்டுவிட்டது, அனைத்து திசை வழி ட்ராஃபிக்கைத் தடுக்கிறது; தனியாக, PC-Lab இன் சுவிட்ச் போர்ட் அதன் சப்நெட்டின் மீதி பகுதியுடன் VLAN 20 இல் பதிலாக VLAN 30 இல் உள்ளது.",
+                "VLAN-Switch-1F இல், Router-HQ க்கு கேபிளை இணைத்து, போர்ட் 3 (PC-Lab) ஐ VLAN 20 க்கு அமைக்கவும்."
+            ],
+            "explanation": "இரண்டு சம்பந்தமற்ற குறைபாடுகள் குவியப்படலாம்: காணாமல் போன உடல் கேபிள் அனைத்து திசை வழி ட்ராஃபிக்கைத் தடைசெய்கிறது, அதே சமயம் தவறான VLAN க்கு நியुক்தమான போர்ட் ஒரு க்ளையன்ட்டை அதன் சப்நெட்டிலிருந்து பிரிக்கிறது. கேட்வே ட்ராஃபிக் வெளிமுகமாக மாறாத போது கேபிளின் நினைவியமிதி மற்றும் ஒவ்வொரு போர்ட்டின் VLAN உறுப்பினை சரிபார்க்கவும்."
+        },
+        "te": {
+            "title": "ఫ్లోర్ స్విచ్ చీకటి",
+            "story": "ఫైనాన్స్ File-Server కోసం ఫైల్ అభ్యర్థనలు ఎప్పుడూ లోడ్ కావు అని నివేదిస్తుంది. విడిగా, ల్యాబ్ టీమ్ File-Server కు పింగ్ చేయడం ఈ ఉదయం నుండి విఫలమైందని చెప్పింది.",
+            "objective": "PC-Finance నుండి File-Server కు HTTP మరియు PC-Lab నుండి File-Server కు ICMP పింగ్ ను పునరుద్ధరించండి.",
+            "hints": [
+                "PC-Finance యొక్క అభ్యర్థన VLAN-Switch-1F/Router-HQ వద్ద దాని డిఫాల్ట్ గేట్‌వే నుండి సమాధానం పొందలేదు; PC-Lab యొక్క పింగ్ Router-HQ కు చేరుకోవడానికి ముందు VLAN-Switch-1F వద్ద చనిపోతుంది.",
+                "VLAN-Switch-1F మరియు Router-HQ మధ్య లింక్ అనప్లగ్ చేయబడింది, అన్ని రూట్ ట్రాఫిక్‌ను నిరోధిస్తుంది; విడిగా, PC-Lab యొక్క స్విచ్ పోర్ట్ దాని సబ్‌నెట్ యొక్క మిగిలిన VLAN 20 కు బదులుగా VLAN 30 లో ఉంది.",
+                "VLAN-Switch-1F పై, Router-HQ కు కేబిల్ ను ప్లగ్ చేసి, పోర్ట్ 3 (PC-Lab) ను VLAN 20 కు సెట్ చేయండి."
+            ],
+            "explanation": "రెండు సంబంధం లేని లోపాలు అధికం కాగలవు: లేని భౌతిక కేబిల్ అన్ని రూట్ ట్రాఫిక్‌ను విరమిస్తుంది, అయితే తప్పుగా కేటాయించిన పోర్ట్ VLAN ఒక క్లయింట్‌ను దాని సబ్‌నెట్ నుండి వేరుచేస్తుంది. గేట్‌వే ట్రాఫిక్ నిశ్శబ్దంగా అదృశ్యమైనప్పుడు కేబిల్ టోపోలജీ మరియు ప్రతిটి పోర్ట్ VLAN సభ్యత్వం రెండూ తనిఖీ చేయండి."
+        },
+        "uk": {
+            "title": "Відключення комутатора поверху",
+            "story": "Фінанси повідомляють, що запити файлів на File-Server ніколи не завантажуються. Окремо, команда Lab каже, що пінг на File-Server також дає збої з цього ранку.",
+            "objective": "Відновіть HTTP від PC-Finance до File-Server та ICMP пінг від PC-Lab до File-Server.",
+            "hints": [
+                "Запит PC-Finance не отримує відповідь від його шлюзу на VLAN-Switch-1F/Router-HQ; пінг PC-Lab також гине прямо на VLAN-Switch-1F перед досягненням Router-HQ.",
+                "Канал між VLAN-Switch-1F та Router-HQ відключений, блокуючи весь маршрутизований трафік; крім того, порт комутатора PC-Lab перебуває у VLAN 30 замість VLAN 20 з рештою його підмережі.",
+                "На VLAN-Switch-1F підключіть кабель до Router-HQ та встановіть порт 3 (PC-Lab) на VLAN 20."
+            ],
+            "explanation": "Два не пов'язані між собою збої можуть накопичуватися: відсутній фізичний кабель блокує весь маршрутизований трафік, тоді як порт, призначений для неправильної VLAN, відокремлює клієнта від його власної підмережі. Коли трафік шлюзу безшумно зникає, перевірте як топологію кабелю, так і членство в VLAN кожного порту."
+        },
+        "ur": {
+            "title": "منزل سوئچ بلیک آؤٹ",
+            "story": "فنانس ٹیم کہہ رہی ہے کہ File-Server کو ان کی فائل کی درخواستیں کبھی لوڈ نہیں ہوتیں۔ الگ سے، لیب ٹیم کہتی ہے کہ File-Server کو ping کرنا آج صبح سے ناکام ہو رہا ہے۔",
+            "objective": "PC-Finance سے File-Server تک HTTP اور PC-Lab سے File-Server تک ICMP ping بحال کریں۔",
+            "hints": [
+                "PC-Finance کی درخواست اس کے Gateway VLAN-Switch-1F/Router-HQ سے کوئی جواب نہیں پاتی؛ PC-Lab کا ping بھی VLAN-Switch-1F پر ہی ختم ہو جاتا ہے اور Router-HQ تک نہیں پہنچتا۔",
+                "VLAN-Switch-1F اور Router-HQ کے درمیان کا لنک unplugged ہے، تمام routed traffic کو روک رہا ہے؛ الگ سے، PC-Lab کا switch port VLAN 30 میں ہے بجائے اپنے subnet کے ساتھ VLAN 20 کے۔",
+                "VLAN-Switch-1F پر، Router-HQ کو کیبل plug کریں، اور port 3 (PC-Lab) کو VLAN 20 پر سیٹ کریں۔"
+            ],
+            "explanation": "دو غیر متعلقہ خرابیاں ایک ساتھ ہو سکتی ہیں: missing physical cable تمام routed traffic کو توڑ دیتا ہے، جبکہ ایک port جو غلط VLAN میں assigned ہے اپنے subnet سے ایک client کو الگ تھلگ کر دیتا ہے۔ جب Gateway traffic خاموشی سے غائب ہو تو کیبل topology اور ہر port کی VLAN membership دونوں کو چیک کریں۔"
+        },
+        "zu": {
+            "title": "Umlinganiso Wesitishi Blackout",
+            "story": "I-Finance yehlela ukuthi amaholo abo ama-files ku-File-Server ayalukhuni ukufaka. Ngaziya, ithim ye-Lab ithi i-ping ku-File-Server ibhekile kusukela ngalesanga.",
+            "objective": "Buyisela i-HTTP evela ku-PC-Finance kuya ku-File-Server kanye ne-ICMP ping evela ku-PC-Lab kuya ku-File-Server.",
+            "hints": [
+                "I-request ye-PC-Finance ayikwazi ukuthola impendulo ku-gateway yayo ku-VLAN-Switch-1F/Router-HQ; i-ping ye-PC-Lab nazo ishona ngoba i-VLAN-Switch-1F ngaphambi kokuba ifike ku-Router-HQ.",
+                "Izixhweme phakathi kwe-VLAN-Switch-1F ne-Router-HQ zakhuliswe kuphela, zivimbela wonke umthwalo we-routed traffic; ngaziya, i-port yeswisi ye-PC-Lab isezandleni ze-VLAN 30 kunokuba ibe ne-VLAN 20 nje ngenye into ehlanganisiwe nayo.",
+                "Ku-VLAN-Switch-1F, xhuma ukuxhuma ku-Router-HQ, futhi setha i-port 3 (PC-Lab) kuya ku-VLAN 20."
+            ],
+            "explanation": "Izimpazamo ezimbili ezingahlobene zingase zimane ndawonye: umkela we-physical cable owalahlekile uyabethula umthwalo we-routed traffic, kuyilapho i-port emangeziwe ku-VLAN engalungile iyaluleka i-client efana nenethiwekhi yayo. Bheka kokubili i-topology yekebula kanye nobulungu be-VLAN be-port ngayinye lapho umthwalo we-gateway unyamalala nokungikhankanywa."
+        },
+        "am": {
+            "title": "ፎሎር ስዊች ብሉኦት",
+            "story": "ፋይናንስ File-Server ወደ ስላቸውን ፋይል ጥያቄዎች አፈ ሪፖርቶች ፋይልይ ፊዬ ምንም ጊዜ አይጫኑም። በተለየ ሁኔታ ላብ ቡድን File-Server ወደ ping ከዛሬ ምሽት ጀምሮ ወድቅ እንደ ተባለ።",
+            "objective": "HTTP ከ PC-Finance እስከ File-Server ወደ ይመልሱ እና ICMP ping ከ PC-Lab እስከ File-Server ይመልሱ።",
+            "hints": [
+                "PC-Finance ጥያቄ ከ VLAN-Switch-1F/Router-HQ ያለው ዋና ሸንተረር ምላሽ አያገኝም; PC-Lab ping እንዲሁ VLAN-Switch-1F ላይ ሞቶ Router-HQ ላይ ደርሷል።",
+                "VLAN-Switch-1F እና Router-HQ መካከል ያለ ተያያዥ ገመድ ወጥተዋል, ሁሉም የማዘዋወሪያ ትራፊክ ታግዶ; በተለየ ሁኔታ, PC-Lab ቅደም ተከተል ሰአት ስዊች ፖርት VLAN 30 ውስጥ ተቀመጠ ከቤተ ታህሳሳዎቹ ተመሳሳይ ቤተ ታህሳሳዊ ስብ 20 ይልቅ።",
+                "VLAN-Switch-1F ላይ, Router-HQ ወደ ገመድ ይሰካሉ, እና ፖርት 3 (PC-Lab) VLAN 20 ተዘጋጅ።"
+            ],
+            "explanation": "ሁለት ያልተዛመደ ስህተቶች የተደራቢ ይችላሉ: የጣሱ አካላዊ ገመድ ሁሉ የማዘዋወሪያ ትራፊክ ሲስሙ, ስርወ ዋና ሸንተረር ትራፊክ 조용히አጥነቅ።"
+        }
+    }
+}
