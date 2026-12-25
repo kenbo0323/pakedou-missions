@@ -1,0 +1,1207 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-01",
+    "number": 103,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": true,
+    "archetype": "lb_farm",
+    "faultIds": [
+        "lb_no_backend",
+        "wrong_default_gateway"
+    ],
+    "concepts": [
+        "load-balancer",
+        "physical-link",
+        "default-gateway"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Sales",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.21.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.16.10",
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.21.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "ipAddress": "10.0.16.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-lb1": {
+                "id": "dev-lb1",
+                "type": "LOAD_BALANCER",
+                "name": "LB-Web",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-lb1-p0",
+                        "index": 0,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.16.10",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p1",
+                        "index": 1,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p2",
+                        "index": 2,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p3",
+                        "index": 3,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p4",
+                        "index": 4,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p5",
+                        "index": 5,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p6",
+                        "index": 6,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p7",
+                        "index": 7,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "App-01",
+                "x": 80.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.16.1",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.16.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server2": {
+                "id": "dev-server2",
+                "type": "SERVER",
+                "name": "App-02",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server2-p0",
+                        "index": 0,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.16.2",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p1",
+                        "index": 1,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p2",
+                        "index": 2,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p3",
+                        "index": 3,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.16.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server3": {
+                "id": "dev-server3",
+                "type": "SERVER",
+                "name": "App-03",
+                "x": 320.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server3-p0",
+                        "index": 0,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.16.3",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p1",
+                        "index": 1,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p2",
+                        "index": 2,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p3",
+                        "index": 3,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.16.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-lb1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-lb1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-lb1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-router1",
+            "dev-lb1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 4
+    },
+    "text": {
+        "en": {
+            "title": "Storefront Down During the Rush",
+            "story": "Sales staff report the company storefront site has been completely unreachable since this morning's holiday traffic surge began. PC-Sales cannot load the page at all, no matter how many times it retries.",
+            "objective": "Get an HTTP GET from PC-Sales to LB-Web to succeed.",
+            "hints": [
+                "The packet from PC-Sales never gets forwarded past its own first hop, and separately, LB-Web has nowhere to send traffic on to once reached.",
+                "PC-Sales is pointed at LB-Web itself as its gateway instead of an actual router, so it can't route out at all; meanwhile LB-Web sits disconnected from App-01, App-02 and App-03.",
+                "Set PC-Sales's default gateway to 10.0.21.254, and connect cables from LB-Web to App-01, App-02, and App-03."
+            ],
+            "explanation": "A client's default gateway must be an actual router, not just any device on the network — otherwise packets can't be forwarded onward. Also, a load balancer is only useful once it has live cabled links to the backend servers it's meant to distribute traffic across."
+        },
+        "ja": {
+            "title": "繁忙期に店舗サイトがダウン",
+            "story": "休日セールで朝からアクセスが急増した直後、会社の店舗サイトに全くアクセスできないと営業担当者から報告がありました。PC-Salesは何度再試行してもページを読み込めません。",
+            "objective": "PC-SalesからLB-Webへの HTTP GET を成功させること。",
+            "hints": [
+                "PC-Salesから送られたパケットは最初の中継先(ネクストホップ)より先に進めません。また別の問題として、LB-Webには届いた後の転送先がありません。",
+                "PC-Salesはデフォルトゲートウェイとして実際のルーターではなくLB-Web自身を指定してしまっているため、外部へ経路を通せません。一方、LB-WebはApp-01、App-02、App-03から切り離された状態です。",
+                "PC-Salesのデフォルトゲートウェイを10.0.21.254に設定し、LB-WebからApp-01、App-02、App-03へケーブルを接続してください。"
+            ],
+            "explanation": "クライアントのデフォルトゲートウェイは、ネットワーク上の任意の機器ではなく、実際のルーターである必要があります。そうでないとパケットを先へ転送できません。また、ロードバランサーは、トラフィックの振り分け先となるバックエンドサーバーへの配線が実際につながっていて初めて機能します。"
+        },
+        "zh-CN": {
+            "title": "高峰期店铺宕机",
+            "story": "销售人员报告说，公司店铺网站自今早假期流量激增以来，一直完全无法访问。PC-Sales 无论尝试多少次都无法加载页面。",
+            "objective": "使 PC-Sales 向 LB-Web 发送的 HTTP GET 请求成功。",
+            "hints": [
+                "来自 PC-Sales 的数据包永远无法转发到第一跳之外，同时 LB-Web 也无处转发到达它的流量。",
+                "PC-Sales 把 LB-Web 本身设置为其网关而不是真正的 router，导致无法路由转发；同时 LB-Web 与 App-01、App-02 和 App-03 断开连接。",
+                "将 PC-Sales 的默认网关设置为 10.0.21.254，并连接电缆从 LB-Web 连到 App-01、App-02 和 App-03。"
+            ],
+            "explanation": "客户端的默认网关必须是真正的 Router，而不是网络上的任何其他设备——否则数据包无法转发。此外，负载均衡器只有在与其应该分发流量的后端 Server 建立了有效的物理连接后，才能正常工作。"
+        },
+        "zh-TW": {
+            "title": "高峰期店鋪中斷",
+            "story": "銷售人員報告公司店鋪網站自今早假期流量激增以來，一直完全無法連接。PC-Sales 無論嘗試多少次都無法載入頁面。",
+            "objective": "使 PC-Sales 向 LB-Web 傳送的 HTTP GET 要求成功。",
+            "hints": [
+                "來自 PC-Sales 的封包永遠無法轉發到第一跳之外，同時 LB-Web 也無處轉發到達它的流量。",
+                "PC-Sales 把 LB-Web 本身設定為其閘道而不是真正的 Router，導致無法路由轉發；同時 LB-Web 與 App-01、App-02 和 App-03 斷開連接。",
+                "將 PC-Sales 的預設閘道設定為 10.0.21.254，並連接纜線從 LB-Web 連到 App-01、App-02 和 App-03。"
+            ],
+            "explanation": "客戶端的預設閘道必須是真正的 Router，而不是網路上的任何其他裝置——否則封包無法轉發。此外，負載平衡器只有在與其應該分配流量的後端 Server 建立了有效的實體連接後，才能正常運作。"
+        },
+        "ko": {
+            "title": "쇼핑몰 피크 시간 중단",
+            "story": "판매 담당자들이 회사 쇼핑몰 웹사이트가 오늘 아침 휴일 트래픽 급증 이후 완전히 접속 불가능하다고 보고했습니다. PC-Sales는 몇 번을 재시도해도 페이지를 로드할 수 없습니다.",
+            "objective": "PC-Sales에서 LB-Web로의 HTTP GET 요청이 성공하도록 하세요.",
+            "hints": [
+                "PC-Sales에서 나온 패킷이 첫 번째 홉을 넘어 전달되지 않으며, 동시에 LB-Web도 도착한 트래픽을 전달할 곳이 없습니다.",
+                "PC-Sales가 LB-Web 자체를 실제 Router가 아닌 기본 게이트웨이로 지정하고 있어서 라우팅이 전혀 작동하지 않습니다. 한편 LB-Web은 App-01, App-02, App-03과 연결이 끊어져 있습니다.",
+                "PC-Sales의 기본 게이트웨이를 10.0.21.254로 설정하고, LB-Web에서 App-01, App-02, App-03으로 케이블을 연결하세요."
+            ],
+            "explanation": "클라이언트의 기본 게이트웨이는 네트워크 상의 임의의 장치가 아니라 실제 Router여야 합니다. 그렇지 않으면 패킷이 전달될 수 없습니다. 또한 Load Balancer는 트래픽을 분배해야 하는 백엔드 Server들과의 활성 케이블 연결이 있어야만 유용합니다."
+        },
+        "es": {
+            "title": "Tienda en línea caída durante la prisa",
+            "story": "El personal de ventas informa que el sitio de la tienda de la empresa ha estado completamente inaccesible desde que comenzó el aumento del tráfico navideño esta mañana. PC-Sales no puede cargar la página, sin importar cuántas veces lo intente.",
+            "objective": "Lograr que una solicitud HTTP GET de PC-Sales a LB-Web sea exitosa.",
+            "hints": [
+                "El paquete de PC-Sales nunca se reenvía más allá del primer salto, y además, LB-Web no tiene lugar para reenviar el tráfico que llega a él.",
+                "PC-Sales está configurado con LB-Web como su gateway en lugar de un Router real, por lo que no puede enrutar; mientras tanto, LB-Web está desconectado de App-01, App-02 y App-03.",
+                "Configure el gateway predeterminado de PC-Sales a 10.0.21.254 y conecte cables desde LB-Web a App-01, App-02 y App-03."
+            ],
+            "explanation": "El gateway predeterminado de un cliente debe ser un Router real, no cualquier dispositivo de la red; de lo contrario, los paquetes no se pueden reenviar. Además, un Load Balancer solo es útil cuando tiene conexiones cableadas activas a los Server backend que se supone debe distribuir el tráfico."
+        },
+        "pt-BR": {
+            "title": "Loja Online em Queda Durante o Pico",
+            "story": "Os funcionários de vendas relatam que o site da loja da empresa ficou completamente inacessível desde que o aumento de tráfego de feriados começou esta manhã. PC-Sales não consegue carregar a página, não importa quantas vezes tente.",
+            "objective": "Conseguir que uma requisição HTTP GET de PC-Sales para LB-Web seja bem-sucedida.",
+            "hints": [
+                "O pacote de PC-Sales nunca é encaminhado além do primeiro salto, e além disso, LB-Web não tem para onde enviar o tráfego que chega até ele.",
+                "PC-Sales está apontado para LB-Web como seu gateway em vez de um Router real, então não consegue rotear; enquanto isso, LB-Web está desconectado de App-01, App-02 e App-03.",
+                "Defina o gateway padrão de PC-Sales para 10.0.21.254 e conecte cabos de LB-Web para App-01, App-02 e App-03."
+            ],
+            "explanation": "O gateway padrão de um cliente deve ser um Router real, não apenas qualquer dispositivo na rede — caso contrário, os pacotes não podem ser encaminhados. Além disso, um Load Balancer só é útil quando tem ligações de cabo ativas para os Server backend que devem distribuir o tráfego."
+        },
+        "de": {
+            "title": "Verkaufsseite bei Rushhour down",
+            "story": "Verkaufsmitarbeiter berichten, dass die Unternehmensverkaufsseite seit dem Morgen, als der Feiertagsverkehr anstieg, völlig unerreichbar ist. PC-Sales kann die Seite überhaupt nicht laden, egal wie oft es versucht.",
+            "objective": "Einen HTTP GET von PC-Sales zu LB-Web erfolgreich durchführen.",
+            "hints": [
+                "Das Paket von PC-Sales wird nicht über seinen ersten Hop weitergeleitet, und separat hat LB-Web nirgendwo hin, um Datenverkehr weiterzuleiten.",
+                "PC-Sales zeigt auf LB-Web selbst als Standard-Gateway statt auf einen echten Router, daher kann es überhaupt nicht weiterleiten; LB-Web ist unterdessen von App-01, App-02 und App-03 getrennt.",
+                "Stellen Sie den Standard-Gateway von PC-Sales auf 10.0.21.254 ein, und verbinden Sie Kabel von LB-Web mit App-01, App-02 und App-03."
+            ],
+            "explanation": "Das Standard-Gateway eines Clients muss ein echter Router sein, nicht einfach ein beliebiges Gerät im Netzwerk — sonst können Pakete nicht weitergeleitet werden. Außerdem ist ein Load Balancer nur nützlich, wenn er aktive verlegte Verbindungen zu den Backend-Servern hat, über die er Datenverkehr verteilen soll."
+        },
+        "fr": {
+            "title": "Vitrine fermée pendant la ruée",
+            "story": "Le personnel commercial signale que le site de la vitrine de l'entreprise est complètement inaccessible depuis le début de la montée du trafic des fêtes ce matin. PC-Sales ne peut pas charger la page du tout, peu importe combien de fois elle réessaie.",
+            "objective": "Faire réussir une requête HTTP GET de PC-Sales vers LB-Web.",
+            "hints": [
+                "Le paquet de PC-Sales ne franchit jamais son premier saut suivant, et séparément, LB-Web n'a nulle part où envoyer le trafic une fois atteint.",
+                "PC-Sales pointe vers LB-Web lui-même comme passerelle par défaut au lieu d'un vrai routeur, donc il ne peut pas router du tout; pendant ce temps, LB-Web reste déconnecté de App-01, App-02 et App-03.",
+                "Configurez la passerelle par défaut de PC-Sales sur 10.0.21.254, et branchez des câbles de LB-Web vers App-01, App-02 et App-03."
+            ],
+            "explanation": "La passerelle par défaut d'un client doit être un vrai routeur, pas simplement n'importe quel appareil du réseau — sinon les paquets ne peuvent pas être acheminés. De plus, un répartiteur de charge n'est utile que s'il a des connexions câblées actives vers les serveurs de backend qu'il est censé distribuer entre eux."
+        },
+        "hi": {
+            "title": "छुट्टी की भीड़ के दौरान स्टोरफ्रंट डाउन",
+            "story": "बिक्रय कर्मचारी बताते हैं कि कंपनी के स्टोरफ्रंट साइट आज सुबह छुट्टी की ट्रैफिक बढ़ने के बाद से पूरी तरह अप्राप्य हो गया है। PC-Sales बिल्कुल भी पेज लोड नहीं कर सकता, चाहे वह कितनी भी बार कोशिश करे।",
+            "objective": "PC-Sales से LB-Web तक HTTP GET सफल होना चाहिए।",
+            "hints": [
+                "PC-Sales से पैकेट अपने पहले हॉप से आगे कभी नहीं भेजा जाता, और अलग से, LB-Web के पास ट्रैफिक भेजने के लिए कहीं नहीं है।",
+                "PC-Sales वास्तविक राउटर के बजाय अपने डिफ़ॉल्ट गेटवे के रूप में LB-Web को ही इंगित करता है, इसलिए यह बिल्कुल भी रूट नहीं कर सकता; इस बीच LB-Web App-01, App-02 और App-03 से डिस्कनेक्ट है।",
+                "PC-Sales का डिफ़ॉल्ट गेटवे 10.0.21.254 पर सेट करें, और LB-Web से App-01, App-02 और App-03 तक केबल कनेक्ट करें।"
+            ],
+            "explanation": "क्लाइंट का डिफ़ॉल्ट गेटवे एक वास्तविक राउटर होना चाहिए, नेटवर्क पर सिर्फ कोई भी डिवाइस नहीं — अन्यथा पैकेट आगे नहीं भेजे जा सकते। साथ ही, लोड बैलेंसर तब तक उपयोगी है जब तक इसके पास बैकएंड सर्वर से लाइव केबल लिंक हों जिनमें वह ट्रैफिक वितरित करने के लिए बना है।"
+        },
+        "id": {
+            "title": "Toko Online Tutup di Jam Sibuk",
+            "story": "Staf penjualan melaporkan bahwa situs toko online perusahaan sepenuhnya tidak dapat diakses sejak lalu lintas liburan pagi ini mulai meningkat. PC-Sales tidak dapat memuat halaman sama sekali, berapa pun berkali-kali mencoba.",
+            "objective": "Jadikan HTTP GET dari PC-Sales ke LB-Web berhasil.",
+            "hints": [
+                "Paket dari PC-Sales tidak pernah diteruskan melampaui hop pertamanya sendiri, dan terpisah, LB-Web tidak memiliki tempat untuk mengirim lalu lintas setelah tercapai.",
+                "PC-Sales menunjuk ke LB-Web itu sendiri sebagai Gateway Default daripada router sebenarnya, jadi tidak bisa merutekan sama sekali; sementara itu LB-Web terputus dari App-01, App-02 dan App-03.",
+                "Atur Gateway Default PC-Sales ke 10.0.21.254, dan hubungkan kabel dari LB-Web ke App-01, App-02, dan App-03."
+            ],
+            "explanation": "Gateway Default klien harus merupakan router sebenarnya, bukan hanya perangkat apa pun di jaringan — jika tidak, paket tidak dapat diteruskan. Juga, Load Balancer hanya berguna jika memiliki tautan kabel langsung ke Server backend yang seharusnya mendistribusikan lalu lintas di antara mereka."
+        },
+        "ru": {
+            "title": "Витрина магазина недоступна в период пиковых нагрузок",
+            "story": "Сотрудники отдела продаж сообщают, что витрина компании стала полностью недоступна с начала утреннего наплыва праздничного трафика. PC-Sales вообще не может загрузить страницу, независимо от количества попыток.",
+            "objective": "Убедиться, что HTTP GET от PC-Sales к LB-Web успешен.",
+            "hints": [
+                "Пакет от PC-Sales никогда не передается дальше его первого узла, и отдельно, LB-Web некуда отправлять трафик, как только он достигнут.",
+                "PC-Sales указывает на сам LB-Web в качестве Шлюза по умолчанию вместо реального маршрутизатора, поэтому он вообще не может маршрутизировать; в то же время LB-Web отключен от App-01, App-02 и App-03.",
+                "Установите Шлюз по умолчанию PC-Sales на 10.0.21.254 и подключите кабели от LB-Web к App-01, App-02 и App-03."
+            ],
+            "explanation": "Шлюз по умолчанию клиента должен быть реальным маршрутизатором, а не просто любым устройством в сети — иначе пакеты не могут быть перенаправлены. Кроме того, балансировщик нагрузки полезен только при наличии активных кабельных соединений с серверами-корпусов, между которыми он должен распределять трафик."
+        },
+        "it": {
+            "title": "Negozio Online Fermo Durante l'Afflusso",
+            "story": "Il personale di vendita segnala che il sito di e-commerce dell'azienda è completamente irraggiungibile da questa mattina quando è iniziato l'aumento del traffico festivo. PC-Sales non riesce a caricare la pagina in nessun modo, nonostante i numerosi tentativi.",
+            "objective": "Fare in modo che una richiesta HTTP GET da PC-Sales a LB-Web abbia successo.",
+            "hints": [
+                "Il pacchetto da PC-Sales non viene mai inoltrato oltre il suo primo hop, e separatamente, LB-Web non ha dove inviare il traffico una volta raggiunto.",
+                "PC-Sales è configurato con LB-Web stesso come gateway predefinito invece di un router vero, quindi non può instradare il traffico; mentre LB-Web è disconnesso da App-01, App-02 e App-03.",
+                "Imposta il gateway predefinito di PC-Sales a 10.0.21.254 e collega i cavi da LB-Web a App-01, App-02 e App-03."
+            ],
+            "explanation": "Un gateway predefinito di un Client deve essere un Router vero, non solo un dispositivo qualsiasi sulla rete — altrimenti i pacchetti non possono essere inoltrati. Inoltre, un Load Balancer è utile solo quando ha collegamenti via cavo funzionanti ai Server backend che deve distribuire il traffico tra loro."
+        },
+        "tr": {
+            "title": "Vitrin Yoğun Saatlerde Devre Dışı",
+            "story": "Satış personeli, şirketin e-ticaret sitesine bu sabahtan beri tatil trafiği artışı başladıktan sonra hiç erişilemiyor olduğunu bildirmektedir. PC-Sales ne kadar çok denerse desin sayfayı hiç yükleyemiyor.",
+            "objective": "PC-Sales'ten LB-Web'e yapılacak bir HTTP GET isteğinin başarılı olmasını sağlayın.",
+            "hints": [
+                "PC-Sales'ten gelen paket hiçbir zaman kendi ilk sıçramasının ötesine iletilmiyor ve ayrı olarak, LB-Web'in ulaşıldığında trafiği göndereceği bir yeri yok.",
+                "PC-Sales, gerçek bir Router yerine LB-Web'in kendisini varsayılan ağ geçidi olarak işaret ediyor, bu nedenle hiç yönlendiremiyor; aynı zamanda LB-Web, App-01, App-02 ve App-03'ten ayrı durumda.",
+                "PC-Sales'in varsayılan ağ geçidini 10.0.21.254 olarak ayarlayın ve LB-Web'den App-01, App-02 ve App-03'e kablolar bağlayın."
+            ],
+            "explanation": "Bir Client'in varsayılan ağ geçidi gerçek bir Router olmalı, ağdaki herhangi bir cihaz değil — aksi takdirde paketler ileri gönderilemez. Ayrıca, bir Load Balancer ancak trafiği dağıtması gereken backend Sunucuların bağlı ve çalışan kablolu bağlantıları olduğunda faydalıdır."
+        },
+        "th": {
+            "title": "ร้านค้าออนไลน์หยุดชะงักในช่วงเวลาศิลปะ",
+            "story": "เจ้าหน้าที่ขายรายงานว่าเว็บไซต์อีคอมเมิร์ซของบริษัทเข้าไม่ได้เลยตั้งแต่เช้านี้ที่ทราฟิกวันหยุดเพิ่มขึ้น PC-Sales ไม่สามารถโหลดหน้าได้เลยไม่ว่าจะลองกี่ครั้ง",
+            "objective": "ทำให้ HTTP GET จาก PC-Sales ไปยัง LB-Web สำเร็จได้",
+            "hints": [
+                "แพ็กเก็ตจาก PC-Sales ไม่ถูกส่งต่อไปนอกฮ็อปแรกของมันเลย และแยกจากนั้น LB-Web ไม่มีที่ไหนที่จะส่งทราฟิกต่อเมื่อถึงแล้ว",
+                "PC-Sales ชี้ไปที่ LB-Web เอง เป็นเกตเวย์เริ่มต้นแทนที่จะเป็น Router จริง ดังนั้นจึงไม่สามารถเส้นทางได้เลย ส่วน LB-Web ถูกตัดการเชื่อมต่อจาก App-01, App-02 และ App-03",
+                "ตั้งค่าเกตเวย์เริ่มต้นของ PC-Sales เป็น 10.0.21.254 และเชื่อมต่อสายเคเบิลจาก LB-Web ไปยัง App-01, App-02 และ App-03"
+            ],
+            "explanation": "เกตเวย์เริ่มต้นของ Client ต้องเป็น Router จริง ไม่ใช่แค่อุปกรณ์ใดๆ บนเครือข่าย — มิฉะนั้นแพ็กเก็ตจะไม่สามารถส่งต่อได้ นอกจากนี้ Load Balancer จะมีประโยชน์เมื่อมีการเชื่อมต่อสายเคเบิลที่ใช้งานอยู่กับ Server backend ที่จะกระจายทราฟิกไปยังมันเท่านั้น"
+        },
+        "vi": {
+            "title": "Cửa Hàng Trực Tuyến Dừng Hoạt Động Khi Cao Điểm",
+            "story": "Nhân viên bán hàng báo cáo rằng trang web thương mại điện tử của công ty hoàn toàn không thể truy cập được kể từ sáng nay khi lưu lượng truy cập dịp lễ tăng. PC-Sales không thể tải trang bất kể cố gắng bao nhiêu lần.",
+            "objective": "Làm cho yêu cầu HTTP GET từ PC-Sales đến LB-Web thành công.",
+            "hints": [
+                "Gói tin từ PC-Sales không bao giờ được chuyển tiếp vượt qua hop đầu tiên của nó, và riêng biệt, LB-Web không có nơi nào để gửi lưu lượng truy cập khi đã tới được.",
+                "PC-Sales được trỏ đến chính LB-Web làm cổng mặc định thay vì một Router thực sự, nên nó không thể định tuyến ra ngoài được; trong khi đó LB-Web bị ngắt kết nối từ App-01, App-02 và App-03.",
+                "Đặt cổng mặc định của PC-Sales thành 10.0.21.254 và kết nối cáp từ LB-Web đến App-01, App-02 và App-03."
+            ],
+            "explanation": "Cổng mặc định của một Client phải là một Router thực sự, không phải chỉ bất kỳ thiết bị nào trên mạng — nếu không gói tin sẽ không thể được chuyển tiếp. Ngoài ra, một Load Balancer chỉ hữu ích khi nó có các kết nối cáp hoạt động tới các Máy chủ backend mà nó sẽ phân phối lưu lượng truy cập qua."
+        },
+        "af": {
+            "title": "Winkel Af Tydens Spitsverkeer",
+            "story": "Verkoopersoneel rapporteer dat die maatskappy se e-handelswebwerf heeltemal onbereikbaar is sedert vanoggend se toename in vakansieverkeer. PC-Sales kan die bladsy glad nie laai nie, ongeag hoeveel keer dit probeer.",
+            "objective": "Maak 'n HTTP GET van PC-Sales na LB-Web suksesvol.",
+            "hints": [
+                "Die pakket van PC-Sales word nooit verder as sy eerste hop deurgestuur nie, en apart, LB-Web het nêrens om verkeer heen te stuur nadat dit bereik is nie.",
+                "PC-Sales wys na LB-Web self as sy verstek-gateway in plaas van 'n werklike Router, dus kan dit niks heen stuur nie; intussen is LB-Web ontkoppel van App-01, App-02 en App-03.",
+                "Stel PC-Sales se verstek-gateway op 10.0.21.254, en verbind kabels van LB-Web na App-01, App-02 en App-03."
+            ],
+            "explanation": "'n Verstek-gateway van 'n Client moet 'n werklike Router wees, nie net enige toestel op die netwerk nie — anders kan pakkette nie deurgestuur word nie. Ook is 'n Load Balancer net nuttig wanneer dit lewende kabelverbindings na die backend Servers het waaraan dit verkeer moet versprei."
+        },
+        "am": {
+            "title": "የሱቅ ግንባር በአደንዋ ወቅት ታህታሪ ነበር",
+            "story": "የሽያጭ ሠራተኞች የኩባንያው የሱቅ ግንባር ጣቢያ ከዛሬ ጠዋት ፈሎ ሚዛን የባህል ትራፊክ መጨመር ጀምር ጀምሮ ሙሉ በሙሉ ወደ ተደራሽ የላ ብለዋል። PC-Sales ስንት ጊዜ ቢሞከር ሌላ ምንም ሳያደርግ ገጹን ሊጫነው አቅቶ ነበር።",
+            "objective": "HTTP GET ከ PC-Sales ወደ LB-Web መጓዙ ስኬታማ ሆኑ።",
+            "hints": [
+                "ከ PC-Sales ያለው ፓኬት በራሱ ምንጭ ሆፕ ሊራቅ አሸንፎ ሊበር ነበር እንዲሁም በተናጠል LB-Web ትራፊክን ወደ ሌላ ቦታ ወደ መላክ ምንም ቦታ ነበረበት።",
+                "PC-Sales ራሱ LB-Web ራሱን ትክክለኛ ራውተር ሳይሆን የራሱ ደንብ ጌትዌይ አድርገው ያመለክታሉ ስለዚህ ሊመለሱ አይችሉም: ሁለተኛው LB-Web ከ App-01 App-02 እና App-03 ተገንጥሎ ይቆማል።",
+                "PC-Sales ቅደም ጌትዌይ ወደ 10.0.21.254 ተኀድ ይሇቅ (ሳኪ ከ LB-Web ወደ App-01 App-02 እና App-03 ተገቅዘዋሉ።"
+            ],
+            "explanation": "የክライент ነባሪ ጌትዌይ ትክክለኛ ራውተር መሆን አለበት በቀላሉ በአውታረ መረብ ላይ ሌላ ማንኛውም መሳሪያ ሳይሆን፡ ሌላ ፓኬትስ ወደ ሌላ ቦታ ሊይዙ አይችሉም። እንዲሁም ሚዛን ሚዛን ከድህረ ጀርባ አገልግሎቶች ጋር ተገናኝቶ ሲያውቅ ዋጋ ያለበት ስለ ሚዛን ሞድል።"
+        },
+        "ar": {
+            "title": "واجهة المتجر معطلة أثناء الذروة",
+            "story": "يرسل الموظفون العاملون بقسم المبيعات بلاغات عن تعطل موقع واجهة المتجر الخاصة بالشركة بشكل كامل منذ بدء حركة المرور العالية في الصباح بمناسبة العطلة. PC-Sales لا يستطيع تحميل الصفحة على الإطلاق، بغض النظر عن عدد المحاولات.",
+            "objective": "إنجاح طلب HTTP GET من PC-Sales إلى LB-Web.",
+            "hints": [
+                "حزمة البيانات من PC-Sales لا تتجاوز الحفرة الأولى الخاصة بها، وبشكل منفصل، LB-Web لا يملك مكان لإرسال حركة المرور إليه.",
+                "PC-Sales موجهة نحو LB-Web نفسه كبوابة افتراضية بدلاً من جهاز توجيه فعلي، لذا لا يمكنها التوجيه على الإطلاق؛ بينما LB-Web مقطوعة عن App-01 و App-02 و App-03.",
+                "عيّن البوابة الافتراضية الخاصة بـ PC-Sales إلى 10.0.21.254، وقم بتوصيل الكابلات من LB-Web إلى App-01 و App-02 و App-03."
+            ],
+            "explanation": "يجب أن تكون البوابة الافتراضية للعميل جهاز توجيه فعلي وليس أي جهاز آخر على الشبكة - وإلا فلن تتمكن الحزم من التقدم للأمام. كما أن موازن الحمل لا يكون مفيداً إلا عندما يكون لديه روابط كابلية حية لخوادم النهاية الخلفية المقصودة لتوزيع حركة المرور عليها."
+        },
+        "az": {
+            "title": "Mağaza Fasadı Yoğun Saatlarda Qətin Idi",
+            "story": "Satış personali şirkətin mağaza fasadı saytının bu sabahdan başlayan bayram yolunun artması sürüsündən etibarən tamamilə əlçatmazlığından söhbət edirlər. PC-Sales neçə dəfə cəhd etsə belə səhifəni yükləyə bilmir.",
+            "objective": "PC-Sales tərəfindən LB-Web tərəfə HTTP GET sorğusu uğurlu olsun.",
+            "hints": [
+                "PC-Sales tərəfindən gələn paketi ilk sıçrama keçərək irəliyə göndərilmir, ayrıca, LB-Web-in trafikini irəliyə göndərmək üçün heç bir yeri yoxdur.",
+                "PC-Sales, LB-Web-in özünü həqiqi router əvəzinə defolt şlüz olaraq göstərir, buna görə heç de marşrutlaşdıra bilmir; eynilə LB-Web, App-01, App-02 və App-03-dən qopuqdur.",
+                "PC-Sales-in defolt şlüzünü 10.0.21.254-ə təyin edin və LB-Web-dən App-01, App-02 və App-03-ə kabel bağlantıları qurun."
+            ],
+            "explanation": "Müştərinin defolt şlüzü şəbəkədəki hər hansı cihaz deyil, əsl bir router olmalıdır - əks halda paketlər irəliyə ötürülə bilməz. Həmçinin, bir yük balanslaması, trafikini paylamaq üçün nəzərdə tutulan backend serverlərinə canlı kabel bağlantıları olduqda faydalıdır."
+        },
+        "be": {
+            "title": "Вітрына Крамы Падая Падчас Пік",
+            "story": "Персанал адзелу продажаў паведамляе, што вітрына інтэрнет-сайт компаніі становіцца цалкам недаступны з момента начала пакупалоў удзельнікаў у паход сыегоннавай адпаведнай адпусцы. PC-Sales не можа загрузіць старонку зусім, незалежна ад колькасці спроб.",
+            "objective": "Запыт HTTP GET ад PC-Sales да LB-Web павінен быць адкопціяваны.",
+            "hints": [
+                "Пакет ад PC-Sales не перадаецца даль яго перавага першага переходу, і асобна LB-Web не мае кровы траку для перадачы далей.",
+                "PC-Sales ўказана на LB-Web сам па сабе як бракеу па змаўчанні замест рэальнага маршрутызатара, таму не можа марш руціяваць вообще; а LB-Web адключаны ад App-01, App-02 і App-03.",
+                "Уставіце Шлюз па змаўчанні PC-Sales на 10.0.21.254 і приданьяйце кабелі ад LB-Web да App-01, App-02 і App-03."
+            ],
+            "explanation": "Шлюз па змаўчанні клієнта павінен быць настоящы маршрутызатар, а не проста які-небудзь прыбор на сетцы - інакш пакеты не могуць быць перадаваны дальшэ. Акрамя таго, балансіроўка нагрузкі карысная толькі тады, калі ў яе ёсьць жывыя кабельныя сувязі да паведамленных сэрвэраў прыёму трафіку, якія яна павінна раздаць."
+        },
+        "bg": {
+            "title": "Витрина на магазин е невалидна по време на пик",
+            "story": "Персоналът от продажби съобщава, че витрина на магазин на компанията е напълно недостъпна от началото на нарастване на трафика за празници тази сутрин. PC-Sales не може да зареди страницата, независимо колко пъти се опитва.",
+            "objective": "Задълженост HTTP GET от PC-Sales до LB-Web да успее.",
+            "hints": [
+                "Пакетът от PC-Sales никога не се предава след собствената му първа скок и отделно LB-Web няма къде да пренесе трафик нататък.",
+                "PC-Sales е насочена към LB-Web самия като шлюз по подразбиране вместо реален маршрутизатор, затова не може да маршрутизира вообще; междувременно LB-Web е отключена от App-01, App-02 и App-03.",
+                "Задайте Шлюз по подразбиране на PC-Sales на 10.0.21.254 и свържете кабели от LB-Web към App-01, App-02 и App-03."
+            ],
+            "explanation": "Шлюзът по подразбиране на клиента трябва да бъде реален маршрутизатор, а не само всеки друг apарат на мрежата - в противен случай пакетите не могат да бъдат предадени нататък. Също така балансьор на натоварването е полезен само когато има живи кабелни връзки към backend серверите, за които е предназначен да разпределя трафика."
+        },
+        "bn": {
+            "title": "স্টোরফ্রন্ট ব্যস্ততার সময় ডাউন",
+            "story": "বিক্রয় কর্মীরা রিপোর্ট করেছেন যে আজ সকালে ছুটির দিনের ট্রাফিক বৃদ্ধি শুরু হওয়ার পর থেকে কোম্পানির স্টোরফ্রন্ট সাইট সম্পূর্ণভাবে অ্যাক্সেসযোগ্য নয়। PC-Sales যতবারই পুনরায় চেষ্টা করুক না কেন পৃষ্ঠা লোড করতে পারে না।",
+            "objective": "PC-Sales থেকে LB-Web এ একটি HTTP GET সফল হওয়া নিশ্চিত করুন।",
+            "hints": [
+                "PC-Sales থেকে আসা প্যাকেট এর নিজের প্রথম হপের বাইরে কখনও ফরওয়ার্ড হয় না, এবং আলাদাভাবে, LB-Web এর কাছে ট্রাফিক পৌঁছানোর পরে পাঠানোর জায়গা নেই।",
+                "PC-Sales এর ডিফল্ট গেটওয়ে হিসাবে LB-Web নিজেই নির্দেশিত, প্রকৃত রাউটারের পরিবর্তে, তাই এটি আদৌ রুট করতে পারে না; এদিকে LB-Web App-01, App-02 এবং App-03 থেকে সংযোগ বিচ্ছিন্ন।",
+                "PC-Sales এর ডিফল্ট গেটওয়ে 10.0.21.254 এ সেট করুন, এবং LB-Web থেকে App-01, App-02, এবং App-03 এ কেবেল সংযোগ করুন।"
+            ],
+            "explanation": "একটি Client এর ডিফল্ট গেটওয়ে অবশ্যই একটি প্রকৃত Router হতে হবে, শুধুমাত্র নেটওয়ার্কের যেকোনো ডিভাইস নয় — অন্যথায় প্যাকেটগুলি এগিয়ে পাঠানো যায় না। এছাড়াও, একটি Load Balancer শুধুমাত্র তখনই কার্যকর যখন এর কাছে ব্যাকএন্ড সার্ভারগুলিতে সরাসরি সংযুক্ত লিঙ্ক থাকে যা জুড়ে এটি ট্রাফিক বিতরণ করা উদ্দেশ্য রাখে।"
+        },
+        "ca": {
+            "title": "Botiga sense servei durant la punta",
+            "story": "El personal de vendes informa que el lloc de la botiga de l'empresa ha estat totalment inacceptable des que va começar l'augment del tràfic vacacional aquest matí. PC-Sales no pot carregar la pàgina de cap manera, hagi de reintentar quantes vegades.",
+            "objective": "Aconseguir que una sol·licitud HTTP GET de PC-Sales a LB-Web tingui èxit.",
+            "hints": [
+                "El paquet de PC-Sales mai no es transmet més enllà del seu primer salt, i per separat, LB-Web no té cap lloc on enviar tràfic un cop arribat.",
+                "PC-Sales té LB-Web mateix com a Passarel·la per defecte en lloc d'un router real, així que no pot encaminar gens; mentrestant LB-Web és desconnectat d'App-01, App-02 i App-03.",
+                "Establiu la Passarel·la per defecte de PC-Sales a 10.0.21.254, i connecteu els cables de LB-Web a App-01, App-02 i App-03."
+            ],
+            "explanation": "La Passarel·la per defecte d'un Client ha de ser un router real, no només qualsevol dispositiu de la xarxa, altrament els paquets no es poden transmetre endavant. A més, un Load Balancer només és útil si té connexions per cable en viu als servidors de backend que se suposa que ha de distribuir tràfic."
+        },
+        "cs": {
+            "title": "Obchod nefunguje při náporu",
+            "story": "Prodejní personál hlásí, že společnost je od začátku dnešního sváteční dopravního nárůstu zcela nedostupná. PC-Sales nemůže stránku vůbec načíst, ať se kolikrát pokusí.",
+            "objective": "Zajistit, aby byl HTTP GET z PC-Sales na LB-Web úspěšný.",
+            "hints": [
+                "Paket z PC-Sales se nikdy nepředá dál než přes svůj první skok, a zvlášť, LB-Web nemá kam poslat provoz, když je dosažen.",
+                "PC-Sales má jako Výchozí brána nastavenou LB-Web samotný místo skutečného routeru, takže vůbec nemůže směrovat; zatímco LB-Web je odpojený od App-01, App-02 a App-03.",
+                "Nastavte Výchozí bránu PC-Sales na 10.0.21.254 a připojte kabely z LB-Web na App-01, App-02 a App-03."
+            ],
+            "explanation": "Výchozí brána klienta musí být skutečný router, ne jen libovolné zařízení v síti – jinak se pakety nemohou dál přeposílat. Také load balancer je užitečný pouze tehdy, má-li přímé kabelem zapojené linky na backend servery, přes které má distribuovat provoz."
+        },
+        "da": {
+            "title": "Butikken er nede under trafikpiggen",
+            "story": "Salgspersonalet rapporterer, at virksomhedens butikslokale siden er blevet fuldstændig uopnåelig, siden ferie-trafikstødet startede i dag morges. PC-Sales kan ikke indlæse siden overhovedet, uanset hvor mange gange det forsøger.",
+            "objective": "Få en HTTP GET fra PC-Sales til LB-Web til at lykkes.",
+            "hints": [
+                "Pakken fra PC-Sales bliver aldrig videresendt forbi sit eget første spring, og samtidig har LB-Web ingen steder at sende trafik videre til, når den er nået.",
+                "PC-Sales er peget på LB-Web selv som sin Standardgateway i stedet for en faktisk router, så den kan slet ikke dirigere trafik; mens LB-Web sidder afbrudt fra App-01, App-02 og App-03.",
+                "Indstil PC-Sales Standardgateway til 10.0.21.254, og forbind kabler fra LB-Web til App-01, App-02 og App-03."
+            ],
+            "explanation": "En Clients Standardgateway skal være en faktisk Router, ikke blot ethvert Netværk-enhed – ellers kan pakker ikke videresendes. Også er en Load Balancer kun nyttig, når den har direkte kabler til backend-Servere, som den skal distribuere trafik over."
+        },
+        "el": {
+            "title": "Το κατάστημα κάτω κατά τη διάρκεια του κορυφαίου φορτίου",
+            "story": "Το προσωπικό πωλήσεων αναφέρει ότι η τοποθεσία του καταστήματος της εταιρείας είναι εντελώς ανεπίτυχη από όταν ξεκίνησε η αύξηση της κίνησης των διακοπών σήμερα το πρωί. Το PC-Sales δεν μπορεί να φορτώσει τη σελίδα με κανέναν τρόπο, όσες φορές κι αν προσπαθήσει ξανά.",
+            "objective": "Πετύχετε ένα HTTP GET από PC-Sales σε LB-Web να επιτύχει.",
+            "hints": [
+                "Το πακέτο από PC-Sales δεν προωθείται ποτέ παρά το πρώτο του βήμα, και χωριστά, το LB-Web δεν έχει πουθενά να στείλει κίνηση μόλις φτάσει.",
+                "Το PC-Sales έχει επισημαίνει το LB-Web το ίδιο ως την Προεπιλεγμένη πύλη αντί ενός πραγματικού Router, οπότε δεν μπορεί να δρομολογήσει καθόλου· εν τω μεταξύ το LB-Web παραμένει αποσυνδεδεμένο από App-01, App-02 και App-03.",
+                "Ορίστε την Προεπιλεγμένη πύλη του PC-Sales σε 10.0.21.254, και συνδέστε καλώδια από LB-Web σε App-01, App-02 και App-03."
+            ],
+            "explanation": "Η Προεπιλεγμένη πύλη ενός Client πρέπει να είναι ένας πραγματικός Router, όχι απλά οποιαδήποτε συσκευή στο Δίκτυο – διαφορετικά τα πακέτα δεν μπορούν να προωθηθούν. Επίσης, ένα Load Balancer είναι χρήσιμο μόνο όταν έχει άμεσες καλωδιωμένες συνδέσεις στους backend Servers που υποτίθεται ότι διανέμει κίνηση."
+        },
+        "et": {
+            "title": "Müügisait on kiire perioodi ajal maas",
+            "story": "Müügimeeskond teatab, et ettevõtte müügisait on olnud täiesti kättesaamatu alates tänase hommiku pühade liikluse suurenemisest. PC-Sales ei saa lehekülge üldse laadida, ükskõik kui mitu korda ta uuesti proovib.",
+            "objective": "Veenduda, et HTTP GET päring PC-Sales seadmelt LB-Web serverile jõuab õnnestunult.",
+            "hints": [
+                "Pakett PC-Sales seadmelt ei jõua edasi oma esimesest hüpest, ja eraldi, LB-Web seadmel pole, kuhu edasi liiklust saata.",
+                "PC-Sales on seadistatud nii, et ta näeb LB-Web seadet iseennast kui oma Vaikelüüsi, mitte tegelikku ruuterit, seega ta ei saa üldse edasi marsruutida; vahepeal LB-Web seade on katkestatud App-01, App-02 ja App-03 seadmetest.",
+                "Määra PC-Sales seadme Vaikelüüsiks 10.0.21.254 ja ühenda kaablid LB-Web seadmest App-01, App-02 ja App-03 seadmetele."
+            ],
+            "explanation": "Kliendi Vaikelüüs peab olema tegelik Router, mitte lihtsalt ükskõik milline võrguseade — vastasel juhul ei saa pakette edasi suunata. Samuti on koormuse tasakaalustaja kasulik ainult siis, kui tal on reaalsed kaabliga ühendatud lingid taotlusi jaotama peale backend serveritega."
+        },
+        "eu": {
+            "title": "Enblema jasota agitazioan",
+            "story": "Salmentak taldeak adierazten du enpresaren enblema-web osoa ezinezkoa izan dela, gaueko trafikoa handitzea hasi zenetik. PC-Sales ezin da orrian zuzenean sartu, zenbat aldiz saiatu duen arren.",
+            "objective": "HTTP GET eskaria PC-Sales seadmeatik LB-Web zerbitzarira joan dadin behar da.",
+            "hints": [
+                "PC-Sales seadmetik datorren paketea ez da irabazten bere lehenengo jauziaren gainetik, eta bestalde, LB-Web seadmeak ez du lekurik trafikoa bidaltzeko.",
+                "PC-Sales seadmea LB-Web seadmea berarengandako Atebide lehenetsia bezala konfiguratua dago, benetako Router baten ordez, beraz ezin du ateak egiten; aldean, LB-Web seadmea etenda dago App-01, App-02 eta App-03 seadmeetatik.",
+                "Ezarri PC-Sales seadmearen Atebide lehenetsia 10.0.21.254-n, eta konektatu kaableak LB-Web seadmetik App-01, App-02 eta App-03 seadmeetara."
+            ],
+            "explanation": "Kliente baten Atebide lehenetsia benetako Router bat izan behar da, ez beste sare-gailuetan — bestela, paketeak ez dira bidaldu ahal. Era berean, kargaren banatzailea bakarrik baliagarria da azkena seadmetara bideratze-laguntza emateko zuzeneko kabl-loturak izanda."
+        },
+        "fa": {
+            "title": "فروشگاه در زمان شلوغی کار نمی‌کند",
+            "story": "کارمندان فروش گزارش می‌دهند که سایت فروشگاه شرکت از زمان شروع افزایش ترافیک تعطیلات صبح امروز کاملاً غیرقابل دسترس است. PC-Sales حتی یک بار نمی‌تواند صفحه را بارگذاری کند، چقدرهم دوباره تلاش کند.",
+            "objective": "اطمینان حاصل کنید که درخواست HTTP GET از PC-Sales به LB-Web موفقیت‌آمیز باشد.",
+            "hints": [
+                "بسته‌ای که از PC-Sales ارسال می‌شود هرگز از هاپ اول خود فراتر نمی‌رود، و به طور جداگانه، LB-Web جایی ندارد که ترافیک را ارسال کند.",
+                "PC-Sales به‌جای یک روتر واقعی، به LB-Web خود به‌عنوان دروازه پیش‌فرض اشاره می‌کند، بنابراین اصلاً نمی‌تواند مسیریابی کند؛ درحالی‌که LB-Web از App-01، App-02 و App-03 جدا است.",
+                "دروازه پیش‌فرض PC-Sales را روی 10.0.21.254 تنظیم کنید، و کابل‌ها را از LB-Web به App-01، App-02 و App-03 متصل کنید."
+            ],
+            "explanation": "دروازه پیش‌فرض یک Client باید یک Router واقعی باشد، نه صرفاً هر دستگاه دیگری در شبکه — ورنه بسته‌ها نمی‌توانند ارسال شوند. همچنین، متعادل‌کننده بار تنها در صورتی مفید است که پیوندهای کابلی فعالی به سرورهای بخش‌پذیری داشته باشد که ترافیک را بین آنها توزیع می‌کند."
+        },
+        "fi": {
+            "title": "Myymälä on poikki kiireisen ajan seurauksena",
+            "story": "Myyntihenkilökunta ilmoittaa, että yrityksen verkkosivuston myymälä on ollut täysin saavuttamaton tänä aamuna alkaneen juhlapäivän liikenteen lisäyksen jälkeen. PC-Sales ei pysty lataamaan sivua lainkaan, vaikka kuinka monta kertaa se yrittää uudelleen.",
+            "objective": "Varmista, että HTTP GET-pyyntö PC-Sales-laitteelta LB-Web-palvelimelle onnistuu.",
+            "hints": [
+                "PC-Sales-laitteelta lähetetty paketti ei etene oman ensimmäisen hyppynsä yli, ja toisaalta LB-Web-laitteella ei ole paikkaa, minne lähettää liikennettä eteenpäin.",
+                "PC-Sales on konfiguroitu niin, että se osoittaa LB-Web-laitetta itseään Oletusyhdyskäytävänä todellisen Reitittimen sijaan, joten se ei voi reitittää lainkaan; samalla LB-Web-laite on irrotettu App-01-, App-02- ja App-03-laitteista.",
+                "Aseta PC-Sales-laitteen Oletusyhdyskäytäväksi 10.0.21.254 ja kytke kaapelit LB-Web-laitteesta App-01-, App-02- ja App-03-laitteisiin."
+            ],
+            "explanation": "Asiakkaan Oletusyhdyskäytävän on oltava todellinen Reititin, ei mikä tahansa muu verkkolaite — muuten paketit eivät voi edetä eteenpäin. Lisäksi kuormituksen jakaja on hyödyllinen vain, kun sillä on aktiiviset kaapelidiyhteydet taustapalvelimiin, joihin sen on tarkoitus jakaa liikennettä."
+        },
+        "fil": {
+            "title": "Ang Storefront ay Bumagsak sa Mataas na Trapiko",
+            "story": "Ang mga tauhan sa benta ay nag-ulat na ang website ng storefront ng kumpanya ay ganap na hindi maaabot mula nang nagsimula ang pagtaas ng holiday traffic ngayong umaga. Ang PC-Sales ay hindi makakakuha ng access sa page, gaano karaming beses man itong sumusubok.",
+            "objective": "Siguraduhin na ang HTTP GET mula sa PC-Sales papunta sa LB-Web ay matagumpay.",
+            "hints": [
+                "Ang pakete mula sa PC-Sales ay hindi umabot sa nakaraang unang hop, at nang hiwalay, ang LB-Web ay walang lugar upang ipadala ang trapiko.",
+                "Ang PC-Sales ay nakaturo sa LB-Web mismo bilang nito na Vaikelüüs sa halip na isang tunay na Router, kaya hindi ito makakagawa ng routing; gayon din, ang LB-Web ay hindi konektado sa App-01, App-02 at App-03.",
+                "Itakda ang PC-Sales na default gateway sa 10.0.21.254, at ikonekta ang mga cable mula sa LB-Web tungo sa App-01, App-02, at App-03."
+            ],
+            "explanation": "Ang default gateway ng isang Client ay dapat na isang tunay na Router, hindi lamang anumang device sa network — kung hindi, ang mga pakete ay hindi maaaring i-forward. Pati na rin, ang load balancer ay useful lamang kapag mayroon itong live na cable connections sa backend servers na ito ay naglalayong magbigay ng balanse sa traffic."
+        },
+        "gl": {
+            "title": "O escaparate caeu durante a prisa",
+            "story": "O persoal de vendas informa que o sitio do escaparate da empresa quedou completamente inaccesible desde que comezou o pico de tráfico das vacacións esta mañá. PC-Sales non pode cargar a páxina en absoluto, non importa cantas veces o reintente.",
+            "objective": "Conseguir que un HTTP GET desde PC-Sales a LB-Web teña éxito.",
+            "hints": [
+                "O paquete desde PC-Sales nunca se reenvía máis aló do seu primeiro salto, e por separado, LB-Web non ten a onde enviar o tráfico unha vez alcanzado.",
+                "PC-Sales apunta a LB-Web a sí mesmo como a súa pasarela predeterminada en lugar dun encamillador real, así que non pode encamiñar nada; mentres tanto LB-Web está desconectado de App-01, App-02 e App-03.",
+                "Define a pasarela predeterminada de PC-Sales a 10.0.21.254, e conecta cables desde LB-Web a App-01, App-02 e App-03."
+            ],
+            "explanation": "A pasarela predeterminada dun cliente debe ser un encamillador real, non só calquera dispositivo da rede — doutro xeito os paquetes non se poden reenviar máis aló. Tamén, un equilibrador de carga só é útil unha vez que ten ligazóns de cable activas aos servidores traseiros que se supón que debe distribuír o tráfico."
+        },
+        "gu": {
+            "title": "સ્ટોરફ્રન્ટ ધસમસમાં ડાઉન",
+            "story": "વિક્રય કર્મીઓ જણાવે છે કે કંપનીની સ્ટોરફ્રન્ટ વેબસાઈટ આજ સવારે હોલિડે ટ્રાફિક તરંગ શરૂ થયાથી સંપૂર્ણપણે પહોંચી શકાતી નથી. PC-Sales પૃષ્ઠ બિલકુલ લોડ કરી શકતું નથી, તે ક્યાં તો બીજી વાર પ્રયાસ કરે.",
+            "objective": "PC-Sales થી LB-Web સુધી HTTP GET સફળ કરો.",
+            "hints": [
+                "PC-Sales થી આવતી પેકેટ કદી તેના પોતાના પ્રથમ નેક્સ્ટ હોપ પાસે આગળ ફોરવર્ડ થતી નથી, અને અલગથી, LB-Web પાસે ટ્રાફિક આગળ બધાવવાનો કોઈ રસ્તો નથી.",
+                "PC-Sales વાસ્તવિક Router ને બદલે LB-Web ને પોતે તરીકે તેની ડિફૉલ્ટ ગેટવે તરીકે નિર્દેશ કરે છે, તેથી તે બિલકુલ રાઉટ કરી શકતું નથી; આ બીજે, LB-Web App-01, App-02 અને App-03 થી ડિસ્કનેક્ટ બેઠું છે.",
+                "PC-Sales ના ડિફૉલ્ટ ગેટવે ને 10.0.21.254 તરીકે સેટ કરો, અને LB-Web થી App-01, App-02 અને App-03 સુધી કેબલ જોડો."
+            ],
+            "explanation": "ક્લાયન્ટ ની ડિફૉલ્ટ ગેટવે એક વાસ્તવિક Router હોવું જોઈએ, માત્ર નેટવર્ક પર કોઈ પણ ડિવાઈસ નહીં — અન્યથા પેકેટ આગળ ફોરવર્ડ કરી શકાતા નથી. પણ, લોડ બેલેન્સર માત્ર તેના બાદમાં સર્વર તરફ જીવંત કેબલ કનેક્શન હોય ત્યારે જ કાર્યક્ષમ હોય છે જે તે ટ્રાફિક વિતરણ કરવું જોઈએ."
+        },
+        "he": {
+            "title": "חנות מקוונת למטה בזמן הלחץ",
+            "story": "צוות המכירות מדווח שאתר חנות הקטנות של החברה היה בלתי נגיש לחלוטין מאז שהגל התנועה בחג של היום בבוקר התחיל. PC-Sales לא יכול לטעון את העמוד כלל, לא משנה כמה פעמים הוא מנסה מחדש.",
+            "objective": "בצע HTTP GET מוצלח מ-PC-Sales ל-LB-Web.",
+            "hints": [
+                "חבילה מ-PC-Sales לא מתקדמת מעבר להקפיצה הראשונה שלה בעצמה, ובנפרד, ל-LB-Web אין לאן לשלוח תנועה ברגע שהוא מגיע.",
+                "PC-Sales מצביע על LB-Web עצמו כשער ברירת המחדל שלו במקום Router אמיתי, לכן הוא לא יכול לנתב כלל; בינתיים LB-Web מנותק מ-App-01, App-02 ו-App-03.",
+                "קבע את שער ברירת המחדל של PC-Sales ל-10.0.21.254, וחבר כבלים מ-LB-Web ל-App-01, App-02 ו-App-03."
+            ],
+            "explanation": "שער ברירת המחדל של Client חייב להיות Router אמיתי, לא פשוט כל מכשיר ברשת — אחרת לא ניתן להעביר חבילות הלאה. כמו כן, Load Balancer שימושי רק כאשר יש לו קישורי כבלים פעילים ל-Servers הקודמים שהוא אמור להפיץ תנועה דרכם."
+        },
+        "hr": {
+            "title": "Prodajnica je prekida tijekom žurbe",
+            "story": "Prodajni tim javlja da je web-stranica prodajnice poduzeća bila potpuno nedostupna od kada je jutros počeo porast blagdanskog prometa. PC-Sales ne može učitati stranicu ni na koji način, bez obzira koliko puta pokušava ponovno.",
+            "objective": "Uspostavite uspješan HTTP GET od PC-Sales prema LB-Web.",
+            "hints": [
+                "Paket od PC-Sales nikada se ne prosleđuje dalje od njegovog vlastitog prvog sljedećeg skoka, i odvojeno, LB-Web nema gdje poslati promet nakon što bude dosegnut.",
+                "PC-Sales je usmjeren prema LB-Web-u samom kao svojem zadanom pristupniku umjesto prema stvarnom Router-u, zato ne može usmjeravati; u međuvremenu LB-Web je odspojen od App-01, App-02 i App-03.",
+                "Postavite zadani pristupnik od PC-Sales na 10.0.21.254, i povežite kablove od LB-Web prema App-01, App-02 i App-03."
+            ],
+            "explanation": "Zadani pristupnik Client-a mora biti stvarni Router, a ne samo bilo koji uređaj u mreži — inače se paketi ne mogu proslijediti dalje. Također, Load Balancer je koristan samo kad ima aktivne kabelske veze do backend Servera na koje se trebao distribuirati promet."
+        },
+        "hu": {
+            "title": "Üzlet leállt a rohanásban",
+            "story": "Az értékesítési csapat azt jelenti, hogy a vállalat online üzletének weboldala teljesen elérhetetlen lett, mióta ma reggel megkezdődött a ünnepnapi forgalom hirtelen növekedése. PC-Sales egyáltalán nem tudja betölteni az oldalt, függetlenül attól, hogy hányszor próbálja újra.",
+            "objective": "Sikeres HTTP GET-et végezzen PC-Sales-ből LB-Web-be.",
+            "hints": [
+                "A PC-Sales-ből érkező csomag soha nem továbbítódik a saját első ugrásán túlra, és külön-külön, az LB-Web-nek nincs hova küldeni a forgalmat, miután eléri azt.",
+                "PC-Sales az LB-Web-et saját magát mutatja az alapértelmezett átjáróként, ahelyett, hogy egy valódi Router-re mutatna, ezért egyáltalán nem tud irányítani; eközben az LB-Web lecsatlakoztatva van az App-01, App-02 és App-03 szerverekről.",
+                "Állítsa az PC-Sales alapértelmezett átjáróját 10.0.21.254-re, és kössön kábelt az LB-Web-ből az App-01, App-02 és App-03-hoz."
+            ],
+            "explanation": "Az Client alapértelmezett átjárójának valódi Router-nek kell lennie, nem csak tetszőleges hálózati eszköznek — máskülönben a csomagok nem továbbíthatók. Ráadásul a Load Balancer csak akkor hasznos, ha aktív kábeles kapcsolatok vannak az azok közé az backend Server-ek közé, amelyek közé az forgalmat elosztani kellene."
+        },
+        "hy": {
+            "title": "Խանութի կայքը վեր ընկել է շտապության ժամին",
+            "story": "Վաճառական անձնակազմը հայտնել է, որ ընկերության խանութի վեբ-կայքը ամբողջությամբ անհասանելի է դարձել, այն ժամից, երբ այսօր առավոտ սկսվեց տոնական ժամանակի ցանցային հոսքը։ PC-Sales-ը ամենևին չի կարողանում բեռնել էջը, անկախ նրանից, թե քանի անգամ է այն փորձում։",
+            "objective": "Ստանալ HTTP GET-ի հաջողում PC-Sales-ից դեպի LB-Web:",
+            "hints": [
+                "Պակետը PC-Sales-ից երբեք չի փոխանցվում նրա սեփական առաջին հանգույցից վեր, և առանձին՝ LB-Web-ն չունի քանակ տեղ, որ ուղարկի ցանցային հոսք հետագա:",
+                "PC-Sales-ը ուղղված է LB-Web-ի վրա ինքնին իր Լռելյայն դարպասի միջոցով, ոչ թե իրական ցանցավոր սարքի վրա, ուստի այն ամենևին չի կարողանում արտածել; միջինակայքում LB-Web-ը մեկուսացված է App-01, App-02 և App-03-ից:",
+                "Սահմանել PC-Sales-ի Լռելյայն դարպասը 10.0.21.254-ի վրա, և միացնել մալուխներ LB-Web-ից դեպի App-01, App-02 և App-03:"
+            ],
+            "explanation": "Հաճախորդի Լռելյայն դարպասը պետք է լինի իրական ցանցավոր սարք, ոչ թե ցանցի վրա ցանկացած հաշվարկ — հակառակ դեպքում պակետները չեն կարողանում փոխանցվել: Բացի այդ, բեռի հավասարակշռիչը օգտակար է միայն այն ժամանակ, երբ այն ունի ակտիվ մալուխային կապեր այն վերջնական սերվերների հետ, որոնց վրա այն նախատեսված է բաժանել ցանցային հոսքը:"
+        },
+        "is": {
+            "title": "Verslanir Lokað Við Flóð Viðskiptavina",
+            "story": "Sölufólk tilkynnir að vefsíða fyrirtækisins hefur verið algjörlega óaðgengileg síðan ferðablóð hátíðarinnar hófst í morgun. PC-Sales getur alls ekki hlaðið síðunni, sama hversu oft það reynir.",
+            "objective": "Fá HTTP GET-beiðni frá PC-Sales til LB-Web til að takast.",
+            "hints": [
+                "Gagnapakkinn frá PC-Sales kemst aldrei áfram yfir sitt eigið fyrsta hopp, og aðeins, LB-Web hefur engan stað til að senda umferð áfram.",
+                "PC-Sales bendir á LB-Web sjálft sem sjálfgefna gátt í stað raunverulegs routers, þannig að það getur alls ekki beint; LB-Web situr aðskilið frá App-01, App-02 og App-03.",
+                "Stilltu sjálfgefna gátt PC-Sales á 10.0.21.254, og tengdu kaðla frá LB-Web til App-01, App-02 og App-03."
+            ],
+            "explanation": "Sjálfgefin gátt viðskiptavinar verður að vera raunverulegt router, ekki bara eitthvað tæki á netinu — annars er ekki hægt að senda pakka áfram. Einnig er load balancer aðeins gagnlegur þegar hann hefur virka kaðlakosti við bakendaþjóna sem honum er ætlað að dreifa umferð yfir."
+        },
+        "ka": {
+            "title": "კაფე ჩამწურულია რუშის დროს",
+            "story": "გაყიდვების ოჯახი ტელესიტელი რომ კომპანიის ფრონტენდის საიტი მთლიანად მიუწვდომელი გახდა, როდესაც დღეს დილით დაიწყო ღია ტრაფიკის ნაკადი. PC-Sales საერთოდ ვერ ტვირთავს გვერდს, რამდენი ბრძანებაც ვცადოთ.",
+            "objective": "HTTP GET-ის წარმატებული გადაცემა PC-Sales-დან LB-Web-ში.",
+            "hints": [
+                "პაკეტი PC-Sales-დან არასდროს იგზავნება მის საკუთარი პირველი შემდეგი ჰოპის მიღმა, და ცალკე, LB-Web-ს არ აქვს სად გაიგზავნოს ტრაფიკი შემდეგ.",
+                "PC-Sales მიმართულია LB-Web-ზე, როგორც მის ნაგულისხმევი შლუზი ნამდვილი Router-ის ნაცვლად, ამიტომ ის საერთოდ ვერ იფორმირებს; ამ დროს LB-Web იზოლირებულია App-01, App-02 და App-03-ის მხრიდან.",
+                "დააყენე PC-Sales-ის ნაგულისხმევი შლუზი 10.0.21.254-ზე, და დაკავშირე კაბელი LB-Web-დან App-01, App-02 და App-03-ამდე."
+            ],
+            "explanation": "კლიენტის ნაგულისხმევი შლუზი უნდა იყოს რეალური Router, არა უბრალოდ ნებისმიერი მოწყობილობა ქსელში — სხვაგვარად პაკეტები ვერ გაიგზავნებიან უფრო შორს. ასევე, დატვირთვის შემფარებელი სასარგებლო მხოლოდ იმ შემთხვევაში, თუ მას ჰქონს აქტიური კაბელური კავშირი ისეთ ბეკენდ სერვერებთან, რომლებზეც ის განკუთვნილია ტრაფიკის განაწილებისთვის."
+        },
+        "kk": {
+            "title": "Дүкен Ағымды Уақытта Тұтынды",
+            "story": "Сатылым персоналы компанияның франшиза сайты бүтіндей қол жетпеуге айналғанын хабарлайды, бүгін таңғы демалыс трафигі басталғанынан бері. PC-Sales ешбір түрде бетті жүктей алмайды, қанша рет қайта сынамасын да.",
+            "objective": "PC-Sales-ден LB-Web-ге сәтті HTTP GET пакеті жіберу.",
+            "hints": [
+                "Пакет PC-Sales-дан өзінің бірінші Келесі хоп-пасынан өткен жүрмейді, және ажыратылып, LB-Web өндіге трафигін жүргіте бермеу үшін орны жоқ.",
+                "PC-Sales LB-Web-ге өзі Әдепкі шлюз ретінде қарайды, нақты Router орнына, сондықтан ол толықтай маршруттай алмайды; осы кезде LB-Web App-01, App-02 және App-03-ден ажыратылып тұрады.",
+                "PC-Sales-тің Әдепкі шлюзін 10.0.21.254 ретінде орнатыңыз, және LB-Web-ден App-01, App-02 және App-03-ке кабель байланыстырыңыз."
+            ],
+            "explanation": "Клиенттің Әдепкі шлюзі нақты Router болуы керек, желідегі кез келген құрылғы емес — сонда пакеттер жалғасай берілмейді. Сонымен қатар, жүктеме балансы төмендегі серверлермен белсенді кабельді ұстары болмаса ғана пайдалы болады, ол трафигін таралау үшін көзделген."
+        },
+        "km": {
+            "title": "ហាងលក់ដាច់ពេលក្ដៅរដូវ",
+            "story": "បុគ្គលិកលក់រាយការយ៉ាងថាកម្ពង់របស់ក្រុមហ៊ុនបាននិយាយថាគេហទំព័ររឹងលក់បានមិនឈានដល់ពេញលេញតាំងពីពេលព្រឹក ដែលចរាចរណ៍ថ្ងៃឡើងកើតឡើង។ PC-Sales មិនអាចផ្ទុកទំព័របានទាំងងាយស្រួលក្នុងលេខដង ដែលវាព្យាយាម។",
+            "objective": "ទទួលបាន HTTP GET ដែលសម្រេច ពី PC-Sales ទៅ LB-Web។",
+            "hints": [
+                "ប្រលេឌ ពី PC-Sales មិនកើតឡើងលម្អាច ឆ្លងកាត់ ឈើឆាលក Kelses hopp ដំបូងរបស់វា ហើយដាច់ពីគ្នា LB-Web គ្មាន កន្លែងដែលត្រូវផ្ញើចរាចរណ៍នៅលើទៀត។",
+                "PC-Sales ចង្អុលទៅ LB-Web ដោយឯងជា ការកំណត់ច្រក របស់វា ជំនួសឱ្យ Router ពិតប្រាកដ ដូច្នេះវាមិនអាច ឃ្លាតផ្លូវ ឡើយ។ ហើយក្នុងពេលតែមួយ LB-Web ឈរម្នាក់ឯង ដែលខុសឆ្ងាយពី App-01, App-02 និង App-03។",
+                "កំណត់ ការកំណត់ច្រក របស់ PC-Sales ទៅ 10.0.21.254 ហើយភ្ជាប់ខ្សែ ពី LB-Web ទៅ App-01 App-02 និង App-03។"
+            ],
+            "explanation": "ការកំណត់ច្រក របស់ម៉ាស៊ីនក្រាយ ត្រូវតែ Router ពិតប្រាកដ មិនមែន ឧបករណ៍ណាមួយលើបណ្ដាញ — បើមិនដូច្នេះ ទេ ប្រលេឌ មិនអាច បញ្ជូនបានឡើយ។ ដូច្នេះ ឧបករណ៍លំនឹងផ្ទុក មានប្រយោជន៍ ត្រឹមត្រូវនៅពេលដែល វាមាន ពេលលម្អាច ឆ្នាប់កាប្លែ ទៅកាន់ Server កាលពីក្រោយ ដែលវា ត្រូវបាន រចនា ដើម្បីចែកចាយចរាចរណ៍។"
+        },
+        "kn": {
+            "title": "ಶಾಪಿಂಗ್ ನೆಟ್‌ವರ್ಕ್ ಆವೇಗದ ಸಮಯದಲ್ಲಿ ಡೌನ್",
+            "story": "ಮಾರಾಟ ಸಿಬ್ಬಂದಿ ಹೇಳಿದ್ದು, ಅಂದು ಬೆಳಿಗ್ಗೆ ರಜಾ ದಿನಗಳ ಟ್ರಾಫಿಕ್ ಹೆಚ್ಚಾದಾಗಿನಿಂದ ಕಂಪನಿಯ ಆನ್‌ಲೈನ್ ಶಾಪ್ ವೆಬ್‌ಸೈಟ್ ಸಂಪೂರ್ಣವಾಗಿ ಮುಟ್ಟಲಾಗುವುದಿಲ್ಲ. PC-Sales ಎಷ್ಟು ಬಾರಿ ಪುನಃ ಪ್ರಯತ್ನ ಮಾಡಿದರೂ ಪುಟವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+            "objective": "PC-Sales ನಿಂದ LB-Web ಗೆ HTTP GET ಸಫಲವಾಗಿರುತ್ತದೆ.",
+            "hints": [
+                "PC-Sales ಯಿಂದ ಬಂದ ಪ್ರಥಮ ಹಾಪ್ ಮುಂದೆ ಎಣಿಸಲಾಗುವುದಿಲ್ಲ, ಮತ್ತು ಪ್ರತ್ಯೇಕವಾಗಿ, LB-Web ಪರಿಸರಕ್ಕೆ ನೋಡುತ್ತಿಲ್ಲ.",
+                "PC-Sales ಎಂಬುದು ನಿಜವಾದ Router ಬದಲಿಗೆ LB-Web ಸ್ವತಃ ಅದರ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಎಂದು ಸೆಟ್ ಮಾಡಿದೆ, ಹೀಗೆ ಏನನ್ನೂ ರೂಟ್ ಮಾಡಲು ಸಾಧ್ಯವಿಲ್ಲ; ಬೇರೆಡೆ LB-Web App-01, App-02 ಮತ್ತು App-03 ಗಳನ್ನು ಸಂಪರ್ಕಿತ ಆಗಿಲ್ಲ.",
+                "PC-Sales ನ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ 10.0.21.254 ಗೆ ಸೆಟ್ ಮಾಡಿ, ಮತ್ತು LB-Web ನಿಂದ App-01, App-02, ಮತ್ತು App-03 ಗೆ ಕೇಬಲ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            ],
+            "explanation": "ಒಂದು Client ನ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ನಿರಿಕ್ಷಣೆಯ ಮೇಲೆ ಒಂದು ನಿಜವಾದ Router ಆಗಿರಬೇಕು, ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಯಾವ ಆಯಾಸ ವಿಸರ್ಜಿತ ಸಾಧನವಾಗಿ ಆಗಿರಬಾರದು — ಬೇರೆಥಾನೆ ಪ್ರಥಮಗಳನ್ನು ಎಣಿಸಲಾಗುವುದಿಲ್ಲ. ಸಹ, ಒಂದು Load Balancer ನೀಡಲು ಆವಶ್ಯಕವಾದ ಹಿನ್ನೆಲೆಯ Server ಗಳಿಗೆ ಲೈವ್ ಕೇಬಲ್ ಲಿಂಕ್ ಹೊಂದಿಲ್ಲ ತನ್ನನ್ನು ಬೆಡೆಯಾಗುವುದಿಲ್ಲ."
+        },
+        "ky": {
+            "title": "Дүкөн Жылдык Трафиктин Убакты Таштай Калды",
+            "story": "Сатуу персоналы баяндайт, бүгүнкү таң жылдык трафиктин ылдамы башталганынан бери компаниянын веб-дүкөнү толугу менен жеткилүүгө жөнөбөйт. PC-Sales канча жолу кайталасак да барак жүктөлбөйт.",
+            "objective": "PC-Sales ден LB-Web ге HTTP GET сапатка ээ болду.",
+            "hints": [
+                "PC-Sales ден жөнгө салынган пакет анын биринчи түйүнүнөн өтүп кетпейт, ошол эле учурда LB-Web нерсе дагы бирөөгө жөнөтүүгө жери жок.",
+                "PC-Sales нын адрести LB-Web өзүнө өз Демейки шлюз катары коюлган, тексиз Router эмес, ошондуктан эч нерсе маршруттай албайт; ошол эле учурда LB-Web App-01, App-02 жана App-03 тен өзүнчө туруп.",
+                "PC-Sales нын Демейки шлюз 10.0.21.254 уста сорту, жана LB-Web ден App-01, App-02 жана App-03 чейин кабелдерди туташтыруу."
+            ],
+            "explanation": "Бир Client нын Демейки шлюз сөзсүз Router болушу керек, тармакта жөнөкөй буларга жараса да — болбосо пакеттер дагы алыста маршруттай албайт. Ошондой эле, Load Balancer трафик бөлүштүрүүгө болгон Servers гарты кыздардын жанында жүргөндө жана кабель байланышындагы болсо гана пайдалуу болот."
+        },
+        "lo": {
+            "title": "ຮ້ານຄ້າບັນເທີກລົງໃນຊ່ວງເວລາຮຸ່ງເຮືອງ",
+            "story": "ເຈົ້າໜ້າທີ່ຂາຍເສົາ ລາຍງານວ່າເວບໄຊ໏ຮ້ານຄ້າຂອງບໍລິສັດ ບໍ່ສາມາດຫາກໍ່ກູ່ໄດ້ເລີຍ ນັບຕັ້ງແຕ່ເມື່ອເຊົ້ານີ້ ເມື່ອຄົນເກັບແລງວັນພັກໄວ້ເບົາະໄດ້. PC-Sales ບໍ່ສາມາດໂຫລດໜ້າ, ບໍ່ວ່າມາຄົນວ່າກີ່ເທື່ອກໍຕາມ.",
+            "objective": "ເຮັດໃຫ້ HTTP GET ຈາກ PC-Sales ໄປຫາ LB-Web ສຳເລັດ.",
+            "hints": [
+                "ກະສົມຈາກ PC-Sales ບໍ່ໄດ້ສົ່ງໄປຂ້າງໜ້າ ກາຍຈາກ ຄັ້ງທຳອິດຂອງມັນ, ແລະ ແຍກຕ່າງຫາກ, LB-Web ບໍ່ມີບ່ອນໃດ ເພື່ອສົ່ງ ເທຣັກໜ້າ.",
+                "PC-Sales ຊີ້ໄປທີ່ LB-Web ເທົ່າົນ້ອຍເປັນ default gateway ຂອງມັນ, ບໍ່ ແມ່ນ Router ທີ່ແທ້ຈິງ, ດັ່ງນັ້ນມັນບໍ່ສາມາດຖະກາຍ; ໃນຂະນະດຽວກັນ LB-Web ຕັ້ງຢູ່ຢ່າງແຍກໃນ App-01, App-02 ແລະ App-03.",
+                "ກຳນົດ default gateway ຂອງ PC-Sales ກັບ 10.0.21.254, ແລະ ເຊື່ອມ ເສັ້ນສາຍຈາກ LB-Web ກັບ App-01, App-02, ແລະ App-03."
+            ],
+            "explanation": "Default gateway ຂອງ Client ຕ້ອງເປັນ Router ທີ່ຊື່ສົດ, ບໍ່ພຽງແຕ່ເປັນອຸປະກອນໃດໜຶ່ງໃນເຄືອຂ່າຍ — ບໍ່ຖ້າ ກະສົມ ບໍ່ຄົ່າສົ່ງໄປຂ້າງໜ້າ. ເຊັ່ນດຽວກັນ, Load Balancer ເປັນປະໂຫຍດໄດ້ພຽງແຕ່ເມື່ອມັນມີ ເສັ້ນສາຍເກັບສາຍ ເກັບເກັບກັບ Servers ຫຼັງທີ່ມັນຕາມໃຈ ເພື່ອແບ່ງກະສົມໄປ."
+        },
+        "lt": {
+            "title": "Parduotuvė Nutrūko per Šventinio Srautą",
+            "story": "Pardavimo personalas praneša, jog įmonės internetinė parduotuvė juo visiškai nepasiekiama nuo šio ryto, kai prasidėjo šventinio laikotarpio intensyvesnis srautas. PC-Sales negali iš viso įkelti puslapio, kad ir kiek kartų bandytų.",
+            "objective": "Padaryti, kad HTTP GET iš PC-Sales į LB-Web veiktų sėkmingai.",
+            "hints": [
+                "Paketą iš PC-Sales neprasigaubiamas tolyn nuo jo pirmojo šuolio, ir atskirai, LB-Web neturi kur toliau siųsti srautą.",
+                "PC-Sales rodo į LB-Web patį kaip savo numatytasis šliuzas, o ne tikrą Router, todėl jis negali maršrutizuoti; tuo metu LB-Web žingsnis atskirtas nuo App-01, App-02 ir App-03.",
+                "Nustatyk PC-Sales numatytąjį šliuzą į 10.0.21.254, ir sujungk laidus nuo LB-Web prie App-01, App-02 ir App-03."
+            ],
+            "explanation": "Kliento numatytasis šliuzas turi būti tikras Router, o ne bet koks tinkle esantis įrenginys — antraip paketai negali būti perimami toliau. Be to, Load Balancer yra naudingas tik tada, kai jis turi gyvus sujungtus laidus į pagrindinio Servers, kuriems jis turėtų skirstyti srautą."
+        },
+        "lv": {
+            "title": "Veikals Atslēgts Svētku Laikā",
+            "story": "Pārdošanas personāls ziņo, ka uzņēmuma tiešsaistes veikals ir pilnībā nepieejams kopš šodienas rīta, kad sākās svētku laikā lielāks satiksme. PC-Sales nevienā gadījumā nevar ielādēt lapu, cik daudz reižu tas arī nemēģinātu.",
+            "objective": "Padarīt, lai HTTP GET no PC-Sales uz LB-Web darbotos.",
+            "hints": [
+                "Pakete no PC-Sales netiek pārsūtīta tālāk pēc tās pirmā lēciena, un atsevišķi, LB-Web tam nav kur nosūtīt satiksmi tālāk.",
+                "PC-Sales ir norādīts uz LB-Web pašu kā savu noklusējuma vārteja, nevis uz īstu Router, tāpēc tas nevar maršrutēt; pēc tam LB-Web ir atvienots no App-01, App-02 un App-03.",
+                "Iestatīt PC-Sales noklusējuma vārteja uz 10.0.21.254, un savienot kabeļus no LB-Web uz App-01, App-02 un App-03."
+            ],
+            "explanation": "Klienta noklusējuma vārteja jābūt īstam Router, nevis tikai jebkuram tīkla ierīcei — pretējā gadījumā paketei nevar pārsūtīt tālāk. Tāpat Load Balancer ir noderīgs tikai tad, kad tam ir tiešie kabeļu savienojumi ar aizmugures Servers, kuriem tas ir paredzēts sadalīt satiksmi."
+        },
+        "mk": {
+            "title": "Продавницата не работи во време на нагор",
+            "story": "Персоналот за продажба пријавува дека веб-сајтот на магазинот не е доситапен уопште од кога почна скоковитото зголемување на сообраќајот во денес наутро. PC-Sales не може да го учита рачунот ни по колку пати ни да пробува повторно.",
+            "objective": "Направи да успее HTTP GET од PC-Sales до LB-Web.",
+            "hints": [
+                "Пакетот од PC-Sales никогаш не се пренасочува покрај неговиот сопствен прв скок, и одделно, LB-Web нема каде да пушти сообраќај кога ќе биде достапен.",
+                "PC-Sales е упатен кон LB-Web себе кај неговиот Default gateway наместо кон вистински Router, затоа не може да рутира вообще; дополнително LB-Web е одвоен од App-01, App-02 и App-03.",
+                "Постави Default gateway на PC-Sales на 10.0.21.254, и поврзи кабли од LB-Web до App-01, App-02 и App-03."
+            ],
+            "explanation": "Default gateway на Client мора да биде вистински Router, не само кој било уред на мрежата — инаку пакетите не можат да бидат пренасочени напред. Исто така, Load Balancer е корисен само кога има живи поврзани врски до backend серверите кои би требало да распределува сообраќај."
+        },
+        "ml": {
+            "title": "സ്റ്റോർഫ്രണ്ട് തിരക്കിലെ താഴെ വീണു",
+            "story": "വിൽപ്പന ജീവനക്കാർ റിപോർട്ട് ചെയ്യുന്നത് കമ്പനിയുടെ സ്റ്റോർഫ്രണ്ട് സൈറ്റ് ഈ പകലെ ഹോളിഡേ ട്രാഫിക് വർദ്ധനവ് തുടങ്ങിയതിനുശേഷം പൂർണ്ണമായി എത്തിപ്പെടാനാകുന്നില്ല. PC-Sales പേജ് ലോഡ് ചെയ്യാൻ കഴിയുന്നില്ല, എത്ര തവണ ശ്രമിച്ചാലും.",
+            "objective": "PC-Sales മുതൽ LB-Web വരെയുള്ള HTTP GET വിജയകരമാക്കുക.",
+            "hints": [
+                "PC-Sales ൽ നിന്നുള്ള പാക്കറ്റ് അതിന്റെ സ്വന്തം ആദ്യ നെക്സ്റ്റ് ഹോപ്പിന് അപ്പുറത്തോട്ട് ഫോർവേർഡ് ചെയ്യപ്പെടുന്നില്ല, കൂടാതെ, LB-Web ൽ എത്തിയശേഷം ട്രാഫിക് അയയ്ക്കാൻ എവിടെയോ ഇല്ല.",
+                "PC-Sales നെ LB-Web തന്നെയോട് ഡിഫോൾട്ട് ഗേറ്റ്‌വേ ആയി നിർദ്ദേശിച്ചിരിക്കുന്നു, വാസ്തവിക Router എന്നതിന് പകരം, അതിനാൽ ഇത് എതിരെ റൂട്ട് ചെയ്യാൻ കഴിയുന്നില്ല; അതിനിടയിൽ LB-Web App-01, App-02 ഉം App-03 ഉം നിന്ന് ബന്ധിതമായിരിക്കുന്നു.",
+                "PC-Sales ന്റെ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ 10.0.21.254 ലേക്ക് സജ്ജമാക്കുക, കൂടാതെ LB-Web ൽ നിന്ന് App-01, App-02, App-03 ലേക്കുള്ള കേബിൾ ബന്ധിപ്പിക്കുക."
+            ],
+            "explanation": "Client നിന്റെ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ പ്രകൃതമായ Router ആയിരിക്കണം, നെറ്റ്‌വർക്കിലെ ഏതെങ്കിലും ഉപകരണം അല്ല — അല്ലെങ്കിൽ പാക്കറ്റുകൾ അയയ്ക്കാൻ കഴിയുന്നില്ല. കൂടാതെ, Load Balancer സംരക്ഷിത കേബിൾ ബന്ധങ്ങൾ ബാക്കൻഡ് സെർവറുകൾക്കുണ്ട് നേരിയ ട്രാഫിക് വിതരണം ചെയ്യാൻ ഉപയോഗിച്ചേക്കാവുന്നത് വരെ മാത്രം ഉപയോഗപ്രദമാണ്."
+        },
+        "mn": {
+            "title": "Эргүүлэх үзүүлэлтийн эвдрэл",
+            "story": "Борлуулалтын ажилтнууд энэ өглөө уулзварын урсгалын өсөлт эхлэснээс хойш компанийн дэлгүүрийн сайт бүрэн дүүрэн хүрэлцэхгүй байгааг мэдээлж байна. PC-Sales хаяг ачааллаж чадахгүй, хичнээн удаа оролдолсон ч.",
+            "objective": "PC-Sales аас LB-Web лүүх HTTP GET амжилттай болгоорой.",
+            "hints": [
+                "PC-Sales ээс ирсэн пакет тээвэрлэлт өөрийнхөө эхний скокоос цаашаа шилжихгүй, мөн LB-Web нь хүрэлцээд байхад сообраќај явуулах газартай байдаггүй.",
+                "PC-Sales нь жинхэнэ Router биш харин LB-Web өөрөө руу Default gateway байдлаар чиглүүлэгдэх болсон, иймээс эргүүлэлт хийж чадахгүй; LB-Web App-01, App-02, App-03 аас салгагдсан байна.",
+                "PC-Sales ийн Default gateway-ийг 10.0.21.254 рүүх тохируулах, мөн LB-Web аас App-01, App-02, App-03 руу кабель холбох."
+            ],
+            "explanation": "Client-ийн Default gateway нь сүлжээний ямар нэгэн төхөөрөмж биш жинхэнэ Router байх ёстой — эс тэгвэл пакетууд цаашаа явахгүй. Мөн Load Balancer нь завсарсан кабель холбоотой арын серверүүдтэй холбогдох хүртэл л ашигтай байдаг."
+        },
+        "mr": {
+            "title": "गर्दीच्या वेळी स्टोरफ्रंट डाउन",
+            "story": "विक्रय कर्मचारी कंपनीचे स्टोरफ्रंट साइट आज सकाळी हॉलिडे ट्रॅफिक वाढ सुरू झाल्यापासून पूर्णपणे अप्राप्य आहे अशी नोंद करतात. PC-Sales पृष्ठ लोड करू शकत नाही, कितीही वेळा प्रयत्न केले तरी.",
+            "objective": "PC-Sales वरून LB-Web पर्यंत HTTP GET यशस्वी करा.",
+            "hints": [
+                "PC-Sales वरून पॅकेट त्याच्या स्वतःच्या पहिल्या नेक्स्ट हॉप नंतर पुढे अग्रेषित होत नाही, आणि वेगळ्यामध्ये, LB-Web पोहोचल्यानंतर ट्रॅफिक पाठवण्यासाठी कोठेही नाही.",
+                "PC-Sales हे वास्तविक Router ऐवजी स्वतःच LB-Web कडे डिफॉल्ट गेटवे म्हणून निर्देशित केले जाते, म्हणून तो सर्वच रूटिंग करू शकत नाही; तसेच LB-Web App-01, App-02 आणि App-03 पासून विस्थापित आहे.",
+                "PC-Sales चे डिफॉल्ट गेटवे 10.0.21.254 वर सेट करा, आणि LB-Web वरून App-01, App-02 आणि App-03 पर्यंत केबल कनेक्ट करा."
+            ],
+            "explanation": "Client चे डिफॉल्ट गेटवे नेटवर्कवरील कोणताही डिव्‍हाइस नव्हे, वरन वास्तविक Router असणे आवश्यक आहे — अन्यथा पॅकेट पुढे अग्रेषित होऊ शकत नाहीत. तसेच, Load Balancer ब्যांकएंड सर्व्हरला ट्रॅफिक वितरित करण्यासाठी असलेल्या सक्रिय केबलयुक्त लिंकपर्यंत फायदेशीर आहे."
+        },
+        "ms": {
+            "title": "Kedai Tutup Semasa Lebuhraya Sibuk",
+            "story": "Kakitangan jualan melaporkan laman kedai syarikat telah sepenuhnya tidak dapat diakses sejak lonjakan lalulintas percutian pagi ini bermula. PC-Sales tidak dapat memuat halaman sama sekali, berapa kali pun ia mencuba.",
+            "objective": "Jadikan HTTP GET dari PC-Sales ke LB-Web berjaya.",
+            "hints": [
+                "Paket dari PC-Sales tidak pernah dimajukan melampaui lompatan pertama asalnya, dan secara berasingan, LB-Web tidak mempunyai tempat untuk menghantar trafik setelah dicapai.",
+                "PC-Sales ditunjukkan ke LB-Web itu sendiri sebagai Get Laluan Laluinya daripada Router sebenar, jadi ia tidak boleh mengarahkan sama sekali; sementara itu LB-Web terputus dari App-01, App-02 dan App-03.",
+                "Tetapkan Get Laluan Lalai PC-Sales kepada 10.0.21.254, dan sambungkan kabel dari LB-Web ke App-01, App-02 dan App-03."
+            ],
+            "explanation": "Get Laluan Lalai Client mesti menjadi Router sebenar, bukan hanya mana-mana peranti pada rangkaian — sebaliknya paket tidak dapat dimajukan. Juga, Load Balancer hanya berguna apabila ia mempunyai pautan kabel langsung kepada pelayan belakang yang dimaksudkan untuk mengagihkan trafik."
+        },
+        "my": {
+            "title": "အလယ်တြင် အိတ်ဆောင်အရောင်းဆိုင် ပိတ်သည်",
+            "story": "ရောင်းချသည့်အဆင့်မှ အဖွဲ့ဝင်များက ကုမ္ပဏီ၏ အရောင်းဆိုင်ဆိုက်သည် ယနေ့မနက်ပိုင်းတွင် ကျော်လွန်သောအလည်အပတ်သည့်ယာဉ်ကြီးအင်္ဂါတွေ စတင်ပြီးကတည်းက လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည်ဟု အစီရင်ခံနှင့်ရှိသည်။ PC-Sales သည် မည်သည့်အခါမျှ စာမျက်နှာကို ဆုံးဆိုးသည့်အရေအတွက်ရှိ ရှိလည်း စာမျက်နှာကို တစ်ခါမျှ မဆုံးရှုံးရှိ။",
+            "objective": "PC-Sales မှ HTTP GET ကို LB-Web သို့ အောင်မြင်အောင် ပြုလုပ်ရန်။",
+            "hints": [
+                "PC-Sales မှ ပက်ကက်သည် ၎င်း၏ပထမဆုံး hop ကျော်လွန်၍ မည်သည့်တစ်ခြား စက်သည်သည် လမ်းကြောင်း ပြောင်းလဲခွင့်မပေးရှိ၊ သီးခြားစွာ LB-Web သည် ရောက်ရှိထားလျှင် ယာဉ်ကြီးအင်္ဂါများထက်သည့်အသုံးပြုမည်သည့်နေရာမျှ မရှိ။",
+                "PC-Sales သည် LB-Web ကိုယ်တိုင်ကို gateway အဖြစ်သတ်မှတ်ထားသည့်အတွက် အုပ်စုထက်ပြီးဆင့်ချင်းလမ်းကြောင်း သိသည့်စက်သည်မဟုတ်သည့်ကြောင့် အသုံးပြုမည်ကို လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည်၊ မည်သည့်အခါမျှ LB-Web သည် App-01, App-02 နှင့် App-03 မှ သီးခြားစွာ ကင်းစီးပွားလူထုအဆင့်သည့်အသုံးပြုမည်ကို လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည်။",
+                "Set PC-Sales ၏ default gateway ကို 10.0.21.254 သို့ သတ်မှတ်ပြီးလျှင်, LB-Web မှ App-01, App-02, နှင့် App-03 သို့ ကေဘယ်များကို ချိတ်ဆက်ရန်။"
+            ],
+            "explanation": "ကလိုင်းယင်း၏ default gateway သည် ကွန်ရက်အတွင်းရှိ စက်သည်မည်သည့်အရာမျှ မဟုတ်ကြောင်း လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည် — အရင်အခါတွင် ပက်ကက်သည် အစ်အစီများကြောင့် လမ်းကြောင်း သိသည့်စက်သည်မဟုတ်သည့်ကြောင့် အသုံးပြုမည်ကို လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည်။ မည်သည့်အခါမျှ load balancer သည် ယာဉ်ကြီးအင်္ဂါများထက်သည့်အသုံးပြုမည်ကြောင့် အသုံးပြုမည်ကို လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည်၊ သီးခြားစွာ backend servers များသည် ယာဉ်ကြီးအင်္ဂါများထက်သည့်အသုံးပြုမည်ကြောင့် အသုံးပြုမည်ကို လုံးလုံးတည်တည်ရောက်ရှိလို့ မရှိတော့သည်။"
+        },
+        "ne": {
+            "title": "भीडको बीचमा स्टोरफ्रन्ट डाउन भएको",
+            "story": "बिक्रय कर्मचारीहरूले रिपोर्ट गरे कि कम्पनीको स्टोरफ्रन्ट साइट आज बिहान छुट्टीको ट्राफिक वृद्धि शुरु भएदेखि पूरै पहुँच योग्य छैन। PC-Sales कितनै पनि पुन: प्रयास गरे पनि पृष्ठ लोड गर्न सकेन।",
+            "objective": "PC-Sales बाट LB-Web मा HTTP GET सफल गराउनुहोस्।",
+            "hints": [
+                "PC-Sales बाट आएको प्याकेट आफ्नो पहिलो नेक्स्ट हप पछाडि कहिले पनि अगाडि बढ्दैन, र अलग गरी, LB-Web को कहीं ट्राफिक पठाउने ठाउँ छैन।",
+                "PC-Sales सँग LB-Web आफै नै यसको डिफल्ट गेटवे को रूप मा सेट गरिएको छ, जो वास्तविक राउटर होइन, त्यसैले यो कुनै पनि तरिकाले राउट गर्न सक्दैन; अर्को तर्फ LB-Web App-01, App-02 र App-03 बाट अलग छ।",
+                "PC-Sales को डिफल्ट गेटवे लाई 10.0.21.254 मा सेट गर र LB-Web बाट App-01, App-02, र App-03 मा केबलहरू जोडनुहोस्।"
+            ],
+            "explanation": "क्लायन्टको डिफल्ट गेटवे एक वास्तविक राउटर हुनु पर्छ, अन्य कुनै नेटवर्क उपकरण होइन — अन्यथा प्याकेटहरू अगाडि पठाइन सक्दैनन्। समेत, लोड ब्यालेन्सर तब मात्र उपयोगी हुन्छ जब यससँग सञ्चालनमा भएका केबल गरिएका लिङ्कहरू छन् ब्याकेन्ड सर्भरहरूको लागि जसमा यसले ट्राफिक वितरण गर्न छ।"
+        },
+        "nl": {
+            "title": "Storefront Down Tijdens de Drukte",
+            "story": "Verkoopmedewerkers melden dat de bedrijfswinkelsite sinds vanochtend volledig onbereikbaar is na het begin van de stijging van het vakantieverkeer. PC-Sales kan de pagina helemaal niet laden, hoe vaak het ook opnieuw probeert.",
+            "objective": "Zorg ervoor dat een HTTP GET van PC-Sales naar LB-Web slaagt.",
+            "hints": [
+                "Het pakket van PC-Sales wordt nooit doorgestuurd voorbij zijn eerste hop, en tegelijkertijd heeft LB-Web geen plek om verkeer naar toe te sturen.",
+                "PC-Sales is ingesteld op LB-Web zelf als gateway in plaats van een echte Router, dus het kan helemaal niet routeren; ondertussen is LB-Web losgekoppeld van App-01, App-02 en App-03.",
+                "Stel de Standaardgateway van PC-Sales in op 10.0.21.254, en verbind kabels van LB-Web naar App-01, App-02 en App-03."
+            ],
+            "explanation": "De Standaardgateway van een Client moet een echte Router zijn, niet zomaar enig apparaat op het netwerk — anders kunnen pakketten niet worden doorgestuurd. Ook is een Load Balancer alleen nuttig als er live verkabelde verbindingen zijn naar de backend Servers waarvoor het verkeer moet worden verdeeld."
+        },
+        "no": {
+            "title": "Storefront Nede Under Påsken",
+            "story": "Salgspersonalet rapporterer at bedriftens nettstedbutikk har vært helt uoppnåelig siden denne morgens feriepågang begynte. PC-Sales kan ikke laste siden i det hele tatt, uansett hvor mange ganger det prøver igjen.",
+            "objective": "Få en HTTP GET fra PC-Sales til LB-Web til å lykkes.",
+            "hints": [
+                "Pakken fra PC-Sales blir aldri videresendt forbi sitt eget første hopp, og samtidig har LB-Web ingen steder å sende trafikk til når den nås.",
+                "PC-Sales er satt til LB-Web selv som sin gateway i stedet for en faktisk Router, så den kan ikke rute seg ut i det hele tatt; i mellomtiden sitter LB-Web frakoblet fra App-01, App-02 og App-03.",
+                "Sett standard gateway for PC-Sales til 10.0.21.254, og koble kabler fra LB-Web til App-01, App-02 og App-03."
+            ],
+            "explanation": "En Clients standard gateway må være en faktisk Router, ikke bare en hvilken som helst enhet på nettverket — ellers kan ikke pakker videresendes videre. En Load Balancer er også bare nyttig når den har live kablede tilkoblinger til de backend Servers den skal distribuere trafikk på tvers av."
+        },
+        "or": {
+            "title": "ଭିଡ଼ରେ ଷ୍ଟୋରଫ୍ରଣ୍ଟ ବନ୍ଦ",
+            "story": "ବିକ୍ରୟ କର୍ମଚାରୀମାନେ ରିପୋର୍ଟ କରନ୍ତି ଯେ ଆଜ ସକାଳରେ ଛୁଟିଦିନ ଟ୍ରାଫିକ ବୃଦ୍ଧି ଶୁରୁ ହେବାପରେ କମ୍ପାନୀ ଷ୍ଟୋରଫ୍ରଣ୍ଟ ସାଇଟ ସମ୍ପୂର୍ଣ୍ଣ ଅଙ୍ଗୁଳି ଯୋଗ୍ୟ ରହିଛି। PC-Sales ଏହା ମୁଁ ଗୁଡ଼ିକ ପୁନଃ ଚେଷ୍ଟା କଲେ ମଧ୍ୟ ପୃଷ୍ଠା ଭାବେ ଲୋଡ ହୋଇ ନାହିଁ।",
+            "objective": "PC-Sales ରୁ LB-Web କୁ HTTP GET ସଫଳ ହୋଇପାରେ।",
+            "hints": [
+                "PC-Sales ରୁ ପ୍ୟାକେଟ ଏହାର ନିଜର ପ୍ରଥମ ନେକ୍ସଟ ହପ୍ ରୁ ଆଗକୁ କଦେ ଫରଫର୍ଦ୍ଦ ହୁଏ ନାହିଁ, ଏବଂ ଆଲଗା ଭାବେ, LB-Web ରେ ଏଥି ଉପରେ ଟ୍ରାଫିକ ପଠାଇବାର କୌଣସି ସ୍ଥାନ ନାହିଁ।",
+                "PC-Sales ନିଜ ଗେଟୱେ ରୁପେ LB-Web ନିଜେ ନିର୍ଦ୍ଧାରିତ, ଏକ ପ୍ରକୃତ Router ର ନୁହେଁ, ତେଣୁ ଏଥି ରାଉଟ ରୁ କିଛୁ ହୋଇ ନାହିଁ; ଏଦିନେ LB-Web App-01, App-02 ଏବଂ App-03 ରୁ ବଚେସନ୍ନ।",
+                "PC-Sales ର ଡିଫଲ୍ଟ ଗେଟୱେ 10.0.21.254 ରେ ସେଟ କର, ଏବଂ LB-Web ରୁ App-01, App-02 ଏବଂ App-03 କୁ କେବଲ ସଂଯୁକ୍ତ କର।"
+            ],
+            "explanation": "ଏକ Client ର ଡିଫଲ୍ଟ ଗେଟୱେ ନିଶ୍ଚିତ ଭାବେ ଏକ ପ୍ରକୃତ Router ହୋବା ଆବଶ୍ୟକ, କେବଳ ନେଟୱର୍କର ଅନ୍ୟ କୌଣସି ଉପକରଣ ନୁହେଁ — ଅନ୍ୟଥା ପ୍ୟାକେଟ ଆଗକୁ ଫରଫର୍ଦ୍ଦ ହୋଇ ନାହିଁ। ଏକ Load Balancer ମାତ୍ର ଯୋଗ୍ୟ ଯେତେବେଳେ ଏଥି ଯାହା ବ୍ୟାକଏଂଡ Servers ରେ ଆଉ ନଥାଏ ଏବଂ ଏକ ଜୀବନ୍ତ ତାରଯୁକ୍ତ ଲିଙ୍କ ଅଛେ।"
+        },
+        "pa": {
+            "title": "ਰਲ਼ ਦੌਰਾਨ ਸਟੋਰਫ੍ਰੰਟ ਡਾਊਨ",
+            "story": "ਵਿਕਰੇ ਸਟਾਫ ਨੂੰ ਖਬਰ ਲਈ ਹੈ ਕਿ ਕੰਪਨੀ ਦਾ ਸਟੋਰਫ੍ਰੰਟ ਸਾਈਟ ਅੱਜ ਸਵੇਰ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਪਹੁੰਚ ਨਹੀਂ ਹੋਇਆ, ਜਦ ਤੋਂ ਛੁੱਟੀ ਦਾ ਟਰੈਫਿਕ ਵਧਣਾ ਸ਼ੁਰੂ ਹੋਇਆ ਹੈ। PC-Sales ਪੰਨਾ ਲੋਡ ਨਹੀਂ ਕਰ ਸਕਦਾ, ਭਾਵੇਂ ਕਿਤਨੀ ਵਾਰ ਕੋਸ਼ਿਸ਼ ਕਰੇ।",
+            "objective": "PC-Sales ਤੋਂ LB-Web ਨੂੰ HTTP GET ਸਫਲ ਕਰੋ।",
+            "hints": [
+                "PC-Sales ਤੋਂ ਪੈਕਟ ਆਪਣੇ ਪਹਿਲੇ ਹੌਪ ਤੋਂ ਅੱਗੇ ਫਾਰਵਰਡ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਵੱਖਰੇ ਤੌਰ 'ਤੇ, LB-Web ਕੋਲ ਟਰੈਫਿਕ ਘੱਟਣ ਲਈ ਕੋਈ ਜਾਈ ਨਹੀਂ ਹੈ।",
+                "PC-Sales ਆਪਣੇ ਗੇਟਵੇ ਵਜੋਂ ਇੱਕ ਅਸਲ Router ਦੀ ਬਜਾਏ LB-Web 'ਤੇ ਸੈੱਟ ਹੈ, ਇਸ ਲਈ ਇਹ ਬਿਲਕੁਲ route ਨਹੀਂ ਕਰ ਸਕਦਾ; ਦੂਜੇ ਪਾਸੇ LB-Web App-01, App-02 ਅਤੇ App-03 ਤੋਂ ਡਿਸਕਨੈਕਟ ਹੈ।",
+                "PC-Sales ਦਾ ਡਿਫਾਲਟ ਗੇਟਵੇ 10.0.21.254 ਤੇ ਸੈੱਟ ਕਰੋ, ਅਤੇ LB-Web ਤੋਂ App-01, App-02, ਅਤੇ App-03 ਤੱਕ ਕੇਬਲ ਜੋੜੋ।"
+            ],
+            "explanation": "ਇੱਕ Client ਦਾ ਡਿਫਾਲਟ ਗੇਟਵੇ ਇੱਕ ਅਸਲ Router ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ, ਸਿਰਫ ਨੈੱਟਵਰਕ 'ਤੇ ਕੋਈ ਵੀ ਡਿਵਾਈਸ ਨਹੀਂ — ਨਹੀਂ ਤਾਂ ਪੈਕਟ ਅੱਗੇ forward ਨਹੀਂ ਹੋ ਸਕਦੇ। ਨਾਲ ਹੀ, ਇੱਕ Load Balancer ਉਪਯੋਗੀ ਹੈ ਜਦ ਇਸ ਕੋਲ backend servers ਦੇ ਲਈ cabled links ਹਨ ਜਿੱਥੇ ਇਹ ਟਰੈਫਿਕ ਵਿਤਰਣ ਕਰਨ ਲਈ ਹੈ।"
+        },
+        "pl": {
+            "title": "Witryna sklepowa niedostępna podczas szczytu",
+            "story": "Pracownicy sprzedaży zgłaszają, że witryna sklepowa firmy jest całkowicie niedostępna od rana, kiedy zaczął się wzrost ruchu w dni świąteczne. PC-Sales w żadnym razie nie może załadować strony, niezależnie od liczby prób.",
+            "objective": "Wykonaj HTTP GET z PC-Sales do LB-Web z powodzeniem.",
+            "hints": [
+                "Pakiet z PC-Sales nigdy nie zostaje przekazany poza jego pierwszy skok, a oddzielnie, LB-Web nie ma dokąd wysyłać ruchu dalej.",
+                "PC-Sales wskazuje na LB-Web jako na swoją bramę zamiast na rzeczywisty Router, więc w ogóle nie może routować; tymczasem LB-Web jest odłączony od App-01, App-02 i App-03.",
+                "Ustaw bramę domyślną PC-Sales na 10.0.21.254 i podłącz kable od LB-Web do App-01, App-02 i App-03."
+            ],
+            "explanation": "Bramą domyślną Client musi być rzeczywisty Router, a nie jakiekolwiek urządzenie w sieci — w przeciwnym razie pakiety nie mogą być przekazywane dalej. Ponadto Load Balancer jest przydatny dopiero wtedy, gdy ma bezpośrednie połączenia kablowe do serwers zaplecza, na które ma rozprowadzać ruch."
+        },
+        "pt-PT": {
+            "title": "Loja Online Indisponível Durante o Pico",
+            "story": "Os funcionários de vendas informam que o site da loja online da empresa está completamente inacessível desde o aumento de tráfego de férias desta manhã. PC-Sales não consegue carregar a página em absoluto, não importa quantas vezes tente.",
+            "objective": "Consiga um HTTP GET de PC-Sales para LB-Web com sucesso.",
+            "hints": [
+                "O pacote de PC-Sales nunca é encaminhado para além do seu primeiro salto, e separadamente, LB-Web não tem para onde enviar tráfego uma vez alcançado.",
+                "PC-Sales está apontado para LB-Web como seu gateway em vez de um Router real, portanto não consegue encaminhar nada; enquanto isso, LB-Web está desligado de App-01, App-02 e App-03.",
+                "Defina o gateway predefinido de PC-Sales para 10.0.21.254 e ligue cabos de LB-Web para App-01, App-02 e App-03."
+            ],
+            "explanation": "O gateway predefinido de um Client deve ser um Router real, não apenas qualquer dispositivo da rede — caso contrário, os pacotes não conseguem ser encaminhados. Além disso, um Load Balancer é útil apenas quando tem ligações com cabos diretos aos servidores de back-end através dos quais distribui o tráfego."
+        },
+        "rm": {
+            "title": "Stgazi da winderla durant il pic",
+            "story": "Ils colichas dal vend raportan che la stgazi da winderla da l'interpresa è cumplettamain inaccessibla depuis il damaun, cura che il trafic da fests è cumanzà a crescher. PC-Sales na po betg chargiar la pagina, betg impurtant quon giavischis el tschantelscha.",
+            "objective": "Fai ch'in HTTP GET da PC-Sales a LB-Web funcziuna.",
+            "hints": [
+                "Il pachot da PC-Sales n'è betg transmess davart il perstgevel prumu, e separadamain, LB-Web n'ha nundal nunder per trametter il trafic.",
+                "PC-Sales è pointà nvers LB-Web sco siu gateway, nussè vers ina vera Router; LB-Web è connectà sut d'App-01, App-02 e App-03.",
+                "Definescha il default gateway da PC-Sales a 10.0.21.254 e connecta ils chabels da LB-Web a App-01, App-02 e App-03."
+            ],
+            "explanation": "Il default gateway d'in Client sto esser ina vera Router, betg mo in dispozitiv onniglirom en la rait — usaifer ils pachots na vegnan betg transmess. Autras varts, ina Load Balancer è utila sulom sch'ella ha conectadas ils chabels als servers davos, sin chei ch'ella sto distribuir il trafic."
+        },
+        "ro": {
+            "title": "Magazin Online Indisponibil în Perioada de Vârf",
+            "story": "Personalul de vânzări raportează că site-ul magazinului online al companiei este complet inaccesibil din dimineața acestei zile, când a început creșterea traficului de vacanță. PC-Sales nu poate încărca deloc pagina, indiferent de câte ori încearcă.",
+            "objective": "Obțineți un HTTP GET de la PC-Sales la LB-Web cu succes.",
+            "hints": [
+                "Pachetul de la PC-Sales nu este niciodată trimis mai departe decât primul său saut, iar separat, LB-Web nu are nicio cale pentru a trimite mai departe traficul.",
+                "PC-Sales indică LB-Web însuși ca Gateway în loc de un Router real, deci nu poate rutează deloc; între timp, LB-Web este deconectat de App-01, App-02 și App-03.",
+                "Setați Gateway implicit al PC-Sales la 10.0.21.254 și conectați cabluri de la LB-Web la App-01, App-02 și App-03."
+            ],
+            "explanation": "Gateway implicit al unui Client trebuie să fie un Router real, nu doar orice dispozitiv din rețea — altfel pachetele nu pot fi trimise mai departe. De asemenea, un Load Balancer este util doar atunci când are conexiuni cu cabluri directe la serverele backend pe care trebuie să distribuie traficul."
+        },
+        "sk": {
+            "title": "Predajňa vypnutá počas náruchu",
+            "story": "Obchodný personál hlási, že webová stránka predajne spoločnosti je úplne nedostupná od začiatku ranného náporu voľnočasového cestovného. PC-Sales nemôže načítať stránku vôbec, bez ohľadu na to, koľkokrát sa pokúsi znova.",
+            "objective": "Dosiahnite úspech HTTP GET z PC-Sales do LB-Web.",
+            "hints": [
+                "Paket z PC-Sales nikdy nie je presmerovaný za jeho vlastný prvý skok, a oddelene, LB-Web nemá kam poslať dopravu ďalej po dosiahnutí.",
+                "PC-Sales je nasmerovaný na LB-Web samého ako svoju bránu namiesto skutočného smerovania, takže vôbec nemôže smerovať; medzičasom LB-Web sedí odpojený od App-01, App-02 a App-03.",
+                "Nastavte Predvolená brána PC-Sales na 10.0.21.254 a pripojte káble z LB-Web do App-01, App-02 a App-03."
+            ],
+            "explanation": "Predvolená brána klienta musí byť skutočným Routerom, nie len ktorékoľvek zariadenie v sieti — inak nemôžu byť pakety presmerované ďalej. Tiež je vyrovnávač zaťaženia užitočný iba ak má živé káblové spojenia s back-endovými servermi, ktoré má distribuovať."
+        },
+        "sl": {
+            "title": "Prodajalna je ugasnjena med viharjem",
+            "story": "Zaposleni v prodaji poročajo, da je spletna stran podjetja popolnoma nedostopna od tega jutra, ko se je začel nakup počitnic. PC-Sales ne more naložiti strani, ne glede na to, kolikokrat poskuša znova.",
+            "objective": "Dosegite uspešen HTTP GET iz PC-Sales do LB-Web.",
+            "hints": [
+                "Paket iz PC-Sales nikoli ne napreduje čez prvi skok na tej napravi, in ločeno, LB-Web nima kam poslati promet, ko ga doseže.",
+                "PC-Sales je usmerjen na LB-Web samega kot njegov prehod namesto pravega Routerja, zato sploh ne more usmerjati; LB-Web je medtem odklopljen od App-01, App-02 in App-03.",
+                "Nastavite Privzeti prehod PC-Sales na 10.0.21.254 in povežite kable iz LB-Web do App-01, App-02 in App-03."
+            ],
+            "explanation": "Privzeti prehod klienta mora biti pravi Router, ne le katerakoli naprava v omrežju — sicer se paketi ne morejo prepustiti naprej. Tudi Load Balancer je koristen le, ko ima neposredne kabelske povezave do back-end Serverjev, med katere naj distribuira promet."
+        },
+        "sq": {
+            "title": "Dyqani në ulje gjatë nxitimit",
+            "story": "Personi i shitjes raporton se faqja e vitrinës së shoqërisë është krejtësisht e paarritshme që nga fillimi i mëngjesit kur filloi numri i madh i vizitave. PC-Sales nuk mund të ngarkojë faqen fare, pa marrë parasysh sa herë përpiqet përsëri.",
+            "objective": "Merrni një HTTP GET të suksesshme nga PC-Sales në LB-Web.",
+            "hints": [
+                "Paketa nga PC-Sales nuk lëviz kurrë përtej skopit të parë të tij, dhe veçmas, LB-Web nuk ka ku të dërgojë trafikun kur arrihet atje.",
+                "PC-Sales tregon në vetë LB-Web si porta e tij në vend të një Routeri të vërtetë, kështu që nuk mund të dërgojë trafikun fare; ndërkohë LB-Web është shkëputur nga App-01, App-02 dhe App-03.",
+                "Vendosni Porta e paracaktuar të PC-Sales në 10.0.21.254, dhe lidhni kabllot nga LB-Web në App-01, App-02 dhe App-03."
+            ],
+            "explanation": "Porta e paracaktuar e Klientit duhet të jetë një Router i vërtetë, jo vetëm ndonjë pajisje në rrjet — përndryshe paketat nuk mund të dërgohen përpara. Gjithashtu, një Load Balancer është i dobishëm vetëm kur ka lidhje kabllore të drejtpërdrejta me Serverët e pasme që ka për qëllim të shpërndajë trafikun përmes tyre."
+        },
+        "sr": {
+            "title": "Продавница дрво за време журе",
+            "story": "Особље продаје извештава да је веб-страница витрине предузећа била потпуно недостижна од јутарас када је почињен блицни прилив празничног саобраћаја. PC-Sales не може да учита страницу уопште, без обзира колико пута покуша.",
+            "objective": "Добијте успешан HTTP GET из PC-Sales у LB-Web.",
+            "hints": [
+                "Пакет из PC-Sales никада не напредује даље од његовог првог скока, и одвојено, LB-Web нема куда да пошаље саобраћај када га достигне.",
+                "PC-Sales је усмерен на сам LB-Web као његов Подразумевани мрежни пролаз уместо правог Routerja, тако да уопште не може да рутира; док је LB-Web одсоединџен од App-01, App-02 и App-03.",
+                "Поставите Подразумевани мрежни пролаз PC-Sales на 10.0.21.254 и повежите кабле из LB-Web до App-01, App-02 и App-03."
+            ],
+            "explanation": "Подразумевани мрежни пролаз клијента мора бити прави Router, не било која уређаја на мрежи — иначе пакети не могу да буду прослеђени даље. Такође, Load Balancer је коришћен само када има живих кабловских веза до backend Сервера намењених дистрибуцији саобраћаја."
+        },
+        "sv": {
+            "title": "Storefront nere under högsäsongen",
+            "story": "Säljpersonal rapporterar att företagets webshop har varit helt otillgänglig sedan denna morgons trafikökning under helgdagarna startade. PC-Sales kan inte ladda sidan alls, oavsett hur många gånger det försöker igen.",
+            "objective": "Få en HTTP GET från PC-Sales till LB-Web att lyckas.",
+            "hints": [
+                "Paketet från PC-Sales vidarebefordras aldrig förbi dess egen första hopp, och separat har LB-Web ingenstans att skicka trafik till när det väl nås.",
+                "PC-Sales pekar på LB-Web själv som sin Standardgateway istället för en faktisk Router, så det kan inte dirigera vidare alls; samtidigt sitter LB-Web frånkopplad från App-01, App-02 och App-03.",
+                "Ställ in PC-Sales Standardgateway till 10.0.21.254, och anslut kablar från LB-Web till App-01, App-02 och App-03."
+            ],
+            "explanation": "En Clients Standardgateway måste vara en faktisk Router, inte bara vilken enhet som helst i nätverket — annars kan paket inte vidarebefordras vidare. En Load Balancer är också bara användbar när den har aktiva kabelanslutningar till de backend-servrar den är avsedd att distribuera trafik över."
+        },
+        "sw": {
+            "title": "Duka maji wakati wa haraka",
+            "story": "Wafanyikazi wa mauzo wanaripoti kwamba tovuti ya duka la kampuni imekuwa haipatikani kabisa tangu kutua kwa harakati ya nyumba ya holiday kuanza asubuhi. PC-Sales haiwezi kupakia ukurasa hata kidogo, haijaloweza kujaribu tena.",
+            "objective": "Pata HTTP GET kutoka PC-Sales kwenda LB-Web ikomekea.",
+            "hints": [
+                "Pakiti kutoka PC-Sales haijumishi karibu sana hop yake mwenyewe, na kando, LB-Web haina mahali pa kupadisha trafiki hapo baada ya kupatikana.",
+                "PC-Sales inaelekeza LB-Web yenyewe kama Lango chaguo-msingi badala ya Router halisi, kwa hiyo haiwezi kupata njia kabisa; wakati huo huo LB-Web inakaa imetenganishwa kutoka App-01, App-02 na App-03.",
+                "Weka Lango chaguo-msingi cha PC-Sales kuwa 10.0.21.254, na unganisha kamba kutoka LB-Web kwenda App-01, App-02, na App-03."
+            ],
+            "explanation": "Lango chaguo-msingi la Client lazima iwe Router halisi, si kipande tu kwa mtandao — vinginevyo pakiti haziwezi kupimiwa mbele. Pia, Load Balancer ni muhimu tu baada ya kuwa na jifumozo la waya wenye nguvu kwa servers za nyuma inayokusudiwa kusambaza trafiki."
+        },
+        "ta": {
+            "title": "கடை இணையம் வேகத்தில் கீழே",
+            "story": "விற்பனை பணியாளர்கள் நிறுவனത்தின் கடை இணையம் இன்று காலை விடுமுறை போக்குவரத்து அதிகரிப்பு தொடங்கியதிலிருந்து முழுவதுமாக கூடாது என்று தெரிவிக்கின்றனர். PC-Sales பக்கத்தை சுமக்க முடியாது, எத்தனை முறை மீண்டும் முயலினும்.",
+            "objective": "PC-Sales இலிருந்து LB-Web க்கு HTTP GET வெற்றிபெற வைக்கவும்.",
+            "hints": [
+                "PC-Sales இலிருந்து பாக்கெட் அதன் சொந்த முதல் அடுத்த ஹாப் வழியாக முன்னோக்கி பிடிக்கப்படுவதில்லை, மேலும் தனியாக, LB-Web அதை நோக்கிய போக்குவரத்தை அனுப்ப எங்கும் உள்ளது.",
+                "PC-Sales தனக்கு LB-Web தனியாக இயல்புநிலை கேட்வே என்று சுட்டுகிறது, உண்மையான Router ஆல் அல்ல, அதனால் அது சுற்றுவர முடியாது; அதே சமயம் LB-Web App-01, App-02 மற்றும் App-03 இலிருந்து பிரிந்து உள்ளது.",
+                "PC-Sales இயல்புநிலை கேட்வே 10.0.21.254 ஆக அமைக்கவும், மற்றும் LB-Web இலிருந்து App-01, App-02 மற்றும் App-03 க்கு கேபிள்களை இணையுங்கள்."
+            ],
+            "explanation": "ஒரு Client இயல்புநிலை கேட்வே உண்மையான Router ஆக இருக்க வேண்டும், நெட்வொர்க்கில் வெறும் எந்த சாதனம் அல்ல — இல்லையெனில் பாக்கெட்டுகள் முன்வைக்கப்பட முடியாது. மேலும் Load Balancer பின்வரும் சர்வர்களக்கு அது போக்குவரத்தை விநியோகிக்க வேண்டிய உண்மையான கேபிள் இணைப்புகள் உள்ளளவில் மட்டுமே பயனுள்ளது."
+        },
+        "uk": {
+            "title": "Вітрина під час напруженого часу",
+            "story": "Персонал по продажам повідомляє, що вітрина компанії була повністю недоступна з ранку, коли почався прилив трафіку під час свята. PC-Sales не може завантажити сторінку, незалежно від кількості повторних спроб.",
+            "objective": "Забезпечити успішне виконання HTTP GET запиту від PC-Sales до LB-Web.",
+            "hints": [
+                "Пакет від PC-Sales не передається далі від свого першого Наступного переходу, крім того, LB-Web немає куди відправити трафік після підключення.",
+                "PC-Sales має LB-Web як свій Шлюз за замовчуванням замість справжнього Router, тому він не може маршрутизувати; водночас LB-Web відключена від App-01, App-02 та App-03.",
+                "Встановіть Шлюз за замовчуванням PC-Sales на 10.0.21.254 та підключіть кабелі від LB-Web до App-01, App-02 та App-03."
+            ],
+            "explanation": "Шлюз за замовчуванням Client мусить бути справжнім Router, а не просто будь-яким пристроєм у мережі — інакше пакети не можуть передаватися далі. Крім того, Load Balancer корисна лише тоді, коли вона має активні кабельні з'єднання з серверами, яким вона має розподіляти трафік."
+        },
+        "ur": {
+            "title": "رش کے دوران اسٹور فرنٹ ڈاؤن",
+            "story": "سیلز اسٹاف نے رپورٹ کیا ہے کہ کمپنی کی اسٹور فرنٹ ویب سائٹ صبح کی چھٹی کے ٹریفک میں اضافہ کے بعد سے بالکل رسائی سے باہر ہے۔ PC-Sales چاہے کتنی بھی کوشش کرے، صفحہ لوڈ نہیں کر سکتا۔",
+            "objective": "PC-Sales سے LB-Web کو HTTP GET کامیابی سے حاصل کرانا۔",
+            "hints": [
+                "PC-Sales سے بھیجا گیا پیکٹ اپنے پہلے ہاپ سے آگے منتقل نہیں ہوتا، اور علیحدہ سے LB-Web کے پاس ٹریفک بھیجنے کی کہیں جگہ نہیں۔",
+                "PC-Sales کا ڈیفالٹ گیٹ وے LB-Web خود پر سیٹ ہے نہ کہ کسی حقیقی Router پر، تو یہ بالکل بھی روٹ نہیں کر سکتا؛ اس دوران LB-Web App-01، App-02 اور App-03 سے کاٹ دیا ہوا ہے۔",
+                "PC-Sales کے ڈیفالٹ گیٹ وے کو 10.0.21.254 پر سیٹ کریں، اور LB-Web سے App-01، App-02، اور App-03 تک کیبلز کنکٹ کریں۔"
+            ],
+            "explanation": "کسی Client کا ڈیفالٹ گیٹ وے ایک حقیقی Router ہونا چاہیے، صرف نیٹ ورک پر کوئی بھی ڈیوائس نہیں — ورنہ پیکٹس آگے منتقل نہیں ہو سکتے۔ نیز، ایک Load Balancer صرف اسی وقت مفید ہے جب اس کے پاس وہ Backend Servers سے براہ راست کیبل کے لنک ہوں جن کے درمیان ٹریفک تقسیم کرنا ہے۔"
+        },
+        "zu": {
+            "title": "Isitolo Sisenziwe Ngesikhathi Somthwalo",
+            "story": "Abantu basebenzisanayo nge-entengiselelo baye bacacisa ukuthi isitolo sewebhusayithi yenkampani ayikakwazi ukufinyelela kahle ikusasa kokuqala kukhula kuka-holidiyiyi. PC-Sales ayikwazi ukulayunisha ikhasi, yiluphi uluphi usuku oluningi oluzama.",
+            "objective": "Bhekisa i-HTTP GET evela ku-PC-Sales eya ku-LB-Web ukuthi ibe ngempumelelo.",
+            "hints": [
+                "Ipakethe ivela ku-PC-Sales ayiphoki kude kunesikhathi sokuqala, futhi ngahlukene, i-LB-Web ayinakho indawo yokuthuma uthrafikhi ngaphandle.",
+                "I-PC-Sales ikhomba ku-LB-Web yiyo ngokwayo njengo-Default Gateway kunalokho iyiRouter engokoqobo, ngakho ayikwazi ukulula kahle; ngesikhathi i-LB-Web ikhiwo kule-App-01, App-02, ne-App-03.",
+                "Misa i-Default Gateway ye-PC-Sales kube 10.0.21.254, futhi kuvulaniseleni amakheibili kusulelwa ku-LB-Web bese kunala-App-01, App-02, ne-App-03."
+            ],
+            "explanation": "I-Default Gateway ye-Client kufanele ibe yi-Router engokoqobo, hhayi indlela yomuntu wonke ku-network — okungenani amaphakhethe angabaswa kuqonda. Futhi, i-Load Balancer iyoba inenzuzo kuphela uma ine-cable links nokuthi ekuseni ku-backend servers okufanele ukusasaza umthwalo phakathi kwawo."
+        }
+    }
+}

@@ -1,0 +1,1324 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-31",
+    "number": 102,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "wrong_subnet"
+    ],
+    "concepts": [
+        "subnet"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.20.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.20.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.20.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.11.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.14.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.11.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Branch",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.11.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.14.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.20.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.11.1",
+                            "portIndex": 0
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Branch",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Wiki-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.18.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.14.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-router1",
+            "dev-router2"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Wiki Sync Fails at the Warehouse",
+            "story": "The reception staff say the finance office can't open the shared wiki page hosted at the remote warehouse site. They noticed it this morning when trying to sync year-end reports and nothing loads.",
+            "objective": "Get an HTTP GET from PC-Reception to Wiki-01 to succeed.",
+            "hints": [
+                "Send a test packet from PC-Reception to Wiki-01 and watch the log: the request stalls and is dropped right at Router-HQ.",
+                "Router-HQ has no route matching Wiki-01's current address, because that address doesn't sit inside the subnet its own link to Router-Branch actually uses.",
+                "On Wiki-01, set port 0 to address 10.0.14.1 with mask 255.255.255.0 so it belongs to its proper subnet again."
+            ],
+            "explanation": "Wiki-01 was configured with an address outside the subnet its link actually uses, so routers elsewhere have no matching route and correctly drop packets meant for it. Always check that a server's IP and mask place it inside the subnet its router interface advertises."
+        },
+        "ja": {
+            "title": "倉庫サイトでWikiの同期が失敗",
+            "story": "受付スタッフから、倉庫の拠点にある共有Wikiページを経理部が開けないという報告がありました。今朝、年末レポートを同期しようとした際に気づいたそうですが、何も表示されません。",
+            "objective": "PC-Reception から Wiki-01 への HTTP GET を成功させること。",
+            "hints": [
+                "PC-Reception から Wiki-01 へテストパケットを送信し、ログを確認してください。リクエストは Router-HQ の時点で止まり、破棄されています。",
+                "Router-HQ には Wiki-01 の現在のアドレスに一致するルートがありません。そのアドレスが、Router-Branch へのリンクで実際に使われているサブネットの範囲外にあるためです。",
+                "Wiki-01 のポート0を、アドレス 10.0.14.1、マスク 255.255.255.0 に設定し、正しいサブネットに所属するようにしてください。"
+            ],
+            "explanation": "Wiki-01 には、実際のリンクが使用しているサブネットの範囲外のアドレスが設定されていたため、他のルーターには対応するルートが存在せず、宛先となるパケットが正しく破棄されていました。サーバーのIPアドレスとマスクが、ルーターのインターフェースが広告するサブネットの範囲内にあるかどうかを、常に確認するようにしましょう。"
+        },
+        "zh-CN": {
+            "title": "Wiki 同步在仓库中失败",
+            "story": "接待处的员工表示财务办公室无法打开位于远程仓库的共享 wiki 页面。他们在早上试图同步年终报告时才发现这个问题，页面无法加载。",
+            "objective": "使 PC-Reception 到 Wiki-01 的 HTTP GET 请求成功。",
+            "hints": [
+                "从 PC-Reception 发送测试数据包到 Wiki-01 并查看日志：请求在 Router-HQ 处停止并被丢弃。",
+                "Router-HQ 没有匹配 Wiki-01 当前地址的路由，因为该地址不在其到 Router-Branch 的链接所使用的子网内。",
+                "在 Wiki-01 上，将端口 0 设置为地址 10.0.14.1，掩码 255.255.255.0，以便它重新属于其正确的子网。"
+            ],
+            "explanation": "Wiki-01 被配置的地址在其链接实际使用的子网之外，所以其他地方的路由器没有匹配的路由，会正确地丢弃发往它的数据包。始终检查服务器的 IP 和掩码是否位于其路由器接口通告的子网内。"
+        },
+        "zh-TW": {
+            "title": "Wiki 同步在倉庫中失敗",
+            "story": "接待處的員工表示財務辦公室無法打開位於遠程倉庫的共享 wiki 頁面。他們在早上試圖同步年終報告時才發現這個問題，頁面無法載入。",
+            "objective": "使 PC-Reception 到 Wiki-01 的 HTTP GET 請求成功。",
+            "hints": [
+                "從 PC-Reception 發送測試數據包到 Wiki-01 並查看日誌：請求在 Router-HQ 處停止並被丟棄。",
+                "Router-HQ 沒有匹配 Wiki-01 當前地址的路由，因為該地址不在其到 Router-Branch 的連結所使用的子網內。",
+                "在 Wiki-01 上，將連接埠 0 設定為地址 10.0.14.1，遮罩 255.255.255.0，以便它重新屬於其正確的子網。"
+            ],
+            "explanation": "Wiki-01 被設定的地址在其連結實際使用的子網之外，所以其他地方的路由器沒有匹配的路由，會正確地丟棄發往它的數據包。始終檢查伺服器的 IP 和遮罩是否位於其路由器接口通告的子網內。"
+        },
+        "de": {
+            "title": "Wiki-Synchronisierung im Lagerhaus fehlgeschlagen",
+            "story": "Die Rezeptionsmitarbeiter berichten, dass das Finanzteam die gemeinsame Wiki-Seite auf dem Server im Remote-Lagerhaus nicht öffnen kann. Sie bemerkte das heute Morgen beim Versuch, die Jahresabschlussberichte zu synchronisieren – es lädt nichts.",
+            "objective": "Ein HTTP GET von PC-Reception zu Wiki-01 muss erfolgreich sein.",
+            "hints": [
+                "Sende ein Test-Paket von PC-Reception an Wiki-01 und beobachte das Protokoll: Die Anfrage bleibt stecken und wird direkt bei Router-HQ verworfen.",
+                "Router-HQ hat keine Route für die aktuelle Adresse von Wiki-01, da diese Adresse nicht im Subnetz liegt, das die Verbindung zu Router-Branch verwendet.",
+                "Stelle auf Wiki-01 Port 0 auf Adresse 10.0.14.1 mit Maske 255.255.255.0 ein, damit es wieder zum richtigen Subnetz gehört."
+            ],
+            "explanation": "Wiki-01 war mit einer Adresse konfiguriert, die außerhalb des Subnetzes liegt, das die Verbindung tatsächlich verwendet. Daher haben Router anderswo keine passende Route und verwerfen Pakete für Wiki-01 zu Recht. Stelle immer sicher, dass die IP und Maske eines Servers es im Subnetz platzieren, das die Router-Schnittstelle bewirbt."
+        },
+        "fr": {
+            "title": "La synchronisation du Wiki échoue à l'entrepôt",
+            "story": "L'équipe de réception dit que le bureau des finances ne peut pas ouvrir la page Wiki partagée hébergée sur le site d'entrepôt distant. Ils l'ont remarqué ce matin en essayant de synchroniser les rapports de fin d'année – rien ne se charge.",
+            "objective": "Un GET HTTP de PC-Reception vers Wiki-01 doit fonctionner.",
+            "hints": [
+                "Envoie un paquet de test de PC-Reception vers Wiki-01 et regarde le journal : la requête s'arrête et est abandonnée directement au Router-HQ.",
+                "Router-HQ n'a pas de route correspondant à l'adresse actuelle de Wiki-01, car cette adresse ne se situe pas dans le Réseau de destination que son lien vers Router-Branch utilise réellement.",
+                "Sur Wiki-01, configure le port 0 à l'adresse 10.0.14.1 avec Masque 255.255.255.0 pour qu'il appartienne à nouveau au bon réseau."
+            ],
+            "explanation": "Wiki-01 avait une adresse en dehors du sous-réseau que son lien utilise réellement, donc les routeurs ailleurs n'ont aucune route correspondante et rejettent correctement les paquets destinés à Wiki-01. Vérifie toujours que l'IP et le Masque du Serveur le placent dans le Réseau de destination annoncé par l'interface du routeur."
+        },
+        "hi": {
+            "title": "विकि सिंक गोदाम में विफल",
+            "story": "स्वागत कर्मचारी कहते हैं कि वित्त कार्यालय दूरस्थ गोदाम साइट पर होस्ट किए गए साझा विकि पृष्ठ को नहीं खोल सकता। उन्होंने इसे आज सुबह साल के अंत की रिपोर्ट को सिंक करने का प्रयास करते समय देखा – कुछ भी लोड नहीं हो रहा है।",
+            "objective": "PC-Reception से Wiki-01 तक एक HTTP GET सफल होना चाहिए।",
+            "hints": [
+                "PC-Reception से Wiki-01 तक एक परीक्षण पैकेट भेजें और लॉग देखें: अनुरोध रुक जाता है और सीधे Router-HQ पर छोड़ दिया जाता है।",
+                "Router-HQ के पास Wiki-01 के वर्तमान पते से मेल खाने वाला कोई मार्ग नहीं है, क्योंकि यह पता उस गंतव्य नेटवर्क में नहीं है जो इसका Router-Branch से लिंक वास्तव में उपयोग करता है।",
+                "Wiki-01 पर, पोर्ट 0 को पता 10.0.14.1 और मास्क 255.255.255.0 के साथ सेट करें ताकि यह फिर से सही गंतव्य नेटवर्क से संबंधित हो।"
+            ],
+            "explanation": "Wiki-01 को उस गंतव्य नेटवर्क के बाहर एक पते के साथ कॉन्फ़िगर किया गया था जो इसका लिंक वास्तव में उपयोग करता है, इसलिए अन्य जगहों पर Router के पास कोई मेल खाने वाला मार्ग नहीं है और Wiki-01 के लिए पैकेट को सही तरीके से छोड़ देते हैं। हमेशा जांचें कि सर्वर का IP और मास्क इसे Router इंटरफेस द्वारा घोषित गंतव्य नेटवर्क के अंदर रखते हैं।"
+        },
+        "id": {
+            "title": "Sinkronisasi Wiki Gagal di Gudang",
+            "story": "Staf penerimaan mengatakan kantor keuangan tidak dapat membuka halaman Wiki bersama yang dihosting di situs gudang jarak jauh. Mereka memperhatikannya pagi ini saat mencoba menyinkronkan laporan akhir tahun – tidak ada yang dimuat.",
+            "objective": "Sebuah HTTP GET dari PC-Reception ke Wiki-01 harus berhasil.",
+            "hints": [
+                "Kirim paket uji dari PC-Reception ke Wiki-01 dan pantau log: permintaan macet dan dijatuhkan langsung di Router-HQ.",
+                "Router-HQ tidak memiliki rute yang cocok dengan Jaringan tujuan Wiki-01 saat ini, karena Jaringan tujuan itu tidak terletak di subnet yang sebenarnya digunakan oleh tautannya ke Router-Branch.",
+                "Di Wiki-01, atur Nomor port 0 ke alamat 10.0.14.1 dengan Masker 255.255.255.0 sehingga itu termasuk dalam subnet yang benar lagi."
+            ],
+            "explanation": "Wiki-01 dikonfigurasi dengan alamat di luar subnet yang benar-benar digunakan tautannya, sehingga router di tempat lain tidak memiliki rute yang cocok dan dengan benar menjatuhkan paket untuk Wiki-01. Selalu periksa bahwa IP dan Masker Server menempatkannya di dalam Jaringan tujuan yang diumumkan oleh interface Router."
+        },
+        "ru": {
+            "title": "Синхронизация Wiki не работает на складе",
+            "story": "Сотрудники ресепшена говорят, что финансовый отдел не может открыть общую страницу Wiki, размещённую на удалённом складе. Они заметили это утром при попытке синхронизации отчётов конца года – ничего не загружается.",
+            "objective": "HTTP GET от PC-Reception к Wiki-01 должен выполниться успешно.",
+            "hints": [
+                "Отправьте тестовый пакет от PC-Reception к Wiki-01 и просмотрите журнал: запрос зависает и удаляется прямо в Router-HQ.",
+                "Router-HQ не имеет маршрута, совпадающего с текущим адресом Wiki-01, поскольку этот адрес не находится в целевой сети, которую его подключение к Router-Branch фактически использует.",
+                "На Wiki-01 установите порт 0 на адрес 10.0.14.1 с маской 255.255.255.0, чтобы он снова принадлежал правильной целевой сети."
+            ],
+            "explanation": "Wiki-01 был настроен с адресом вне целевой сети, которую его подключение фактически использует, поэтому маршрутизаторы в других местах не имеют подходящего маршрута и правильно отбрасывают пакеты для Wiki-01. Всегда проверяйте, что IP и маска Сервера размещают его внутри целевой сети, объявляемой интерфейсом маршрутизатора."
+        },
+        "it": {
+            "title": "Sincronizzazione Wiki Non Funziona al Magazzino",
+            "story": "Lo staff della ricezione dice che l'ufficio finanza non riesce ad aprire la pagina wiki condivisa ospitata nel sito del magazzino remoto. L'hanno notato stamattina quando cercavano di sincronizzare i report di fine anno e nulla si carica.",
+            "objective": "Fare in modo che una HTTP GET da PC-Reception a Wiki-01 abbia successo.",
+            "hints": [
+                "Invia un pacchetto di prova da PC-Reception a Wiki-01 e guarda il log: la richiesta si blocca e viene scartata proprio su Router-HQ.",
+                "Router-HQ non ha nessuna rotta che corrisponda all'indirizzo attuale di Wiki-01, perché quell'indirizzo non si trova dentro la subnet che il suo collegamento a Router-Branch effettivamente usa.",
+                "Su Wiki-01, imposta la porta 0 con indirizzo 10.0.14.1 e Maschera 255.255.255.0 così che appartenga di nuovo alla subnet corretta."
+            ],
+            "explanation": "Wiki-01 era configurato con un indirizzo al di fuori della subnet che il suo collegamento effettivamente usa, perciò i router altrove non hanno nessuna rotta corrispondente e correttamente scartano i pacchetti destinati ad esso. Controlla sempre che l'IP e la Maschera di un Server lo posizionino dentro la subnet che l'interfaccia del suo Router pubblicizza."
+        },
+        "tr": {
+            "title": "Depo Konumunda Wiki Eşitlemesi Başarısız",
+            "story": "Resepsiyon personeli, finans ofisinin uzak depo sahasında barındırılan paylaşılan wiki sayfasını açamadığını söylüyor. Yıl sonu raporlarını eşitlemeye çalıştıkları bu sabah fark ettiler ve hiçbir şey yüklenmedi.",
+            "objective": "PC-Reception'dan Wiki-01'e bir HTTP GET başarılı olmasını sağlamak.",
+            "hints": [
+                "PC-Reception'dan Wiki-01'e bir test paketi gönderin ve günlüğü izleyin: istek durur ve tam Router-HQ'da bırakılır.",
+                "Router-HQ'da Wiki-01'in mevcut adresine uyan hiçbir yönlendirme yoktur, çünkü bu adres Router-Branch'a olan bağlantısının gerçekte kullandığı Hedef ağ içinde yer almaz.",
+                "Wiki-01'de, port 0'ı Maske 255.255.255.0 ile 10.0.14.1 adresine ayarlayın, böylece doğru Hedef ağ'a ait olur."
+            ],
+            "explanation": "Wiki-01 bağlantısının gerçekte kullandığı Hedef ağ dışında bir adresle yapılandırılmıştı, bu nedenle başka yerlerdeki yönlendiriciler eşleşen bir yönlendirmeye sahip değildir ve bunun için paketleri doğru şekilde bırakırlar. Bir Server'in IP ve Maske'sinin, Router arabirimi tarafından ilan edilen Hedef ağ içine yerleştirildiğini her zaman kontrol edin."
+        },
+        "th": {
+            "title": "ซิงก์ Wiki ล้มเหลวที่คลังสินค้า",
+            "story": "พนักงานต้อนรับบอกว่าฝ่ายการเงินไม่สามารถเปิดหน้า wiki ที่แชร์กันได้ซึ่งโฮสต์อยู่ที่ไซต์คลังสินค้าระยะไกล พวกเขาสังเกตเห็นเรื่องนี้เมื่อเช้านี้เมื่อพยายามซิงก์รายงานสิ้นปีและไม่มีอะไรโหลด",
+            "objective": "ทำให้ HTTP GET จาก PC-Reception ไป Wiki-01 สำเร็จ",
+            "hints": [
+                "ส่งแพคเก็ตทดสอบจาก PC-Reception ไป Wiki-01 แล้วดูที่บันทึก: คำขอหยุดชั่วคราวและถูกปล่อยทิ้งที่ Router-HQ",
+                "Router-HQ ไม่มีเส้นทางที่ตรงกับที่อยู่ปัจจุบันของ Wiki-01 เพราะที่อยู่นั้นไม่อยู่ในเครือข่ายปลายทางที่ลิงก์ของมันไปยัง Router-Branch ใช้จริง",
+                "ที่ Wiki-01 ตั้งค่าพอร์ต 0 เป็นที่อยู่ 10.0.14.1 พร้อมมาสก์ 255.255.255.0 เพื่อให้มันอยู่ในเครือข่ายปลายทางที่เหมาะสมอีกครั้ง"
+            ],
+            "explanation": "Wiki-01 ถูกกำหนดค่าด้วยที่อยู่นอกเครือข่ายปลายทางที่ลิงก์ของมันใช้จริง ดังนั้นเราเตอร์ที่อื่นจึงไม่มีเส้นทางที่ตรงกันและปล่อยทิ้งแพคเก็ตที่มีไป Wiki-01 อย่างถูกต้อง ตรวจสอบเสมอว่า IP และมาสก์ของ Server วางมันไว้ในเครือข่ายปลายทางที่อินเทอร์เฟซเราเตอร์ประกาศ"
+        },
+        "vi": {
+            "title": "Đồng bộ Wiki Thất bại tại Kho",
+            "story": "Nhân viên tiếp tân nói rằng phòng tài chính không thể mở trang wiki được chia sẻ tại trang kho lưu trữ từ xa. Họ phát hiện ra điều này sáng nay khi cố gắng đồng bộ hóa báo cáo cuối năm và không có gì tải.",
+            "objective": "Thực hiện HTTP GET từ PC-Reception tới Wiki-01 thành công.",
+            "hints": [
+                "Gửi một gói thử nghiệm từ PC-Reception tới Wiki-01 và xem nhật ký: yêu cầu bị treo và bị bỏ ngay tại Router-HQ.",
+                "Router-HQ không có tuyến nào khớp với địa chỉ hiện tại của Wiki-01, vì địa chỉ đó không nằm trong mạng đích mà liên kết của nó với Router-Branch thực sự sử dụng.",
+                "Trên Wiki-01, đặt cổng 0 thành địa chỉ 10.0.14.1 với mặt nạ 255.255.255.0 để nó lại thuộc mạng đích thích hợp."
+            ],
+            "explanation": "Wiki-01 được cấu hình với địa chỉ nằm ngoài mạng đích mà liên kết của nó thực sự sử dụng, vì vậy các bộ định tuyến ở nơi khác không có tuyến khớp và chính xác bỏ các gói dành cho nó. Luôn kiểm tra xem IP và mặt nạ của Server có đặt nó vào mạng đích mà giao diện Router quảng cáo không."
+        },
+        "af": {
+            "title": "Wiki-Sinkronisering Misluk by die Pakhuis",
+            "story": "Die ontvangspersoneel sê dat die finansiële kantoor die gedeelde wiki-bladsy wat by die afgeleë pakhuisgebied gehostel word, nie kan oopmaak nie. Hulle het dit vannoggend opgemerk toe hulle jaareindrapperte probeer sinkroniseer en niks laai.",
+            "objective": "Maak seker dat 'n HTTP GET van PC-Reception na Wiki-01 slaag.",
+            "hints": [
+                "Stuur 'n toetspakket van PC-Reception na Wiki-01 en kyk die log: die versoek vries vas en word net by Router-HQ weggegooi.",
+                "Router-HQ het geen roete wat Wiki-01 se huidige adres pas nie, omdat die adres nie binne die Bestemmingsnetwerk lê wat sy skakel na Router-Branch werklik gebruik nie.",
+                "Op Wiki-01, stel poort 0 in op adres 10.0.14.1 met Masker 255.255.255.0 sodat dit weer tot die regte Bestemmingsnetwerk behoort."
+            ],
+            "explanation": "Wiki-01 was opgestel met 'n adres buite die Bestemmingsnetwerk wat sy skakel werklik gebruik, so roeteerders elders het geen ooreenstemmende roete en gooi korrek pakkette wat daarvoor bestem is, weg. Kontroleer altyd dat 'n Server se IP en Masker dit binne die Bestemmingsnetwerk plaas wat die Router-koppelvlak aankondig."
+        },
+        "am": {
+            "title": "ዊኪ ሲንክ በመጋዝናው ላይ ይሳካል",
+            "story": "በመቀበያ ተጣቢቢዎች ላይ ተቀመጥ ያለ የገንዘብ ቢሮ ተጋሪ የዊኪ ገጽ ሊከፍት ስለማይችል በተራቀቀ መጋዝና ይሰኛል። ይህንን ዛሬ ጠዋት አመት-መጨረሻ ሪፖርቶችን ለመቀላቀል ሲሞክሩ ተስተውለዋል እና ምንም ነገር አልወደቀም።",
+            "objective": "ከ PC-Reception ወደ Wiki-01 HTTP GET በተሳካ ሁኔታ ሞክር።",
+            "hints": [
+                "ከ PC-Reception ወደ Wiki-01 ፈተና ፓኬት ይላክ እና ሎግ ተመልከት: ጥያቄ ቆርሟል እና በ Router-HQ ላይ ወዲያውኑ ይወድቃል።",
+                "Router-HQ ከ Wiki-01 ወቅታዊ አድራሻ ጋር የሚዛመድ መደወያ የለም ምክንያቱም ያ አድራሻ በራሱ ፈትሸቱ ወደ Router-Branch ውስጥ ያለውን ሚዛን ውስጥ አልተሰማራም።",
+                "በ Wiki-01 ላይ፣ ፖርት 0 አድራሻ 10.0.14.1 ከ ማስክ 255.255.255.0 ያዘጋጅ ስለዚህ እንደገና ወደ ትክክለኛ ሚዛን ነው።"
+            ],
+            "explanation": "Wiki-01 አድራሻ ውጭ የተገኙበት አድራሻ በተገኘበት ሚዛን ውስጥ ተቀምጧል ሌላ ሌላ ቦታ ላይ ያለ ማለት ነው፣ ስለዚህ ተራቢቢዎች ሌላ ሌላ ቦታ ላይ ያለውን ምን ደርሱ ስለማይከታተሉ ትክክል ዝቅ ያውርዳሉ። ሁልጊዜ የ server IP ማስክ ወደ router interface የሚስተዋወቁ ይህ ስልትን ትክክል መሆኑን ይሞክሩ።"
+        },
+        "ar": {
+            "title": "فشل مزامنة ويكي في المستودع",
+            "story": "يقول موظفو الاستقبال أن مكتب المالية لا يستطيع فتح صفحة ويكي المشتركة المستضافة في موقع المستودع البعيد. لاحظوا ذلك هذا الصباح عند محاولة مزامنة تقارير نهاية السنة ولا شيء يتم تحميله.",
+            "objective": "اجعل HTTP GET من PC-Reception إلى Wiki-01 ينجح.",
+            "hints": [
+                "أرسل حزمة اختبار من PC-Reception إلى Wiki-01 وشاهد السجل: الطلب يتوقف ويتم حذفه مباشرة على Router-HQ.",
+                "Router-HQ لا يحتوي على مسار يطابق العنوان الحالي لـ Wiki-01، لأن هذا العنوان لا يقع داخل الشبكة التي يستخدمها الارتباط الخاص به بـ Router-Branch.",
+                "على Wiki-01، اضبط المنفذ 0 للعنوان 10.0.14.1 مع القناع 255.255.255.0 بحيث يكون متعلقًا بالشبكة الصحيحة مرة أخرى."
+            ],
+            "explanation": "تم تكوين Wiki-01 بعنوان خارج الشبكة التي يستخدمها الارتباط الخاص به، لذلك لا توجد موجهات أخرى مسار متطابق وحذف الحزم بشكل صحيح المقصودة لها. تحقق دائمًا من أن IP وقناع الخادم يضعانه داخل الشبكة التي تعلن عنها واجهة الموجه."
+        },
+        "az": {
+            "title": "Anbarı Viki Sinkronizasiyası Uğursuz Olur",
+            "story": "Qəbul personali deyir ki, maliyyə bölməsi uzaq anbar saytında yerləşdirilən paylaşılan viki səhifəsini aça bilməz. Bunu bu səhər il sonunun hesabatlarını sinxronizasiya etməyə çalışarkən fərq etdilər və heç bir şey yüklənmir.",
+            "objective": "PC-Reception-dən Wiki-01-ə HTTP GET-in uğurlu olmasını təmin edin.",
+            "hints": [
+                "PC-Reception-dən Wiki-01-ə test paketini göndərin və jurnalı izləyin: sorğu dayandırılır və Router-HQ-da yerindən atılır.",
+                "Router-HQ-nin Wiki-01-in cari ünvanı ilə eşleşən marşrutu yoxdur, çünki bu ünvan Router-Branch-a olan öz linkin istifadə etdiyi Təyinat şəbəkəsi-nə daxil deyil.",
+                "Wiki-01-də, 0 portunu 255.255.255.0 maskası olan 10.0.14.1 ünvanına ayarlayın ki, o düzgün Təyinat şəbəkəsinə aid olsun."
+            ],
+            "explanation": "Wiki-01, onun linkin istifadə etdiyi Təyinat şəbəkəsinin xaricində bir ünvan ilə tənzimləndilir, buna görə digər yerdəki marşrutlayıcılar heç bir eşleşən marşruta malik deyildir və ona nəzərdə tutulan paketləri düzgün şəkildə atırlar. Həmişə serverinizin IP-si və maskası onu onun marşrutlayıcı arayüzünün elan etdiyi Təyinat şəbəkəsinə yerləşdirdiyini yoxlayın."
+        },
+        "be": {
+            "title": "Вікі сінхранізацыя не працуе ў складзе",
+            "story": "Персонал рэцэпцыі кажа, што аддзел фінансаў не можа адкрыць агульную старонку вікі, размешчаную на адаленым сайце складу. Яны заметили гэта сёння раніцай, калі спрабавалі сінхранізаваць справаздачы за канец года, і ніяк не загружаецца.",
+            "objective": "Зрабіце успешны HTTP GET з PC-Reception на Wiki-01.",
+            "hints": [
+                "Адпраўце тэставы пакет з PC-Reception на Wiki-01 і паглядзіце журнал: запыт прыпыняецца і адпускаецца прама на Router-HQ.",
+                "Router-HQ не мае маршрута, що адпавядае цяперашнему адрасу Wiki-01, таму што гэты адрас не знаходзіцца ў Сетцы, якую выкарыстоўвае яго сувязь з Router-Branch.",
+                "На Wiki-01 усталюйце порт 0 на адрас 10.0.14.1 з Маскай 255.255.255.0, каб ён знаходзіўся ў правільнай Сетцы."
+            ],
+            "explanation": "Wiki-01 быў налічаны з адрасам па-за Сеткай, якую выкарыстоўвае яго сувязь, таму іншыя маршрутызатары не маюць адпаведнага маршрута і правільна адкідаюць пакеты, прызначаныя для яго. Заўсёды праверце, што IP-адрас і Маска сервера размяшчаюць яго ў Сетцы, якую абвяшчае яго інтэрфейс маршрутызатара."
+        },
+        "bg": {
+            "title": "Синхронизацията на Wiki се счупи на склада",
+            "story": "Персоналът на рецепцията казва, че финансовият отдел не може да отвори споделяната вики страница, разположена на отдаленото място на склада. Забелязаха го тази сутрин, когато се опитахме да синхронизираме годишните отчети и нищо се зарежда.",
+            "objective": "Направете HTTP GET от PC-Reception към Wiki-01 успешен.",
+            "hints": [
+                "Изпратете тестов пакет от PC-Reception към Wiki-01 и наблюдавайте дневника: запитването спира и пада право на Router-HQ.",
+                "Router-HQ няма маршрут, съответстващ на текущия адрес на Wiki-01, защото този адрес не се намира в Мрежа на получателя, която използва неговата връзка с Router-Branch.",
+                "На Wiki-01 задайте порт 0 на адрес 10.0.14.1 с Маска 255.255.255.0, така че той отново принадлежи на правилната мрежа."
+            ],
+            "explanation": "Wiki-01 е бил конфигуриран с адрес извън мрежата, която използва неговата връзка, така че маршрутизаторите другаде нямат съответстващ маршрут и правилно отхвърлят пакетите, предназначени за него. Винаги проверете, че IP адресът и маската на сървъра го поставят в мрежата, която неговия интерфейс на маршрутизатора обявява."
+        },
+        "bn": {
+            "title": "Wiki সিঙ্ক গুদামে ব্যর্থ",
+            "story": "রিসেপশন কর্মীরা বলছেন যে ফাইন্যান্স অফিস দূরবর্তী গুদাম সাইটে হোস্ট করা শেয়ার করা wiki পৃষ্ঠা খুলতে পারে না। আজ সকালে বছরের শেষের রিপোর্ট সিঙ্ক করার চেষ্টা করার সময় তারা এটি লক্ষ্য করেছে এবং কিছুই লোড হয় না।",
+            "objective": "PC-Reception থেকে Wiki-01 এ HTTP GET সফল হওয়া।",
+            "hints": [
+                "PC-Reception থেকে Wiki-01 এ একটি পরীক্ষা প্যাকেট পাঠান এবং লগ দেখুন: অনুরোধটি Router-HQ এ থেমে যায় এবং ড্রপ হয়।",
+                "Router-HQ এর কাছে Wiki-01 এর বর্তমান ঠিকানার সাথে মিলে এমন কোনো রুট নেই, কারণ সেই ঠিকানাটি Router-Branch এ এর নিজের লিঙ্কে ব্যবহৃত সাবনেটের মধ্যে নেই।",
+                "Wiki-01 এ, পোর্ট নম্বর 0 কে ঠিকানা 10.0.14.1 এ সেট করুন মাস্ক 255.255.255.0 সহ যাতে এটি আবার এর সঠিক সাবনেটের মধ্যে থাকে।"
+            ],
+            "explanation": "Wiki-01 এর ঠিকানা তার লিঙ্ক যে সাবনেটটি ব্যবহার করে তার বাইরে কনফিগার করা হয়েছিল, তাই অন্যান্য রাউটারদের কাছে কোনো মিলে এমন রুট নেই এবং এটি সঠিকভাবে এর জন্য প্যাকেট ড্রপ করে। সর্বদা চেক করুন যে সার্ভারের IP এবং মাস্ক এটিকে তার রাউটার ইন্টারফেস বিজ্ঞাপন করে এমন সাবনেটের মধ্যে রাখে।"
+        },
+        "ca": {
+            "title": "La sincronització de Wiki falla al magatzem",
+            "story": "El personal de recepció diu que l'oficina de finances no pot obrir la pàgina wiki compartida que es troba al lloc remot del magatzem. Ho han notat aquest matí quan intentaven sincronitzar els informes de fi d'any i res no es carrega.",
+            "objective": "Aconseguir que una sol·licitud HTTP GET de PC-Reception a Wiki-01 tingui èxit.",
+            "hints": [
+                "Envia un paquet de prova de PC-Reception a Wiki-01 i mira el registre: la sol·licitud s'atura i es descarta directament a Router-HQ.",
+                "Router-HQ no té cap ruta que coincideixi amb l'adreça actual de Wiki-01, perquè aquesta adreça no es troba dins de la subxarxa que el seu propi enllaç a Router-Branch utilitza realment.",
+                "A Wiki-01, estableix el port 0 a l'adreça 10.0.14.1 amb màscara 255.255.255.0 perquè pertanyi a la seva subxarxa correcta novament."
+            ],
+            "explanation": "Wiki-01 va ser configurada amb una adreça fora de la subxarxa que utilitza realment el seu enllaç, de manera que els encaminadors en altres llocs no tenen cap ruta coincident i descarten correctament els paquets destinats a ella. Comprova sempre que l'adreça IP i la màscara del servidor la col·loquin dins de la subxarxa que anuncia la seva interfície de router."
+        },
+        "cs": {
+            "title": "Synchronizace Wiki selhává ve skladě",
+            "story": "Personál recepce říká, že finanční oddělení nemůže otevřít sdílenou stránku wiki hostovanou na vzdálené lokalitě skladu. Všimli si toho dnes ráno, když se pokoušeli synchronizovat zprávy na konci roku a nic se nenačítá.",
+            "objective": "Zajistit, aby byl HTTP GET z PC-Reception na Wiki-01 úspěšný.",
+            "hints": [
+                "Odešlete testovací paket z PC-Reception do Wiki-01 a sledujte protokol: požadavek se zastaví a je vyřazen přímo v Router-HQ.",
+                "Router-HQ nemá žádnou trasu odpovídající aktuální adrese Wiki-01, protože tato adresa není v Cílové síť, kterou jeho vlastné propojení s Router-Branch ve skutečnosti používá.",
+                "Na Wiki-01 nastavte port 0 na adresu 10.0.14.1 s Maska 255.255.255.0, aby opět patřila do správné podsítě."
+            ],
+            "explanation": "Wiki-01 byla konfigurována s adresou mimo Cílová síť, kterou její propojení ve skutečnosti používá, takže směrovače jinde nemají žádnou odpovídající trasu a správně zahazují pakety určené pro ni. Vždy zkontrolujte, že IP adresa serveru a Maska ho umístí do podsítě, kterou inzeruje jeho rozhraní Router."
+        },
+        "da": {
+            "title": "Wiki-synkronisering fejler på lageret",
+            "story": "Personalet ved receptionen siger, at finansafdelingen ikke kan åbne den delte wiki-side, der er hostet på det fjerne lagersted. De bemærkede det i morges, da de forsøgte at synkronisere årsrapporter, og intet indlæses.",
+            "objective": "Få en HTTP GET fra PC-Reception til Wiki-01 til at lykkes.",
+            "hints": [
+                "Send en testpakke fra PC-Reception til Wiki-01 og se i loggen: anmodningen bliver stoppet og droppet direkte ved Router-HQ.",
+                "Router-HQ har ingen rute, der matcher Wiki-01's nuværende adresse, fordi adressen ikke ligger inden for det Destinationsnetværk, som dets egen forbindelse til Router-Branch faktisk bruger.",
+                "På Wiki-01 skal du indstille port 0 til adressen 10.0.14.1 med Maske 255.255.255.0, så den hører til det korrekte undernet igen."
+            ],
+            "explanation": "Wiki-01 var konfigureret med en adresse uden for det Destinationsnetværk, som dets forbindelse faktisk bruger, så routere andre steder har ingen matchende rute og droppet korrekt pakker beregnet til den. Kontroller altid, at en servers IP og Maske placerer den inden for det undernet, som dens router-interface annoncerer."
+        },
+        "el": {
+            "title": "Η συγχρονισμός Wiki αποτυγχάνει στην αποθήκη",
+            "story": "Το προσωπικό της ρεσεψιόν λέει ότι το τμήμα χρηματοοικονομικών δεν μπορεί να ανοίξει την κοινόχρηστη σελίδα wiki που φιλοξενείται στην απομακρυσμένη τοποθεσία της αποθήκης. Το ανακάλυψαν αυτό το πρωί όταν προσπαθούσαν να συγχρονίσουν τις εκθέσεις τέλους έτους και δεν φορτώνεται τίποτα.",
+            "objective": "Να ολοκληρωθεί επιτυχώς ένα HTTP GET από PC-Reception σε Wiki-01.",
+            "hints": [
+                "Στείλτε ένα δοκιμαστικό πακέτο από PC-Reception σε Wiki-01 και παρακολουθήστε το αρχείο καταγραφής: το αίτημα σταματά και απορρίπτεται κατευθείαν στο Router-HQ.",
+                "Το Router-HQ δεν έχει διαδρομή που να ταιριάζει με την τρέχουσα διεύθυνση του Wiki-01, επειδή αυτή η διεύθυνση δεν βρίσκεται εντός του Δίκτυο προορισμού που χρησιμοποιεί πραγματικά η δική του σύνδεση με το Router-Branch.",
+                "Στο Wiki-01, ορίστε τη θύρα 0 στη διεύθυνση 10.0.14.1 με Μάσκα 255.255.255.0 ώστε να ανήκει ξανά στο σωστό υποδίκτυό της."
+            ],
+            "explanation": "Το Wiki-01 ήταν ρυθμισμένο με μια διεύθυνση έξω από το Δίκτυο προορισμού που χρησιμοποιεί πραγματικά η σύνδεσή του, επομένως οι δρομολογητές αλλού δεν έχουν ταιριάζουσα διαδρομή και απορρίπτουν σωστά τα πακέτα που προορίζονται για αυτό. Πάντα ελέγχετε ότι η IP και η Μάσκα ενός Server το τοποθετούν εντός του υποδικτύου που διαφημίζει η διεπαφή του Router."
+        },
+        "et": {
+            "title": "Wiki sünkroonimine rikki laos",
+            "story": "Vastuvõtuosakond ütleb, et rahanduskontor ei saa avada kauglaos paiknevat jagatud wiki lehte. Nad märkasid seda hommikul, kui proovisid sünkroonida aasta lõpu aruandeid ja miski ei lae.",
+            "objective": "Saada HTTP GET päring PC-Reception-ilt Wiki-01-le edukalt.",
+            "hints": [
+                "Saada testpaketi PC-Reception-ilt Wiki-01-le ja jälgi logisid: päring seisab ja kustutatakse kohe Router-HQ juures.",
+                "Router-HQ-l puudub marsruut, mis vastab Wiki-01 praegusele aadressile, sest see aadress ei asu tema enda lingi alamvõrgus, mida ta Router-Branch-ile kasutab.",
+                "Seada Wiki-01 pordile 0 aadress 10.0.14.1 koos maskiga 255.255.255.0, et see kuuluks uuesti õigesse alamvõrku."
+            ],
+            "explanation": "Wiki-01 oli konfigureeritud aadressiga, mis asub väljaspool alamvõrku, mida tema link tegelikult kasutab, seega teistel ruuteritel puuduvad sobivad marsruudid ja nad õigesti triplevad pakettide ära, mis on sellele mõeldud. Alati kontrolli, et serveri IP ja mask panevad selle router liidese reklaamitud alamvõrku kuuluma."
+        },
+        "eu": {
+            "title": "Wiki Sinkronizazioak huts egiten du",
+            "story": "Jasotzeko bulegoak dute that he finantzaren bulegoak ez duela gai biltegia-gunean ostalaria zerbitzari wiki orrian ireki. Goizean antzeman zuten urtaaren bukaerako txostenen sinkronizatzeko ahalegina egin zutenean eta ez zen ezer kargatzen.",
+            "objective": "Lortu HTTP GET eskaera PC-Reception-tik Wiki-01-era arrakasta.",
+            "hints": [
+                "Bidali proba pakete bat PC-Reception-tik Wiki-01-era eta behatzen du honen erregistroa: eskaera geldituta dago eta baztertuta dago Router-HQ-ren hurrenean.",
+                "Router-HQ-k ez du bidea dituena Wiki-01 oraingo adresia, ez duala adresi hau bere berraren sarea eta Router-Branch-eri transmititzea gustatzen zaidan.",
+                "Ezarri Wiki-01-en 0 ataka helbideari 10.0.14.1 maskara 255.255.255.0-rekin, berriro behar den sarearen barnean egon dadin."
+            ],
+            "explanation": "Wiki-01 ordaindu zen bere lotura erabiltz arauen sarea kanpo adresia, beraz bere herria dauden enpleguak ez dute bidearen paremaki eta zuzen txikiena sendimena jada. Beti egiaztatu serverna IP eta maskara bere routeraren interfazea iragarria sareraren barruan dituzbaina."
+        },
+        "fa": {
+            "title": "ناموفق بودن هماهنگی Wiki در انبار",
+            "story": "کارکنان پذیرش می‌گویند که اداره دارایی نتوانسته صفحه ویکی اشتراکی میزبان شده در انبار دور را باز کند. صبح امروز زمانی که سعی کردند گزارش‌های پایان سال را هماهنگ کنند متوجه شدند که هیچ چیز بارگذاری نمی‌شود.",
+            "objective": "انجام HTTP GET از PC-Reception به Wiki-01 با موفقیت.",
+            "hints": [
+                "یک بسته آزمایشی از PC-Reception به Wiki-01 ارسال کنید و log را مشاهده کنید: درخواست متوقف می‌ماند و درست در Router-HQ رها می‌شود.",
+                "Router-HQ هیچ مسیری برای آدرس فعلی Wiki-01 ندارد، زیرا این آدرس در subnet پیوند خود به Router-Branch قرار ندارد.",
+                "در Wiki-01، پورت 0 را به آدرس 10.0.14.1 با ماسک 255.255.255.0 تنظیم کنید تا دوباره به subnet صحیح تعلق داشته باشد."
+            ],
+            "explanation": "Wiki-01 با آدرسی پیکربندی شده بود که خارج از subnet پیوند واقعی آن است، بنابراین مسیریابات دیگر هیچ مسیر منطبقی ندارند و بسته‌های مقصد را درست رها می‌کنند. همیشه بررسی کنید که IP و ماسک سرور آن را درون subnet موجود رابط مسیریاب قرار دهد."
+        },
+        "fi": {
+            "title": "Wiki-synkronointi epäonnistuu varastossa",
+            "story": "Vastaanottokunta kertoo, että rahoitusosasto ei pysty avaamaan etävarastossa palvelimen wiki-sivua. He huomasivat sen tänä aamuna, kun yrittivät synkronoida vuoden lopun raportteja ja mikään ei latautunut.",
+            "objective": "Saada HTTP GET yhteys PC-Reception-lta Wiki-01-lle onnistuneesti.",
+            "hints": [
+                "Lähetä testipaketti PC-Reception-lta Wiki-01-lle ja tarkkaile lokia: pyyntö jumittuu ja pudotetaan suoraan Router-HQ:ssa.",
+                "Router-HQ:lla ei ole reittiä, joka vastaa Wiki-01 nykyiseen osoitteeseen, koska osoite ei ole sen Router-Branch-linkkinsä käyttämän aliverkon sisällä.",
+                "Aseta Wiki-01:n portti 0 osoitteeseen 10.0.14.1 maskilla 255.255.255.0, jotta se kuuluu oikeaan aliverkkoon uudelleen."
+            ],
+            "explanation": "Wiki-01 oli konfiguroitu osoitteella, joka on sen linkin käyttämän aliverkon ulkopuolella, joten muualla olevilla reititimillä ei ole vastaavia reittejä ja ne oikein hylkäävät sille tarkoitetut paketit. Tarkista aina, että palvelimen IP ja maski sijoittavat sen reititimen liitäntimen mainostaman aliverkon sisälle."
+        },
+        "fil": {
+            "title": "Hindi gumagana ang Wiki Sync sa Bodega",
+            "story": "Sinasabi ng Reception staff na ang finance office ay hindi makakabuksan ng shared wiki page na naka-host sa remote warehouse site. Napansin nila ito ngayong umaga habang sinusubukang mag-sync ng year-end reports at walang nakaload.",
+            "objective": "Magtagumpay ang HTTP GET mula PC-Reception papunta Wiki-01.",
+            "hints": [
+                "Magpadala ng test packet mula PC-Reception papunta Wiki-01 at bantayan ang log: ang request ay tumigil at tinapon kaagad sa Router-HQ.",
+                "Walang route ang Router-HQ na tumutugma sa kasalukuyang address ng Wiki-01, dahil ang address na ito ay wala sa subnet na ginagamit ng kanyang link sa Router-Branch.",
+                "I-set sa Wiki-01 ang port 0 sa address 10.0.14.1 na may mask 255.255.255.0 upang bumalik ito sa tamang subnet."
+            ],
+            "explanation": "Ang Wiki-01 ay na-configure na may address na labas sa subnet na ginagamit ng kanyang link, kaya ang mga router sa ibang lugar ay walang matching route at tama na tinatanggap ang mga packets na inilaan para dito. Palaging suriin na ang IP at mask ng server ay naglalagay nito sa subnet na ina-advertise ng kanyang router interface."
+        },
+        "gl": {
+            "title": "O Wiki non se sincroniza no Almacén",
+            "story": "O persoal de recepción di que a oficina de finanzas non pode abrir a páxina wiki compartida aloxada no sitio do almacén remoto. Notarono esta mañá ao intentar sincronizar os informes de fin de ano e nada se carga.",
+            "objective": "Conseguir que un HTTP GET desde PC-Reception a Wiki-01 teña éxito.",
+            "hints": [
+                "Envía un paquete de proba desde PC-Reception a Wiki-01 e observa o rexistro: a solicitude detense e elimínase xusto en Router-HQ.",
+                "Router-HQ non ten ningún ruta que coincida coa dirección actual de Wiki-01, porque esa dirección non está dentro da Máscara que a súa propia ligazón a Router-Branch usa.",
+                "En Wiki-01, estabelece o porto 0 coa dirección 10.0.14.1 e Máscara 255.255.255.0 para que pertenza de novo á súa subred apropiada."
+            ],
+            "explanation": "Wiki-01 foi configurado cunha dirección fora da subred que a súa ligazón realmente usa, polo que os encaminadores noutros lugares non teñen ningún ruta coincidente e correctamente descartan os paquetes destinados a el. Sempre comproba que o IP e a Máscara dun servidor o coloquen dentro da subred que a súa interface Router anuncia."
+        },
+        "gu": {
+            "title": "વિકી સિંક વેરહાઉસમાં નિષ્ફળ રહે છે",
+            "story": "રિસેપ્શન સ્ટાફ કહે છે કે ફાયનાન્સ ઑફિસ દૂરસ્થ વેરહાઉસ સાઈટ પર હોસ્ટ કરેલ શેર કરેલ વિકી પૃષ્ઠ ખોલી શકતું નથી. તેમણે આ સવાર જ્યારે વર્ષ-અંત અહેવાલો સિંક કરવાનો પ્રયાસ કર્યો ત્યારે તેનો નોટિસ લીધો અને કંઈપણ લોડ થતું નથી.",
+            "objective": "PC-Reception થી Wiki-01 સુધીની HTTP GET સફળ બને તે માટે.",
+            "hints": [
+                "PC-Reception થી Wiki-01 પર ટેસ્ટ પેકેટ મોકલો અને લોગ જોવો: વિનંતી રોકાઈ જાય છે અને Router-HQ પર તરત જ નાખી દેવામાં આવે છે.",
+                "Router-HQ પાસે Wiki-01 ના વર્તમાન સરનામાને મેળ ખાતો કોઈ નેક્સ્ટ હોપ નથી, કારણ કે તે સરનામું તેના પોતાના Router-Branch લિંકમાં વાપરાયેલ માસ્ક માં નથી.",
+                "Wiki-01 પર, પોર્ટ 0 ને સરનામું 10.0.14.1 અને માસ્ક 255.255.255.0 સાથે સેટ કરો જેથી તે ફરીથી તેના યોગ્ય સબનેટ માં હોય."
+            ],
+            "explanation": "Wiki-01 તેના લિંક દ્વારા ખરેખર ઉપયોગ કરાયેલ સબનેટ ની બહાર સરનામાથી ગોઠવવામાં આવ્યો હતો, તેથી અન્ય સ્થાનોના રાઉટર્સ પાસે કોઈ મેળતો નેક્સ્ટ હોપ નથી અને તેને માટેના પેકેટો સાચે કાઢી નાખે છે. હંમેશા તપાસ કરો કે સર્વર નો IP અને માસ્ક તેને તેના રાઉટર ઇન્ટરફેસ દ્વારા જાહેર કરાયેલ સબનેટ માં રાખે છે."
+        },
+        "he": {
+            "title": "סנכרון ויקי נכשל במחסן",
+            "story": "צוות הקבלה אומר שמשרד הכספים לא יכול לפתוח את דף הויקי המשותף המתארח באתר המחסן הרחוק. הם שמו לב לכך בבוקר כשניסו לסנכרן דוחות סוף שנה וכלום לא נטען.",
+            "objective": "הצלחת HTTP GET מ-PC-Reception ל-Wiki-01.",
+            "hints": [
+                "שלח חבילת בדיקה מ-PC-Reception ל-Wiki-01 וצפה ברישום: הבקשה משהה ונמחקה בדיוק ב-Router-HQ.",
+                "ל-Router-HQ אין מסלול תואם לכתובת הנוכחית של Wiki-01, מכיוון שכתובת זו לא נמצאת בתוך המסכה שקישור שלו ל-Router-Branch משתמש בה.",
+                "ב-Wiki-01, הגדר את יציאה 0 לכתובת 10.0.14.1 עם מסכה 255.255.255.0 כדי שתהיה שייכת לרשת המשנה הנכונה שלה שוב."
+            ],
+            "explanation": "Wiki-01 הוגדר עם כתובת מחוץ לרשת המשנה שקישור שלו בעצם משתמש בה, ולכן ל-routers במקומות אחרים אין מסלול תואם והם כל כך טובים בהטלת חבילות המיועדות לה. בדוק תמיד ש-IP ומסכה של שרת מניחים אותו בתוך רשת המשנה שהממשק Router שלו מפרסם."
+        },
+        "hr": {
+            "title": "Wiki sinkronizacija neuspješna u skladištu",
+            "story": "Osoblje recepcije kaže da financijski ured ne može otvoriti zajedničku wiki stranicu smještenu na udaljenom mjestu skladišta. Primijetili su to jutros prilikom pokušaja sinkronizacije godišnjih izvještaja i ništa se ne učitava.",
+            "objective": "Osigurajte da HTTP GET s PC-Reception na Wiki-01 uspije.",
+            "hints": [
+                "Pošalji test paket s PC-Reception na Wiki-01 i prati zapisnik: zahtjev se zaustavlja i briše upravo na Router-HQ.",
+                "Router-HQ nema rute koja se podudara s trenutnom adresom Wiki-01, jer ta adresa nije u Maska koju koristi njegova vlastita veza prema Router-Branch.",
+                "Na Wiki-01, postavi port 0 na adresu 10.0.14.1 s Maska 255.255.255.0 kako bi ponovno pripala svojoj odgovarajućoj podmreži."
+            ],
+            "explanation": "Wiki-01 je konfiguriran s adresom izvan podmreže koju njegova veza zapravo koristi, zato rutitori drugdje nemaju podudarnu rutu i pravilno odbacuju pakete namijenjene za njega. Uvijek provjeri da IP i Maska poslužitelja ga postave unutar podmreže koju njegov Router sučelje objavljuje."
+        },
+        "hu": {
+            "title": "Wiki szinkronizáció meghiúsul a raktárban",
+            "story": "A recepciós személyzet szerint a pénzügyi iroda nem tudja megnyitni a megosztott wiki lapot, amely a távoli raktárhelyen található. Ma reggel vették észre, amikor az év végi jelentéseket próbálták szinkronizálni, és semmi sem töltődik be.",
+            "objective": "Sikeres HTTP GET PC-Reception-ről Wiki-01-re.",
+            "hints": [
+                "Küldj tesztcsomagot PC-Reception-ről Wiki-01-re, és figyelj a naplóban: a kérelem megreked és közvetlenül a Router-HQ-nál törlődik.",
+                "A Router-HQ-nak nincs útvonala Wiki-01 jelenlegi címéhez, mivel ez a cím nem esik abba a Maszk-ba, amelyet a saját Router-Branch felé vezető kapcsolat használ.",
+                "A Wiki-01-en a 0-s portot az 10.0.14.1 címre és a 255.255.255.0 Maszk-ra állítsd be, hogy ismét a megfelelő alhálózatba tartozzon."
+            ],
+            "explanation": "A Wiki-01 olyan címmel lett konfigurálva, amely a saját kapcsolat által ténylegesen használt alhálózaton kívül esik, ezért az Routing tábla-ban máshol lévő útválasztók nem találnak megfelelő útvonalat, és helyesen eldobják a rá szánt csomagokat. Mindig ellenőrizd, hogy a kiszolgáló IP-címe és Maszk-ja abban az alhálózaton helyezi-e el, amelyet az Routing tábla-interfész meghirdet."
+        },
+        "hy": {
+            "title": "Wiki Համաժամացումը ձախողվում է Պահեստում",
+            "story": "Ընդունման թիմը հայտնել է, որ ֆինանսների օրենսդրական թիմը չի կարողանում բացել ընդհանուր վիկի էջը, որը տեղակայված է հեռավոր պահեստային կայանում: Նրանք դա նկատել են այսօր առավոտ, երբ փորձել են տարեվերջային հաշվետվությունները համաժամացնել, բայց ինչ-ինչ բան չի բեռնվում:",
+            "objective": "Ստանալ HTTP GET-ի հաջողությունը PC-Reception-ից Wiki-01-ին:",
+            "hints": [
+                "PC-Reception-ից Wiki-01-ին թեստային փաթեթ ուղարկեք և դիտեք տեղեկամատյանը. հարցումը կանգ է առնում և անմիջապես վերացվում Router-HQ-ում:",
+                "Router-HQ-ը չունի Wiki-01-ի ընթացիկ հասցեին համապատասխանող երթուղ, քանի որ այդ հասցեն չի գտնվում այն ենթացանցում, որը հենց այն կապն օգտագործում է Router-Branch-ին:",
+                "Wiki-01-ում սահմանեք պորտ 0-ը 10.0.14.1 հասցեով և 255.255.255.0 դիմակով, որպեսզի այն նորից բնակվի իր ճիշտ ենթացանցում:"
+            ],
+            "explanation": "Wiki-01-ը կազմաձևված էր այն ենթացանցից դուրս մի հասցե ունեցող, որը հենց այն կապն օգտագործում է, ուստի այլ տեղերում գտնվող երթուղիչներն անհամատեղ երթուղ չունեն և ճիշտորեն վերացնում են դրա համար նախատեսված փաթեթները: Միշտ ստուգեք, որ սերվերի IP-ն և դիմակը այն տեղադրեն այն ենթացանցում, որը իր երթուղիչի ինտերֆեյսը հայտարարում է:"
+        },
+        "is": {
+            "title": "Wiki-samstilling mistekst á vöruhúsinu",
+            "story": "Starfsmenn móttökunnar segja að fjármálaskrifstofa geti ekki opnað sameiginlega wiki-síðu sem er gistuð á fjarlægri vöruhúsastöð. Þeir tóku eftir þessu í morgun þegar reyndu að samstilla árslok skýrslur og ekkert hleðst.",
+            "objective": "Fá HTTP GET frá PC-Reception til Wiki-01 til að heppnast.",
+            "hints": [
+                "Sendu prófunarpakka frá PC-Reception til Wiki-01 og fylgstu með skráningunni: beiðnin stöðvast og er endurkastað beint hjá Router-HQ.",
+                "Router-HQ hefur engar leið sem stemmir við núverandi heimilisfang Wiki-01, vegna þess að það heimilisfang er ekki innan þess nethluta sem tengillinn hans til Router-Branch notar.",
+                "Á Wiki-01, stilltu tengja 0 á heimilisfang 10.0.14.1 með mösku 255.255.255.0 svo það tilheyrir aftur sinu réttu neti."
+            ],
+            "explanation": "Wiki-01 var stilltur með heimilisfangi utan þess netsins sem tengillinn hans notar, svo engar leiðir á öðrum stöðum stemma og kastað er burt pökkum sem ætluð eru fyrir það. Athugaðu alltaf að IP og maska netþjóns staðsetji hann innan netsins sem tengill leið hans auglýsir."
+        },
+        "ka": {
+            "title": "Wiki სინქრონიზაცია ვერ ხერხდება საწყობში",
+            "story": "მიმღები პერსონალი ამბობენ, რომ ფინანსური ოფისი ვერ აპირებს წვდომას გაზიარებული wiki გვერდზე, რომელიც განთავსებულია დაშორებული საწყობის ადგილზე. তেઓ ამ ყვავილს ღამით შენიშვნეს, როდესაც ცდილობდნენ წლის ბოლოს ანგარიშებს სინქრონიზაციას და არაფერი ჩამტვერ.",
+            "objective": "HTTP GET-ის წარმატება PC-Reception-დან Wiki-01-ში.",
+            "hints": [
+                "გაუგზავნეთ ტესტური პაკეტი PC-Reception-ից Wiki-01-ს მიერთ და აკვირდით ჟურნალს: მოთხოვნა შეჩერდება და დაუყოვნებლივ გაიყრება Router-HQ-ზე.",
+                "Router-HQ-ს არ აქვს Wiki-01-ის ამჟამინდელი მისამართის შესაბამისი მარშრუტი, რადგან ეს მისამართი არ მდებარეობს იმ მარშრუტიზაციის ქვეშებში, რომელიც მის კავშირს Router-Branch-ზე იყენებს.",
+                "Wiki-01-ზე დააყენეთ ნომერი 0 მისამართით 10.0.14.1 და ნიღაბი 255.255.255.0, რათა ის შეიცავდეს მის სათანადო დომენურ სახელში."
+            ],
+            "explanation": "Wiki-01 იყო კონფიგურირებული მისამართით, რომელიც რეგიონის გარე მდებარეობს, რომელიც მის კავშირს იყენებს, ამიტომ სხვაგან მარშრუტიზატორებს არ აქვთ შესაბამისი მარშრუტი და სწორად უშლიან პაკეტებს მის განრიგში. ყოველთვის შეამოწმეთ, რომ სერვერის IP და ნიღაბი მას მოათავსა იმ ქვეშებში, რომელიც მის მარშრუტიზატორის ინტერფეისი გამოაცხადებს."
+        },
+        "kk": {
+            "title": "Wiki синхронизациясы қойма бөлімінде ась болады",
+            "story": "Қабылдау ұлығы айтады, қаржы бөліміне қашықтағы қойма сайтында орналастырылған ортақ wiki беті ашылмайды. Олар бүгін таңертең жыл соңындағы есептемелерді синхронизациялау кезінде бұл байқады және ештеме жүклемеді.",
+            "objective": "HTTP GET-ті PC-Reception-ден Wiki-01-ге табыс ету.",
+            "hints": [
+                "PC-Reception-ден Wiki-01-ге сынақ пакетін жіберіңіз және журналды қараңыз: сұраныс тоқтап қалады және Router-HQ-де түсіп қалады.",
+                "Router-HQ-да Wiki-01-дің ағымды мекенжайына сәйкес келетін маршрут жоқ, өйткені ол мекенжай оның Router-Branch-қа қолданатын сілтемесінің қолданатын қолдайтын өй қолданбайды.",
+                "Wiki-01-де 0-порт портын 10.0.14.1 мекенжайымен және 255.255.255.0 маскасымен орнатыңыз, осылайша ол қайта өз тиісті ішкі желісіне сәйкес келеді."
+            ],
+            "explanation": "Wiki-01 оның сілтемесінің қолданатын өй қолданбайтын мекенжайымен орнатылды, сондықтан басқа жерде бағдарламалар сәйкес келетін маршруты жоқ және ішінара пакеттерді ұтылдырады. Әрқашан сервердің IP-і және маскасы оны маршрутизаторының интерфейсі хабарлайтын ішкі желісінде орналастыратынын тексеріңіз."
+        },
+        "km": {
+            "title": "Wiki ដំណាលស្វាគមន៍ បរាជ័យក្នុងឃ្លាំង",
+            "story": "បុគ្គលិកអង្គការមូលដ្ឋាននិយាយថាការិយាល័យហិរញ្ញវត្ថុមិនអាចបើកទំព័រ wiki ដែលចែករំលែក ដែលផ្ទុកនៅលើគេហទំព័រឃ្លាំងឆ្ងាយ។ ពួកគេបានកត់សម្គាល់ឃើញនេះកាលពីព្រឹក នៅពេលព្យាយាមធានាសامサCounting របាយការណ៍ឆ្នាំ ហើយគ្មានអ្វីផ្ទុកទេ។",
+            "objective": "ទទួលបាន HTTP GET ពី PC-Reception ទៅ Wiki-01 ដែលមានជោគជ័យ។",
+            "hints": [
+                "ផ្ញើកញ្ចប់សាកល្បង ពី PC-Reception ទៅ Wiki-01 ហើយមើលលក្ខណៈឯកសារ៖ ស្នើសុំឈប់ និងធ្លាក់ចុងក្រោយនៅ Router-HQ។",
+                "Router-HQ មិនមានផ្លូវដែលផ្គូផ្គងលក្ខណៈបច្ចុប្បន្នរបស់ Wiki-01 ទេ ព្រោះលក្ខណៈបច្ចុប្បន្នដែលមិនមាននៅក្នុងបណ្ដាញរងដែលប្រើប្រាស់ដោយការតភ្ជាប់របស់វាទៅ Router-Branch។",
+                "នៅលើ Wiki-01 កំណត់ឡើងវិញ លេខច្រក 0 ទៅលក្ខណៈ 10.0.14.1 ដោយប្រើ ការកំណត់ 255.255.255.0 ដើម្បីឱ្យវាមាននៅលើបណ្ដាញរងត្រឹមត្រូវរបស់វាម្តងទៀត។"
+            ],
+            "explanation": "Wiki-01 ត្រូវបានកំណត់ឡើងដោយប្រើលក្ខណៈដែលស្ថិតក្រៅបណ្ដាញដែលប្រើប្រាស់ដោយការតភ្ជាប់របស់វា ដូច្នេះឧបករណ៍នាំផ្លូវផ្សេងទៀតមិនមាន ផ្លូវដែលផ្គូផ្គង និងលុបចោលកញ្ចប់ដែលមានគោលបំណងសម្រាប់វា។ ពិនិត្យមើលក្នុងរៀងរាល់ដង ដែលលក្ខណៈ IP និង ការកំណត់របស់ម៉ាស៊ីនបង្គាប់ដាក់វាក្នុងបណ្ដាញរងដែលច្រកប្រកាសនៃឧបករណ៍នាំផ្លូវ។"
+        },
+        "kn": {
+            "title": "ವಿಕಿ ಸಿಂಕ್ ಗೋದಾಮದಲ್ಲಿ ವಿಫಲವಾಗುತ್ತದೆ",
+            "story": "ರಿಸೆಪ್ಶನ್ ಸಿಬ್ಬಂದಿ ಹೇಳುತ್ತಾರೆ ಹಣಕಾಸು ಸಂಸ್ಥೆ ದೂರದ ಗೋದಾಮದಲ್ಲಿ ಹೋಸ್ಟ್ ಮಾಡಿರುವ ಹಂಚಿಕೆ ಮಾಡಿದ ವಿಕಿ ಪುಟ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ವರ್ಷಾಂತ್ಯದ ವರದಿಗಳನ್ನು ಸಿಂಕ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸುತ್ತಿರುವಾಗ ಇದನ್ನು ಬೆಳಿಗ್ಗೆ ಗಮನಿಸಿದ್ದಾರೆ ಮತ್ತು ಏನೂ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ.",
+            "objective": "PC-Reception ರಿಂದ Wiki-01 ಗೆ HTTP GET ಯಶಸ್ವಿ ಆಗುತ್ತದೆ.",
+            "hints": [
+                "PC-Reception ನಿಂದ Wiki-01 ಗೆ ಪರೀಕ್ಷಾ ಪ್ಯಾಕೆಟ್ ಕಳುಹಿಸಿ ಮತ್ತು ಲಾಗ್ ವೀಕ್ಷಿಸಿ: ಮನವಿ ಸ್ಥಿರವಾಗಿದೆ ಮತ್ತು Router-HQ ಬಲಿಪೀಠದಲ್ಲಿ ಬಿಡಲಾಗುತ್ತದೆ.",
+                "Router-HQ ಹತ್ತಿರವಾಗಿ Wiki-01 ನ ಪ್ರಸ್ತುತ ವಿಳಾಸಕ್ಕೆ ಹೊಂದಾಣಿಕೆ ಮಾಡುವ ಮಾರ್ಗವನ್ನು ಹೊಂದಿಲ್ಲ, ಏಕೆಂದರೆ ಆ ವಿಳಾಸ Router-Branch ಗೆ ತನ್ನ ಸ್ವಂತ ಲಿಂಕ್ ನಿಜವಾಗಿ ಬಳಸುವ ಸಬ್‌ನೆಟ್‌ನ ಳಗಿಲ್ಲ.",
+                "Wiki-01 ನಲ್ಲಿ, ಪೋರ್ಟ್ 0 ಅನ್ನು ವಿಳಾಸ 10.0.14.1 ಮತ್ತು ಮಾಸ್ಕ್ 255.255.255.0 ನೊಂದಿಗೆ ಹೊಂದಿಸಿ ಇದರಿಂದ ಅದು ಸರಿಯಾದ ಸಬ್‌ನೆಟ್‌ಗೆ ಮರಳುತ್ತದೆ."
+            ],
+            "explanation": "Wiki-01 ನ್ನು ಅದರ ಲಿಂಕ್ ನಿಜವಾಗಿ ಬಳಸುವ ಸಬ್‌ನೆಟ್‌ನ ಹೊರಗಿರುವ ವಿಳಾಸದೊಂದಿಗೆ ಸಂರೂಪಿಸಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಬೇರೆ ಸ್ಥಳದಲ್ಲಿರುವ ರೂಟರ್‌ಗಳು ಹೊಂದಾಣಿಕೆ ಮಾಡುವ ಮಾರ್ಗವನ್ನು ಹೊಂದಿಲ್ಲ ಮತ್ತು ಅದಕ್ಕೆ ಉದ್ದೇಶಿಸಿದ ಪ್ಯಾಕೆಟ್‌ಗಳನ್ನು ಸರಿಯಾಗಿ ಬಿಡಿಸುತ್ತಾರೆ. ಸರ್ವರ್‌ನ IP ಮತ್ತು ಮಾಸ್ಕ್ ಅದರ ರೂಟರ್ ಇಂಟರ್‌ಫೇಸ್ ಪ್ರಕಟಣೆ ಮಾಡುವ ಸಬ್‌ನೆಟ್‌ನ ಳಗೆ ಇದೆಯೇ ಎಂದು ಯಾವಾಗಲೂ ಪರಿಶೀಲಿಸಿ."
+        },
+        "ky": {
+            "title": "Wiki синхрондоо ангарцеде иштөөнү токтотот",
+            "story": "Кабулдоо штабы айтат, финансы кеңсеси алыста жайгашкан ангарцеде сайтында хост кылынган бөлүшүлгөн вики бетин ачалбайт. Аларды жыл аяхында есептерди синхрондоо аракети жүргүзүүдө бүгүн мененки жараяда байкашты жана эч нерсе жүктөлбөт.",
+            "objective": "PC-Reception ден Wiki-01 ге HTTP GET ийгиликтүү болуш керек.",
+            "hints": [
+                "PC-Reception ден Wiki-01 ге сыноо пакетин жөнөт жана логту байкагыла: сураныч тепке туруп, Router-HQ бетинде таштап коюлат.",
+                "Router-HQ четинде Wiki-01 нын азыркы дареккеме дал келген маршруту жок, анткени бул дареккеме анын өзүнүн Router-Branch ге болгон байланышы чындап колдонгон ички тармак аркылуу жайгашпаат.",
+                "Wiki-01 де, 0 портун 10.0.14.1 дареккеме жана 255.255.255.0 маска менен орнотуп, ал туура ички тармакка кайра таандык болот."
+            ],
+            "explanation": "Wiki-01 анын байланышы чындап колдонгон ички тармактан сырткары дареккеме менен конфигуририлген, ошондуктан башка жерлердеги маршруттоочулар дал келген маршруту жок жана ага багытталган пакеттерди туура таштап коюшат. Сервердин IP адреси жана маскасы анын маршруттоочусунун интерфейси жарыялаган ички тармак аркылуу жайгашканын ар дайым текшерип турушат."
+        },
+        "lo": {
+            "title": "ວິກິຊິງຂ໌ ລົ້ມເຫລວທີ່ຄლubເສລ",
+            "story": "ພະນັກງານຕ້ອນຮັບເວົ້າວ່າ ຫ້ອງການທາງດ້ານການເງິນບໍ່ສາມາດເປີດໜ້າວິກິທີ່ມີການແບ່ງປັນໄດ້ທີ່ຕັ້ງຢູ່ສະໂຕຣາຕາມລະຫວ່າງ. ພວກເຂົາໄດ້ສັງເກດເຫັນໃນເຊົ້າວັນນີ້ເມື່ອພະຍາຍາມປະສານກັບລາຍງານປີຈົບ ແລະບໍ່ມີຫຍັງໂຫລດ.",
+            "objective": "ໃຫ້ HTTP GET ຈາກ PC-Reception ໄປ Wiki-01 ປະສົບຄວາມສຳເລັດ.",
+            "hints": [
+                "ສົ່ງແພັກເກັດທົດສອບຈາກ PC-Reception ໄປ Wiki-01 ແລະຊອກເບິ່ງບັນທຶກ: ຄໍາຮ້ອງສະຫງັກ ແລະຖືກວາງໄວ້ຢູ່ Router-HQ ທັນທີ.",
+                "Router-HQ ບໍ່ມີເສັ້ນທາງທີ່ກົງກັບທີ່ຢູ່ປະຈຸບັນຂອງ Wiki-01, ເພາະວ່າທີ່ຢູ່ນັ້ນບໍ່ຢູ່ໃນ ເຄືອຂ່າຍຍ່ອຍ ທີ່ການເຊື່ອມຕໍ່ຂອງມັນເອງໄປ Router-Branch ໄດ້ໃຊ້ຈິງ.",
+                "ກ່ຽວກັບ Wiki-01, ກໍານົດ port 0 ກັບທີ່ຢູ່ 10.0.14.1 ກັບ ມາສ໌ 255.255.255.0 ແລະມັນຈະກັບໄປ ເຄືອຂ່າຍຍ່ອຍ ທີ່ເຫມາະສົມ."
+            ],
+            "explanation": "Wiki-01 ໄດ້ຖືກກໍາຫນົດດ້ວຍທີ່ຢູ່ທີ່ຢູ່ນອກ ເຄືອຂ່າຍຍ່ອຍ ທີ່ການເຊື່ອມຕໍ່ຂອງມັນໃຊ້ຈິງ, ດັ່ງນັ້ນ ເສັ້ນທາງ ຢູ່ບ່ອນອື່ນບໍ່ມີເສັ້ນທາງທີ່ກົງກັນ ແລະຖືກວາງໄວ້ຢ່າງຖືກຕ້ອງ. ກວດເບິ່ງສະເໝີວ່າ IP ແລະ ມາສ໌ ຂອງ Server ວາງມັນໄວ້ໃນ ເຄືອຂ່າຍຍ່ອຍ ທີ່ Router ຂອງມັນປະກາດ."
+        },
+        "lt": {
+            "title": "Viki sinchronizavimas sandėlyje negreitai veikia",
+            "story": "Šaltų priėmimo personalas sako, kad finansų skyrius negali atidaryti bendrai naudojamos viki puslapio, esančio nuotoliniame sandėlio svetainėje. Jie tai pastebėjo šiandien ryte bandydami sinchronizuoti metų pabaigos ataskaitas ir niekas neprisiima.",
+            "objective": "HTTP GET iš PC-Reception į Wiki-01 turėtų sėkmingai pavykti.",
+            "hints": [
+                "Siųskite bandymo paketą iš PC-Reception į Wiki-01 ir žiūrėkite žurnalą: prašymas sustoja ir bus atmestas Router-HQ vietoje.",
+                "Router-HQ neturi maršruto, kuris sutaptų su Wiki-01 dabartine adresu, nes tas adresas nėra Maršrutų lentelė, kurį naudoja jos savoji nuoroda į Router-Branch.",
+                "Nustatykite Wiki-01 prievadą 0 adresu 10.0.14.1 su Kaukė 255.255.255.0, kad jis vėl priklausytų tinkamam Maršrutų lentelė."
+            ],
+            "explanation": "Wiki-01 buvo sukonfigūrota su adresu, kuris yra ne toje Maršrutų lentelė, kurį iš tikro naudoja jos nuoroda, todėl maršrutizatoriai kitur neturi atitinkamo maršruto ir teisingai atmeta tos nuorodos paketai. Visada patikrinkite, ar serverio IP ir Kaukė jį dėl Maršrutų lentelė, kurą skelbia jo maršrutizatoriaus sąsaja."
+        },
+        "lv": {
+            "title": "Viki sinhronizācija noliktavā neizdodas",
+            "story": "Uzņemšanas personāls saka, ka finanšu birojs nevar atvērt kopīgoto viki lapu, kas mitināta attālinātā noliktavas vietnē. Viņi to pamanīja šorīt, mēģinot sinhronizēt gada beigu pārskatus, un nekas neielādējas.",
+            "objective": "HTTP GET no PC-Reception uz Wiki-01 ir jāveic sekmīgi.",
+            "hints": [
+                "Nosūtiet testa paketi no PC-Reception uz Wiki-01 un pārraugiet žurnālu: pieprasījums paliek un tiek norauts pie Router-HQ.",
+                "Router-HQ nav maršruta, kas atbilstu Wiki-01 pašreizējai adresei, jo šī adrese neatrodas Galamērķa tīkls, ko izmanto tā pati saite uz Router-Branch.",
+                "Vietnē Wiki-01 iestatiet portu 0 uz adresi 10.0.14.1 ar Maska 255.255.255.0, lai tas atkal piederētu pareizajam Galamērķa tīkls."
+            ],
+            "explanation": "Wiki-01 tika konfigurēta ar adresi ārpus Galamērķa tīkls, kuru tā saite faktiski izmanto, tāpēc maršrutētāji citur nav atbilstošā maršruta un pareizi norauj paketes, kas tai paredzētas. Vienmēr pārbaudiet, vai servera IP un Maska to novieto Galamērķa tīkls, ko izsludina tā maršrutētāja saskarne."
+        },
+        "mk": {
+            "title": "Wiki синхронизација не успева во складиште",
+            "story": "Персоналот на рецепцијата вели дека финансискиот кабинет не може да го отвори деленото вики страниче хостирано на локацијата на далечното складиште. Го забележаа ова утро кога се обидоа да синхронизираат извештаи за крајот на годината и ништо се не вчитува.",
+            "objective": "Направи HTTP GET од PC-Reception до Wiki-01 да успее.",
+            "hints": [
+                "Испрати тестен пакет од PC-Reception до Wiki-01 и набљудувај го логот: барањето заостанува и се отфрла право на Router-HQ.",
+                "Router-HQ нема рута која се совпаѓа со моменталната адреса на Wiki-01, бидејќи таа адреса не се наоѓа внатре во подмрежата која врската на Router-HQ до Router-Branch всушност користи.",
+                "На Wiki-01, постави порта 0 на адреса 10.0.14.1 со маска 255.255.255.0 за да припаѓа на правилната подмрежа повторно."
+            ],
+            "explanation": "Wiki-01 беше конфигуриран со адреса надвор од подмрежата која неговата врска всушност користи, затоа рутерите другаде немаат совпаѓачка рута и правилно ги отфрлаат пакетите предназначени за неа. Секогаш провери дека IP адресата и маската на сервер го позиционираат во подмрежата коју неговиот интерфејс на рутер ја пласира."
+        },
+        "ml": {
+            "title": "വിക്കി സിങ്ക് വെയർഹൌസിൽ പരാജയപ്പെടുന്നു",
+            "story": "റിസെപ്ഷൻ സ്റ്റാഫ് പറയുന്നത് ഫിനാൻസ് ഓഫീസ് ദൂരെയുള്ള വെയർഹൌസ് സൈറ്റിൽ ഹോസ്റ്റ് ചെയ്തിരിക്കുന്ന പങ്കിട്ട വിക്കി പേജ് തുറക്കാൻ കഴിയുന്നില്ല. കഴിഞ്ഞ ദിവസം പ്രാതഃ കാലത്ത് വർഷാവസാന റിപ്പോർട്ടുകൾ സിങ്ക് ചെയ്യാൻ ശ്രമിച്ചപ്പോൾ ഒന്നും ലോഡ് ചെയ്യപ്പെട്ടില്ല എന്നതു അവർ ശ്രദ്ധിച്ചിരുന്നു.",
+            "objective": "PC-Reception ൽ നിന്ന് Wiki-01 ലേക്കുള്ള HTTP GET വിജയിക്കാൻ ഉണ്ടാക്കുക.",
+            "hints": [
+                "PC-Reception ൽ നിന്ന് Wiki-01 ലേക്കുള്ള പരീക്ഷണ പാക്കറ്റ് അയയ്ക്കുക, ലോഗ് നിരീക്ഷിക്കുക: അഭ്യർത്ഥന Router-HQ ൽ തടസ്സപ്പെടുകയും തൊലിഞ്ഞുപോകുകയും ചെയ്യുന്നു.",
+                "Router-HQ ന് Wiki-01 ന്റെ നിലവിലെ വിലാസവുമായി പൊരുത്തപ്പെടുന്ന ഒരു റൂട്ടും ഇല്ല, കാരണം അത് വിലാസം Router-Branch ലേക്കുള്ള അതിന്റെ സ്വന്ത ലിങ്ക് യഥാർത്ഥത്തിൽ ഉപയോഗിക്കുന്ന സബ്നെറ്റിനുള്ളിൽ കിടക്കുന്നില്ല.",
+                "Wiki-01 ൽ, പോർട്ട് 0 നെ വിലാസം 10.0.14.1 ആയും മാസ്ക് 255.255.255.0 ആയും സജ്ജീകരിച്ച് അത് വീണ്ടും ശരിയായ സബ്നെറ്റിൽ പെടുന്നതായി ഉണ്ടാക്കുക."
+            ],
+            "explanation": "Wiki-01 അതിന്റെ ലിങ്ക് യഥാർത്ഥത്തിൽ ഉപയോഗിക്കുന്ന സബ്നെറ്റിന് പുറത്തുള്ള വിലാസം ഉപയോഗിച്ച് കോൺഫിഗർ ചെയ്തിരുന്നു, അതിനാൽ മറ്റെവിടെയുമുള്ള റൂട്ടറുകൾക്ക് പൊരുത്തപ്പെടുന്ന റൂട്ട് ഇല്ല, ഇത് അതിനായി നിയോഗിതമായ പാക്കറ്റുകൾ ശരിയായി നിരസിക്കുന്നു. സെർവറിന്റെ IP യും മാസ്കും അത് അതിന്റെ റൂട്ടർ ഇന്റർഫേസ് പരസ്യപ്പെടുത്തുന്ന സബ്നെറ്റിനുള്ളിൽ കിടക്കുന്നുണ്ടെന്ന് സ്ഥിരീകരിക്കാൻ എപ്പോഴും പരിശോധിക്കുക."
+        },
+        "mn": {
+            "title": "Вики синхронизаци агуулахад бүтэлгүйтэв",
+            "story": "Хүлээцийн ажилтнууд энэ өглөө жилийн эцсийн тайланг синхронизлахыг оролдоод алслагдсан агуулахын цэг дээр байршуулсан хуваалцсан вики хуудсыг нээхэд байлгах санал болохгүй байдагийг анзаарсан.",
+            "objective": "PC-Reception-ээс Wiki-01 уруу HTTP GET амжилттай болгоорой.",
+            "hints": [
+                "PC-Reception-ээс Wiki-01 уруу туршилтын пакет илгээж логыг хянаарай: хүсэлт Router-HQ дээр зогсож, шууд хаягдана.",
+                "Router-HQ нь Wiki-01 байгаа хаягтай тохирох маршрут байхгүй, учир нь тэр хаяг нь Router-HQ-н Router-Branch-н холбоо ашиглах дэд сүлжээнд байхгүй байна.",
+                "Wiki-01 дээр порт 0-г хаяг 10.0.14.1, маск 255.255.255.0 болгож тохируулж, зөв дэд сүлжээнд байхаар болгоорой."
+            ],
+            "explanation": "Wiki-01 нь түүний холбоо ашиглах дэд сүлжээнээс гадуур байршвэл тохируулагдсан байсан тул өөр газарт байгаа чиглүүлэлтүүд тохирох маршруутгүй байх ба түүний төлөө зориулагдсан пакетуудыг зөв хаягдана. Серверийн IP хаяг ба маск нь түүний чиглүүлэлтийн интерфейсийн сурталчилсан дэд сүлжээнд байдаг эсэхийг үргэлж шалгаарай."
+        },
+        "mr": {
+            "title": "वेयरहाऊसमध्ये विकी सिंक अयशस्वी होते",
+            "story": "रिसेप्शन कर्मचाऱ्यांनी सांगितले की फायनान्स ऑफिस दूरस्थ वेयरहाऊस साइटवर होस्ट केलेले शेअर केलेले विकी पृष्ठ उघडू शकत नाही. त्यांनी हे आज सकाळी वर्ष-समाप्ती अहवाल सिंक करण्याचा प्रयत्न केल्यावर लक्षात आले, परंतु काहीही लोड होत नाही.",
+            "objective": "PC-Reception पासून Wiki-01 पर्यंत HTTP GET यशस्वी व्हा.",
+            "hints": [
+                "PC-Reception पासून Wiki-01 पर्यंत चाचणी पॅकेट पाठवा आणि लॉग पहा: विनंती Router-HQ वर थांबते आणि थेट सोडली जाते.",
+                "Router-HQ कडे Wiki-01 च्या सध्याच्या पत्त्याशी जुळणारा कोणताही मार्ग नाही, कारण तो पत्ता Router-HQ ने Router-Branch ला वापरणारे सबनेट आत नाही.",
+                "Wiki-01 वर, पोर्ट 0 ला पत्ता 10.0.14.1 आणि मास्क 255.255.255.0 सेट करा जेणेकरून ते पुन्हा योग्य सबनेटमध्ये संबंधित असेल."
+            ],
+            "explanation": "Wiki-01 त्याचे लिंक वापरणारे सबनेटच्या बाहेरील पत्त्याने कॉन्फिगर केले होते, म्हणून इतर ठिकाणी राउटरकडे जुळणारा मार्ग नाही आणि योग्यरित्या त्यासाठी हेतू असलेले पॅकेट सोडतात. सर्वदा तपासा की सर्व्हरचा IP आणि मास्क तो त्याचा राउटर इंटरफेस जाहिर करतो असे सबनेटमध्ये आहे."
+        },
+        "ms": {
+            "title": "Sinkronisasi Wiki Gagal di Gudang",
+            "story": "Staf penerimaan mengatakan kantor keuangan tidak dapat membuka halaman wiki bersama yang dihosting di situs gudang jarak jauh. Mereka memperhatikan ini pagi ini saat mencoba menyinkronkan laporan akhir tahun dan tidak ada yang dimuat.",
+            "objective": "Dapatkan HTTP GET dari PC-Reception ke Wiki-01 untuk berhasil.",
+            "hints": [
+                "Kirim paket uji dari PC-Reception ke Wiki-01 dan pantau lognya: permintaan macet dan dijatuhkan tepat di Router-HQ.",
+                "Router-HQ tidak memiliki rute yang cocok dengan alamat Wiki-01 saat ini, karena alamat tersebut tidak berada di dalam subnet yang sebenarnya digunakan oleh tautannya ke Router-Branch.",
+                "Di Wiki-01, atur port 0 ke alamat 10.0.14.1 dengan mask 255.255.255.0 sehingga termasuk kembali ke subnet yang benar."
+            ],
+            "explanation": "Wiki-01 dikonfigurasi dengan alamat di luar subnet yang sebenarnya digunakan oleh tautannya, sehingga router di tempat lain tidak memiliki rute yang cocok dan dengan benar menjatuhkan paket yang ditujukan untuknya. Selalu periksa bahwa IP dan mask server menempatkannya di dalam subnet yang diiklankan oleh antarmuka routernya."
+        },
+        "my": {
+            "title": "Wiki Sync သည် Warehouse တွင် ပျက်သည်",
+            "story": "လက်ခံရန်အဖွဲ့သည် ငွေရေးရာရုံးမှ အ원အမှီခိုထားသော Wiki စာမျက်နှာကို အဖွင့်မရှိသည်ဟု ပြောကြားခဲ့သည်။ ပြ နှစ်အဆုံးအစီရင်ခံစာများကို ထပ်မံချိတ်ဆက်ရန်ကြိုးစားသည့်အခါ ဒီမနက်တွင် အဆိုပါအရာ သတိုင်းထဲသို့ မည်သည့်အရာမျှ မဆင်းသက်မည်မဟုတ်ကြောင်း သတိထားမိသည်။",
+            "objective": "PC-Reception မှ Wiki-01 သို့ HTTP GET ကို အဆင်သင့်ရှိအောင်ပြုလုပ်ပါ။",
+            "hints": [
+                "PC-Reception မှ Wiki-01 သို့ စမ်းသပ်ကွန်ယက်ပိုက်ဆံတစ်ခု ပို့ပြီးနောက် မှတ်တမ်းကို ကြည့်ပါ - တောင်းဆိုမှုသည် Router-HQ တွင်ရပ်တန့်ကြည့်ပြီးချက်သည်",
+                "Router-HQ တွင် Wiki-01 ၏လက်ရှိလိပ်စာနှင့်ကိုက်ညီသောလမ်းကြောင်းမရှိသည်။ သို့ မှ အဆိုပါလိပ်စာသည် Router-Branch သို့ချိတ်ဆက်သော Router-HQ ၏ကွန်ယက်အတွင်းမကျလောက်သည်။",
+                "Wiki-01 အပေါ်တွင် port 0 ကို လိပ်စာ 10.0.14.1 နှင့် mask 255.255.255.0 ဖြင့်သတ်မှတ်သည့်အခါ၊ ၎င်းသည် ကွန်ယက်အတွင်းပြန်သည်။"
+            ],
+            "explanation": "Wiki-01 သည် Router တစ်ခုမှအင်တरface မှကြေငြာထားသောကွန်ယက်အတွင်းမကျလောက်သောလိပ်စာအားဖြင့်ကွန်ယက်သတ်မှတ်ခြင်းခံရသည်။ အခြားနေရာရှိ Router များအတွက်ကိုက်ညီသောလမ်းကြောင်းမရှိသည်သည့်အတွက် ၎င်းတို့သည်အဆိုပါလိပ်စာသို့စာချ_packages များကိုမှန်ကန်စွာချက်သည်။ Server ၏ IP နှင့် mask သည်အမြဲတမ်း Router interface မှကြေငြာထားသောကွန်ယက်အတွင်းကျသည်ကိုအစဉ်စစ်ဆေးပါ။"
+        },
+        "ne": {
+            "title": "Wiki Sync गोदाममा असफल हुन्छ",
+            "story": "स्वागत कर्मचारीहरु भनिरहेका छन् कि वित्त कार्यालयले रिमोट गोदाम साइटमा होस्ट गरिएको साझा wiki पृष्ठ खोल्न सक्दैनन्। उनीहरुले वर्ष-अन्त रिपोर्टहरु सिङ्क गर्न कोशिश गर्दा यो बिहान लक्ष्य गरे र केहি लोड हुन्न।",
+            "objective": "PC-Reception बाट Wiki-01 मा HTTP GET सफल बनाउनुहोस्।",
+            "hints": [
+                "PC-Reception बाट Wiki-01 मा परीक्षण प्याकेट पठाउनुहोस् र लग हेर्नुहोस्: अनुरोध रोकिन्छ र Router-HQ मा छ भनी हराउँछ।",
+                "Router-HQ सँग Wiki-01 को वर्तमान ठेगानासँग मेल खाने कुनै 루ート छैन, किनभने त्यो ठेगाना Router-Branch को लागि यसको वास्तविक लिङ्कभित्र बस्दैन।",
+                "Wiki-01 मा, port 0 लाई ठेगाना 10.0.14.1 र मास्क 255.255.255.0 सेट गर्नुहोस् ताकि यो फेरि आफ्नो सही सबनेटमा पर्छ।"
+            ],
+            "explanation": "Wiki-01 लाई यसको लिङ्कले वास्तविकमा प्रयोग गरेको सबनेटको बाहिर ठेगाना दिइएको थियो, त्यसकारण अन्य ठाउँका राउटरहरुसँग कुनै मेल खाने 루ート छैन र सही तरिकामा यससँग मतलबको प्याकेटहरु हराउँछन्। सर्भरको IP र मास्क सधैं जाँच गर्नुहोस् कि यो यसको राउटर इन्टरफेसले विज्ञापन गरेको सबनेटभित्र छ।"
+        },
+        "nl": {
+            "title": "Wiki Sync mislukt in het magazijn",
+            "story": "Het receptiepersoneel zegt dat het financiële kantoor de gedeelde wikipagina op de externe magazijnlocatie niet kan openen. Ze merkten dit vanmorgen op toen ze jaareinderapporten probeerden te synchroniseren en niets laadt.",
+            "objective": "Zorg dat een HTTP GET van PC-Reception naar Wiki-01 slaagt.",
+            "hints": [
+                "Stuur een testpakket van PC-Reception naar Wiki-01 en bekijk het logboek: het verzoek stopt en wordt direct op Router-HQ verwijderd.",
+                "Router-HQ heeft geen route die overeenkomt met het huidige adres van Wiki-01, omdat dat adres niet in het subnet van de werkelijke verbinding naar Router-Branch ligt.",
+                "Stel op Wiki-01 poort 0 in op adres 10.0.14.1 met masker 255.255.255.0 zodat het weer in het juiste subnet hoort."
+            ],
+            "explanation": "Wiki-01 was geconfigureerd met een adres buiten het subnet dat de verbinding werkelijk gebruikt, dus routers op andere locaties hebben geen overeenkomende route en verwijderen terecht pakketten die voor het bestemd zijn. Controleer altijd dat het IP-adres en masker van een Server het in het subnet plaatsen dat de Router-interface adverteert."
+        },
+        "no": {
+            "title": "Wiki Sync mislykkes i lageret",
+            "story": "Resepsjonsansatte sier at finanskontoret ikke kan åpne den delte wikisiden som er vert på det eksterne lagerstedet. De la merke til det i morges da de prøvde å synkronisere årsavslutningsrapporter og ingenting lastet inn.",
+            "objective": "Få en HTTP GET fra PC-Reception til Wiki-01 til å lykkes.",
+            "hints": [
+                "Send en testpakke fra PC-Reception til Wiki-01 og se i loggen: forespørselen stopper og blir droppet rett ved Router-HQ.",
+                "Router-HQ har ingen rute som passer til Wiki-01s nåværende adresse, fordi adressen ikke ligger inni det subnet som forbindelsen til Router-Branch faktisk bruker.",
+                "Sett port 0 på Wiki-01 til adresse 10.0.14.1 med maske 255.255.255.0 slik at det tilhører sitt korrekte subnet igjen."
+            ],
+            "explanation": "Wiki-01 var konfigurert med en adresse utenfor det subnet forbindelsen faktisk bruker, så rutere andre steder har ingen samsvarende rute og dropper riktig pakker beregnet for det. Kontroller alltid at en Servers IP-adresse og maske plasserer den inni det subnet som Router-grensesnittet annonserer."
+        },
+        "or": {
+            "title": "Wiki Sync ଗୋଦାମରେ ବିଫଳ ହୁଏ",
+            "story": "ରିସେପସନ ଷ୍ଟାଫ କହୁଛନ୍ତି ଯେ ଆର୍ଥିକ ବିଭାଗ ଦୂରବର୍ତ୍ତୀ ଗୋଦାମ ସାଇଟରେ ହୋଷ୍ଟ ହୋଇଥିବା ଅଂଶୀଦାର ଉଇକି ପୃଷ୍ଠ ଖୋଲିପାରିବେନାହିଁ। ସେମାନେ ଏହି ସକାଳେ ବର୍ଷ-ଶେଷ ରିପୋର୍ଟ ସିଙ୍କ କରିବାକୁ ଚେଷ୍ଟା କଲାବେଳେ ଏହା ଧରିଲେ ଏବଂ ଏକ ନ୍ତୁ କିଛି ଲୋଡ ହୋଇନଥିଲା।",
+            "objective": "PC-Reception ରୁ Wiki-01 ମାଙ୍କୁ HTTP GET ସଫଳ କର।",
+            "hints": [
+                "PC-Reception ରୁ Wiki-01 ମାଙ୍କୁ ଏକ ପରୀକ୍ଷା ପ୍ୟାକେଟ ପଠାଇ ଲଗ ଦେଖନ୍ତୁ: ଅନୁରୋଧ Router-HQ ରେ ଥାମିଯାଏ ଏବଂ ଖସିଯାଏ।",
+                "Router-HQ ର Wiki-01 ର ବର୍ତ୍ତମାନ ଅଙ୍କ ସହ ମେଳ ଖାଉଥିବା କୌଣସି ମାର୍ଗ ନାହିଁ, କାରଣ ସେ ଅଙ୍କଟି Router-Branch ର ଅଙ୍କ ଯାହା ବାସ୍ତବରେ ବ୍ୟବହାର କରେ ତାହାର ଭିତରେ ନଥାଏ।",
+                "Wiki-01 ରେ, ପୋର୍ଟ 0 କୁ ଅଙ୍କ 10.0.14.1 ଏବଂ ମାସ୍କ 255.255.255.0 ସହିତ ସେଟ କର ତାହାଫେରି ଏହାର ଉଚିତ ସବନେଟକୁ ଫେରିଆସେ।"
+            ],
+            "explanation": "Wiki-01 ର ଯେ ଅଙ୍କଟି ବାସ୍ତବରେ ବ୍ୟବହାର କରେ ତାହାର ବାହାରେ ଏକ ଅଙ୍କ ଦିଯାଇଥିଲା, ତେଣୁ ଅନ୍ୟ ସ୍ଥାନରେ ରାଉଟରଗୁଡ଼ିକର କୌଣସି ମେଳଖାଉଥିବା ମାର୍ଗ ନାହିଁ ଏବଂ ସେଗୁଡ଼ିକ ଏହାଏ ମିସି ଯାଉଥିବା ପ୍ୟାକେଟଗୁଡ଼ିକୁ ଠିକ୍ ଭାବରେ ଖସିଦେଇଥାଏ। ସର୍ବଦା ଯାଞ୍ଚ କର ଯେ Server ର IP ଏବଂ ମାସ୍କ ଏହାକୁ ଏହାର Router ଇଣ୍ଟରଫେସ ଯାହା ବିଜ୍ଞାପିତ କରେ ତାହାର ଭିତରେ ରଖେ।"
+        },
+        "pa": {
+            "title": "Wiki ਸਿੰਕ ਗودਾਮ ਵਿੱਚ ਫੇਲ",
+            "story": "ਪ੍ਰਾਪਤੀ ਸਟਾਫ ਕਹਿੰਦੇ ਹਨ ਕਿ ਵਿੱਤ ਦਫ਼ਤਰ ਦੂਰ ਗودਾਮ ਸਾਈਟ ਤੇ ਹੋਸਟ ਕੀਤਾ ਸਾਝਾ ਵਿਕੀ ਪੰਨਾ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦੇ। ਉਨ੍ਹਾਂ ਨੇ ਇਹ ਅੱਜ ਸਵੇਰੇ ਦੇਖਿਆ ਜਦੋਂ ਸਾਲ ਦੀ ਅੰਤ ਦੀਆਂ ਰਿਪੋਰਟਾਂ ਨੂੰ ਸਿੰਕ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਸਨ ਅਤੇ ਕੁਝ ਲੋਡ ਨਹੀਂ ਹੋ ਰਿਹਾ।",
+            "objective": "PC-Reception ਤੋਂ Wiki-01 ਤੱਕ HTTP GET ਸਫਲ ਕਰੋ।",
+            "hints": [
+                "PC-Reception ਤੋਂ Wiki-01 ਤੱਕ ਟੈਸਟ ਪੈਕਟ ਭੇਜੋ ਅਤੇ ਲਾਗ ਦੇਖੋ: ਬੇਨਤੀ Router-HQ ਤੇ ਰੋਕੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਸਿੱਧਾ ਜਾਰੀ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।",
+                "Router-HQ ਕੋਲ Wiki-01 ਦੇ ਮੌਜੂਦਾ ਪਤੇ ਨਾਲ ਮਿਲਦਾ ਕੋਈ ਰੂਟ ਨਹੀਂ ਹੈ, ਕਿਉਂਕਿ ਉਹ ਪਤਾ Router-Branch ਤੱਕ ਆਪਣੀ ਲਿੰਕ ਦੀ ਸਬਨੈਟ ਵਿੱਚ ਨਹੀਂ ਬੈਠਦਾ।",
+                "Wiki-01 ਤੇ, ਪੋਰਟ 0 ਨੂੰ ਪਤਾ 10.0.14.1 ਅਤੇ ਮਾਸਕ 255.255.255.0 ਨਾਲ ਸੈਟ ਕਰੋ ਤਾਂ ਜੋ ਇਹ ਮੁੜ ਆਪਣੀ ਸਹੀ ਸਬਨੈਟ ਤੋਂ ਸੰਬੰਧਿਤ ਹੋ।"
+            ],
+            "explanation": "Wiki-01 ਨੂੰ ਇਕ ਪਤੇ ਨਾਲ ਕੰਫਿਗਰ ਕੀਤਾ ਗਿਆ ਸੀ ਜੋ ਇਸ ਦੀ ਲਿੰਕ ਦੀ ਸਬਨੈਟ ਦੇ ਬਾਹਰ ਸੀ, ਇਸ ਲਈ ਹੋਰ ਜਗ੍ਹਾਵਾਂ ਤੇ ਰਾؤਟਰਾਂ ਕੋਲ ਮਿਲਦਾ ਕੋਈ ਰੂਟ ਨਹੀਂ ਹੈ ਅਤੇ ਸਹੀ ਢੰਗ ਨਾਲ ਪੈਕਟਾਂ ਨੂੰ ਜਾਰੀ ਕਰਦੇ ਹਨ। ਹਮੇਸ਼ਾ ਜਾਂਚ ਕਰੋ ਕਿ ਸਰਵਰ ਦਾ IP ਅਤੇ ਮਾਸਕ ਇਸਨੂੰ ਇਸ ਸਬਨੈਟ ਵਿੱਚ ਰੱਖਦੇ ਹਨ ਜੋ ਇਸ ਦਾ ਰਾऊٹر ਇੰਟਰਫੇਸ ਘੋਸ਼ਣਾ ਦਿੰਦਾ ਹੈ।"
+        },
+        "pl": {
+            "title": "Synchronizacja Wiki zawodzi w magazynie",
+            "story": "Personel recepcji mówi, że biuro finansów nie może otworzyć udostępnioną stronę wiki hostowaną w zdalnym magazynie. Zauważyli to dzisiaj rano, próbując zsynchronizować raporty roczne i nic się nie ładuje.",
+            "objective": "Spraw, aby HTTP GET z PC-Reception do Wiki-01 się powiódł.",
+            "hints": [
+                "Wyślij testowy pakiet z PC-Reception do Wiki-01 i sprawdź dziennik: żądanie zawiesza się i jest odrzucane bezpośrednio na Router-HQ.",
+                "Router-HQ nie ma trasy zgodnej z bieżącym adresem Wiki-01, ponieważ ten adres nie znajduje się wewnątrz podsieci, którą rzeczywiście używa jego łącze do Router-Branch.",
+                "Na Wiki-01 ustaw port 0 na adres 10.0.14.1 z maską 255.255.255.0, aby ponownie należał do właściwej podsieci."
+            ],
+            "explanation": "Wiki-01 został skonfigurowany z adresem spoza podsieci, którą rzeczywiście używa jego łącze, więc routery w innych miejscach nie mają zgodnej trasy i prawidłowo odrzucają pakiety dla niego przeznaczone. Zawsze sprawdzaj, czy IP i maska serwera umieszczają go wewnątrz podsieci, którą reklamuje jego interfejs routera."
+        },
+        "pt-PT": {
+            "title": "Sincronização Wiki falha no Armazém",
+            "story": "O pessoal da receção diz que o departamento de finanças não consegue abrir a página wiki partilhada alojada no sítio remoto do armazém. Notaram isso esta manhã ao tentar sincronizar relatórios de fim de ano e nada carrega.",
+            "objective": "Faça um HTTP GET de PC-Reception para Wiki-01 ser bem-sucedido.",
+            "hints": [
+                "Envie um pacote de teste de PC-Reception para Wiki-01 e veja o registo: o pedido interrompe-se e é descartado na Router-HQ.",
+                "A Router-HQ não tem nenhuma rota correspondente ao endereço atual de Wiki-01, porque esse endereço não se encontra dentro da sub-rede que a sua ligação a Router-Branch realmente utiliza.",
+                "Em Wiki-01, defina a porta 0 para o endereço 10.0.14.1 com máscara 255.255.255.0 para que pertença à sua sub-rede apropriada novamente."
+            ],
+            "explanation": "Wiki-01 foi configurado com um endereço fora da sub-rede que a sua ligação realmente utiliza, por isso os routers noutros locais não têm nenhuma rota correspondente e descartam corretamente os pacotes destinados a ele. Verifique sempre que o IP e a máscara de um servidor o colocam dentro da sub-rede que a sua interface de router anuncia."
+        },
+        "rm": {
+            "title": "Sincronisaziun Wiki che fallischa en l'entrepot",
+            "story": "Il persunal da la recepziun di che il departament da finanzas na pò betg avrir la pagina wiki cundivida che è alojada en il lieu remot da l'entrepot. Els han notà quai questa blamunt che fussa tent da sincronisà rapports da fin da l'onn e nagut che na cargiescha.",
+            "objective": "Svess success cun in HTTP GET da PC-Reception a Wiki-01.",
+            "hints": [
+                "Trametta ina brev da prüva da PC-Reception a Wiki-01 e observa il log: la dumonda chantschussa e vegn schlattada drittamain en Router-HQ.",
+                "Router-HQ na ha naguna ruta che correspunda a l'adressa actuala da Wiki-01, perchè chantadressa na stat betg endadent dals limits da la subnet che sia colliaziun a Router-Branch imprea.",
+                "En Wiki-01, definitur port 0 a l'adressa 10.0.14.1 cun mascra 255.255.255.0 per che sia apparteneva a sia subnet dretga nua."
+            ],
+            "explanation": "Wiki-01 è vegnì configurà cun ina adressa ord da la subnet che sia colliaziun imprea, per quai che routaders en autras locas na han naguna ruta che correspunda ed uccelleschan custa a dretg brievs che sun destinadas a Wiki-01. Semper controllescha che l'IP ed la mascra da ina Server lo plazzeschan endadent da la subnet che sia interfaccha dal router annoncia."
+        },
+        "ro": {
+            "title": "Sincronizarea Wiki eșuează la Depozit",
+            "story": "Personalul recepției spune că biroul financiar nu poate deschide pagina wiki partajată găzduită la depozitul din locul îndepărtat. Au remarcat asta în această dimineață când au încercat să sincronizeze rapoartele de finalizare a anului și nimic nu se încarcă.",
+            "objective": "Realizează ca HTTP GET de la PC-Reception la Wiki-01 să reușească.",
+            "hints": [
+                "Trimite un pachet de test de la PC-Reception la Wiki-01 și urmărește jurnalul: cererea rămâne suspendată și este eliminată imediat la Router-HQ.",
+                "Router-HQ nu are nicio rută care să corespundă adresei actuale a Wiki-01, deoarece acea adresă nu se află în rețea destinație pe care legătura sa la Router-Branch o folosește de fapt.",
+                "Pe Wiki-01, setează portul 0 la adresa 10.0.14.1 cu mască 255.255.255.0 pentru a aparține din nou rețelei destinație corecte."
+            ],
+            "explanation": "Wiki-01 a fost configurat cu o adresă în afara rețelei destinație pe care legătura sa o folosește de fapt, deci routerele din alte locuri nu au nicio rută corespunzătoare și elimină corect pachetele destinate acestuia. Verifică întotdeauna că IP-ul și masca serverului îl plasează în rețea destinație pe care interfața routerului o anunță."
+        },
+        "si": {
+            "title": "Wiki සම්මතකිරීම ගබඩාවේ අසාර්ථක වේ",
+            "story": "ස්වාගතකරණ কර්මचාරීවරු කිව්වා ඇත්තේ මුදල් කාර්‍යාලය දුරස්ථ ගබඩා ස්ථානයේ සත්කාරක බෙදුම් කරන ලද විකි පිටුව විවෘත කළ නොහැකි බවයි. ඔවුන් එය අද උදෑසනේ දුටුවේ වසර-අවසන් වාර්තා සම්මතකිරීමට උත්සාහ කරන විට සහ කිසිවක් ලෙස ගොනු නොවේ.",
+            "objective": "PC-Reception සිට Wiki-01 දක්වා HTTP GET සාර්ථක කරන්න.",
+            "hints": [
+                "PC-Reception සිට Wiki-01 දක්වා පරීක්ෂණ පැකට එක් කර ලඝු ලේඛන බලන්න: ඉල්ලීම තිරසර වී Router-HQ හි හරි බිම ඉවතලනු ලබයි.",
+                "Router-HQ ට Wiki-01 ගේ වර්තමාන ඉතිරිකරණයට ගැලපෙන මාර්ගයක් නැත, මන්ද එම ඉතිරිකරණය එහි Router-Branch ට සබඳතාවය තිබෙන්නේ සබඩාවේ නැතිව පිටතින්ය.",
+                "Wiki-01 හි, අවසන් 0 ඉතිරිකරණය 10.0.14.1 හි ලිපින, 255.255.255.0 මාස්ක්, එමඟින් එය සුදුසු සබඩාව ගෙන නැවතත් තිබිය යුතුය."
+            ],
+            "explanation": "Wiki-01 එහි සබඳතාවය තිබෙන්නේ සබඩාවේ සිට ඉතිරිකරණයකින් තොරව සාංකේතීකරණයෙන් ගිය අතර, වෙනත් ස්ථානවල ඔපාදුවරු ගැලපෙන මාර්ගයක් නැති අතර නිවැරදිව එයට අවශ්‍ය පැකට බහිෂ්කරණය කරයි. සෙවෙන්න සෑම විටම සර්වරයේ ගිණුම්කරණ සිට IP මාස්ක් එහි නිකටිකරණ අතුරු ඉතිරිකරණ ගෙනයාමින් තිබිය යුතුය."
+        },
+        "sk": {
+            "title": "Wiki Sync zlyháva v sklade",
+            "story": "Personál recepcie hovorí, že finančný úrad nemôže otvoriť zdieľanú Wiki stránku hostovanú v skladisku na vzdialenej lokalite. Všimli si to dnes ráno pri pokuse o synchronizáciu správ z konca roka a nič sa nenačítava.",
+            "objective": "Dosiahnite úspech HTTP GET z PC-Reception na Wiki-01.",
+            "hints": [
+                "Pošlite testovací paket z PC-Reception na Wiki-01 a sledujte protokol: požiadavka sa zastaví a je vyradená priamo v Router-HQ.",
+                "Router-HQ nemá trasu zodpovedajúcu aktuálnej adrese Wiki-01, pretože táto adresa neleží v Cieľová sieť ktorú vlastne používa jeho pripojenie k Router-Branch.",
+                "Na Wiki-01 nastavte Port Settings 0 na adresu 10.0.14.1 s Maska 255.255.255.0, aby opäť patrila do svojej správnej siete."
+            ],
+            "explanation": "Wiki-01 bola nakonfigurovaná s adresou mimo siete, ktorú jej pripojenie vlastne používa, takže smerovacie tabuľky inde nemajú zodpovedajúcu trasu a správne zahodávajú pakety určené preňho. Vždy skontrolujte, že IP a Maska servera ho umiestňujú v sieti, ktorú jeho rozhranie na smerovaču oznamuje."
+        },
+        "sl": {
+            "title": "Wiki sinhronizacija v skladišču ne uspe",
+            "story": "Sprejem sporoča, da finančni urad ne more odpreti skupne Wiki strani, ki je gostovana na oddaljeni lokaciji skladišča. To je opazil dnes zjutraj med poskusom sinhronizacije letnih poročil in nič se ne naloži.",
+            "objective": "Omogočite uspešen HTTP GET z PC-Reception na Wiki-01.",
+            "hints": [
+                "Z PC-Reception pošljite testni paket na Wiki-01 in preglejte zapisnik: zahtevek se ustavi in se zavrže ravno na Router-HQ.",
+                "Router-HQ nima poti, ki bi ustrezala trenutnemu naslovu Wiki-01, ker ta naslov ne leži znotraj omrežja, ki ga njegova povezava na Router-Branch dejansko uporablja.",
+                "Na Wiki-01 nastavite vrata 0 na naslov 10.0.14.1 z Masko 255.255.255.0, tako da bo ponovno v svojem pravilnem omrežju."
+            ],
+            "explanation": "Wiki-01 je bila konfigurirana z naslovom zunaj omrežja, ki ga njegova povezava dejansko uporablja, zato usmerjevalni tabeli drugje nimata ujemajoče poti in pravilno zavržeta pakete, namenjene zanj. Vedno preverite, da IP in Maska strežnika ga postavita znotraj omrežja, ki ga njegov vmesnik na usmerjevalniku najavlja."
+        },
+        "sq": {
+            "title": "Wiki Sync dështon në magazinën e largët",
+            "story": "Personeli i pritjes thotë se zyra e financës nuk mund të hapë faqen e ndarë të Wiki-t që është e hostuar në vend të largët të magazinës. Ata e vunë re këtë në mëngjes kur u përpiqen të sinkronizojnë raportet e fundit të vitit dhe asgjë nuk ngarkohet.",
+            "objective": "Siguroni suksesin e HTTP GET nga PC-Reception në Wiki-01.",
+            "hints": [
+                "Dërgoni një paket prove nga PC-Reception në Wiki-01 dhe shikoni regjistrin: kërkesa ngecet dhe hidhet poshtë direkt në Router-HQ.",
+                "Router-HQ nuk ka rrugë që përputhet me Rrjetin e destinacionit aktual të Wiki-01, sepse ai Rrjeti i destinacionit nuk qëndron brenda omrežje që lidhja e tij në Router-Branch në të vërtetë përdor.",
+                "Në Wiki-01, vendosni Numri i portit 0 në adresën 10.0.14.1 me Maska 255.255.255.0 në mënyrë që të përkiste përsëri në omrežjen e duhur të saj."
+            ],
+            "explanation": "Wiki-01 u konfigurua me një adresë jashtë omrežjes që lidhja e tij në të vërtetë përdor, kështu që tabela e rrugëzimit diku tjetër nuk ka rrugë përputhjeje dhe në mënyrë të duhur hedh poshtë paketat e destinuara për të. Gjithmonë kontrolloni që IP dhe Maska e shërbyesit ta vendosin atë brenda omrežjes që Emri i hostit i tij në ndarjen ndërfaqe shpall."
+        },
+        "sr": {
+            "title": "Вики синхронизација неуспешна у магацину",
+            "story": "Особље рецепције каже да финансијска служба не може отворити дељену Вики страницу која се хостује на удаљеној локацији магацина. Приметили су то јутрос када су покушали да синхронизују извештаје на крају године и ништа се не учитава.",
+            "objective": "Омогућите успешан HTTP GET са PC-Reception на Wiki-01.",
+            "hints": [
+                "Пошаљите тестни пакет са PC-Reception на Wiki-01 и посмотрите записник: захтев се zaustavlja и одбацује право на Router-HQ.",
+                "Router-HQ нема рутирања која одговара тренутној адреси Wiki-01, јер та адреса не лежи унутар мреже коју његова веза на Router-Branch заиста користи.",
+                "На Wiki-01, поставите Подешавања портова 0 на адресу 10.0.14.1 са Маска 255.255.255.0 како би припадала својој правилној мрежи."
+            ],
+            "explanation": "Wiki-01 је била конфигурисана са адресом ван мреже коју њена веза заиста користи, тако да табела рутирања другде немају одговарајућу руту и исправно одбацују пакете намењене њој. Увек проверите да ли IP и Маска сервера смештају га унутар мреже коју његов интерфејс на рутеру обављаjу."
+        },
+        "sv": {
+            "title": "Wiki-synk misslyckas på lagret",
+            "story": "Receptionen säger att ekonomikontoret inte kan öppna den delade wiki-sidan som finns på fjärrlagret. De märkte det denna morgon när de försökte synka årsrapporter och ingenting laddades.",
+            "objective": "Få ett HTTP GET från PC-Reception till Wiki-01 att lyckas.",
+            "hints": [
+                "Skicka ett testpaket från PC-Reception till Wiki-01 och titta på loggen: begäran stannar och slängs direkt vid Router-HQ.",
+                "Router-HQ har ingen route som matchar Wiki-01:s nuvarande adress, för den adressen ligger inte inuti det subnät som dess egen länk till Router-Branch faktiskt använder.",
+                "På Wiki-01, ställ in port 0 på adressen 10.0.14.1 med mask 255.255.255.0 så att den tillhör sitt rätta subnät igen."
+            ],
+            "explanation": "Wiki-01 konfigurerades med en adress utanför det subnät som dess länk faktiskt använder, så routrar på andra ställen har ingen matchande route och slänger på rätt sätt paket avsedda för den. Kontrollera alltid att serverns IP och mask placerar den inuti det subnät som dess router-gränssnitt annonserar."
+        },
+        "sw": {
+            "title": "Usawazaji wa Wiki Haufanyi Kazi Kwenye Ghala",
+            "story": "Wanakataji wa pokea wanasema ofisi ya fedha haiwezi kufungua ukurasa wa wiki unaoshirikiwa unaozingatiwa kwenye ghala la mbali. Waliiona asubuhi hii wakati wa kujaribu kusawazisha ripoti za mwisho wa mwaka na hakuna kitu kilicho kinatutemia.",
+            "objective": "Pata HTTP GET kutoka PC-Reception hadi Wiki-01 kufaulu.",
+            "hints": [
+                "Tuma pakiti ya mtihani kutoka PC-Reception hadi Wiki-01 na angalia hati: ombi linakumbatia na kufa moja kwa moja kwenye Router-HQ.",
+                "Router-HQ haina njia inayolingana na anwani ya sasa ya Wiki-01, kwa sababu anwani hiyo haipo ndani ya mtandao ambapo kiungo chake mwenyewe kwa Router-Branch kinashughulika.",
+                "Kwenye Wiki-01, weka port 0 kwa anwani 10.0.14.1 kwa mask 255.255.255.0 ili iwe ya mtandao wake sahihi tena."
+            ],
+            "explanation": "Wiki-01 ilisanidiwa kwa anwani nje ya mtandao ambapo kiungo chake kinashughulika, kwa hiyo routari mahali pengine haina njia inayolingana na kwa usahihi kufa pakiti zilizokusudiwa kwa ajili yake. Daima angalia kwamba IP na mask ya seva inaweka ndani ya mtandao ambapo kiungo cha Router kinatangazwa."
+        },
+        "ta": {
+            "title": "விக்கி ஒத்திசைப்பு களஞ்சியத்தில் தோல்வியடைகிறது",
+            "story": "வரவேற்பு ஊழியர்கள் நிதிக் அலுவலகம் தொலைதூர களஞ்சிய தளத்தில் இருக்கும் பகிரப்பட்ட விக்கி பக்கத்தைத் திறக்க முடியாது என்கிறார்கள். அவர்கள் ஆண்டு முடிவு அறிக்கைகளை ஒத்திசைப்பதை முயற்சி செய்யும்போது இன்று காலையில் இதைக் கண்டறிந்தார்கள் மற்றும் எதுவும் ஏற்றப்படவில்லை.",
+            "objective": "PC-Reception இலிருந்து Wiki-01 க்கு HTTP GET வெற்றி பெறவேண்டும்.",
+            "hints": [
+                "PC-Reception இலிருந்து Wiki-01 க்கு சோதனை பாக்கெட் அனுப்பி பதிவைப் பாருங்கள்: கோரிக்கை Router-HQ இல் நேரடியாக நிறுத்தப்படுகிறது மற்றும் நீக்கப்படுகிறது.",
+                "Router-HQ க்கு Wiki-01 இன் தற்போதைய முகவரியுடன் பொருந்தும் ரூட் இல்லை, ஏனெனில் அந்த முகவரி Router-Branch க்கான அதன் சொந்த இணைப்பு உண்மையில் பயன்படுத்தும் சேருமிட க்குள் இருக்கவில்லை.",
+                "Wiki-01 இல், போர்ட் 0 ஐ 10.0.14.1 முகவரிக்கு 255.255.255.0 மாஸ்க் உடன் அமைக்கவும், இதனால் அது மீண்டும் அதன் சரியான சேருமிட க்குள் வரும்."
+            ],
+            "explanation": "Wiki-01 அதன் இணைப்பு உண்மையில் பயன்படுத்தும் சேருமிட க்கு வெளியே உள்ள முகவரிக்கு உள்ளமைக்கப்பட்டது, எனவே வேறிடங்களிலுள்ள ரூட்டர்களுக்கு பொருந்தும் ரூட் இல்லை மற்றும் அதற்கான பாக்கெட்களை சரியாக நீக்கிவிடுகின்றன. சர்வர் IP மற்றும் மாஸ்க் அதை அதன் ரூட்டர் இணைப்பு விளம்பரப்படுத்தும் சேருமிட க்குள் வெளிப்படுத்துவதை எப்போதும் சரிபார்க்கவும்."
+        },
+        "te": {
+            "title": "విక్കీ సింక్ గోదాములో విఫలమైంది",
+            "story": "రిసెప్షన్ సిబ్బంది ఫైనాన్సు విభాగం దూరవర్తి గోదాము సైట్‌లో హోస్ట్ చేయబడిన భాగస్వామ్య విక్కీ పేజీని తెరవలేనని చెపుతున్నారు. సంవత్సర చివరి నివేదికలను సమకాలీకరించడానికి ప్రయత్నించినప్పుడు ఈ ఉదయం దీన్ని గమనించారు మరియు ఏదీ లోడ్ కాలేదు.",
+            "objective": "PC-Reception నుండి Wiki-01 కు HTTP GET విజయవంతమైనప్పుడు.",
+            "hints": [
+                "PC-Reception నుండి Wiki-01 కు టెస్ట్ పాకెట్ పంపండి మరియు లాగ్‌ను చూడండి: విన్నపణ Router-HQ వద్ద ఆగిపోయి నేరుగా పడేయబడుతుంది.",
+                "Router-HQ కు Wiki-01 యొక్క ప్రస్తుత చిరునామాకు సరిపోయే మార్గం లేదు, ఎందుకంటే చిరునామా దాని Router-Branch కు సంబంధించిన లింక్ వాస్తవానికి ఉపయోగించే గమ్య నెట్‌వర్క్ లోపల లేదు.",
+                "Wiki-01 లో, పోర్ట్ 0 ను చిరునామా 10.0.14.1 కు 255.255.255.0 మాస్క్ కు సెట్ చేయండి, తద్వారా ఇది దాని సరైన గమ్య నెట్‌వర్క్ కు చెందినవిగా ఉంటుంది."
+            ],
+            "explanation": "Wiki-01 దాని లింక్ వాస్తవానికి ఉపయోగించే గమ్య నెట్‌వర్క్ కు బయటకు ఒక చిరునామాతో కాన్ఫిగర్ చేయబడింది, కనుక ఇతర చోట్ల రూటర్‌లకు సరిపోయే మార్గం లేదు మరియు దానికోసం ఉద్దేశించిన పాకెట్‌లను సరిగ్గా పడేయండి. సర్వర్ యొక్క IP మరియు మాస్క్ దానిని దాని రూటర్ ఇంటర్‌ఫేస్ ప్రకటించే గమ్య నెట్‌వర్క్ లోపల ఉంచుతుందో లేదో ఎల్లప్పుడూ సరిచేయండి."
+        },
+        "uk": {
+            "title": "Синхронізація Wiki не вдається на складі",
+            "story": "Персонал ресепшену говорить, що офіс фінансів не може відкрити спільну сторінку Wiki, розташовану на віддаленому сайті складу. Вони помітили це сьогодні вранці, коли намагалися синхронізувати звіти на кінець року, і нічого не завантажувалося.",
+            "objective": "Отримайте успішний HTTP GET від PC-Reception до Wiki-01.",
+            "hints": [
+                "Відправте тестовий пакет з PC-Reception на Wiki-01 і перегляньте журнал: запит зупиняється і відкидається прямо в Router-HQ.",
+                "Router-HQ не має маршруту, що відповідає поточній адресі Wiki-01, тому що ця адреса не знаходиться в мережі, яку насправді використовує його власний канал до Router-Branch.",
+                "На Wiki-01 встановіть порт 0 на адресу 10.0.14.1 з маскою 255.255.255.0, щоб він знову належав до своєї правильної мережі."
+            ],
+            "explanation": "Wiki-01 було налаштовано з адресою поза мережею, яку насправді використовує його канал, тому маршрутизатори в інших місцях не мають відповідного маршруту і правильно відкидають пакети призначені для нього. Завжди перевіряйте, що IP сервера та маска розташовують його всередину мережи, яку оголошує його інтерфейс маршрутизатора."
+        },
+        "ur": {
+            "title": "Wiki Sync گودام میں ناکام",
+            "story": "استقبالیہ کے عملے کا کہنا ہے کہ فنانس آفس دور ضلع میں موجود گودام کی جگہ سے ہوسٹ کیا گیا مشترکہ wiki صفحہ نہیں کھول سکتے۔ انہوں نے اسے صبح میں نوٹ کیا جب سال کے آخر کی رپورٹوں کو ہم آہنگ کرنے کی کوشش کی اور کچھ بھی نہیں لدا۔",
+            "objective": "PC-Reception سے Wiki-01 تک ایک HTTP GET کو کامیاب بنائیں۔",
+            "hints": [
+                "PC-Reception سے Wiki-01 تک ایک ٹیسٹ پیکٹ بھیجیں اور لاگ دیکھیں: درخواست رک جاتی ہے اور Router-HQ پر ہی ڈالی جاتی ہے۔",
+                "Router-HQ کے پاس Wiki-01 کے موجودہ پتے سے میل کھانے والا کوئی روٹ نہیں ہے، کیونکہ یہ پتہ اس سب نیٹ کے اندر نہیں بیٹھتا جو اس کا Router-Branch کے لنک استعمال کرتا ہے۔",
+                "Wiki-01 پر، پورٹ 0 کو 10.0.14.1 پتے اور 255.255.255.0 ماسک کے ساتھ سیٹ کریں تاکہ یہ دوبارہ اپنی صحیح سب نیٹ کے اندر ہو۔"
+            ],
+            "explanation": "Wiki-01 کو ایک ایسے پتے کے ساتھ کنفیگ کیا گیا تھا جو اس سب نیٹ کے باہر ہے جو اس کا لنک درحقیقت استعمال کرتا ہے، اس لیے دوسری جگہوں کے روٹرز کے پاس کوئی میل کھانے والا روٹ نہیں ہے اور درست طریقے سے اس کے لیے مقصود پیکٹوں کو ڈالتے ہیں۔ ہمیشہ اس بات کی جانچ کریں کہ سرور کا IP اور ماسک اسے اس سب نیٹ کے اندر رکھتے ہیں جو اس کا روٹر انٹرفیس تشہیر کرتا ہے۔"
+        },
+        "zu": {
+            "title": "Wiki Sync Yehluleka Entwini",
+            "story": "Abasebenzi bakuthela ukungena bethi i-ofisi yemali ayikwazi ukuvula ikhasi elwandle lebhasikhuli elisebeliswani kusemazakhiweni akude. Babona lokhu ngakumhlahla uma bezama ukuhambisana nemibuzo yokuphela konyaka futhi nalutho aluphumeleli.",
+            "objective": "Lungisa i-HTTP GET esuka PC-Reception iye Wiki-01 ukuze iphumelele.",
+            "hints": [
+                "Thumela umcwaningi wepakethe kusuka PC-Reception kuye Wiki-01 bese ubukela ilogu: isicelo simiswa futhi isilahla ngqo ku-Router-HQ.",
+                "Router-HQ ayinalo umzila ohambisanayo nekheli lamanje le-Wiki-01, ngoba lekheli alilomeli kona umshini owakhelwe i-Router-Branch ealisebenzisayo.",
+                "Ku-Wiki-01, setha i-port 0 kwikhethe 10.0.14.1 neI-Mask 255.255.255.0 ukuze libuye kumumshini wakho wakho okufaneleyo."
+            ],
+            "explanation": "I-Wiki-01 yaluhlungiselela ngikhethe elingaphandle komshini owakhelwe i-Router-Branch ealisebenzisayo, ngakho-ke irout-eri kwendawo engezinye ayinalo umzila ohambisanayo futhi ngendlela efaneleyo isilahla amapakethe ahloswe kuyo. Njalo vakashela ukuthi i-IP ye-Server kanye neI-Mask iyiyeke ngaphakathi komshini owakhelwe i-Router-01 yakho."
+        },
+        "ko": {
+            "title": "창고 위키 동기화 실패",
+            "story": "수신 담당자들이 원격 창고 사이트에서 호스트된 공유 위키 페이지를 재무 부서에서 열 수 없다고 말합니다. 그들은 오늘 아침 연간 보고서를 동기화하려고 할 때 이를 발견했는데 아무것도 로드되지 않습니다.",
+            "objective": "PC-Reception에서 Wiki-01로의 HTTP GET 요청이 성공하도록 하세요.",
+            "hints": [
+                "PC-Reception에서 Wiki-01로 테스트 패킷을 보내고 로그를 확인하세요: 요청이 Router-HQ에서 멈추고 버려집니다.",
+                "Router-HQ는 Wiki-01의 현재 주소와 일치하는 경로가 없습니다. 왜냐하면 그 주소가 Router-Branch로의 자신의 링크가 실제로 사용하는 서브넷 내에 없기 때문입니다.",
+                "Wiki-01에서 포트 0을 주소 10.0.14.1, 마스크 255.255.255.0으로 설정하여 올바른 서브넷에 다시 속하도록 하세요."
+            ],
+            "explanation": "Wiki-01이 자신의 링크가 실제로 사용하는 서브넷 외부의 주소로 설정되어 있어서 다른 곳의 라우터들은 일치하는 경로가 없으며 올바르게 그것을 위한 패킷을 버립니다. 항상 서버의 IP와 마스크가 그것의 라우터 인터페이스가 알리는 서브넷 내에 있는지 확인하세요."
+        },
+        "es": {
+            "title": "Falla en la sincronización de wiki en el almacén",
+            "story": "El personal de recepción dice que la oficina de finanzas no puede abrir la página de wiki compartida alojada en el sitio remoto del almacén. Lo notaron esta mañana al intentar sincronizar informes de fin de año y nada se carga.",
+            "objective": "Haz que una solicitud HTTP GET de PC-Reception a Wiki-01 tenga éxito.",
+            "hints": [
+                "Envía un paquete de prueba desde PC-Reception a Wiki-01 y observa el registro: la solicitud se detiene y se descarta justo en Router-HQ.",
+                "Router-HQ no tiene ninguna ruta que coincida con la dirección actual de Wiki-01, porque esa dirección no se encuentra dentro de la subred que su propio enlace a Router-Branch realmente utiliza.",
+                "En Wiki-01, establece el puerto 0 en la dirección 10.0.14.1 con máscara 255.255.255.0 para que pertenezca nuevamente a su subred correcta."
+            ],
+            "explanation": "Wiki-01 fue configurado con una dirección fuera de la subred que su enlace realmente utiliza, por lo que los enrutadores en otros lugares no tienen ninguna ruta coincidente y descartan correctamente los paquetes destinados a él. Siempre verifica que la IP y la máscara de un servidor lo coloquen dentro de la subred que anuncia su interfaz de enrutador."
+        },
+        "pt-BR": {
+            "title": "Falha na sincronização do wiki no armazém",
+            "story": "A equipe de recepção diz que o departamento de finanças não consegue abrir a página de wiki compartilhada hospedada no site remoto do armazém. Eles perceberam isso esta manhã ao tentar sincronizar relatórios de final de ano e nada carrega.",
+            "objective": "Faça uma solicitação HTTP GET de PC-Reception para Wiki-01 ser bem-sucedida.",
+            "hints": [
+                "Envie um pacote de teste de PC-Reception para Wiki-01 e observe o registro: a solicitação para e é descartada logo em Router-HQ.",
+                "Router-HQ não tem nenhuma rota correspondendo ao endereço atual de Wiki-01, porque esse endereço não está dentro da subrede que seu próprio link para Router-Branch realmente usa.",
+                "Em Wiki-01, defina a porta 0 para o endereço 10.0.14.1 com máscara 255.255.255.0 para que pertença novamente à sua subrede correta."
+            ],
+            "explanation": "Wiki-01 foi configurado com um endereço fora da subrede que seu link realmente usa, então os roteadores em outros lugares não têm nenhuma rota correspondente e descartam corretamente os pacotes destinados a ele. Sempre verifique que o IP e a máscara de um servidor o coloquem dentro da subrede que sua interface de roteador anuncia."
+        }
+    }
+}

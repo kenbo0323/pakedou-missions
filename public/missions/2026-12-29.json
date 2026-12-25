@@ -1,0 +1,1213 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-29",
+    "number": 100,
+    "difficulty": 2,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "dmz_web",
+    "faultIds": [
+        "acl_deny"
+    ],
+    "concepts": [
+        "firewall",
+        "acl"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.16.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.16.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.16.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "ipAddress": "10.0.13.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-firewall1": {
+                "id": "dev-firewall1",
+                "type": "FIREWALL",
+                "name": "Firewall-Edge",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-firewall1-p0",
+                        "index": 0,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p1",
+                        "index": 1,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p2",
+                        "index": 2,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p3",
+                        "index": 3,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [
+                        {
+                            "action": "DENY",
+                            "srcIp": "*",
+                            "dstIp": "10.0.13.1",
+                            "protocol": "HTTP"
+                        },
+                        {
+                            "action": "PERMIT",
+                            "srcIp": "*",
+                            "dstIp": "10.0.13.1",
+                            "dstPort": 80
+                        },
+                        {
+                            "action": "DENY",
+                            "srcIp": "*",
+                            "dstIp": "10.0.13.1"
+                        }
+                    ],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-waf1": {
+                "id": "dev-waf1",
+                "type": "WAF",
+                "name": "WAF-Web",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-waf1-p0",
+                        "index": 0,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p1",
+                        "index": 1,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p2",
+                        "index": 2,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p3",
+                        "index": 3,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Portal-01",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.13.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.13.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-firewall1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-firewall1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-firewall1-p1",
+                "targetPortId": "dev-waf1-p0",
+                "sourceDeviceId": "dev-firewall1",
+                "targetDeviceId": "dev-waf1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-waf1-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-waf1",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        },
+        {
+            "id": "c2",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/api/users?id=1' OR '1'='1",
+                "body": ""
+            },
+            "expect": "blocked"
+        },
+        {
+            "id": "c3",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "icmp",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "blocked"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1",
+            "dev-waf1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Portal Blocked at the Edge",
+            "story": "Reception staff say the Portal-01 web page has stopped loading on PC-Reception since this morning. Nothing else has changed on their desk.",
+            "objective": "Restore normal web access: an HTTP request from PC-Reception to Portal-01 must get a response.",
+            "hints": [
+                "The request from PC-Reception never gets past Firewall-Edge on its way to Portal-01.",
+                "Firewall-Edge carries a rule that denies HTTP traffic to Portal-01 before the permit rule beneath it can ever be reached.",
+                "On Firewall-Edge, delete the ACL rule that denies HTTP from any source to 10.0.13.1, leaving the permit rule for port 80 in place."
+            ],
+            "explanation": "Firewall ACLs are read top to bottom and the first match wins. A deny rule placed above a permit rule for the same traffic will always win, even if the permit rule looks correct. Always check rule order, not just rule presence."
+        },
+        "ja": {
+            "title": "エッジでブロックされたポータル",
+            "story": "受付のスタッフによると、今朝からPC-ReceptionでPortal-01のWebページが表示されなくなったとのことです。その他の設定は特に変わっていません。",
+            "objective": "通常のWebアクセスを復旧させます。PC-ReceptionからPortal-01へのHTTPリクエストが応答を受け取れるようにしてください。",
+            "hints": [
+                "PC-ReceptionからのリクエストはPortal-01に向かう途中、Firewall-Edgeを通過できていません。",
+                "Firewall-Edgeには、Portal-01へのHTTP通信を拒否するルールがあり、その下にある許可ルールに到達する前に適用されてしまっています。",
+                "Firewall-Edgeで、送信元を問わず10.0.13.1へのHTTPを拒否するACLルールを削除し、ポート80を許可するルールだけを残してください。"
+            ],
+            "explanation": "ファイアウォールのACLは上から順に評価され、最初に一致したルールが適用されます。同じ通信に対して拒否ルールが許可ルールより上にあると、許可ルールが正しく見えても常に拒否が優先されます。ルールの有無だけでなく、順序も必ず確認しましょう。"
+        },
+        "zh-CN": {
+            "title": "门户网站在边界防火墙被阻止",
+            "story": "接待处员工反映，从今天早上开始，PC-Reception 无法加载 Portal-01 网页。他们办公桌上的其他设置都没有改变。",
+            "objective": "恢复网络访问：PC-Reception 发送的 HTTP 请求必须能够获得来自 Portal-01 的响应。",
+            "hints": [
+                "PC-Reception 的请求从未通过 Firewall-Edge 到达 Portal-01。",
+                "Firewall-Edge 中有一条规则拒绝发往 Portal-01 的 HTTP 流量，该规则优先于下方的允许规则执行。",
+                "在 Firewall-Edge 上，删除拒绝任何源发往 10.0.13.1 的 HTTP 流量的 ACL 规则，保留端口 80 的允许规则。"
+            ],
+            "explanation": "防火墙 ACL 规则从上到下逐条执行，第一个匹配的规则就会生效。如果拒绝规则置于同一流量的允许规则上方，拒绝规则总是会优先执行，即使允许规则看起来是正确的。务必检查规则的顺序，而不仅仅是规则是否存在。"
+        },
+        "zh-TW": {
+            "title": "入口網站在邊界防火牆被阻止",
+            "story": "接待處員工表示，從今天早上開始，PC-Reception 無法載入 Portal-01 網頁。他們辦公桌上的其他設定都沒有改變。",
+            "objective": "恢復網路存取：PC-Reception 傳送的 HTTP 請求必須能夠取得來自 Portal-01 的回應。",
+            "hints": [
+                "PC-Reception 的請求從未通過 Firewall-Edge 到達 Portal-01。",
+                "Firewall-Edge 中有一條規則拒絕發往 Portal-01 的 HTTP 流量，該規則優先於下方的允許規則執行。",
+                "在 Firewall-Edge 上，刪除拒絕任何來源發往 10.0.13.1 的 HTTP 流量的 ACL 規則，保留連接埠 80 的允許規則。"
+            ],
+            "explanation": "防火牆 ACL 規則從上到下逐條執行，第一個符合的規則就會生效。如果拒絕規則置於同一流量的允許規則上方，拒絕規則總是會優先執行，即使允許規則看起來是正確的。務必檢查規則的順序，而不僅僅是規則是否存在。"
+        },
+        "ko": {
+            "title": "포털이 엣지 방화벽에서 차단됨",
+            "story": "접수 담당자들이 오늘 아침부터 PC-Reception에서 Portal-01 웹페이지가 로드되지 않는다고 보고했습니다. 그들의 책상에서 다른 설정은 변경되지 않았습니다.",
+            "objective": "웹 접속 복구: PC-Reception에서 Portal-01으로 보낸 HTTP 요청이 응답을 받아야 합니다.",
+            "hints": [
+                "PC-Reception의 요청이 Firewall-Edge를 통해 Portal-01에 도달하지 못합니다.",
+                "Firewall-Edge에는 Portal-01으로의 HTTP 트래픽을 거부하는 규칙이 있으며, 이 규칙이 아래의 허용 규칙보다 먼저 적용됩니다.",
+                "Firewall-Edge에서 10.0.13.1로의 모든 출처의 HTTP를 거부하는 ACL 규칙을 삭제하고, 포트 80의 허용 규칙은 유지하십시오."
+            ],
+            "explanation": "방화벽 ACL 규칙은 위에서 아래로 순서대로 읽혀지며, 첫 번째 일치하는 규칙이 적용됩니다. 거부 규칙이 같은 트래픽의 허용 규칙 위에 배치되면 허용 규칙이 올바라 보여도 거부 규칙이 항상 우선 적용됩니다. 규칙의 존재 여부뿐만 아니라 규칙의 순서를 항상 확인하십시오."
+        },
+        "es": {
+            "title": "Portal bloqueado en el borde",
+            "story": "El personal de recepción reporta que la página web Portal-01 dejó de cargarse en PC-Reception desde esta mañana. Nada más ha cambiado en su escritorio.",
+            "objective": "Restaurar el acceso web normal: una solicitud HTTP desde PC-Reception a Portal-01 debe recibir una respuesta.",
+            "hints": [
+                "La solicitud de PC-Reception nunca pasa a través de Firewall-Edge en su camino hacia Portal-01.",
+                "Firewall-Edge tiene una regla que deniega el tráfico HTTP a Portal-01 antes de que la regla de permiso debajo pueda ejecutarse.",
+                "En Firewall-Edge, elimine la regla ACL que deniega HTTP desde cualquier origen a 10.0.13.1, dejando la regla de permiso para el puerto 80 en su lugar."
+            ],
+            "explanation": "Las ACL de firewall se leen de arriba hacia abajo y la primera coincidencia gana. Una regla de denegación colocada sobre una regla de permiso para el mismo tráfico siempre ganará, incluso si la regla de permiso parece correcta. Siempre verifique el orden de las reglas, no solo la presencia de reglas."
+        },
+        "pt-BR": {
+            "title": "Portal bloqueado na borda",
+            "story": "A equipe de recepção relata que a página web Portal-01 deixou de carregar em PC-Reception desde esta manhã. Nada mais foi alterado em sua mesa.",
+            "objective": "Restaurar o acesso web normal: uma requisição HTTP de PC-Reception para Portal-01 deve receber uma resposta.",
+            "hints": [
+                "A requisição de PC-Reception nunca passa por Firewall-Edge no caminho para Portal-01.",
+                "Firewall-Edge tem uma regra que nega tráfego HTTP para Portal-01 antes que a regra de permissão abaixo dela possa ser executada.",
+                "No Firewall-Edge, delete a regra ACL que nega HTTP de qualquer origem para 10.0.13.1, mantendo a regra de permissão para a porta 80."
+            ],
+            "explanation": "As ACL do firewall são lidas de cima para baixo e a primeira correspondência vence. Uma regra de negação colocada acima de uma regra de permissão para o mesmo tráfego sempre vencerá, mesmo que a regra de permissão pareça correta. Sempre verifique a ordem das regras, não apenas a presença delas."
+        },
+        "de": {
+            "title": "Portal blockiert am Firewall-Edge",
+            "story": "Mitarbeiter der Rezeption berichten, dass die Webseite von Portal-01 seit heute Morgen nicht mehr auf PC-Reception geladen wird. Sonst hat sich nichts auf ihrem Schreibtisch geändert.",
+            "objective": "Stelle den normalen Webzugriff wieder her: Eine HTTP-Anfrage von PC-Reception zu Portal-01 muss eine Antwort erhalten.",
+            "hints": [
+                "Die Anfrage von PC-Reception kommt nie über Firewall-Edge hinaus auf ihrem Weg zu Portal-01.",
+                "Firewall-Edge hat eine Regel, die HTTP-Traffic zu Portal-01 blockiert, bevor die Freigabe-Regel darunter erreicht werden kann.",
+                "Lösche auf Firewall-Edge die ACL-Regel, die HTTP von jeder Quelle zu 10.0.13.1 blockiert, behalte die Freigabe-Regel für Port 80 bei."
+            ],
+            "explanation": "Firewall-ACLs werden von oben nach unten gelesen und die erste Übereinstimmung gewinnt. Eine Blockierungsregel, die über einer Freigabe-Regel für denselben Traffic platziert ist, gewinnt immer, auch wenn die Freigabe-Regel korrekt aussieht. Überprüfe immer die Regelreihenfolge, nicht nur das Vorhandensein von Regeln."
+        },
+        "fr": {
+            "title": "Portail bloqué à la périphérie",
+            "story": "Le personnel de la réception signale que la page web Portal-01 ne se charge plus sur PC-Reception depuis ce matin. Rien d'autre n'a changé sur leur bureau.",
+            "objective": "Rétablir l'accès web normal : une requête HTTP de PC-Reception vers Portal-01 doit recevoir une réponse.",
+            "hints": [
+                "La requête de PC-Reception n'arrive jamais à dépasser Firewall-Edge sur le chemin vers Portal-01.",
+                "Firewall-Edge contient une Règle ACL qui rejette le trafic HTTP vers Portal-01 avant que la Règle ACL de permission située au-dessous ne puisse être atteinte.",
+                "Sur Firewall-Edge, supprime la Règle ACL qui rejette HTTP de n'importe quelle source vers 10.0.13.1, en laissant la Règle ACL de permission pour le port 80 en place."
+            ],
+            "explanation": "Les ACL Firewall sont lues de haut en bas et le premier critère trouvé l'emporte. Une Règle ACL de rejet placée au-dessus d'une Règle ACL de permission pour le même trafic l'emportera toujours, même si la Règle ACL de permission semble correcte. Vérifiez toujours l'ordre des Règles ACL, pas seulement leur présence."
+        },
+        "hi": {
+            "title": "Portal Firewall-Edge पर अवरुद्ध है",
+            "story": "रिसेप्शन कर्मचारी कहते हैं कि Portal-01 वेब पेज आज सुबह से PC-Reception पर लोड नहीं हो रहा है। उनकी डेस्क पर कुछ और नहीं बदला है।",
+            "objective": "सामान्य वेब एक्सेस बहाल करें: PC-Reception से Portal-01 को एक HTTP अनुरोध को प्रतिक्रिया मिलनी चाहिए।",
+            "hints": [
+                "PC-Reception से अनुरोध Portal-01 की ओर जाते समय कभी भी Firewall-Edge को पार नहीं करता है।",
+                "Firewall-Edge में एक नियम है जो Portal-01 के लिए HTTP ट्रैफिक को अस्वीकार करता है इससे पहले कि उसके नीचे अनुमति नियम तक पहुंचा जा सके।",
+                "Firewall-Edge पर, उस ACL नियम को हटाएं जो किसी भी स्रोत से 10.0.13.1 को HTTP को अस्वीकार करता है, पोर्ट 80 के लिए अनुमति नियम को बनाए रखते हुए।"
+            ],
+            "explanation": "Firewall ACL नियमों को ऊपर से नीचे तक पढ़ा जाता है और पहला मिलान जीत जाता है। एक अस्वीकार नियम जो समान ट्रैफिक के लिए अनुमति नियम के ऊपर रखा जाता है हमेशा जीतेगा, भले ही अनुमति नियम सही दिख रहा हो। हमेशा नियमों के क्रम की जांच करें, केवल नियमों की उपस्थिति की नहीं।"
+        },
+        "id": {
+            "title": "Portal Diblokir di Firewall-Edge",
+            "story": "Staf resepsionis mengatakan bahwa halaman web Portal-01 tidak lagi memuat di PC-Reception sejak pagi ini. Tidak ada yang berubah di meja mereka.",
+            "objective": "Pulihkan akses web normal: permintaan HTTP dari PC-Reception ke Portal-01 harus menerima respons.",
+            "hints": [
+                "Permintaan dari PC-Reception tidak pernah melewati Firewall-Edge dalam perjalanannya ke Portal-01.",
+                "Firewall-Edge memiliki Aturan ACL yang menolak lalu lintas HTTP ke Portal-01 sebelum Aturan ACL izin di bawahnya dapat dicapai.",
+                "Di Firewall-Edge, hapus Aturan ACL yang menolak HTTP dari sumber apa pun ke 10.0.13.1, dengan membiarkan Aturan ACL izin untuk port 80 tetap ada."
+            ],
+            "explanation": "Aturan ACL Firewall dibaca dari atas ke bawah dan kecocokan pertama menang. Aturan ACL penolakan yang ditempatkan di atas Aturan ACL izin untuk lalu lintas yang sama akan selalu menang, bahkan jika Aturan ACL izin terlihat benar. Selalu periksa urutan Aturan ACL, bukan hanya kehadirannya."
+        },
+        "ru": {
+            "title": "Портал заблокирован на краю сети",
+            "story": "Сотрудники ресепшена говорят, что веб-страница Portal-01 перестала загружаться на PC-Reception с этого утра. Больше ничего не изменилось на их столе.",
+            "objective": "Восстановите обычный веб-доступ: HTTP-запрос от PC-Reception к Portal-01 должен получить ответ.",
+            "hints": [
+                "Запрос от PC-Reception никогда не проходит через Firewall-Edge на пути к Portal-01.",
+                "На Firewall-Edge есть Правило ACL, которое блокирует HTTP-трафик к Portal-01 прежде, чем Правило ACL разрешения ниже него может быть достигнуто.",
+                "На Firewall-Edge удалите Правило ACL, которое блокирует HTTP из любого источника к 10.0.13.1, оставив Правило ACL разрешения для порта 80."
+            ],
+            "explanation": "Правила ACL Firewall читаются сверху вниз, и первое совпадение выигрывает. Правило ACL блокирования, размещенное выше Правила ACL разрешения для одного и того же трафика, всегда будет выигрывать, даже если Правило ACL разрешения выглядит правильно. Всегда проверяйте порядок Правил ACL, а не просто их наличие."
+        },
+        "it": {
+            "title": "Portale bloccato al bordo",
+            "story": "Il personale della reception dice che la pagina web Portal-01 ha smesso di caricarsi su PC-Reception da questa mattina. Nient'altro è cambiato sulla loro scrivania.",
+            "objective": "Ripristina l'accesso web normale: una richiesta HTTP da PC-Reception a Portal-01 deve ricevere una risposta.",
+            "hints": [
+                "La richiesta da PC-Reception non supera mai Firewall-Edge sulla strada verso Portal-01.",
+                "Firewall-Edge contiene una regola che nega il traffico HTTP a Portal-01 prima che la regola di permesso sottostante possa essere raggiunta.",
+                "Su Firewall-Edge, elimina la regola ACL che nega HTTP da qualsiasi origine a 10.0.13.1, mantenendo la regola di permesso per la porta 80."
+            ],
+            "explanation": "Le ACL del Firewall vengono lette dall'alto verso il basso e la prima corrispondenza vince. Una regola di negazione posizionata sopra una regola di permesso per lo stesso traffico vincerà sempre, anche se la regola di permesso sembra corretta. Controlla sempre l'ordine delle regole, non solo la loro presenza."
+        },
+        "tr": {
+            "title": "Portalın Edge Noktasında Engellenmesi",
+            "story": "Resepsiyon personeli, Portal-01 web sayfasının bu sabahtan beri PC-Reception üzerinde yüklenemediğini söylüyor. Masalarında başka bir şey değişmedi.",
+            "objective": "Normal web erişimini geri yükle: PC-Reception'dan Portal-01'e bir HTTP isteği yanıt almalıdır.",
+            "hints": [
+                "PC-Reception'dan gelen istek, Portal-01'e doğru yolda Firewall-Edge'i asla geçmez.",
+                "Firewall-Edge, Portal-01'e HTTP trafiğini reddeden ve altındaki izin verme kuralının hiçbir zaman ulaşamamasını sağlayan bir kurala sahiptir.",
+                "Firewall-Edge üzerinde, herhangi bir kaynaktan 10.0.13.1'e HTTP trafiğini reddeden ACL Kuralını silin ve port 80 için izin verme kuralını yerinde bırakın."
+            ],
+            "explanation": "Firewall ACL Kuralları yukarıdan aşağıya doğru okunur ve ilk eşleşme kazanır. Aynı trafik için bir izin verme kuralının üstüne yerleştirilen bir reddetme kuralı, izin verme kuralı doğru görünse bile her zaman kazanacaktır. Her zaman kural sırasını kontrol edin, sadece kural varlığını değil."
+        },
+        "th": {
+            "title": "พอร์ทัลถูกบล็อกที่ขอบเขต",
+            "story": "เจ้าหน้าที่ต้อนรับรายงานว่าหน้า Portal-01 หยุดโหลดบน PC-Reception ตั้งแต่เช้านี้ ไม่มีอย่างอื่นเปลี่ยนแปลงบนโต๊ะของพวกเขา",
+            "objective": "คืนการเข้าถึงเว็บปกติ: คำขอ HTTP จาก PC-Reception ไป Portal-01 ต้องได้รับการตอบสนอง",
+            "hints": [
+                "คำขอจาก PC-Reception ไม่เคยข้าน Firewall-Edge ไปยัง Portal-01",
+                "Firewall-Edge มีกฎที่ปฏิเสธการรับส่งข้อมูล HTTP ไปยัง Portal-01 ก่อนที่กฎอนุญาตด้านล่างจะถูกเข้าถึง",
+                "ใน Firewall-Edge ให้ลบกฎ ACL ที่ปฏิเสธ HTTP จากแหล่งใดก็ตามไป 10.0.13.1 โดยรักษากฎอนุญาตสำหรับพอร์ต 80"
+            ],
+            "explanation": "กฎ ACL ของ Firewall ถูกอ่านจากบนลงล่าง และการจับคู่ครั้งแรกจะชนะ กฎปฏิเสธที่วางไว้เหนือกฎอนุญาตสำหรับการรับส่งข้อมูลเดียวกันจะชนะเสมอ แม้ว่ากฎอนุญาตจะดูถูกต้อง ตรวจสอบลำดับกฎเสมอ ไม่ใช่แค่การมีอยู่ของกฎ"
+        },
+        "vi": {
+            "title": "Cổng thông tin bị chặn tại mép",
+            "story": "Nhân viên lễ tân cho biết trang web Portal-01 đã ngừng tải trên PC-Reception kể từ sáng nay. Không có gì khác thay đổi trên bàn của họ.",
+            "objective": "Khôi phục quyền truy cập web bình thường: một yêu cầu HTTP từ PC-Reception đến Portal-01 phải nhận được phản hồi.",
+            "hints": [
+                "Yêu cầu từ PC-Reception không bao giờ vượt qua Firewall-Edge trên đường tới Portal-01.",
+                "Firewall-Edge có một quy tắc từ chối lưu lượng HTTP đến Portal-01 trước khi quy tắc cho phép bên dưới có thể được tiếp cận.",
+                "Trên Firewall-Edge, xóa quy tắc ACL từ chối HTTP từ bất kỳ nguồn nào tới 10.0.13.1, giữ lại quy tắc cho phép cho cổng 80."
+            ],
+            "explanation": "ACL của Firewall được đọc từ trên xuống dưới và kết quả khớp đầu tiên sẽ thắng. Một quy tắc từ chối đặt trên quy tắc cho phép cho cùng một lưu lượng sẽ luôn thắng, ngay cả khi quy tắc cho phép có vẻ chính xác. Luôn kiểm tra thứ tự quy tắc, không chỉ sự hiện diện của quy tắc."
+        },
+        "af": {
+            "title": "Portaal Geblokkeer by die Rand",
+            "story": "Resepsie-personeel sê dat die Portal-01-webblad sedert vanmore op PC-Reception ophou laai. Niks anders het op hulle lessenaar verander nie.",
+            "objective": "Herstel normale webtoegang: 'n HTTP-versoek van PC-Reception na Portal-01 moet 'n reaksie ontvang.",
+            "hints": [
+                "Die versoek van PC-Reception gaan nooit verby Firewall-Edge op pad na Portal-01 nie.",
+                "Firewall-Edge het 'n reël wat HTTP-verkeer na Portal-01 weier voordat die toestemmingsreël daaronder ooit bereik kan word.",
+                "Op Firewall-Edge, skrap die ACL-reël wat HTTP van enige bron na 10.0.13.1 weier, en laat die toestemmingsreël vir poort 80 in plek."
+            ],
+            "explanation": "Firewall ACL-reëls word van bo na onder gelees en die eerste ooreenkoms wen. 'n Weigeringsreël wat bo 'n toestemmingsreël vir dieselfde verkeer geplaas is, sal altyd wen, selfs al lyk die toestemmingsreël korrek. Kontroleer altyd reëlvolgorde, nie net reëlbestaan nie."
+        },
+        "am": {
+            "title": "Portal በEdge ላይ ታግዷል",
+            "story": "በReception ቦታ ያሉ ሰራተኞች PC-Reception ላይ Portal-01 ወብ ገጽ ከዛሬ ጥዋት ጀምሮ መጫን ቀርቷል ብለዋል። በእነሱ ጠረጴዛ ላይ ሌላ ምንም ነገር ተቀይሮ አይደለም።",
+            "objective": "መደበኛ ወብ ተደራሽነትን ወደነበረበት ያመጡ፦ PC-Reception ከPortal-01 ወደ የሚላኩት HTTP ጥያቄ መልስ ማግኘት ይኖርበታል።",
+            "hints": [
+                "PC-Reception ከ ሚላኩት ጥያቄ Firewall-Edge ላለፈው በኋላ Portal-01 ወደ አይደርስም።",
+                "Firewall-Edge ከሰሩት HTTP ትራፊክ ወደ Portal-01 የሚከለክል ደንብ ስላለበት ከስር ያለው ፈቃድ ደንብ ተገቢበት ሊደርስ አይችልም።",
+                "Firewall-Edge ላይ HTTP ከማንኛውም ምንጭ ወደ 10.0.13.1 የሚከለክል ACL ደንብ ሰርዝ፣ ወደ ፖርት 80 የሚደረገው ፈቃድ ደንብ ግን ይተው።"
+            ],
+            "explanation": "Firewall ACLs ከላይ ወደ ታች ይነበባሉ እና የመጀመሪያው ተዛማጅ ደንብ ይተገብራል። ከፈቃድ ደንብ በላይ ወደ ተመሳሳይ ትራፊክ የሚከለክል ደንብ ሲቀመጥ ፈቃድ ደንብ ምክንያታዊ ቢመስልም ሁልጊዜ የከለከለው ደንብ ይተገብራል። ደንብ ስርአት ከሞገተ ወይም ከስርአታቸው መስመር ትሰናበት። ደንብ ቅደም ተከተል ሁልጊዜ መረጋገጥ ይኖርበታል።"
+        },
+        "ar": {
+            "title": "البوابة محجوبة عند الحافة",
+            "story": "يقول موظفو الاستقبال إن صفحة Portal-01 لم تعد تُحمّل على PC-Reception منذ هذا الصباح. لم يتغيّر شيء آخر على مكتبهم.",
+            "objective": "استعد الوصول العادي للويب: يجب أن يحصل طلب HTTP من PC-Reception إلى Portal-01 على استجابة.",
+            "hints": [
+                "الطلب من PC-Reception لا يتجاوز Firewall-Edge في طريقه إلى Portal-01.",
+                "Firewall-Edge يحتوي على قاعدة ترفض حركة HTTP إلى Portal-01 قبل أن تتمكن القاعدة المسموحة بها من الوصول إليها.",
+                "على Firewall-Edge، احذف قاعدة ACL التي ترفض HTTP من أي مصدر إلى 10.0.13.1، واترك قاعدة السماح للمنفذ 80 في مكانها."
+            ],
+            "explanation": "جداول التوجيه ACL للجدران النارية تُقرأ من الأعلى إلى الأسفل، والمطابقة الأولى هي التي تفوز. إذا وضعت قاعدة رفض فوق قاعدة سماح لنفس حركة المرور، فستفوز قاعدة الرفض دائماً، حتى لو بدت قاعدة السماح صحيحة. تحقق دائماً من ترتيب القواعد، وليس فقط من وجود القاعدة."
+        },
+        "az": {
+            "title": "Portal Kənarında Bloklanıb",
+            "story": "Qabulda çalışan heyət deyir ki, Portal-01 veb səhifəsi bu səhər etibarən PC-Reception üzərində yüklənməyi dayandırıb. Onların masasında başqa heç nə dəyişməyib.",
+            "objective": "Normal veb gözləməsini bərpa edin: PC-Reception tərəfindən Portal-01-ə göndərilən HTTP sorğusu cavab almalıdır.",
+            "hints": [
+                "PC-Reception tərəfindən gələn sorğu Portal-01-ə gedən yolda Firewall-Edge-i keçə bilmir.",
+                "Firewall-Edge üzərində HTTP trafikinə Portal-01-ə qarşı mənə rədd edən qayda var və bunun altında icazə verən qaydaya çatmağına imkan vermir.",
+                "Firewall-Edge üzərində istənilən mənbədən 10.0.13.1-ə HTTP-ni rədd edən ACL qaydasını silin, port 80 üçün icazə verən qaydanı yerində qoyun."
+            ],
+            "explanation": "Firewall ACL qaydaları yuxarıdan aşağıya okunur və birinci uyğunluq qalib gəlir. İcazə verən qayda üzərində eyni trafik üçün rədd edən qayda qoyulmaq halında rədd qaydası həmişə qalib gələcək, hətta icazə verən qayda düzgün görünsə də. Həmişə qaydaların sırasını kontrol edin, sadəcə qaydanın olmasını deyil."
+        },
+        "be": {
+            "title": "Портал заблакіраван на краю",
+            "story": "Персанал прыёма кажа, што вэб-старонка Portal-01 перастала загружацца на PC-Reception з гэтага раніцы. Больш нічога на іхнім столе не змяніліся.",
+            "objective": "Аднавіць обычны доступ да вэба: HTTP-запыт з PC-Reception на Portal-01 павінна атрымаць адказ.",
+            "hints": [
+                "Запыт з PC-Reception не адбываецца вышэй Firewall-Edge у дарозе да Portal-01.",
+                "Firewall-Edge мае правіло, якое адмаўляе HTTP-трафік да Portal-01 да таго, як правіла дазволу ніжэй яго можа быць дасягнута.",
+                "На Firewall-Edge выдаліце правіло ACL, якое адмаўляе HTTP з любога крыніцы на 10.0.13.1, пакідаючы правіла дазволу для порта 80 на месцы."
+            ],
+            "explanation": "Правілы ACL брандмауэра чытаюцца зверху вніз, і першае супадзенне выйграе. Правіло адмаўлення, размешчанае вышэй правіла дазволу для адной і той жа трафіку, заўсёды выйграе, нават калі правіла дазволу выглядае правільна. Заўсёды праверце парадак правіл, а не толькі іх наяўнасць."
+        },
+        "bg": {
+            "title": "Портал е блокиран на краю",
+            "story": "Служителите на приемната казват, че уеб страницата Portal-01 е престанала да се зарежда на PC-Reception от тази сутрин. Нищо друго не се е променило на техния работен плот.",
+            "objective": "Възстановете нормалния достъп до веб: HTTP заявка от PC-Reception към Portal-01 трябва да получи отговор.",
+            "hints": [
+                "Заявката от PC-Reception никога не преминава край Firewall-Edge на пътя към Portal-01.",
+                "Firewall-Edge съдържа правило, което отрича HTTP трафик към Portal-01, преди правилото за разрешаване под него да може да бъде достигнато.",
+                "На Firewall-Edge изтрийте правилото за ACL, което отрича HTTP от всеки източник към 10.0.13.1, оставяйки правилото за разрешаване за порт 80 на място."
+            ],
+            "explanation": "ACL правилата на брандмауэра се прочитат отгоре надолу и първото съвпадение печели. Правило за отказ, поставено над правило за разрешаване за един и същ трафик, винаги ще спечели, дори и ако правилото за разрешаване изглежда правилно. Винаги проверявайте реда на правилата, а не само наличието на правилата."
+        },
+        "bn": {
+            "title": "এজে ব্লক করা পোর্টাল",
+            "story": "রিসেপশন স্টাফ জানায় যে Portal-01 ওয়েব পেজ আজ সকাল থেকে PC-Reception এ লোড হচ্ছে না। তাদের ডেস্কে অন্য কিছু পরিবর্তন হয়নি।",
+            "objective": "নিয়মিত ওয়েব অ্যাক্সেস পুনরুদ্ধার করুন: PC-Reception থেকে Portal-01 এ একটি HTTP অনুরোধ অবশ্যই প্রতিক্রিয়া পাবে।",
+            "hints": [
+                "PC-Reception থেকে অনুরোধ Portal-01 এ যাওয়ার পথে কখনও Firewall-Edge ছাড়িয়ে যায় না।",
+                "Firewall-Edge এ এমন একটি নিয়ম রয়েছে যা Portal-01 এ HTTP ট্রাফিক অস্বীকার করে এবং তার নিচের পারমিট নিয়ম কখনও পৌঁছাতে পারে না।",
+                "Firewall-Edge এ, 10.0.13.1 এ যেকোনো সোর্স থেকে HTTP অস্বীকার করে এমন ACL নিয়ম মুছে দিন, পোর্ট 80 এর জন্য পারমিট নিয়ম রেখে দিন।"
+            ],
+            "explanation": "Firewall ACLs উপর থেকে নিচে পড়া হয় এবং প্রথম ম্যাচ জয়ী হয়। একটি অস্বীকার নিয়ম যা একই ট্রাফিকের জন্য পারমিট নিয়মের উপরে রাখা হয় তা সর্বদা জয়ী হবে, এমনকি পারমিট নিয়ম সঠিক মনে হলেও। শুধু নিয়ম উপস্থিতি নয়, নিয়ম অর্ডার সবসময় পরীক্ষা করুন।"
+        },
+        "ca": {
+            "title": "Portal blocat a l'extrem",
+            "story": "El personal de recepció informa que la pàgina web Portal-01 ha deixat de carregar a PC-Reception aquest matí. No ha canviat res més a la seva taula.",
+            "objective": "Restaurar l'accés web normal: una sol·licitud HTTP de PC-Reception a Portal-01 ha de rebre una resposta.",
+            "hints": [
+                "La sol·licitud de PC-Reception mai no supera Firewall-Edge en el seu camí cap a Portal-01.",
+                "Firewall-Edge porta una regla que denega el tràfic HTTP a Portal-01 abans que la regla de permís que hi ha sota mai pugui arribar.",
+                "A Firewall-Edge, suprimiu la regla ACL que denega HTTP de qualsevol origen a 10.0.13.1, deixant la regla de permís al port 80 en lloc."
+            ],
+            "explanation": "Els ACLs de Firewall es llegeixen de dalt a baix i el primer resultat guanya. Una regla de denegació col·locada per sobre d'una regla de permís per al mateix tràfic sempre guanyarà, fins i tot si la regla de permís sembla correcta. Sempre comproveu l'ordre de les regles, no només la presència de regles."
+        },
+        "cs": {
+            "title": "Portál blokován na hranici",
+            "story": "Recepční personál hlásí, že webová stránka Portal-01 se od této doby ráno nenačítá na PC-Reception. Na jejich pracovním stole se nic jiného nezměnilo.",
+            "objective": "Obnovte normální přístup na web: HTTP žádost z PC-Reception na Portal-01 musí obdržet odpověď.",
+            "hints": [
+                "Žádost z PC-Reception nikdy neprojde Firewall-Edge na cestě k Portal-01.",
+                "Firewall-Edge má pravidlo, které zamítá HTTP provoz na Portal-01, dříve než si pravidlo povolení níže vůbec stihne všimnout.",
+                "Na Firewall-Edge odstraňte Pravidlo ACL, které zamítá HTTP z jakéhokoliv zdroje na 10.0.13.1, přičemž ponechte pravidlo povolení pro port 80."
+            ],
+            "explanation": "Pravidla Firewall ACL se čtou od shora dolů a první shoda vyhraje. Pravidlo zamítnutí umístěné nad pravidlem povolení pro stejný provoz bude vždy vyhrávat, i když pravidlo povolení vypadá správně. Vždy kontrolujte pořadí pravidel, nejen přítomnost pravidel."
+        },
+        "da": {
+            "title": "Portal blokeret ved kanten",
+            "story": "Receptionsmedarbeiderne rapporterer, at webside Portal-01 er stoppet med at indlæse på PC-Reception siden i morges. Intet andet har ændret sig på deres skrivebord.",
+            "objective": "Gendan normalt webtilgang: en HTTP-forespørgsel fra PC-Reception til Portal-01 skal få et svar.",
+            "hints": [
+                "Forespørgslen fra PC-Reception kommer aldrig forbi Firewall-Edge på vej til Portal-01.",
+                "Firewall-Edge har en regel, der nægter HTTP-trafik til Portal-01, før den tilladelsesregel under den overhovedet kan nås.",
+                "På Firewall-Edge skal du slette den ACL-regel, der nægter HTTP fra enhver kilde til 10.0.13.1, og lade tilladelsesreglen for port 80 blive på plads."
+            ],
+            "explanation": "Firewall-ACLer læses fra top til bund, og det første match vinder. En nægtelsesregel placeret over en tilladelsesregel for samme trafik vil altid vinde, selv hvis tilladelsesreglen ser korrekt ud. Kontrollér altid regelorden, ikke blot regelforekomst."
+        },
+        "el": {
+            "title": "Πύλη αποκλεισμένη στην άκρη",
+            "story": "Το προσωπικό της Ρεσεψιόν αναφέρει ότι η ιστοσελίδα Portal-01 έχει σταματήσει να φορτώνεται στο PC-Reception από σήμερα το πρωί. Τίποτα άλλο δεν έχει αλλάξει στο τραπέζι τους.",
+            "objective": "Επαναφέρετε την κανονική πρόσβαση στο διαδίκτυο: ένα αίτημα HTTP από PC-Reception στο Portal-01 πρέπει να λάβει απάντηση.",
+            "hints": [
+                "Το αίτημα από PC-Reception δεν περνά ποτά από το Firewall-Edge στο δρόμο προς το Portal-01.",
+                "Το Firewall-Edge φέρει ένα κανόνα που αρνείται την κίνηση HTTP στο Portal-01 προτού ο κανόνας επιτρέψεως κάτω από αυτό μπορέσει να φτάσει.",
+                "Στο Firewall-Edge, διαγράψτε τον κανόνα ACL που αρνείται HTTP από οποιαδήποτε πηγή στο 10.0.13.1, αφήνοντας τον κανόνα επιτρέψεως για τη θύρα 80 στη θέση του."
+            ],
+            "explanation": "Τα Firewall ACLs διαβάζονται από πάνω προς τα κάτω και η πρώτη αντιστοίχιση κερδίζει. Ένας κανόνας άρνησης τοποθετημένος πάνω από ένα κανόνα επιτρέψεως για την ίδια κίνηση θα κερδίσει πάντα, ακόμα κι αν ο κανόνας επιτρέψεως φαίνεται σωστός. Ελέγχετε πάντα την τάξη των κανόνων, όχι μόνο την ύπαρξη κανόνων."
+        },
+        "et": {
+            "title": "Portaal blokeeritud serveri ääres",
+            "story": "Vastuvõtuosakonna töötajad ütlevad, et Portal-01 veebilehekülg ei laadu PC-Reception-is alates tänasest hommikust. Nende laual pole midagi muud muutunud.",
+            "objective": "Taastage normaalne veebijuurdepääs: HTTP-päring PC-Reception-ist Portal-01-le peab saama vastuse.",
+            "hints": [
+                "Päring PC-Reception-ist kunagi ei jõua Firewall-Edge-i ümber portal Portal-01-le.",
+                "Firewall-Edge-il on reegel, mis keelustab HTTP-liikluse Portal-01-le enne kui selle all olev luba-reegel suudab kunagi teostuda.",
+                "Firewall-Edge-il kustutage ACL-reegel, mis keelustab HTTP mis tahes allikast 10.0.13.1-le, jättes pordi 80 luba-reegli paigale."
+            ],
+            "explanation": "Firewall ACL-id loetakse ülevalt alla ja esimene vaste võidab. Keelustava reegli paigutamine luba-reegli kohale sama liikluse jaoks võidab alati, isegi kui luba-reegel näeb õige välja. Kontrollige alati reegli järjekorda, mitte ainult reegli olemasolu."
+        },
+        "fa": {
+            "title": "درگاه در لبه مسدود شده است",
+            "story": "کارمندان پذیرش می‌گویند صفحه وب Portal-01 از صبح امروز روی PC-Reception بارگذاری نمی‌شود. چیزی دیگری روی میزشان تغییر نکرده است.",
+            "objective": "بازیابی دسترسی وب عادی: درخواست HTTP از PC-Reception به Portal-01 باید پاسخی دریافت کند.",
+            "hints": [
+                "درخواست از PC-Reception هرگز از Firewall-Edge برای رسیدن به Portal-01 عبور نمی‌کند.",
+                "Firewall-Edge دارای قاعده‌ای است که ترافیک HTTP به Portal-01 را رد می‌کند تا قاعده‌ی اجازه‌دهنده زیر آن هرگز اعمال شود.",
+                "در Firewall-Edge، قاعده‌ی ACL را که HTTP را از هر منبع به 10.0.13.1 رد می‌کند حذف کنید و قاعده‌ی اجازه‌دهنده برای پورت 80 را بجای خود بگذارید."
+            ],
+            "explanation": "فایروال ACL‌ها از بالا به پایین خوانده می‌شوند و اولین تطابق برنده است. یک قاعده رد‌کننده که بالای قاعده‌ی اجازه‌دهنده برای همان ترافیک قرار گیرد همیشه برنده است، حتی اگر قاعده‌ی اجازه‌دهنده درست به نظر برسد. همیشه ترتیب قوانین را بررسی کنید، نه تنها وجود قانون."
+        },
+        "fi": {
+            "title": "Portaali Estetty Reunalla",
+            "story": "Vastaanottotoimiston henkilökunta kertoo, että Portal-01-verkkosivua ei lataudu PC-Reception-laitteella tänä aamuna alkaen. Mitään muuta ei ole muuttunut heidän työpöydällään.",
+            "objective": "Palauta normaali verkkoliittymä: HTTP-pyyntö PC-Reception-laitteelta Portal-01-laitteelle on vastaanotettava.",
+            "hints": [
+                "Pyyntö PC-Reception-laitteelta ei koskaan pääse Firewall-Edge-laitteen ohi matkallaan Portal-01-laitteelle.",
+                "Firewall-Edge-laitteella on sääntö, joka kieltää HTTP-liikenteen Portal-01-laitteelle, ennen kuin alla oleva hyväksyntäsääntö voi koskaan toteutua.",
+                "Poista Firewall-Edge-laitteelta ACL-sääntö, joka kieltää HTTP-liikenteen mistä tahansa lähteestä osoitteeseen 10.0.13.1 jättäen portin 80 hyväksyntäsäännön paikoilleen."
+            ],
+            "explanation": "Palomuurin ACL-säännöt luetaan ylhäältä alaspäin ja ensimmäinen osuma voittaa. Hyväksyntäsäännön yläpuolelle sijoitettu kieltosääntö samalle liikenteelle voittaa aina, vaikka hyväksyntäsääntö näyttäisikin oikealta. Tarkista aina sääntöjen järjestys, ei vain sääntöjen olemassaoloa."
+        },
+        "fil": {
+            "title": "Portal na Nablokado sa Gilid",
+            "story": "Sinasabi ng mga tauhan sa Pagtanggap na ang pahina ng website Portal-01 ay huminto nang mag-load sa PC-Reception simula ngayong umaga. Walang iba pang nagbago sa kanilang mesa.",
+            "objective": "Ibalik ang normal na web access: ang HTTP request mula PC-Reception sa Portal-01 ay dapat makatanggap ng sagot.",
+            "hints": [
+                "Ang request mula PC-Reception ay hindi kailanman nakakalusot sa Firewall-Edge papunta sa Portal-01.",
+                "Ang Firewall-Edge ay may panuntunan na tumanggi ng HTTP traffic sa Portal-01 bago ang permiso na panuntunan sa ibaba ay maaaring maabot.",
+                "Sa Firewall-Edge, tanggalin ang ACL rule na tumanggi ng HTTP mula sa anumang source sa 10.0.13.1, na iniwan ang panuntunan ng permiso para sa port 80."
+            ],
+            "explanation": "Ang Firewall ACL ay basahin mula sa itaas patungo sa ibaba at ang unang tugma ay manalo. Ang panuntunan ng pagkakataon na inilagay sa itaas ng panuntunan ng permiso para sa parehong traffic ay palaging manalo, kahit na ang panuntunan ng permiso ay tila tama. Palaging suriin ang order ng panuntunan, hindi lamang ang presensya ng panuntunan."
+        },
+        "gl": {
+            "title": "Portal bloqueado na borde",
+            "story": "O persoal de recepción di que a páxina web Portal-01 deixou de cargar en PC-Reception desde esta mañá. Nada máis cambiou no seu escritorio.",
+            "objective": "Restaurar o acceso normal á web: unha solicitude HTTP de PC-Reception a Portal-01 debe recibir unha resposta.",
+            "hints": [
+                "A solicitude de PC-Reception nunca pasa por Firewall-Edge no seu camiño cara a Portal-01.",
+                "Firewall-Edge leva unha regra que nega o tráfico HTTP a Portal-01 antes de que a regra de permiso inferior poida ser alcanzada.",
+                "En Firewall-Edge, elimina a regra ACL que nega HTTP desde calquera orixe a 10.0.13.1, deixando a regra de permiso para o porto 80 en lugar."
+            ],
+            "explanation": "As ACL do Firewall lense de arriba a abaixo e a primeira coincidencia gaña. Unha regra de denegación colocada enriba dunha regra de permiso para o mesmo tráfico sempre gañará, aínda que a regra de permiso pareza correcta. Sempre comproba a orde das regras, non só a presencia das reglas."
+        },
+        "gu": {
+            "title": "પોર્ટલ એજ પર બ્લોક્ડ છે",
+            "story": "રિસેપ્શન સ્ટાફ કહે છે કે Portal-01 વેબ પેજ આજે સવારથી PC-Reception પર લોડ થવાનું બંધ કર્યું છે. તેમના ડેસ્ક પર બીજું કંઈ બદલાયું નથી.",
+            "objective": "સામાન્ય વેબ ઍક્સેસ પુનઃસ્થાપિત કરો: PC-Reception થી Portal-01 સુધીનો HTTP વિનંતી પ્રતિક્રિયા મેળવવી જોઈએ.",
+            "hints": [
+                "PC-Reception પાસેથીનો વિનંતી Firewall-Edge ને Portal-01 તરફ જતા પછીથી ક્યારેય પસાર થતી નથી.",
+                "Firewall-Edge પર એક નિયમ છે જે Portal-01 માટે HTTP ટ્રાફિક ને નકારી કાઢે છે તે પહેલાં તેની નીચેના પરવાનગી નિયમ સુધી પહોંચી શકે.",
+                "Firewall-Edge પર, 10.0.13.1 માટે કોઈપણ સ્ત્રોત પાસેથી HTTP ને નકારી કાઢતા ACL નિયમને હટાવો, પોર્ટ 80 માટે પરવાનગી નિયમ સ્થાને છોડી દો."
+            ],
+            "explanation": "Firewall ACLs ને ઉપરથી નીચે વાંચવામાં આવે છે અને પ્રથમ મેળ જીતી જાય છે. એક ઓછતા નિયમ જે એક જ ટ્રાફિક માટે પરવાનગી નિયમની ઉપર મૂકવામાં આવે છે તે હંમેશા જીતી જશે, ભલે પરવાનગી નિયમ સાચો લાગે. હંમેશા નિયમોનો ક્રમ તપાસો, માત્ર નિયમોની હાજરી નહીં."
+        },
+        "he": {
+            "title": "פורטל חסום בקצה",
+            "story": "צוות הקבלה מדווח כי דף האינטרנט Portal-01 הפסיק להטען ב- PC-Reception מהבוקר. שום דבר אחר לא השתנה בשולחנם.",
+            "objective": "שחזור גישה רגילה לאינטרנט: בקשת HTTP מ- PC-Reception ל- Portal-01 חייבת לקבל תגובה.",
+            "hints": [
+                "הבקשה מ- PC-Reception לעולם לא עוברת את Firewall-Edge בדרכה אל Portal-01.",
+                "ל- Firewall-Edge יש כלל החוסם תעבורת HTTP ל- Portal-01 לפני שהכלל ההיתור שמתחתיו יכול להיות מושג.",
+                "ב- Firewall-Edge, מחק את כלל ה- ACL החוסם HTTP מכל מקור ל- 10.0.13.1, והותר את כלל ההיתור לפורט 80 במקומו."
+            ],
+            "explanation": "ACL של Firewall נקרא מלמעלה למטה וההתאמה הראשונה מנצחת. כלל חסימה המוצב מעל כלל היתור לאותה תעבורה תמיד ינצח, גם אם כלל ההיתור נראה נכון. תמיד בדוק סדר כללים, לא רק נוכחות כללים."
+        },
+        "hr": {
+            "title": "Portal blokiran na rubu",
+            "story": "Osoblje recepcije prijavljuje da je web stranica Portal-01 prestala učitavati na PC-Reception od jutros. Ništa drugo se nije promijenilo na njihovom stolu.",
+            "objective": "Vratite normalan pristup weba: HTTP zahtjev od PC-Reception do Portal-01 mora dobiti odgovor.",
+            "hints": [
+                "Zahtjev od PC-Reception nikada ne prelazi Firewall-Edge na putu do Portal-01.",
+                "Firewall-Edge nosi pravilo koje odbija HTTP promet do Portal-01 prije nego što dozvoljeno pravilo ispod njega može biti dostignuto.",
+                "Na Firewall-Edge, obrišite ACL pravilo koje odbija HTTP s bilo kojeg izvora na 10.0.13.1, ostavljajući dozvoljeno pravilo za port 80 na mjestu."
+            ],
+            "explanation": "Firewall ACL se čita od vrha prema dnu i prvi podudarni rezultat pobjeđuje. Pravilo odbijanja postavljeno iznad dozvoljenog pravila za isti promet će uvijek pobijediti, čak i ako dozvoljeno pravilo izgleda ispravno. Uvijek provjerite redoslijed pravila, a ne samo postojanje pravila."
+        },
+        "hu": {
+            "title": "Portál letiltva az élén",
+            "story": "A recepciós személyzet azt jelenti, hogy a Portal-01 weblap PC-Reception-on ma reggel óta nem töltődik be. Semmi más nem változott az asztalukon.",
+            "objective": "Állítsa vissza a normális webes hozzáférést: a PC-Reception-ból a Portal-01-be irányuló HTTP-kérésnek választ kell kapnia.",
+            "hints": [
+                "A PC-Reception-ból érkező kérés soha nem halad át a Firewall-Edge-en a Portal-01 felé vezető úton.",
+                "A Firewall-Edge egy olyan szabályt hordoz, amely elutasítja a HTTP-forgalmat a Portal-01 felé, mielőtt alatta az engedélyezési szabály elérhető lenne.",
+                "A Firewall-Edge-en törölje azt az ACL-szabályt, amely elutasítja a HTTP-t bármely forrásból 10.0.13.1-re, és hagyja az engedélyezési szabályt a 80-as porthoz."
+            ],
+            "explanation": "A Firewall ACL-eket fentről lefelé olvassák és az első egyezés nyer. Az engedélyezési szabály fölé helyezett elutasító szabály ugyanazon forgalom esetén mindig nyer, még akkor is, ha az engedélyezési szabály helyesnek tűnik. Mindig ellenőrizze a szabályok sorrendjét, nem csak a szabályok meglétét."
+        },
+        "hy": {
+            "title": "Պորտալը արգելափակված է Edge-ում",
+            "story": "Ընկերուհի-անձնակցական անձնակցական են ասում, որ Portal-01 վեբ էջը չի բեռնվում PC-Reception-ում այս առավոտից։ Նրանց գրասենյակում ուրիշ ինչ չի փոխվել։",
+            "objective": "Վերականգնել դրական վեբ մուտք․ HTTP հարցումը PC-Reception-ից Portal-01-ին պետք է պատասխան ստանա։",
+            "hints": [
+                "PC-Reception-ից հարցումը երբեք չի անցնում Firewall-Edge-ի միջով իր ճանապարհին Portal-01-ի կողմ։",
+                "Firewall-Edge-ում կա կանոն, որը մերժում է HTTP տրաֆիկն Portal-01-ին, մինչ դրա տակ գտնվող թույլատրական կանոնը երբեք չի կարող հասնել։",
+                "Firewall-Edge-ում ջնջեք ACL կանոնը, որը մերժում է HTTP-ն ցանկացած աղբյուրից 10.0.13.1-ին, թողնելով թույլատրական կանոնը 80 պորտի համար։"
+            ],
+            "explanation": "Firewall ACL-ները կարդում են վերից ներքև և առաջին համընկումը հաղթում է։ Մերժման կանոն, որը տեղադրված է թույլատրական կանոնից վեր նույն տրաֆիկի համար, միշտ կհաղթի, նույնիսկ եթե թույլատրական կանոնը ճիշտ տեսք ունի։ Ստուգեք կանոնների կարգը, ոչ միայն կանոնների առկայությունը։"
+        },
+        "is": {
+            "title": "Gátt lokað við Edge",
+            "story": "Starfsmenn við móttöku segja að Portal-01 vefurinn hafi hætt að hlaðast á PC-Reception síðan í morgun. Ekkert annað hefur breyst á skrifstofunni þeirra.",
+            "objective": "Endurkoma venjulegum vefskoðun: HTTP-beiðni frá PC-Reception til Portal-01 verður að fá svar.",
+            "hints": [
+                "Beiðnin frá PC-Reception fer aldrei fram hjá Firewall-Edge á leiðinni til Portal-01.",
+                "Firewall-Edge inniheldur reglu sem nægir HTTP-umferð til Portal-01 áður en heimildarreglan hennar getur komist fyrir.",
+                "Á Firewall-Edge skal eyða ACL-reglunni sem nægir HTTP frá hvaða uppruna sem er til 10.0.13.1, og halda heimildarreglunni fyrir gátt 80 á sínum stað."
+            ],
+            "explanation": "Firewall ACLs eru lesnar frá toppi til botns og fyrri samsvarið vinnur. Nökkrar regla sem er sett fyrir ofan heimildarreglu fyrir sama umferðina mun alltaf vinna, jafnvel þótt heimildarreglan líti rétt út. Athugaðu alltaf regluröð, ekki bara regluendingu."
+        },
+        "ka": {
+            "title": "პორტალი დაბლოკირებული Edge-ზე",
+            "story": "მიმღები ფლობა ამბობენ, რომ Portal-01 ვებ გვერდი შეჩერდა დატვირთვას PC-Reception-ზე დღის განმეორებიდან. მათი მაგიდაზე სხვა არაფერი არ შეიცვალა.",
+            "objective": "ჩვეულებრივი ვებ 접근 აღდგენა: HTTP მოთხოვნა PC-Reception-ից Portal-01-ზე უნდა მიიღოს პასუხი.",
+            "hints": [
+                "მოთხოვნა PC-Reception-ից არასოდეს გადის Firewall-Edge-ის გავლით Portal-01-ს გზაზე.",
+                "Firewall-Edge-ზე აქვს წესი, რომელიც უარყოფს HTTP ტრაფიკს Portal-01-ზე, სანამ მის ქვემოთ ნებართვის წესი რომელიმე შეძლებდა მიაღწიოს.",
+                "Firewall-Edge-ზე წაშალეთ ACL წესი, რომელიც უარყოფს HTTP-ს ნებისმიერი წყაროდან 10.0.13.1-ზე, დატოვეთ ნებართვის წესი მე-80 პორტისთვის."
+            ],
+            "explanation": "Firewall ACL-ები იკითხება ზემოდან ქვემოთ და პირველი მატჩი გაიმარჯვებს. უარყოფის წესი, რომელიც განთავსებულია ნებართვის წესის ზემოთ იმავე ტრაფიკისთვის, ყოველთვის გაიმარჯვებს, მაშინაც კი, თუ ნებართვის წესი სწორად გამოიყურება. ყოველთვის შეამოწმეთ წესების თანმიმდევრობა, არა მხოლოდ წესების არსებობა."
+        },
+        "kk": {
+            "title": "Портал Edge-де бұғатталды",
+            "story": "Қабылдау қызметінің қызметкерлері Portal-01 веб-беті бүгін таңертең PC-Reception-ге жүктеле тұра қалды деп айтады. Олардың ұстелінде басқа ешнәрсе өзгерген жоқ.",
+            "objective": "Қалыпты веб-қол жеткізуді қайта қалпына келтіру: PC-Reception-дан Portal-01-ге HTTP сұрауы жауап алуы керек.",
+            "hints": [
+                "PC-Reception-дан сұрау Portal-01-ге бағытында Firewall-Edge-дің арқалық өтпейді.",
+                "Firewall-Edge-де Portal-01-ге HTTP трафигін өтказ беретін ереже бар, сондықтан оның астындағы рұқсат ереже ешқашан қол жеткізе алмайды.",
+                "Firewall-Edge-де кез келген көзінен 10.0.13.1-ге HTTP өтказ беретін ACL ережесін өшіріңіз, 80 портысы үшін рұқсат ережесін сақтап қойыңыз."
+            ],
+            "explanation": "Firewall ACL-дері жоғарыдан төменге ғана оқылады және бірінші сәйкестіктің ережесі жеңеді. Rұқсат ережесінің үстіндегі өтказ ережесі бір бірдей трафик үшін әрқашан жеңеді, тіпті рұқсат ережесі дұрыс болса да. Әрқашан ереже тәртібін тексеріңіз, тек ереже болуы жеткіліксіз."
+        },
+        "km": {
+            "title": "ច្រក​ត្រូវ​បាន​ដាក់​ពិសោធ​ក្នុង Edge",
+            "story": "បុគ្គលិក​ដល់វិញ​ថា​ពាក្យ​ Portal-01 មិន​ទាន់​ផ្ទុក​នៅ PC-Reception ពីព្រឹក​មក។ គ្មាន​រឿង​ដទៃ​ផ្លាស់​ប្តូរ​នៅ​សាលា​របស់​ពួក​គេ​ទេ។",
+            "objective": "ស្ដារ​ការ​ទស្សនា​បណ្ដាញ​ធម្មតា៖ ស្នើ HTTP ពី PC-Reception ទៅ Portal-01 ត្រូវតែ​ទទួល​បាន​ឆ្លើយ​តប។",
+            "hints": [
+                "ស្នើ​ព្រឹក PC-Reception មិន​មាន​ផ្លូវ​ឆ្លងកាត់ Firewall-Edge ទៅ Portal-01 ទេ។",
+                "Firewall-Edge មាន​ច្បាប់​ដែល​ធានា​ HTTP ទៅ Portal-01 មុន​ដែល​ច្បាប់​ឆ្លស់​ក្រោម​មក​ដល់។",
+                "នៅលើ Firewall-Edge ​ ​សូម​លុប​ច្បាប់ ACL ដែល​ធានា HTTP ពីប្រភព​ណាមួយ ទៅ 10.0.13.1 ដោយ​សន្សំ​ច្បាប់​ឆ្លស់​សម្រាប់​ច្រក 80។"
+            ],
+            "explanation": "Firewall ACL ត្រូវ​បាន​អាន​ពីលើ​ទៅក្រោម ហើយ​ការ​ផ្គូផ្គង​ដំបូង​ឈ្នះ។ ច្បាប់​ធានា​ដែល​ដាក់​នៅ​លើ​ច្បាប់​ឆ្លស់​សម្រាប់​ចរាចរ​ដូច​គ្នា​នឹង​ឈ្នះ​ជា​រៀង​រាល់​ដង ទោះបីជា​ច្បាប់​ឆ្លស់​មាន​ឯកសារ​ត្រឹមត្រូវ​ក៏​ដោយ។ សូម​ពិនិត្យ​លម្អិត​ច្បាប់ ហេតុ​ដែល​មិន​មែន​មាន​ច្បាប់។"
+        },
+        "kn": {
+            "title": "ಪೋರ್ಟಲ್ ಎಡ್ಜ್‌ನಲ್ಲಿ ನಿರ್ಬಂಧಿತವಾಗಿದೆ",
+            "story": "ಸ್ವಾಗತ ಸಿಬ್ಬಂದಿ ಹೇಳುತ್ತಾರೆ ಅವರ ಡೆಸ್ಕ್‌ನಲ್ಲಿ PC-Reception ನಲ್ಲಿ Portal-01 ವೆಬ್ ಪುಟ ಲೋಡ್ ಆಗಲು ನಿಲ್ಲಿಸಿದೆ. ಮುಂಜಾನೆಯ ನಿದರ್ಶನ ಇತರ ಯಾವುದೇ ಬದಲಾವಣೆ ಆದಿಲ್ಲ.",
+            "objective": "ಸಾಮಾನ್ಯ ವೆಬ್ ಪ್ರವೇಶವನ್ನು ಪುನಃಸ್ಥಾಪಿಸಿ: PC-Reception ನಿಂದ Portal-01 ಗೆ HTTP ವಿನಂತಿ ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯಬೇಕು.",
+            "hints": [
+                "PC-Reception ನಿಂದ ವಿನಂತಿ Firewall-Edge ನಿಂದ ಹೊರಬಿಡದೆ Portal-01 ಗೆ ತಾಲೂಕುವುದಿಲ್ಲ.",
+                "Firewall-Edge ಯಲ್ಲಿ HTTP ಗತಿವಿಧಿಯನ್ನು Portal-01 ಗೆ ನಿರಾಕರಿಸುವ ಆದೇಶ ಇದೆ, ಅದರ ಕೆಳಗೆ ಅನುಮತಿ ನಿಯಮ ಎಂದೂ ನೀಡಲಾಗಿರುವುದಿಲ್ಲ.",
+                "Firewall-Edge ನಲ್ಲಿ, 10.0.13.1 ಗೆ ಯಾವುದೇ ಮೂಲದಿಂದ HTTP ಅನ್ನು ನಿರಾಕರಿಸುವ ACL ನಿಯಮ ಅಳಿಸಿ, ಪೋರ್ಟ್ 80 ಗಾಗಿ ಅನುಮತಿ ನಿಯಮವನ್ನು ಬಿಟ್ಟುಬಿಡಿ."
+            ],
+            "explanation": "Firewall ACL ಗಳು ಮೇಲೆ ಮೆಟ್ಟುಹೆಜ್ಜೆ ಕೆಳಕ್ಕೆ ಅಲ್ಪಸಂಖ್ಯಕ ಓದಲಾಗುತ್ತವೆ ಮತ್ತು ಮೊದಲ ಹೊಂದಿಕೆ ಗೆಲುತ್ತದೆ. ಅನುಮತಿ ನಿಯಮದ ಮೇಲಿನ ನಿರಾಕರಣೆ ನಿಯಮ ಬೇಕಾಗಿದೆ ಅದೇ ಗತಿವಿಧಿಗಾಗಿ ಮೇಲಿಲ್ಲ. ಸಾಮಾನ್ಯವಾಗಿ ನಿಯಮ ಕ್ರಮ ನೀಡುವುದಲ್ಲ, ಬಿಸಿ ಪರೀಕ್ಷೆ ನೆಡೆವಿಲ್ಲ."
+        },
+        "ky": {
+            "title": "Портал Edge'де блокирован",
+            "story": "Кабылдоо персоналы Portal-01 веб-парагын PC-Reception'де тосуп каланын айтат. Анын сөөлүндө башка эч нерсе өзгөрүүлөбөйүнчү.",
+            "objective": "Кадимки веб-кирүүнү калыбына келтир: PC-Reception'ден Portal-01'ге жеберилген HTTP сурамын жооп алуу керек.",
+            "hints": [
+                "PC-Reception'ден жеберилген сурамы Firewall-Edge'ден өтпөй Portal-01'ге жетишпейт.",
+                "Firewall-Edge'де HTTP трафигин Portal-01'ге четтетүүчү эреже бар, анын астындагы рүхсөт эрежеси эч качан жутпайт.",
+                "Firewall-Edge'де, каалаган булагынан 10.0.13.1'ге HTTP четтетүүчү ACL эрежесин өчүр, 80-портунун рүхсөт эрежесин калтыр."
+            ],
+            "explanation": "Firewall ACL эрежелери жогорудан төмөнкүчүлөр окулат жана биринчи дал келүүчү жеңет. Рүхсөт эрежесинин үстүндөгү четтетүүчү эреже ошол трафигинин ичин, рүхсөт эрежеси туура карабай да, ар дайым жеңет. Эрежелердин орду, болгону эрежесинин болуусу да, дайма текшер."
+        },
+        "lo": {
+            "title": "ພอດた ຖືກບລັອກຢູ່ຂອບ",
+            "story": "ພະນັກງານຍ້ອນຮັບໄດ້ເວົ້າວ່າໜ້າເວັບ Portal-01 ໄດ້ຫຼຸດຜ່ອນການໂຫລດຢູ່ PC-Reception ຕັ້ງແຕ່ເຊົ້ານີ້. ບໍ່ມີຫຍັງທີ່ປ່ຽນແປງອື່ນໆຢູ່ໜ້າວຽກຂອງພວກເຂົາ.",
+            "objective": "ກູ້ຄືນການເຂົ້າເວັບປົກະຕິ: ຄຳຂໍ HTTP ຈາກ PC-Reception ໄປ Portal-01 ຕ້ອງໄດ້ຮັບການຕອບສະຫນອງ.",
+            "hints": [
+                "ຄຳຂໍຈາກ PC-Reception ບໍ່ເຄີຍເກີນ Firewall-Edge ໃນເສັ້ນທາງໄປ Portal-01.",
+                "Firewall-Edge ມີກົດທີ່ປະຕິເສດການຈະລາຈອນ HTTP ໄປຫາ Portal-01 ກ່ອນກົດອະນຸຍາດຢູ່ດ້ານລຸ່ມຈະຖືກເຂົ້າເຖິງ.",
+                "ຢູ່ Firewall-Edge, ລົບກົດ ACL ທີ່ປະຕິເສດ HTTP ຈາກແຫລ່ງໃດໜຶ່ງ ເປັນ 10.0.13.1, ປະໄວ້ກົດອະນຸຍາດໂຕ 80."
+            ],
+            "explanation": "Firewall ACLs ແມ່ນອ່ານຈາກເທິງລົງລຸ່ມ ແລະ ການຈັບຄູ່ທຳອິດຈະຊະນະ. ກົດປະຕິເສດຖືກວາງໄວ້ຢູ່ເທິງກົດອະນຸຍາດໃຫ້ການຈະລາຈອນດຽວກັນຈະຊະນະສະເໝີ, ເຖິງວ່າກົດອະນຸຍາດພາກສ່ວນເບື້ອງລຸ່ມເບິ່ງຄືວ່າຖືກຕ້ອງກໍຕາມ. ກວດເບິ່ງລໍາດັບກົດເທົ່ານັ້ນ, ບໍ່ແມ່ນໃຫ້ກົດເທົ່ານັ້ນ."
+        },
+        "lt": {
+            "title": "Portalas užblokuotas krašte",
+            "story": "Priimamojo personalo darbuotojai sako, kad Portal-01 interneto puslapis nustojo kraunasi PC-Reception'ą nuo šios ryto. Daugiau nieko nepasikeitė jų stalų.",
+            "objective": "Atkurti įprastą žiniatinklio prieigą: HTTP užklausa iš PC-Reception į Portal-01 turi gauti atsakymą.",
+            "hints": [
+                "Užklausa iš PC-Reception niekada nepereina per Firewall-Edge keliaujant į Portal-01.",
+                "Firewall-Edge turi taisyklę, kuri neigia HTTP srautą į Portal-01, kol žemiau esanti leidžiamoji taisyklė iš viso negali būti pasiekta.",
+                "Firewall-Edge'e ištrinkite ACL taisyklę, kuri neigia HTTP iš bet kurio šaltinio į 10.0.13.1, palikdami leidžiamąją taisyklę 80 portui."
+            ],
+            "explanation": "Firewall ACL yra skaitomi iš viršaus į apačią ir pirmasis sutapimas lemia. Atmetama taisyklė, padėta virš leidžiamosios taisyklės tam pačiam srautui, visada lems, net jei leidžiamoji taisyklė atrodo teisinga. Tikrindami taisyklių tvarką, ne tik taisyklių buvimą."
+        },
+        "lv": {
+            "title": "Portāls bloķēts malā",
+            "story": "Uzņemšanas personāls saka, ka Portal-01 tīmekļa lapa pārstāja ielādēties PC-Reception datorfailā no šīs rīta. Uz viņu galda nekas cits nav mainījies.",
+            "objective": "Atjaunot parasto tīmekļa piekļuvi: HTTP pieprasījumam no PC-Reception uz Portal-01 jāsaņem atbilde.",
+            "hints": [
+                "Pieprasījums no PC-Reception nekad nepāriet caur Firewall-Edge, dodoties uz Portal-01.",
+                "Firewall-Edge ir noteikums, kas liedz HTTP trafiku uz Portal-01, pirms zemāk esošais atļaujas noteikums vispār var tikt saskarts.",
+                "Firewall-Edge'ā izdzēsiet ACL noteikumu, kas liedz HTTP no jebkura avota uz 10.0.13.1, atstājot atļaujas noteikumu 80. portam."
+            ],
+            "explanation": "Firewall ACL tiek lasīti no augšas uz leju un pirmā atbilstība uzvar. Atteiktais noteikums, kas novietots virs atļaujas noteikuma tam pašam trafikus, vienmēr uzvarēs, pat ja atļaujas noteikums izskatās pareizs. Vienmēr pārbaudiet noteikumu secību, nevis tikai noteikumu esamību."
+        },
+        "mk": {
+            "title": "Портал блокиран на рубот",
+            "story": "Персоналот од прием вели дека веб-страницата на Portal-01 престана да се вчитува на PC-Reception од утро. Ништо друго не се промени на нивниот работен простор.",
+            "objective": "Вратете нормален пристап до веб: HTTP барање од PC-Reception до Portal-01 мора да добие одговор.",
+            "hints": [
+                "Барањето од PC-Reception никогаш не го минува Firewall-Edge на патот кон Portal-01.",
+                "Firewall-Edge содржи правило кое го забранува HTTP трафикот до Portal-01 пред правилото за дозвола под него да може да се достигне.",
+                "На Firewall-Edge, избришете го ACL правилото кое го забранува HTTP од било кој извор до 10.0.13.1, оставајќи го правилото за дозвола за порта 80 на место."
+            ],
+            "explanation": "Firewall ACL-овите се читаат од врв до дно и првото совпаѓање побеђува. Правило за забрана поставено над правило за дозвола за ист трафик секогаш ќе победи, дури и ако правилото за дозвола изгледа правилно. Секогаш проверете го редоследот на правилата, а не само присуството на правилата."
+        },
+        "ml": {
+            "title": "പോർട്ടൽ എഡ്ജിൽ തടയപ്പെട്ടിരിക്കുന്നു",
+            "story": "റിസെപ്ഷൻ സ്റ്റാഫ് പറയുന്നതനുസരിച്ച് Portal-01 വെബ്‌പേജ് ഈ പ്രഭാതം PC-Reception-ൽ ലോഡ് ചെയ്യുന്നത് നിർത്തിയിരിക്കുന്നു. അവരുടെ ডെസ്കിൽ മറ്റ് ഒന്നും മാറിയിട്ടില്ല.",
+            "objective": "സാധാരണ വെബ് ആക്സസ് പുനഃസ്ഥാപിക്കുക: PC-Reception ൽ നിന്ന് Portal-01 ലേക്കുള്ള HTTP അഭ്യർത്ഥന ഉത്തരം ലഭിക്കണം.",
+            "hints": [
+                "PC-Reception ൽ നിന്നുള്ള അഭ്യർത്ഥന Portal-01 ലേക്കുള്ള പാതയിൽ Firewall-Edge കടന്നുപോകുന്നില്ല.",
+                "Firewall-Edge ന് Portal-01 ലേക്കുള്ള HTTP ട്രാഫിക് നിരസിക്കുന്ന നിയമം ഉണ്ട്, അത് താഴെയുള്ള പെർമിറ്റ് നിയമത്തിൽ എത്തുന്നതിന് മുമ്പ്.",
+                "Firewall-Edge-ൽ, 10.0.13.1 ലേക്കുള്ള ഏതൊരു സ്രോതസ്സിൽ നിന്നും HTTP നിരസിക്കുന്ന ACL നിയമം ഇല്ലാതാക്കുക, പോർട്ട് 80 ന്റെ പെർമിറ്റ് നിയമം പ്രാബല്യത്തിൽ ഉപേക്ഷിക്കുക."
+            ],
+            "explanation": "Firewall ACL നിയമങ്ങൾ മുകളിൽ നിന്ന് താഴേക്കും വായിക്കുന്നു, ആദ്യ പൊരുത്തം വിജയിക്കുന്നു. സമാന ട്രാഫിക്കിനുള്ള പെർമിറ്റ് നിയമത്തിന് മുകളിൽ പ്ലേസ് ചെയ്ത ഡിനിയൽ നിയമം എല്ലായ്പ്പോഴും വിജയിക്കും, പെർമിറ്റ് നിയമം ശരിയായി കാണപ്പെട്ടാലും. നിയമങ്ങളുടെ ക്രമം പരിശോധിക്കുക, കേവലം നിയമങ്ങളുടെ സാന്നിധ്യം മാത്രയല്ല."
+        },
+        "mn": {
+            "title": "Портал ирмэгийн хэсэгт блокирчээ",
+            "story": "Хүлээн авалтын ажилтнууд Portal-01 вэб хуудас өнөө үүрээс PC-Reception дээр ачаалахгүй байна гэж хэлэв. Тэдний ширээн дээр өөр ямар нэг өөрчлөлт байхгүй.",
+            "objective": "Ердийн вэб хандалтыг сэргээх: PC-Reception-ээс Portal-01 рүү HTTP хүсэлт хариу авах ёстой.",
+            "hints": [
+                "PC-Reception-ээс ирсэн хүсэлт Portal-01 рүүх замд Firewall-Edge-ийг хэзээ ч давж чадахгүй.",
+                "Firewall-Edge нь доорх зөвшөөрлийн дүрэмд хүрэхээс өмнө Portal-01 рүүх HTTP трафикийг үгүйсгэх дүрэм байдаг.",
+                "Firewall-Edge дээр 10.0.13.1 рүүх ямар ч эх сурвалжаас HTTP-ийг үгүйсгэх ACL дүрмийг устгаж, 80 портыг зөвшөөрөх дүрмийг хэвээр үлдээнэ."
+            ],
+            "explanation": "Firewall ACL дүрмүүдийг дээрээс доош уншиж, эхлээд таарсан дүрэм ялагдана. Ижил трафикийн зөвшөөрөх дүрмийн дээр байрлуулсан үгүйсгэх дүрэм зөвшөөрөх дүрэм зөв харагдаж байсан ч гэсэн үргэлж ялагдана. Дүрмийн дараалалыг шалгана уу, зөвхөн дүрмийн байгаа эсэхийг бус."
+        },
+        "mr": {
+            "title": "पोर्टल एजवर ब्लॉक केला आहे",
+            "story": "रिसेप्शन स्टाफ म्हणतो की Portal-01 वेब पेज आज सकाळपासून PC-Reception वर लोड होणे बंद झाले आहे. त्यांच्या डेस्कवर दुसरे काहीही बदलले नाही.",
+            "objective": "सामान्य वेब अ्रॅक्सेस पुनः स्थापित करा: PC-Reception वरून Portal-01 पर्यंत HTTP विनंती प्रतिक्रिया मिळणे आवश्यक आहे.",
+            "hints": [
+                "PC-Reception वरून विनंती Portal-01 पर्यंत जाताना Firewall-Edge पार कधीही होत नाही.",
+                "Firewall-Edge मध्ये Portal-01 साठी HTTP ट्रॅफिक नाकारणारा नियम आहे, त्याच्या खाली परवानगी नियम कधीही पोहोचू शकत नाही.",
+                "Firewall-Edge वर 10.0.13.1 पर्यंत कोणत्याही स्रोतापासून HTTP नाकारणारा ACL नियम हटवा, पोर्ट 80 साठी परवानगी नियम कायम ठेवा."
+            ],
+            "explanation": "Firewall ACL नियम वरून खाली वाचले जातात आणि पहिला जुळणारा नियम जिंकतो। समान ट्रॅफिकसाठी परवानगी नियमाच्या वरचा नाकार नियम नेहमी जिंकेल, जरी परवानगी नियम बरोबर दिसत असेल तरी। नियमांचा क्रम तपासा, केवळ नियमांची उपस्थिती नाही."
+        },
+        "ms": {
+            "title": "Portal Disekat di Tepi",
+            "story": "Kakitangan Penerimaan mengatakan halaman web Portal-01 berhenti memuatkan pada PC-Reception sejak pagi ini. Tidak ada yang berubah di meja mereka.",
+            "objective": "Pulihkan akses web biasa: permintaan HTTP dari PC-Reception ke Portal-01 mesti mendapat respons.",
+            "hints": [
+                "Permintaan dari PC-Reception tidak pernah melampaui Firewall-Edge dalam perjalanannya ke Portal-01.",
+                "Firewall-Edge memiliki peraturan yang menolak lalu lintas HTTP ke Portal-01 sebelum peraturan izin di bawahnya dapat dicapai.",
+                "Pada Firewall-Edge, hapuskan peraturan ACL yang menolak HTTP dari sumber mana pun ke 10.0.13.1, tinggalkan peraturan izin untuk port 80."
+            ],
+            "explanation": "ACL Firewall dibaca dari atas ke bawah dan kecocokan pertama menang. Peraturan penolakan yang ditempatkan di atas peraturan izin untuk lalu lintas yang sama akan selalu menang, bahkan jika peraturan izin terlihat benar. Selalu periksa urutan peraturan, bukan hanya kehadiran peraturan."
+        },
+        "my": {
+            "title": "Portal ကို Firewall-Edge ရောက်တွင် ပိတ်ထား",
+            "story": "အဆက်အသွယ်ဆောင်ရွက်သည့်အဖွဲ့ကပြောသည်မှာ Portal-01 ကွေဘ်စာမျက်နှာသည် နံနက်ကမှစ၍ PC-Reception တွင် ရှင်းပွင့်တက်မစ ရှိတော့သည်ဟုဆိုသည်။ သူတို့၏စားပွဲ ပေါ်တွင် အခြားအရာ မည်သည်မျှ မပြောင်းလဲခဲ့။",
+            "objective": "ကွေဘ်အခင်းခြင်းကို ပုံမှန်ပြန်လည်ရယူရန်- PC-Reception မှ Portal-01 သို့ HTTP တောင်းဆိုမှုသည် တုံ့ပြန်ချက်တစ်ခု ရရှိရမည်။",
+            "hints": [
+                "PC-Reception မှ တောင်းဆိုမှုသည် Firewall-Edge ကို Portal-01 သို့ သွားက်ကြောင်းတွင် အနည်းငယ်မျှလည်း ရောက်မည်မဟုတ်။",
+                "Firewall-Edge သည် ၎င်းအောက်ရှိ ခွင့်ပြု စည်းမျဉ်းသည် ကမ်းလှမ်းခွင့်ရရှိမီ Portal-01 သို့ HTTP လုံခြုံရေးအလုံးစုံ ငြင်းပယ်သည့် စည်းမျဉ်း တစ်ခုကို ပိုင်ဆိုင်သည်။",
+                "Firewall-Edge တွင်၊ မည်သည့်အရင်းအမြစ်မှမဆို 10.0.13.1 သို့ HTTP ငြင်းပယ်သည့် ACL စည်းမျဉ်းကို ဖျက်သိမ်းခြင်း၊ Port 80 အတွက် ခွင့်ပြု စည်းမျဉ်းကို စည်းစနစ်တကျ ထားခဲ့ပါ။"
+            ],
+            "explanation": "Firewall ACLs များကို အပေါ်မှ အောက်သို့ ဖတ်ရှုပြီး ပထမဆုံး ကိုက်ညီမှုသည် အနိုင်ရရှိသည်။ ခွင့်ပြု စည်းမျဉ်းအပေါ်တွင် ငြင်းပယ်သည့် စည်းမျဉ်းများ ရှိလျှင် ခွင့်ပြု စည်းမျဉ်းသည် မှန်ကန်သည့်အရာ ကြည့်ပါသည်သော်လည်း အမြဲလည်း အနိုင်ရရှိမည်ဖြစ်သည်။ စည်းမျဉ်း၏ အစီအစဉ်ကို အမြဲ စိစစ်ပါ။"
+        },
+        "ne": {
+            "title": "पोर्टल किनारमा अवरुद्ध छ",
+            "story": "रिसेप्शन कर्मचारीले भन्छन् कि Portal-01 वेबपृष्ठ आज बिहान देखि PC-Reception मा लोड हुन बन्द भएको छ। उनीहरूको डेस्कमा अरु केही पनि परिवर्तन भएको छैन।",
+            "objective": "सामान्य वेब पहुँचलाई पुनर्स्थापित गर्नुहोस्- PC-Reception बाट Portal-01 मा HTTP अनुरोध प्रतिक्रिया पाउनुपर्छ।",
+            "hints": [
+                "PC-Reception बाट अनुरोध Portal-01 को दिशामा Firewall-Edge को बाहिरबाट कहिल्यै जान्दैन।",
+                "Firewall-Edge मा एक नियम छ जसले यसको तल भएको अनुमति नियमले कहिले पनि पुग्न सक्नु अघि नै Portal-01 को HTTP ट्राफिक अस्वीकार गर्दछ।",
+                "Firewall-Edge मा, कुनै पनि स्रोत बाट 10.0.13.1 मा HTTP अस्वीकार गर्ने ACL नियमलाई हटाउनुहोस्, पोर्ट 80 को लागि अनुमति नियम जोगाएर राख्नुहोस्।"
+            ],
+            "explanation": "Firewall ACLs लाई माथिबाट तलतिर पढिन्छ र पहिलो मेल जित्दछ। एक अस्वीकार नियम एक अनुमति नियमको माथिमा राखिएको छ भने एक जस्तै ट्राफिकको लागि अनुमति नियम सही देखिए पनि यो अनुमति नियम सधैं हारी जान्छ। सधैं नियम क्रमलाई जाँच गर्नुहोस्, सिर्फ नियमको उपस्थिति होइन।"
+        },
+        "nl": {
+            "title": "Portaal Geblokkeerd aan de Rand",
+            "story": "Receptiemedewerkers zeggen dat de Portal-01-webpagina sinds vanochtend niet meer laadt op PC-Reception. Op hun bureau is verder niets veranderd.",
+            "objective": "Normale webtoegang herstellen: een HTTP-aanvraag van PC-Reception naar Portal-01 moet een antwoord krijgen.",
+            "hints": [
+                "De aanvraag van PC-Reception gaat nooit voorbij Firewall-Edge op weg naar Portal-01.",
+                "Firewall-Edge bevat een regel die HTTP-verkeer naar Portal-01 weigert voordat de permissieregel eronder ooit kan worden bereikt.",
+                "Verwijder op Firewall-Edge de ACL-regel die HTTP van elke bron naar 10.0.13.1 weigert, maar laat de permissieregel voor poort 80 staan."
+            ],
+            "explanation": "Firewall ACLs worden van boven naar beneden gelezen en de eerste overeenkomst wint. Een weigerregel boven een permissieregel voor hetzelfde verkeer wint altijd, zelfs als de permissieregel correct lijkt. Controleer altijd de regelvolgordes, niet alleen of de regel aanwezig is."
+        },
+        "no": {
+            "title": "Portal Blokkert ved Kanten",
+            "story": "Resepsjonspersonalet sier at Portal-01-nettsiden har sluttet å laste på PC-Reception siden i morges. Ingenting annet har endret seg på skrivebordet deres.",
+            "objective": "Gjenopprett normal nettaksess: en HTTP-forespørsel fra PC-Reception til Portal-01 må få et svar.",
+            "hints": [
+                "Forespørselen fra PC-Reception kommer aldri forbi Firewall-Edge på vei til Portal-01.",
+                "Firewall-Edge har en regel som nekter HTTP-trafikk til Portal-01 før tillatelsesregelen under den kan nå fram.",
+                "På Firewall-Edge sletter du ACL-regelen som nekter HTTP fra en hvilken som helst kilde til 10.0.13.1, og lar tillatelses­regelen for port 80 være på plass."
+            ],
+            "explanation": "Firewall ACLs leses fra topp til bunn og det første samsvar vinner. En nekt-regel plassert over en tillatelses-regel for samme trafikk vil alltid vinne, selv om tillatelses-regelen ser riktig ut. Sjekk alltid regelrekkefølgen, ikke bare om regelen finnes."
+        },
+        "or": {
+            "title": "Portal ଧାଡିତରେ ରୋଧିତ",
+            "story": "ରିସେପ୍ସନ କର୍ମଚାରୀମାନେ କହନ୍ତି ଯେ Portal-01 ୱେବପୃଷ୍ଠଟି ଏହି ସକାଳ ଠାରୁ PC-Reception ରେ ଲୋଡ ହେବା ବନ୍ଦ କରିଦେଇଛି। ସେମାନଙ୍କ ଡେସ୍କରେ ଅନ୍ୟ କିଛି ନାହିଁ।",
+            "objective": "ସାଧାରଣ ୱେବ ପ୍ରବେଶକୁ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ- PC-Reception ରୁ Portal-01 କୁ HTTP ଅନୁରୋଧ ଏକ ପ୍ରତିକ୍ରିୟା ପାଇବା ଆବଶ୍ୟକ।",
+            "hints": [
+                "PC-Reception ରୁ ଅନୁରୋଧ Portal-01 ର ଦିକକୁ Firewall-Edge ର ବାହାରକୁ କଦେ ନଯାଏ।",
+                "Firewall-Edge ରେ ଏକ ନିୟମ ରହିଛି ଯାହା ଏଥିତଳାଥିବା ଅନୁମତି ନିୟମ ପୌଁଚେଇ ପାରିବା ତଳେ ହିଁ Portal-01 ତୁଲସି HTTP ଟ୍ରାଫିକ୍‌ ଅଦେଇ ଯାଏ।",
+                "Firewall-Edge ରେ, ଯେକୌଣସି ଉତ୍ସ ରୁ 10.0.13.1 କୁ HTTP ନିଷେଧ କରୁଥିବା ACL ନିୟମ ବିଲୋପ କରନ୍ତୁ, ପୋର୍ଟ 80 ର ଅନୁମତି ନିୟମ ରଖନ୍ତୁ।"
+            ],
+            "explanation": "Firewall ACLs ଉପରୁ ନିମ୍ନ ଅଭିମୁଖରେ ପଢ଼ାଯାଏ ଏବଂ ପ୍ରଥମ ମେଳ ଜିତିଯାଏ। ଯଦି ଅନୁମତି ନିୟମ ତଳେ ନିଷେଧ ନିୟମ ରଖାଯାଏ ତାହେଁ ସେ ଟ୍ରାଫିକ୍‌ ପାଇଁ ଅନୁମତି ନିୟମ ସଠିକ ମନେହେଲେ ମଧ୍ୟ ନିଷେଧ ନିୟମ ସର୍ବଦା ଜିତିବ। ସବୁବେଳେ ନିୟମ କ୍ରମ ଯାଞ୍ଚ କରନ୍ତୁ, କେବଳ ନିୟମ ରହିବା ନୁହେଁ।"
+        },
+        "pa": {
+            "title": "ਪਰਤਾਲ ਐਜ 'ਤੇ ਬਲੌਕ ਹੋ ਗਿਆ",
+            "story": "ਰਿਸੈਪਸ਼ਨ ਸਟਾਫ ਕਹਿ ਰਹੇ ਹਨ ਕਿ Portal-01 ਵੈੱਬ ਪੰਨਾ ਅੱਜ ਸਵੇਰ ਤੋਂ PC-Reception 'ਤੇ ਲੋਡ ਹੋਣਾ ਬੰਦ ਹੋ ਗਿਆ ਹੈ। ਉਹਨਾਂ ਦੇ ਡੈਸਕ 'ਤੇ ਹੋਰ ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਹੈ।",
+            "objective": "ਆਮ ਵੈੱਬ ਐਕਸੈਸ ਬਹਾਲ ਕਰੋ: PC-Reception ਤੋਂ Portal-01 ਤੱਕ ਇੱਕ HTTP ਬੇਨਤੀ ਨੂੰ ਜਵਾਬ ਮਿਲਣਾ ਚਾਹੀਦਾ ਹੈ।",
+            "hints": [
+                "PC-Reception ਤੋਂ ਬੇਨਤੀ Portal-01 ਵੱਲ ਜਾਂਦੇ ਸਮੇਂ Firewall-Edge ਦੇ ਪਾਰ ਕਦੀ ਨਹੀਂ ਜਾਂਦੀ।",
+                "Firewall-Edge 'ਤੇ ਇੱਕ ਨਿਯਮ ਹੈ ਜੋ Portal-01 ਨੂੰ HTTP ਟ੍ਰੈਫਿਕ ਨੂੰ ਅਸਵੀਕਾਰ ਕਰਦਾ ਹੈ ਪਹਿਲਾਂ ਹੀ ਇਸ ਤੋਂ ਹੇਠਾਂ ਆਓਣ ਵਾਲਾ ਪਰਮਿਟ ਨਿਯਮ ਕਦੀ ਪਹੁੰਚ ਸਕਦਾ ਹੈ।",
+                "Firewall-Edge 'ਤੇ, ACL ਨਿਯਮ ਜੋ ਕਿਸੇ ਵੀ ਸਰੋਤ ਤੋਂ 10.0.13.1 ਨੂੰ HTTP ਨੂੰ ਅਸਵੀਕਾਰ ਕਰਦਾ ਹੈ ਨੂੰ ਮਿਟਾਓ, ਪੋਰਟ 80 ਲਈ ਪਰਮਿਟ ਨਿਯਮ ਨੂੰ ਯਥਾਪ੍ਰਣਾਲੀ ਵਿੱਚ ਛੱਡੋ।"
+            ],
+            "explanation": "Firewall ACLs ਨੂੰ ਉੱਪਰ ਤੋਂ ਹੇਠਾਂ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਪਹਿਲਾ ਮੈਚ ਜਿੱਤਾ ਹੈ। ਇੱਕ ਨਿਯਮ ਜੋ ਉਸੇ ਟ੍ਰੈਫਿਕ ਲਈ ਪਰਮਿਟ ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਰੱਖਿਆ ਗਿਆ ਹੈ ਹਮੇਸ਼ਾ ਜਿੱਤੇਗਾ, ਭਾਵੇਂ ਪਰਮਿਟ ਨਿਯਮ ਸਹੀ ਲੱਗੇ। ਹਮੇਸ਼ਾ ਨਿਯਮ ਦੀ ਕ੍ਰਮ ਜਾਂਚ ਕਰੋ, ਨਾ ਕਿ ਸਿਰਫ ਨਿਯਮ ਮੌਜੂਦਗੀ ਜਾਂਚ ਕਰੋ।"
+        },
+        "pl": {
+            "title": "Portal zablokowany na krawędzi sieci",
+            "story": "Pracownicy recepcji mówią, że strona internetowa Portal-01 nie ładuje się na PC-Reception od rana. Na ich biurku nic więcej się nie zmieniło.",
+            "objective": "Przywróć normalny dostęp do sieci: żądanie HTTP z PC-Reception do Portal-01 musi otrzymać odpowiedź.",
+            "hints": [
+                "Żądanie z PC-Reception nigdy nie przechodzi przez Firewall-Edge w drodze do Portal-01.",
+                "Firewall-Edge zawiera regułę, która odmawia ruchu HTTP do Portal-01, zanim poniższa reguła zezwolenia będzie mogła być osiągnięta.",
+                "Na Firewall-Edge usuń regułę ACL, która odmawia HTTP z dowolnego źródła do 10.0.13.1, pozostawiając regułę zezwolenia na port 80."
+            ],
+            "explanation": "ACL zapory sieciowe są czytane od góry do dołu, a pierwsza zgodność wygrywa. Reguła deny umieszczona nad regułą permit dla tego samego ruchu zawsze wygra, nawet jeśli reguła permit wygląda prawidłowo. Zawsze sprawdzaj kolejność reguł, nie tylko obecność reguł."
+        },
+        "pt-PT": {
+            "title": "Portal bloqueado na extremidade",
+            "story": "A equipe de recepção diz que a página web Portal-01 deixou de carregar em PC-Reception desde esta manhã. Nada mais mudou na sua secretária.",
+            "objective": "Restaurar o acesso normal à Web: um pedido HTTP de PC-Reception para Portal-01 deve receber uma resposta.",
+            "hints": [
+                "O pedido de PC-Reception nunca passa por Firewall-Edge a caminho de Portal-01.",
+                "Firewall-Edge tem uma regra que nega o tráfego HTTP para Portal-01 antes que a regra de permissão abaixo dela possa ser alcançada.",
+                "Em Firewall-Edge, elimine a regra de Regras ACL que nega HTTP de qualquer origem para 10.0.13.1, deixando a regra de permissão da porta 80 em vigor."
+            ],
+            "explanation": "As ACLs de firewall são lidas de cima para baixo e a primeira correspondência vence. Uma regra de negação colocada acima de uma regra de permissão para o mesmo tráfego sempre vencerá, mesmo que a regra de permissão pareça correcta. Sempre verifique a ordem das regras, não apenas a presença delas."
+        },
+        "rm": {
+            "title": "Portal blocà a la briva",
+            "story": "La persunala da receziun di che la pagina web Portal-01 ha interrumpì a chargia sin PC-Reception dals damaun. Nagin auf ha sa midà a lur scrivania.",
+            "objective": "Restaurar l'access normal a la web: ina dumanda HTTP da PC-Reception a Portal-01 ston vegnir respondida.",
+            "hints": [
+                "La dumanda da PC-Reception na passescha nummaj pas Firewall-Edge en via vers Portal-01.",
+                "Firewall-Edge ha ina regla che refussa il traffic HTTP a Portal-01 avant che la regla da permissiun sut ella pudess vegnir metscha en vigur.",
+                "Sin Firewall-Edge, stizzla la regla ACL che refussa HTTP da tut fontana a 10.0.13.1, lasond la regla da permissiun per la port 80 en valur."
+            ],
+            "explanation": "Las ACLs dal firewall vegnan legidas da sura vers giavus e la primra correspundanza vesa. Ina regla da refus platschada sura ina regla da permissiun per il medem traffic vegn adina a vegnir, evengia che la regla da permissiun saja correcta. Controllescha adina l'urden da las reglas, betg mo la presencha da reglas."
+        },
+        "ro": {
+            "title": "Portal blocat la margine",
+            "story": "Personalul de recepție spune că pagina web Portal-01 a încetaţi să se încarce pe PC-Reception din această dimineață. Nimic altceva nu s-a schimbat pe biroul lor.",
+            "objective": "Restaurează accesul normal la web: o cerere HTTP de la PC-Reception la Portal-01 trebuie să primească un răspuns.",
+            "hints": [
+                "Cererea de la PC-Reception nu trece niciodată pe lângă Firewall-Edge pe drumul către Portal-01.",
+                "Firewall-Edge conține o regulă care neagă traficul HTTP către Portal-01 înainte ca regula de permisiune de mai jos să poată fi atinsă.",
+                "Pe Firewall-Edge, ștergeți regula ACL care neagă HTTP de la orice sursă la 10.0.13.1, lăsând în vigoare regula de permisiune pentru portul 80."
+            ],
+            "explanation": "ACL-urile firewall sunt citite de sus în jos și prima potrivire câștigă. O regulă de negare plasată peste o regulă de permisiune pentru același trafic va câștiga întotdeauna, chiar dacă regula de permisiune pare corectă. Verificați întotdeauna ordinea regulilor, nu doar prezența acestora."
+        },
+        "si": {
+            "title": "Portal-01 Edge ෙසිඳු ඉවතලමින්",
+            "story": "ග්‍රහණ කාර්ය මණ්ඩල කියයි Portal-01 වෙබ් පිටුව PC-Reception හිදී අද උදෑසනից පටන් පූරණය කිරීම නවතී ගොස් ඇති බවයි. ඔවුන්ගේ මේසම මත තවත් කිසිවක් වෙනස් නොවී තිබේ.",
+            "objective": "සාමාන්ය වෙබ් ප්‍රවේශ ප්‍රතිස්ථාපනය කරන්න: PC-Reception සිට Portal-01 වෙත HTTP ඉල්ලීමක් ප්‍රතිඵලයක් ලබා ගත යුතුය.",
+            "hints": [
+                "PC-Reception සිට එන ඉල්ලීම Portal-01 වෙත යන මගින් Firewall-Edge හරහා කිසි විටෙකත් ඉදිරිපත් නොවේ.",
+                "Firewall-Edge තිබේ HTTP ට්‍රැෆික් Portal-01 ට ප්‍රතික්ෂේප කරන නීතියක් එයින් පහළින් ඉඩ දෙන නීතිය කිසි විටෙකත් ළඟා විය හැකි ලෙස ඉදිරිපත් කිරීම.",
+                "Firewall-Edge හි, 10.0.13.1 ට ඕනෑම ප්‍රභවයකින් HTTP ප්‍රතික්ෂේප කරන ACL නීතිය මකා දමන්න, පෝට් 80 සඳහා ඉඩ දෙන නීතිය තබා ගනිමින්."
+            ],
+            "explanation": "Firewall ACLs ඉහළ සිට පහළට කියවනු ලබන අතර පළමු ගැලපීම ජයග්‍රාහී වෙයි. එකම ට්‍රැෆික් සඳහා ඉඩ දෙන නීතිට ඉහළින් ස්ථාපිත ප්‍රතික්ෂේප නීතිය සෑම විටෙකටම ජයග්‍රාහී වෙයි, එমඟින් ඉඩ දෙන නීතිය නිවැරදි ලෙස පෙනුනද. නීති පැවැතීම විතරක් නොවේ නීති අනුපිළිවෙල සෑම විටෙකටම පරීක්ෂා කරන්න."
+        },
+        "sk": {
+            "title": "Portál Blokovaný na Okraji",
+            "story": "Pracovníci recepcii hovoria, že sa webová stránka Portal-01 prestala načítavať na PC-Reception od dnešného rána. Nič ďalšie sa na ich stole nezmenilo.",
+            "objective": "Obnovte normálny webový prístup: HTTP požiadavka z PC-Reception na Portal-01 musí dostať odpoveď.",
+            "hints": [
+                "Požiadavka z PC-Reception nikdy neprejde cez Firewall-Edge na ceste k Portal-01.",
+                "Firewall-Edge má pravidlo, ktoré zamieta HTTP prevádzku na Portal-01 predtým, ako sa dá dosiahnuť povolujúce pravidlo pod ním.",
+                "Na Firewall-Edge odstráňte Pravidlá ACL, ktoré zamieta HTTP z ľubovoľného zdroja na 10.0.13.1, pričom ponechajte povolujúce pravidlo pre port 80."
+            ],
+            "explanation": "Smerovacia tabuľka ACL sa čítajú zhora nadol a prvá zhoda vyhráva. Pravidlo zamietnutia umiestnené nad pravidlom povolenia pre rovnakú prevádzku bude vždy vyhrávať, aj keď pravidlo povolenia vyzerá správne. Vždy skontrolujte poradie pravidiel, nielen prítomnosť pravidiel."
+        },
+        "sl": {
+            "title": "Portal Blokiran na Robu",
+            "story": "Kadrovska služba pravi, da se spletna stran Portal-01 ne naloži več na PC-Reception od jutri. Nič drugega se na njihovem mizi ni spremenilo.",
+            "objective": "Obnovite običajni dostop do spleta: HTTP zahtevek iz PC-Reception do Portal-01 mora dobiti odgovor.",
+            "hints": [
+                "Zahtevek iz PC-Reception nikoli ne gre skozi Firewall-Edge na poti do Portal-01.",
+                "Firewall-Edge ima pravilo, ki zavrne HTTP promet do Portal-01, preden se lahko dosežemo pravilo, ki dovoljuje spodaj.",
+                "Na Firewall-Edge izbrišite Pravila ACL, ki zavrnejo HTTP iz katerekoli izvora do 10.0.13.1, medtem ko pustite pravilo, ki dovoljuje vrata 80."
+            ],
+            "explanation": "Usmerjevalna tabela ACL se bere od zgoraj navzdol in prvi ujemanje zmaga. Pravilo, ki zavrne postavljeno nad pravilom dovolitve za isti promet, bo vedno zmagalo, tudi če pravilo dovolitve izgleda pravilno. Vedno preverite vrstni red pravil, ne samo prisotnost pravil."
+        },
+        "sq": {
+            "title": "Portali i Bllokuar në Skaj",
+            "story": "Personali i recepcionist thotë se faqja e portalit Portal-01 ka ndalur së ngarkohet në PC-Reception që këtë mëngjes. Asgjë tjetër nuk ka ndryshuar në tavolinën e tyre.",
+            "objective": "Rikthejeni hyrjen normale në web: një kërkesë HTTP nga PC-Reception në Portal-01 duhet të marrë një përgjigje.",
+            "hints": [
+                "Kërkesa nga PC-Reception nuk kalon kurrë nëpër Firewall-Edge në rrugën drejt Portal-01.",
+                "Firewall-Edge mban një rregull që refuzon trafikun HTTP në Portal-01 përpara se rregulli i lejimit më poshtë të mund të arrihet ndonjëherë.",
+                "Në Firewall-Edge, fshini Rregullat ACL që refuzojnë HTTP nga ndonjë burim në 10.0.13.1, duke lënë rregullin e lejimit për portin 80 në vend."
+            ],
+            "explanation": "Rregullat ACL të firewall-it lexohen nga lart poshtë dhe përputhja e parë fiton. Një rregull refuze i vendosur mbi një rregull lejimi për të njëjtin trafik do të fitojë gjithmonë, edhe nëse rregulli i lejimit duket i saktë. Gjithmonë kontrolloni rendin e rregullave, jo vetëm praninë e rregullave."
+        },
+        "sr": {
+            "title": "Портал Блокиран на Ивици",
+            "story": "Персонал рецепције каже да се веб страница Portal-01 престала учитавати на PC-Reception од јутрос. Ништа друго се није променило на њиховом столу.",
+            "objective": "Обновите нормалан веб приступ: HTTP захтев из PC-Reception до Portal-01 мора добити одговор.",
+            "hints": [
+                "Захтев из PC-Reception никад не прође кроз Firewall-Edge на путу до Portal-01.",
+                "Firewall-Edge има правило које одбија HTTP саобраћај до Portal-01 пре него што се допустити правило испод њега икад може достићи.",
+                "На Firewall-Edge, избришите ACL правила која одбијају HTTP из било ког извора до 10.0.13.1, остављајући правило допуштања за порт 80 на месту."
+            ],
+            "explanation": "Табела рутирања ACL се чита од врха надоле и прва подударност добија. Правило одбијања постављено изнад правила допуштања за исти саобраћај ће увек добити, чак и ако правило допуштања изгледа исправно. Увек проверите редослед правила, а не само присуство правила."
+        },
+        "sv": {
+            "title": "Portal blockerad vid kanten",
+            "story": "Receptionspersonalen säger att webbsidan Portal-01 har slutat laddas på PC-Reception sedan denna morgon. Ingenting annat har ändrats vid deras skrivbord.",
+            "objective": "Återställ normal webåtkomst: en HTTP-begäran från PC-Reception till Portal-01 måste få ett svar.",
+            "hints": [
+                "Begäran från PC-Reception kommer aldrig förbi Firewall-Edge på vägen till Portal-01.",
+                "Firewall-Edge har en regel som nekar HTTP-trafik till Portal-01 innan den tillåtande regeln under den kan nås.",
+                "På Firewall-Edge tar du bort ACL-regeln som nekar HTTP från valfri källa till 10.0.13.1, och låter tillåtelseregeln för port 80 stå kvar."
+            ],
+            "explanation": "Firewall ACL-regler läses från topp till botten och den första matchningen vinner. En nekadregel placerad över en tillåtelseregel för samma trafik vinner alltid, även om tillåtelseregeln ser korrekt ut. Kontrollera alltid regelordningen, inte bara regelförekomsten."
+        },
+        "sw": {
+            "title": "Portal iliyozuiwa kwenye kingo",
+            "story": "Wafanyakazi wa pukeni wanasema kwamba ukurasa wa wavuti wa Portal-01 umehokoka kujenga kwenye PC-Reception tangu asubuhi hii. Hakuna kitu kingine kilichobadilika kwenye meza yao.",
+            "objective": "Rejeza upatikanaji wa wavuti wa kawaida: ombi la HTTP kutoka PC-Reception kwa Portal-01 lazima lipate jibu.",
+            "hints": [
+                "Ombi kutoka PC-Reception halina kupita Firewall-Edge njiani kuelekea Portal-01.",
+                "Firewall-Edge ina sheria inayokataa trafiki ya HTTP kwa Portal-01 kabla ya sheria ya kuruhusa chini yake iweze kufikia.",
+                "Kwenye Firewall-Edge, futa kanuni ya ACL inayokataa HTTP kutoka chanzo chochote kwa 10.0.13.1, na kuacha sheria ya kuruhusa ya port 80 ikiwa ipo."
+            ],
+            "explanation": "Kanuni za ACL za Firewall zinasomwa kutoka juu hadi chini na mechi ya kwanza huvuta. Sheria ya kukataa iliyowekwa juu ya sheria ya kuruhusa kwa trafiki sawa itavuta daima, hata kama sheria ya kuruhusa inaonekana kuwa sahihi. Daima angalia mpangilio wa sheria, si tu uwepo wa sheria."
+        },
+        "ta": {
+            "title": "போர்ட்டல் விளிம்பில் தடுக்கப்பட்டுள்ளது",
+            "story": "வரவேற்பு பணியாளர்கள் Portal-01 வலைப்பக்கம் இந்த காலை முதல் PC-Reception-ல் ஏற்ற மாட்டுவதாக கூறுகிறார்கள். அவர்களின் மேசையில் வேறு எதுவும் மாறவில்லை.",
+            "objective": "சாதாரண வலை அணுகலை மீட்டெடுக்கவும்: PC-Reception-ல் இருந்து Portal-01-க்கான HTTP கோரிக்கை பதிலைப் பெற வேண்டும்.",
+            "hints": [
+                "PC-Reception-ல் இருந்து வரும் கோரிக்கை Portal-01-க்கான வழியில் Firewall-Edge-ஐ கடக்கவே இல்லை.",
+                "Firewall-Edge-ல் அதற்குக் கீழ் உள்ள அனுமதி விதிக்கு முன் Portal-01-க்கான HTTP ட்ராஃபிக்கைத் தடுக்கும் விதி உள்ளது.",
+                "Firewall-Edge-ல், 10.0.13.1-க்கான எந்த மூலத்திலிருந்தும் HTTP-ஐ தடுக்கும் ACL விதிகளை நீக்கவும், port 80 க்கான அனுமதி விதிை வைத்திருக்கவும்."
+            ],
+            "explanation": "Firewall ACL விதிகள் மேலிருந்து கீழாக வாசிக்கப்படுகின்றன மற்றும் முதல் பொருத்தம் வெற்றிபெறுகிறது. ஒரே ட்ராஃபிக்கிற்கான அனுமதி விதிக்கு மேல் வைக்கப்பட்ட தடை விதி, அனுமதி விதி சரியாக இருப்பது போல் தோன்றினாலும் எப்போதும் வெற்றிபெறும். விதিகளின் வரிசை மட்டுமே சரிபார்க்கவும், விதிகளின் முன்னிலை மட்டுமல்ல."
+        },
+        "te": {
+            "title": "పోర్టల్ అంచున బ్లాక్ చేయబడింది",
+            "story": "రిసెప్షన్ సిబ్బంది Portal-01 వెబ్ పేజీ ఈ ఉదయం నుండి PC-Reception-లో లోడ్ చేయడం ఆపివేయబడిందని చెప్పారు. వారి డెస్క్‌లో మరేమీ మారలేదు.",
+            "objective": "సాధారణ వెబ్ ప్రాప్తిని పునరుద్ధరించండి: PC-Reception నుండి Portal-01 కు HTTP అభ్యర్థన సమాధానం పొందాలి.",
+            "hints": [
+                "PC-Reception నుండి అభ్యర్థన Portal-01 కు వెళ్లే మార్గంలో Firewall-Edge ను ఎన్నడూ దాటదు.",
+                "Firewall-Edge దానికి క్రింద ఉన్న అనుమతి నియమానికి ముందు Portal-01 కు HTTP ట్రాఫిక్‌ను నిరాకరించే నియమాన్ని కలిగి ఉంది.",
+                "Firewall-Edge పై, 10.0.13.1 కు ఏ మూలం నుండైనా HTTP ను నిరాకరించే ACL నియమాన్ని తీసివేసి, port 80 కు అనుమతి నియమాన్ని ఉంచండి."
+            ],
+            "explanation": "ఫైర్‌వాల్ ACL నియమాలు ఎగువ నుండి క్రింది వరకు చదవబడతాయి మరియు మొదటి మ్యాచ్ గెలుస్తుంది. ఒకే ట్రాఫిక్ కోసం అనుమతి నియమానికి పైన ఉంచిన నియమాన్ని నిరాకరించండి. అనుమతి నియమ సరైనది కనిపించినప్పటికీ ఎల్లప్పుడూ గెలుస్తుంది. నియమ క్రమాన్ని సరిచేయండి, నియమ ఉనికిని మాత్రమే కాదు."
+        },
+        "uk": {
+            "title": "Портал заблокований на краю",
+            "story": "Персонал рецепції повідомляє, що веб-сторінка Portal-01 перестала завантажуватися на PC-Reception з цього ранку. Більше нічого на їхньому столі не змінилося.",
+            "objective": "Відновити звичайний веб-доступ: HTTP-запит від PC-Reception до Portal-01 повинен отримати відповідь.",
+            "hints": [
+                "Запит від PC-Reception ніколи не проходить повз Firewall-Edge на шляху до Portal-01.",
+                "На Firewall-Edge є правило, що блокує HTTP-трафік до Portal-01 до того, як правило дозволу під ним може бути досягнуто.",
+                "На Firewall-Edge видаліть ACL-правило, яке блокує HTTP з будь-якого джерела на 10.0.13.1, залишивши правило дозволу для port 80 на місці."
+            ],
+            "explanation": "Правила ACL брандмауера читаються зверху вниз, і першого збігу вистачає. Правило блокування, розташоване над правилом дозволу для одного й того ж трафіку, завжди перемагає, навіть якщо правило дозволу виглядає правильно. Завжди перевіряйте порядок правил, а не просто наявність правил."
+        },
+        "ur": {
+            "title": "پورٹل Edge پر بلاک ہو گیا",
+            "story": "Reception کے عملہ کہتے ہیں کہ Portal-01 کا ویب صفحہ PC-Reception پر صبح سے لوڈ نہیں ہو رہا۔ ان کی میز پر کچھ اور تبدیل نہیں ہوا۔",
+            "objective": "معمول کی ویب رسائی بحال کریں: PC-Reception سے Portal-01 کی طرف ایک HTTP درخواست کو جواب ملنا چاہیے۔",
+            "hints": [
+                "PC-Reception کی درخواست Firewall-Edge کو Portal-01 کی طرف نہیں جا پاتی۔",
+                "Firewall-Edge میں ایک اصول ہے جو HTTP ٹریفک کو Portal-01 تک منع کرتا ہے اس سے پہلے کہ نیچے کا اجازت والا اصول کبھی پہنچ سکے۔",
+                "Firewall-Edge پر، ACL اصول کو حذف کریں جو کسی بھی ذریعہ سے 10.0.13.1 تک HTTP کو منع کرتا ہے، پورٹ 80 کے لیے اجازت والا اصول محفوظ رکھتے ہوئے۔"
+            ],
+            "explanation": "Firewall ACLs کو اوپر سے نیچے تک پڑھا جاتا ہے اور پہلی میچ جیت جاتی ہے۔ ایک deny اصول جو ایک permit اصول سے اوپر رکھا جائے اسی ٹریفک کے لیے ہمیشہ جیت جائے گا، یہاں تک کہ اگر permit اصول صحیح لگے۔ ہمیشہ اصول کی ترتیب کو چیک کریں، نہ کہ صرف اصول کی موجودگی کو۔"
+        },
+        "zu": {
+            "title": "Portal Ikhubaziswe E-Edge",
+            "story": "Abasebenzi basePortal-01 bathi ikhasi le-web le-Portal-01 likhubaziswe e-PC-Reception kusukela ngomuva. Akukho enye into eyashintshwa etafuleni labo.",
+            "objective": "Buyisela umvikeli we-web ojwayelekile: Umsebenzi we-HTTP ovela e-PC-Reception ukuya e-Portal-01 kufanele uzuze impendulo.",
+            "hints": [
+                "Umsebenzi ovela e-PC-Reception awuphaswa i-Firewall-Edge endleleni ekuya e-Portal-01.",
+                "I-Firewall-Edge inomthetho obhanamela umthwalo we-HTTP kuya e-Portal-01 ngaphambi kokukhula umthetho omvumayo ongezansi.",
+                "Ku-Firewall-Edge, susa umthetho we-ACL obhanamela i-HTTP ovela enhlobonhlobo yemithi ye-10.0.13.1, ubeke umthetho omvumayo wesiteshi 80."
+            ],
+            "explanation": "I-Firewall ACLs ifundwa kusuka phezulu kuya phansi kanti umdluli wokuqala uyawina. Umthetho wobhanamelo obekwe ngaphezu komthetho omvumayo wenkampani efanayo izohlala iwina, noma nantshi umthetho omvumayo ubukhanyi. Hlala ubheka ukuhleleka komthetho, hhayi ukunabho komthetho kuphela."
+        },
+        "eu": {
+            "title": "Ataria Ertzean Blokeatuta",
+            "story": "Harrera-zerbitzuko langileak esaten dute Portal-01 web-orriak kargatu du gelditu behar dela PC-Reception-en, gauaren hasieran. Ez dago ezer aldatu duten gelako mahaiean.",
+            "objective": "Berreskuratu web-sarbide normala: PC-Reception-etik Portal-01-era doan HTTP eskaerak erantzuna jaso behar du.",
+            "hints": [
+                "PC-Reception-etik datorren eskaera ez da inoiz Firewall-Edge zuzena pasatzen, Portal-01-era joaten diren bidean.",
+                "Firewall-Edge-k dauka arau bat zeina HTTP trafikoa ukatu egiten du Portal-01-era, beharko lukeen baimenak araua iritsi ahal izateko.",
+                "Firewall-Edge-n, ezabatu ACL araua zeina HTTP trafikoa ukatu egiten du nahi duten iturrian 10.0.13.1-ra, 80. atakaren baimen araua utzita."
+            ],
+            "explanation": "Firewall ACL-ak goitik behera irakurri dira eta lehenengo bat guztia irabazi. Ukatu arau bat jarrita baimen arau baten gainean berdin trafikoaren egitarauaren, beti irabazi du, nahiz baimena araua ikusten dela zuzena. Egiaztatu arau ordenari, ez soilik arau presentziari."
+        }
+    }
+}

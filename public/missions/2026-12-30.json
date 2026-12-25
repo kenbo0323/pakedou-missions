@@ -1,0 +1,1273 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-30",
+    "number": 101,
+    "difficulty": 3,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "dns_office",
+    "faultIds": [
+        "cable_unplugged",
+        "dns_record_missing"
+    ],
+    "concepts": [
+        "physical-link",
+        "dns",
+        "a-record"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Design",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.22.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.22.254",
+                    "dnsServer": "10.0.18.53",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Office",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Edge",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.22.254",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.18.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Rack",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-dns1": {
+                "id": "dev-dns1",
+                "type": "DNS_SERVER",
+                "name": "DNS-Internal",
+                "x": 80.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-dns1-p0",
+                        "index": 0,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.18.53",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p1",
+                        "index": 1,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p2",
+                        "index": 2,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-dns1-p3",
+                        "index": 3,
+                        "deviceId": "dev-dns1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.18.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Wiki-01",
+                "x": 320.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.18.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.18.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-dns1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-dns1",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p2",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "domain_http",
+                "method": "GET",
+                "path": "/",
+                "body": "",
+                "domain": "intranet.example.org"
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "The Intranet Wiki That Won't Load",
+            "story": "The design team says Wiki-01's intranet page has been unreachable from PC-Design since this morning. Typing the site's name gets nothing back, and nobody has changed their workflow.",
+            "objective": "Restore PC-Design's ability to reach intranet.example.org by name.",
+            "hints": [
+                "The request from PC-Design never gets past Switch-Office toward Router-Edge, and separately, DNS-Internal never returns a usable answer for the site name.",
+                "The link between Switch-Office and Router-Edge is physically disconnected, and DNS-Internal has no entry mapping intranet.example.org to Wiki-01's address.",
+                "Attach a cable between Switch-Office and Router-Edge, then add an A record on DNS-Internal mapping intranet.example.org to 10.0.18.1."
+            ],
+            "explanation": "Name resolution needs both a working path to the DNS server and a correct record on it. A severed link stops any traffic from leaving the office segment, while a missing A record leaves the DNS server unable to answer even once reachable. Both must be fixed for browsing by name to succeed."
+        },
+        "ja": {
+            "title": "読み込めない社内Wiki",
+            "story": "デザインチームから、今朝からPC-DesignでWiki-01の社内ページにアクセスできないと報告がありました。サイト名を入力しても何も返ってこず、誰も作業手順を変えていないとのことです。",
+            "objective": "PC-Designがintranet.example.orgに名前でアクセスできるよう復旧してください。",
+            "hints": [
+                "PC-Designからのリクエストは、Switch-OfficeからRouter-Edgeへ先に進めていません。また別の問題として、DNS-Internalがそのサイト名に対して有効な回答を返していません。",
+                "Switch-OfficeとRouter-Edge間のリンクが物理的に切断されています。さらに、DNS-Internalにはintranet.example.orgをWiki-01のアドレスに対応付けるエントリがありません。",
+                "Switch-OfficeとRouter-Edgeの間にケーブルを接続し、さらにDNS-Internalにintranet.example.orgを10.0.18.1に対応付けるAレコードを追加してください。"
+            ],
+            "explanation": "名前解決には、DNSサーバーへの正常な経路と、そこに正しいレコードが登録されていることの両方が必要です。リンクが切断されていると、オフィスのセグメントから一切の通信が外に出られません。また、Aレコードが存在しないと、たとえ到達できてもDNSサーバーは回答できません。名前での閲覧を成功させるには、両方を修正する必要があります。"
+        },
+        "zh-CN": {
+            "title": "无法加载的内网Wiki",
+            "story": "设计团队报告说自今天上午以来，PC-Design 无法访问 Wiki-01 的内网页面。输入网站名称后没有任何响应，而且没有人改变过工作流程。",
+            "objective": "恢复 PC-Design 通过名称访问 intranet.example.org 的能力。",
+            "hints": [
+                "来自 PC-Design 的请求从未通过 Switch-Office 到达 Router-Edge，同时 DNS-Internal 也从未为该网站名称返回可用答案。",
+                "Switch-Office 和 Router-Edge 之间的链路在物理上已断开，DNS-Internal 没有将 intranet.example.org 映射到 Wiki-01 地址的条目。",
+                "在 Switch-Office 和 Router-Edge 之间连接一条网线，然后在 DNS-Internal 上添加一条 A 记录，将 intranet.example.org 映射到 10.0.18.1。"
+            ],
+            "explanation": "名称解析既需要到 DNS 服务器的工作路径，也需要该服务器上的正确记录。断裂的链路会阻止任何流量离开办公室网段，而缺失的 A 记录会导致 DNS 服务器即使可到达也无法给出答复。两者都必须修复才能通过名称成功浏览。"
+        },
+        "zh-TW": {
+            "title": "無法載入的內網Wiki",
+            "story": "設計團隊報告說自今天上午以來，PC-Design 無法存取 Wiki-01 的內網頁面。輸入網站名稱後沒有任何回應，而且沒有人改變過工作流程。",
+            "objective": "恢復 PC-Design 通過名稱存取 intranet.example.org 的能力。",
+            "hints": [
+                "來自 PC-Design 的要求從未通過 Switch-Office 到達 Router-Edge，同時 DNS-Internal 也從未為該網站名稱返回可用答案。",
+                "Switch-Office 和 Router-Edge 之間的連結在物理上已斷開，DNS-Internal 沒有將 intranet.example.org 對應到 Wiki-01 位址的項目。",
+                "在 Switch-Office 和 Router-Edge 之間連接一條網線，然後在 DNS-Internal 上新增一筆 A 記錄，將 intranet.example.org 對應到 10.0.18.1。"
+            ],
+            "explanation": "名稱解析既需要到 DNS 伺服器的工作路徑，也需要該伺服器上的正確記錄。斷裂的連結會阻止任何流量離開辦公室網段，而缺失的 A 記錄會導致 DNS 伺服器即使可到達也無法給出答覆。兩者都必須修復才能通過名稱成功瀏覽。"
+        },
+        "ko": {
+            "title": "로드되지 않는 인트라넷 Wiki",
+            "story": "설계팀은 오늘 아침부터 PC-Design에서 Wiki-01의 인트라넷 페이지에 접근할 수 없다고 보고했습니다. 사이트 이름을 입력해도 아무 응답이 없으며, 누구도 업무 흐름을 변경하지 않았습니다.",
+            "objective": "PC-Design이 intranet.example.org에 이름으로 접근할 수 있도록 복구합니다.",
+            "hints": [
+                "PC-Design의 요청이 Switch-Office에서 Router-Edge로 가지 못하고, 별도로 DNS-Internal도 사이트 이름에 대한 사용 가능한 답변을 반환하지 않습니다.",
+                "Switch-Office와 Router-Edge 사이의 링크가 물리적으로 끊어져 있으며, DNS-Internal에 intranet.example.org를 Wiki-01의 주소로 매핑하는 항목이 없습니다.",
+                "Switch-Office와 Router-Edge 사이에 케이블을 연결한 후, DNS-Internal에 intranet.example.org를 10.0.18.1로 매핑하는 A 레코드를 추가합니다."
+            ],
+            "explanation": "이름 해석은 DNS 서버로의 작동하는 경로와 그 서버의 올바른 레코드가 모두 필요합니다. 끊어진 링크는 사무실 세그먼트에서 나가는 모든 트래픽을 차단하고, 누락된 A 레코드는 DNS 서버가 도달 가능해도 답변할 수 없게 합니다. 이름으로 성공적으로 탐색하려면 둘 다 수정해야 합니다."
+        },
+        "es": {
+            "title": "La Wiki de Intranet que No Carga",
+            "story": "El equipo de diseño reporta que desde esta mañana, la página intranet de Wiki-01 es inaccesible desde PC-Design. Escribir el nombre del sitio no devuelve nada, y nadie ha cambiado su flujo de trabajo.",
+            "objective": "Restaurar la capacidad de PC-Design para alcanzar intranet.example.org por nombre.",
+            "hints": [
+                "La solicitud de PC-Design nunca llega más allá de Switch-Office hacia Router-Edge, y por separado, DNS-Internal nunca devuelve una respuesta utilizable para el nombre del sitio.",
+                "El enlace entre Switch-Office y Router-Edge está desconectado físicamente, y DNS-Internal no tiene una entrada que asigne intranet.example.org a la dirección de Wiki-01.",
+                "Conecte un cable entre Switch-Office y Router-Edge, luego agregue un registro A en DNS-Internal que asigne intranet.example.org a 10.0.18.1."
+            ],
+            "explanation": "La resolución de nombres requiere tanto una ruta funcional al servidor DNS como un registro correcto en él. Un enlace severo impide que cualquier tráfico salga del segmento de oficina, mientras que un registro faltante deja al servidor DNS incapaz de responder incluso una vez que sea alcanzable. Ambos deben repararse para que la navegación por nombre sea exitosa."
+        },
+        "pt-BR": {
+            "title": "A Wiki da Intranet que Não Carrega",
+            "story": "O time de design relata que desde esta manhã, a página intranet do Wiki-01 está inacessível de PC-Design. Digitar o nome do site não retorna nada, e ninguém alterou seu fluxo de trabalho.",
+            "objective": "Restaurar a capacidade de PC-Design alcançar intranet.example.org pelo nome.",
+            "hints": [
+                "A solicitação de PC-Design nunca passa além de Switch-Office em direção a Router-Edge, e separadamente, DNS-Internal nunca retorna uma resposta utilizável para o nome do site.",
+                "O link entre Switch-Office e Router-Edge está fisicamente desconectado, e DNS-Internal não tem uma entrada mapeando intranet.example.org para o endereço de Wiki-01.",
+                "Conecte um cabo entre Switch-Office e Router-Edge, depois adicione um registro A em DNS-Internal mapeando intranet.example.org para 10.0.18.1."
+            ],
+            "explanation": "A resolução de nomes precisa tanto de um caminho funcional para o servidor DNS quanto de um registro correto nele. Um link rompido impede qualquer tráfego de sair do segmento de escritório, enquanto um registro ausente deixa o servidor DNS incapaz de responder mesmo uma vez alcançável. Ambos devem ser corrigidos para que a navegação pelo nome seja bem-sucedida."
+        },
+        "de": {
+            "title": "Das Intranet-Wiki, das nicht lädt",
+            "story": "Das Design-Team teilt mit, dass die Intranet-Seite von Wiki-01 seit heute Morgen von PC-Design aus unerreichbar ist. Die Eingabe des Seitennamens führt zu keiner Antwort, und niemand hat seinen Workflow geändert.",
+            "objective": "Stelle PC-Design die Fähigkeit wieder her, intranet.example.org namentlich zu erreichen.",
+            "hints": [
+                "Die Anfrage von PC-Design kommt über Switch-Office nicht hinaus Richtung Router-Edge, und separate davon liefert DNS-Internal keine brauchbare Antwort für den Seitennamen.",
+                "Die Verbindung zwischen Switch-Office und Router-Edge ist physisch unterbrochen, und DNS-Internal hat keinen Eintrag, der intranet.example.org auf die Adresse von Wiki-01 abbildet.",
+                "Verbinde ein Kabel zwischen Switch-Office und Router-Edge, und füge dann einen A-Eintrag auf DNS-Internal hinzu, der intranet.example.org auf 10.0.18.1 abbildet."
+            ],
+            "explanation": "Namensauflösung benötigt sowohl einen funktionierenden Pfad zum DNS-Server als auch einen korrekten Eintrag darauf. Eine unterbrochene Verbindung blockiert jeglichen Datenverkehr, der das Office-Segment verlässt, während ein fehlender A-Eintrag den DNS-Server daran hindert zu antworten, selbst wenn er erreichbar ist. Beide müssen behoben werden, damit das Durchsuchen nach Name funktioniert."
+        },
+        "fr": {
+            "title": "Le Wiki Intranet qui ne charge pas",
+            "story": "L'équipe de conception signale que la page intranet de Wiki-01 est inaccessible depuis PC-Design depuis ce matin. Taper le nom du site ne retourne rien, et personne n'a modifié son flux de travail.",
+            "objective": "Restaurer la capacité de PC-Design à atteindre intranet.example.org par nom.",
+            "hints": [
+                "La requête depuis PC-Design ne dépasse jamais Switch-Office en direction du Router-Edge, et indépendamment, DNS-Internal ne retourne aucune réponse utilisable pour le nom du site.",
+                "Le lien entre Switch-Office et Router-Edge est physiquement déconnecté, et DNS-Internal n'a pas d'entrée mappant intranet.example.org à l'adresse de Wiki-01.",
+                "Branchez un câble entre Switch-Office et Router-Edge, puis ajoutez un enregistrement A sur DNS-Internal mappant intranet.example.org à 10.0.18.1."
+            ],
+            "explanation": "La résolution de noms nécessite à la fois un chemin fonctionnel vers le serveur DNS et un enregistrement correct sur celui-ci. Une liaison coupée arrête tout trafic quittant le segment bureau, tandis qu'un enregistrement manquant empêche le serveur DNS de répondre même une fois accessible. Les deux doivent être corrigés pour que la navigation par nom réussisse."
+        },
+        "hi": {
+            "title": "इंट्रानेट विकी जो लोड नहीं हो रही है",
+            "story": "डिज़ाइन टीम कहती है कि Wiki-01 का इंट्रानेट पेज आज सुबह से PC-Design से पहुंचने योग्य नहीं है। साइट का नाम टाइप करने पर कोई जवाब नहीं मिल रहा, और किसी ने अपना वर्कफ़्लो नहीं बदला है।",
+            "objective": "PC-Design की intranet.example.org तक नाम से पहुंचने की क्षमता को बहाल करें।",
+            "hints": [
+                "PC-Design से अनुरोध Switch-Office को कभी Router-Edge की ओर पार नहीं करता, और अलग से, DNS-Internal साइट के नाम के लिए कोई उपयोगी उत्तर नहीं देता है।",
+                "Switch-Office और Router-Edge के बीच का लिंक शारीरिक रूप से डिस्कनेक्ट है, और DNS-Internal के पास intranet.example.org को Wiki-01 के पते से मैप करने की कोई प्रविष्टि नहीं है।",
+                "Switch-Office और Router-Edge के बीच एक केबल संलग्न करें, फिर DNS-Internal पर एक A रिकॉर्ड जोड़ें जो intranet.example.org को 10.0.18.1 से मैप करता है।"
+            ],
+            "explanation": "नाम समाधान को DNS सर्वर के लिए एक कार्यशील पथ और उस पर एक सही रिकॉर्ड दोनों की आवश्यकता है। एक विच्छिन्न लिंक कार्यालय सेगमेंट को छोड़ने वाली किसी भी ट्रैफिक को रोकता है, जबकि एक गायब A रिकॉर्ड DNS सर्वर को पहुंचने योग्य होने पर भी जवाब देने में असमर्थ बनाता है। ब्राउज़िंग के लिए नाम सफल होने के लिए दोनों को ठीक करना चाहिए।"
+        },
+        "id": {
+            "title": "Wiki Intranet yang Tidak Mau Memuat",
+            "story": "Tim desain mengatakan halaman intranet Wiki-01 tidak dapat diakses dari PC-Design sejak pagi ini. Mengetik nama situs tidak menghasilkan apa-apa, dan tidak ada yang mengubah alur kerja mereka.",
+            "objective": "Pulihkan kemampuan PC-Design untuk menjangkau intranet.example.org berdasarkan nama.",
+            "hints": [
+                "Permintaan dari PC-Design tidak pernah melewati Switch-Office menuju Router-Edge, dan terpisah dari itu, Server DNS-Internal tidak mengembalikan jawaban yang dapat digunakan untuk nama situs.",
+                "Tautan antara Switch-Office dan Router-Edge terputus secara fisik, dan DNS-Internal tidak memiliki entri yang memetakan intranet.example.org ke alamat Wiki-01.",
+                "Pasang kabel antara Switch-Office dan Router-Edge, lalu tambahkan record A pada DNS-Internal yang memetakan intranet.example.org ke 10.0.18.1."
+            ],
+            "explanation": "Resolusi nama memerlukan jalur yang berfungsi ke Server DNS dan catatan yang benar di dalamnya. Tautan yang terputus menghentikan lalu lintas apa pun yang meninggalkan segmen kantor, sedangkan catatan A yang hilang membuat Server DNS tidak dapat menjawab bahkan setelah dapat dijangkau. Keduanya harus diperbaiki agar penjelajahan berdasarkan nama berhasil."
+        },
+        "ru": {
+            "title": "Интранет-вики, который не загружается",
+            "story": "Команда дизайнеров сообщает, что страница интранета Wiki-01 недоступна с PC-Design с этого утра. Ввод имени сайта не дает никакого результата, и никто не изменял свой рабочий процесс.",
+            "objective": "Восстановите способность PC-Design достичь intranet.example.org по имени.",
+            "hints": [
+                "Запрос с PC-Design никогда не проходит через Switch-Office в сторону Router-Edge, и отдельно DNS-Internal не возвращает полезный ответ на имя сайта.",
+                "Канал между Switch-Office и Router-Edge физически разорван, и DNS-Internal не имеет записи, отображающей intranet.example.org на адрес Wiki-01.",
+                "Подключите кабель между Switch-Office и Router-Edge, затем добавьте A-запись на DNS-Internal, отображающую intranet.example.org на 10.0.18.1."
+            ],
+            "explanation": "Разрешение имен требует как рабочего пути к DNS-серверу, так и правильной записи на нём. Разорванный канал блокирует весь трафик, покидающий офисный сегмент, а отсутствующая A-запись не позволяет DNS-серверу ответить даже при наличии доступности. Оба должны быть исправлены для успешного просмотра по имени."
+        },
+        "it": {
+            "title": "L'intranet wiki che non si carica",
+            "story": "Il team di design dice che la pagina intranet di Wiki-01 è irraggiungibile da PC-Design da questa mattina. Digitando il nome del sito non riceve risposta, e nessuno ha modificato il proprio flusso di lavoro.",
+            "objective": "Ripristina la capacità di PC-Design di raggiungere intranet.example.org per nome.",
+            "hints": [
+                "La richiesta da PC-Design non passa mai oltre Switch-Office verso Router-Edge, e separatamente, DNS-Internal non restituisce una risposta valida per il nome del sito.",
+                "Il collegamento tra Switch-Office e Router-Edge è fisicamente scollegato, e DNS-Internal non ha alcuna voce che mappa intranet.example.org all'indirizzo di Wiki-01.",
+                "Collega un cavo tra Switch-Office e Router-Edge, quindi aggiungi un record A su DNS-Internal che mappa intranet.example.org a 10.0.18.1."
+            ],
+            "explanation": "La risoluzione dei nomi richiede sia un percorso funzionante verso il Server DNS che un record corretto su di esso. Un collegamento reciso impedisce a qualsiasi traffico di lasciare il segmento dell'ufficio, mentre un record A mancante lascia il Server DNS incapace di rispondere anche una volta raggiungibile. Entrambi devono essere corretti affinché la navigazione per nome abbia successo."
+        },
+        "tr": {
+            "title": "Yüklenmeyen İntranet Wiki",
+            "story": "Tasarım ekibi, Wiki-01'in intranet sayfasına bu sabahtan beri PC-Design'dan ulaşılamadığını söylüyor. Site adı yazıldığında hiçbir yanıt alınmıyor ve kimse iş akışını değiştirmemiş.",
+            "objective": "PC-Design'ın intranet.example.org adıyla erişim yeteneğini geri yükleyin.",
+            "hints": [
+                "PC-Design'dan gelen istek asla Switch-Office'i geçerek Router-Edge'e ulaşmıyor ve ayrıca DNS-Internal site adı için kullanılabilir bir yanıt dönmüyor.",
+                "Switch-Office ile Router-Edge arasındaki bağlantı fiziksel olarak kopuk durumdadır ve DNS-Internal'in intranet.example.org'u Wiki-01'in adresine eşleyen bir kaydı yoktur.",
+                "Switch-Office ile Router-Edge arasında bir kablo takın, ardından DNS-Internal'e intranet.example.org'u 10.0.18.1'e eşleyen bir A kaydı ekleyin."
+            ],
+            "explanation": "Alan adı çözümlemesi, hem DNS Sunucusuna çalışan bir yolu hem de üzerinde doğru bir kaydı gerektirir. Kopuk bir bağlantı, ofis segmentinden hiçbir trafiğin çıkmasını engeller, eksik bir A kaydı ise DNS Sunucusu ulaşılabilir olsa bile yanıt verememesine neden olur. İsim tabanlı gezinmenin başarılı olması için her ikisi de düzeltilmelidir."
+        },
+        "th": {
+            "title": "ไทรเวิร์ค Wiki ที่ไม่โหลด",
+            "story": "ทีมออกแบบบอกว่าหน้า intranet ของ Wiki-01 ไม่สามารถเข้าถึงได้จาก PC-Design ตั้งแต่เช้านี้ การพิมพ์ชื่อไซต์ไม่ได้รับการตอบกลับใด ๆ และไม่มีใครเปลี่ยนขั้นตอนการทำงาน",
+            "objective": "คืนความสามารถให้ PC-Design เข้าถึง intranet.example.org ตามชื่อได้",
+            "hints": [
+                "คำขอจาก PC-Design ไม่เคยผ่าน Switch-Office ไปยัง Router-Edge และแยกต่างหาก DNS-Internal ไม่ส่งคำตอบที่ใช้งานได้สำหรับชื่อไซต์",
+                "ลิงก์ระหว่าง Switch-Office และ Router-Edge ถูกตัดการเชื่อมต่อทางกายภาพ และ DNS-Internal ไม่มีรายการแมป intranet.example.org ไปยังที่อยู่ของ Wiki-01",
+                "เชื่อมต่อสายเคเบิลระหว่าง Switch-Office และ Router-Edge จากนั้นเพิ่มระเบียน A บน DNS-Internal แมป intranet.example.org ไปยัง 10.0.18.1"
+            ],
+            "explanation": "การแก้ไขชื่อต้องใช้ทั้งเส้นทางการทำงานไปยังเซิร์ฟเวอร์ DNS และระเบียนที่ถูกต้องบนนั้น ลิงก์ที่ขาดแบ่งป้องกันการรับส่งข้อมูลใด ๆ จากการออกจากส่วนสำนักงาน ขณะที่ระเบียน A ที่หายไปทำให้เซิร์ฟเวอร์ DNS ไม่สามารถตอบได้แม้ว่าจะเข้าถึงได้ ทั้งสองอย่างต้องแก้ไขเพื่อให้การท่องเว็บตามชื่อสำเร็จ"
+        },
+        "af": {
+            "title": "Die intranet wiki wat nie laai nie",
+            "story": "Die ontwerp-span sê dat Wiki-01 se intranet-bladsy onbereikbaar is van PC-Design af vanoggend. Die webbladsy se naam intik oplewer geen reaksie nie, en niemand het sy werksvloei verander nie.",
+            "objective": "Herstel PC-Design se vermoë om intranet.example.org по naam te bereik.",
+            "hints": [
+                "Die versoek van PC-Design kom nooit verby Switch-Office na Router-Edge nie, en apart daarvan, DNS-Internal gee geen bruikbare antwoord vir die webbladsy se naam nie.",
+                "Die skakel tussen Switch-Office en Router-Edge is fisies losgemaak, en DNS-Internal het geen inskrywing wat intranet.example.org na Wiki-01 se adres karteer nie.",
+                "Heg 'n kabel tussen Switch-Office en Router-Edge vas, en voeg dan 'n A-rekord op DNS-Internal by wat intranet.example.org na 10.0.18.1 karteer."
+            ],
+            "explanation": "Naamoplossing benodig beide 'n werkende pad na die DNS-bediener en 'n korrekte rekord daarop. 'n Versnelde skakel verhoed dat enige verkeer die kantoorafdeling verlaat, terwyl 'n ontbrekende A-rekord die DNS-bediener onbekwaam laat om antwoord te gee selfs wanneer dit bereikbaar is. Albei moet reggestel word sodat bladsy-navigering op naam kan slaag."
+        },
+        "am": {
+            "title": "ሚዛን ሳይወርድ ዊኪ",
+            "story": "የዲዛይን ቡድኑ ይላል Wiki-01 ዋና ገጽ ከዛ ጀምሮ ከPC-Design ሊደርሰው አልቻለም። ድረ ገጹ ስም ሲተይፉ ምንም ምላሽ አይመጣም፣ እና ማንም የስራ ሂደታቸውን አልቀየረም።",
+            "objective": "PC-Design ወደ intranet.example.org በስም መድረስ ፈቃድ ዳግም ያስገኙ።",
+            "hints": [
+                "ከPC-Design የሚመጣው ጥያቄ ወደ Switch-Office በላይ ወደ Router-Edge አያልፍም፤ እና ተለይቶ፤ DNS-Internal ለድረ ገጹ ስም ተቀባይነት ያለው ምላሽ አያመጣም።",
+                "Switch-Office ና Router-Edge መካከል ያለ ተያያዥ አካላዊ ቋንቋ ተቋርጧል፤ እና DNS-Internal ምንም intranet.example.org ወደ Wiki-01 አድራሻ የሚቀላቀል ምዝግብ የለበትም።",
+                "Switch-Office ና Router-Edge መካከል ገመድ ያያይዙ፤ ከዚያ በDNS-Internal ላይ intranet.example.org ወደ 10.0.18.1 የሚቀላቀል A ምዝግብ ያክሉ።"
+            ],
+            "explanation": "ስም ትርጉም ወደ DNS ሪ ሰርভር ስራ ያለ መንገድ እና ንቁ መዝገብ ሁለቱንም ያስፈልጋል። በተቋረጠ ተያያዥ አውሮፕላን ክፍል ማንኛውንም ትራፊክ ይከላከላል፣ የጎደለ A ምዝግብ DNS ሪ ሰርভር እንኳን ሊደርሰው ቢቻልም መልስ ሊሰጥ አይችልም። ወደ ስም ብርሳ ለ ተወኃ ሁለቱም ተስተካክል መሆን አለበት።"
+        },
+        "ar": {
+            "title": "ويكي الإنترانت التي لن تحمل",
+            "story": "تقول فريق التصميم أن صفحة الإنترانت على Wiki-01 لا يمكن الوصول إليها من PC-Design منذ هذا الصباح. كتابة اسم الموقع لا تحصل على أي شيء، ولم يغير أحد مسار عملهم.",
+            "objective": "استعد قدرة PC-Design على الوصول إلى intranet.example.org بالاسم.",
+            "hints": [
+                "الطلب من PC-Design لا يتجاوز أبداً Switch-Office باتجاه Router-Edge، وبشكل منفصل، DNS-Internal لا يعود إجابة قابلة للاستخدام لاسم الموقع.",
+                "الرابط بين Switch-Office و Router-Edge منقطع فعليًا، و DNS-Internal لا يحتوي على إدخال يربط intranet.example.org بعنوان Wiki-01.",
+                "أرفق كبلاً بين Switch-Office و Router-Edge، ثم أضف سجل A على DNS-Internal يربط intranet.example.org بـ 10.0.18.1."
+            ],
+            "explanation": "يتطلب حل الأسماء كلاً من مسار عمل إلى خادم DNS وسجل صحيح عليه. رابط مقطوع يوقف أي حركة مرور عن مغادرة جزء المكتب، بينما السجل A المفقود يترك خادم DNS غير قادر على الإجابة حتى لو كان قابلاً للوصول. يجب إصلاح كليهما لكي ينجح التصفح بالاسم."
+        },
+        "az": {
+            "title": "Yüklənməyən İntranet Viki",
+            "story": "Dizayn əmrə göstərir ki, Wiki-01 intranet səhifəsi bu səhərdən bəri PC-Design-dən əlçatmaz olmuşdur. Saytın adını yazmaq heç nə qaytarmır və heç kim iş prosesini dəyişməyib.",
+            "objective": "PC-Design-ın intranet.example.org-a ad üzrə çatma imkanını bərpa edin.",
+            "hints": [
+                "PC-Design-dan gələn sorğu Switch-Office-dən Router-Edge istiqamətinə heç vaxt keçmir və ayrıca DNS-Internal sayt adı üçün istifadəyə yararlı cavab qaytarmır.",
+                "Switch-Office ilə Router-Edge arasındakı bağlantı fiziki olaraq kəsilmişdir və DNS-Internal-də intranet.example.org-ı Wiki-01-in ünvanına xəritələyən heç bir qeyd yoxdur.",
+                "Switch-Office ilə Router-Edge arasına kabel bağlayın, sonra DNS-Internal-də intranet.example.org-ı 10.0.18.1-ə xəritələyən A qeydi əlavə edin."
+            ],
+            "explanation": "Ad həlli həm DNS serverin işləyən yolu, həm də üzərində düzgün qeydi tələb edir. Kəsilmiş bağlantı ofis seqmentindən heç bir trafikə uzaq qalib gəlir, fakat A qeydi çatışmazlığı DNS serverin əlçatan olduğu halda da cavab verə bilinməməsini tərk edir. Ad üzrə brauzinq uğurlu olmaq üçün hər ikisi düzəldilməlidir."
+        },
+        "be": {
+            "title": "Інтранет-вікі, што не загружаецца",
+            "story": "Каманда дызайнаў кажа, што інтранет-старонка Wiki-01 недаступна з PC-Design с самага раніцы. Пры набое імёны сайта вяртаецца ніш, і ніхто не змяніў свой рабочы працэс.",
+            "objective": "Аднавіць магчымасць PC-Design дасягаць intranet.example.org па імені.",
+            "hints": [
+                "Запыт з PC-Design никога не адбывае Switch-Office у бок Router-Edge, і асобна, DNS-Internal не вяртае прыдатны адказ для імені сайта.",
+                "Сувязь паміж Switch-Office і Router-Edge фізічна разарвана, і DNS-Internal не мае запісу, што звязывае intranet.example.org з адрасам Wiki-01.",
+                "Падлучыце кабель паміж Switch-Office і Router-Edge, потым дадайце запіс A на DNS-Internal, што звязвае intranet.example.org з 10.0.18.1."
+            ],
+            "explanation": "Разрушэнне імён патрабуе і работаючага маршруту да DNS-сервера, і правільнага запісу на ім. Разарваная сувязь прыпынявае любы трафік ад выхаду з сегмента офіса, а адсутны запіс A астаўляе DNS-сервер неспособным адказаць нават пры даступнасці. Абодва павінны быць папраўлены, каб браўзінг па імені быў паспяховы."
+        },
+        "bg": {
+            "title": "Интранет вики, който не се зарежда",
+            "story": "Екипът за дизайн казва, че интранет страницата на Wiki-01 е недостъпна от PC-Design от тази сутрин. Въвеждането на име на сайта не върши резултат, и никой не е променил своя работен процес.",
+            "objective": "Възстановете способността на PC-Design да достига intranet.example.org по име.",
+            "hints": [
+                "Заявката от PC-Design никога не преминава Switch-Office към Router-Edge, и отделно, DNS-Internal не връща използваем отговор за име на сайта.",
+                "Връзката между Switch-Office и Router-Edge е физически прекъсната, и DNS-Internal няма запис, който картографира intranet.example.org към адреса на Wiki-01.",
+                "Свържете кабел между Switch-Office и Router-Edge, след това добавете A запис на DNS-Internal, който картографира intranet.example.org към 10.0.18.1."
+            ],
+            "explanation": "Разрешаването на имена изисква както работещ маршрут към DNS сервъра, така и правилен запис на него. Прекъсната връзка спира всеки трафик от напускане на офісния сегмент, докато липсващ A запис оставя DNS сервъра неспособен да отговори дори когато е достъпен. И двата трябва да бъдат поправени, за да успее браузърането по име."
+        },
+        "bn": {
+            "title": "ইন্ট্রানেট উইকি যা লোড হচ্ছে না",
+            "story": "ডিজাইন টিম বলছে যে Wiki-01-এর ইন্ট্রানেট পৃষ্ঠা সকাল থেকে PC-Design থেকে পৌঁছানো যাচ্ছে না। সাইটের নাম টাইপ করলে কোনো সাড়া পাওয়া যায় না এবং কেউ তাদের কর্মপ্রবাহ পরিবর্তন করেনি।",
+            "objective": "PC-Design থেকে intranet.example.org এর নাম দ্বারা পৌঁছানোর ক্ষমতা পুনরুদ্ধার করুন।",
+            "hints": [
+                "PC-Design থেকে অনুরোধ কখনও Switch-Office থেকে Router-Edge এর দিকে যায় না এবং আলাদাভাবে, DNS-Internal কখনও সাইটের নামের জন্য কোনো ব্যবহারযোগ্য উত্তর ফেরত দেয় না।",
+                "Switch-Office এবং Router-Edge এর মধ্যে লিঙ্কটি শারীরিকভাবে বিচ্ছিন্ন এবং DNS-Internal-এ intranet.example.org কে Wiki-01-এর ঠিকানায় ম্যাপ করার কোনো এন্ট্রি নেই।",
+                "Switch-Office এবং Router-Edge এর মধ্যে একটি তার সংযুক্ত করুন, তারপর DNS-Internal-এ intranet.example.org কে 10.0.18.1-এ ম্যাপ করে একটি A রেকর্ড যোগ করুন।"
+            ],
+            "explanation": "নাম রেজোলিউশনের জন্য DNS সার্ভারের কাছে একটি কার্যকর পথ এবং এতে একটি সঠিক রেকর্ড উভয়ই প্রয়োজন। একটি বিচ্ছিন্ন লিঙ্ক অফিস সেগমেন্ট থেকে যেকোনো ট্রাফিক চলে যেতে বাধা দেয়, যখন একটি অনুপস্থিত A রেকর্ড DNS সার্ভারকে এমনকি পৌঁছানোর পরেও উত্তর দিতে অক্ষম করে তোলে। নাম অনুযায়ী ব্রাউজিং সফল হওয়ার জন্য উভয়ই ঠিক করতে হবে।"
+        },
+        "ca": {
+            "title": "La Wiki intranet que no carrega",
+            "story": "L'equip de disseny diu que la pàgina intranet de Wiki-01 ha estat inaccessible des de PC-Design des d'aquesta matinada. Quan escrius el nom del lloc, no obtens res, i ningú ha canviat el seu flux de treball.",
+            "objective": "Restaura la capacitat de PC-Design per arribar a intranet.example.org pel nom.",
+            "hints": [
+                "La sol·licitud de PC-Design mai va més enllà de Switch-Office cap a Router-Edge, i per separat, DNS-Internal mai no retorna una resposta acceptable per al nom del lloc.",
+                "L'enllaç entre Switch-Office i Router-Edge està desconnectat físicament, i DNS-Internal no té cap entrada que assigni intranet.example.org a l'adreça de Wiki-01.",
+                "Connecta un cable entre Switch-Office i Router-Edge, i després afegeix un registre A a DNS-Internal que assigni intranet.example.org a 10.0.18.1."
+            ],
+            "explanation": "La resolució de noms necessita tant una ruta funcional fins al servidor DNS com un registre correcte en aquest servidor. Un enllaç tallat impedeix que qualsevol trànsit abandoni el segment d'oficina, mentre que un registre A faltant deixa el servidor DNS incapaç de respondre fins i tot una vegada accessible. Tots dos han de ser corregits perquè la navegació pel nom tingui èxit."
+        },
+        "cs": {
+            "title": "Intranetová wiki, která se nenačítá",
+            "story": "Tým designérů říká, že intranetová stránka Wiki-01 je od této rána nedostupná z PC-Design. Zadání názvu webu nepřinese žádný výsledek a nikdo nezměnil svůj pracovní postup.",
+            "objective": "Obnovte schopnost PC-Design dosáhnout intranet.example.org podle názvu.",
+            "hints": [
+                "Požadavek z PC-Design nikdy neprojde Switch-Office směrem k Router-Edge a zvlášť DNS-Internal nikdy nevrátí použitelnou odpověď pro název webu.",
+                "Spojení mezi Switch-Office a Router-Edge je fyzicky odpojeno a DNS-Internal nemá žádnou položku mapující intranet.example.org na adresu Wiki-01.",
+                "Připojte kabel mezi Switch-Office a Router-Edge, poté na DNS-Internal přidejte A záznam mapující intranet.example.org na 10.0.18.1."
+            ],
+            "explanation": "Překlad názvů vyžaduje jak funkční cestu k DNS serveru, tak správný záznam na něm. Přerušená linka zabrání jakémukoli provozu opustit kancelářský segment, zatímco chybějící A záznam zanechá DNS server neschopný odpovědět i po dosažení. Oba musí být opraveny, aby procházení podle názvu uspělo."
+        },
+        "da": {
+            "title": "Intranet-wikien som ikke indlæses",
+            "story": "Designholdet siger, at intranetside for Wiki-01 har været utilgængelig fra PC-Design siden i morges. Når du skriver sidens navn, får du intet tilbage, og ingen har ændret deres arbejdsgang.",
+            "objective": "Gendan PC-Design's evne til at nå intranet.example.org efter navn.",
+            "hints": [
+                "Anmodningen fra PC-Design kommer aldrig videre end Switch-Office mod Router-Edge, og separat returnerer DNS-Internal aldrig et brugbart svar på sidens navn.",
+                "Forbindelsen mellem Switch-Office og Router-Edge er fysisk afbrudt, og DNS-Internal har ingen post, der kortlægger intranet.example.org til Wiki-01's adresse.",
+                "Tilslut et kabel mellem Switch-Office og Router-Edge, og tilføj derefter en A-post på DNS-Internal, der kortlægger intranet.example.org til 10.0.18.1."
+            ],
+            "explanation": "Navneopløsning kræver både en fungerende sti til DNS-serveren og en korrekt post på den. En afbrudt forbindelse stopper al trafik fra at forlade kontorsegmentet, mens en manglende A-post lader DNS-serveren være ude af stand til at svare selv efter at være tilgængelig. Begge skal repareres for at browsing efter navn kan lykkes."
+        },
+        "el": {
+            "title": "Το Wiki intranet που δεν φορτώνει",
+            "story": "Η ομάδα σχεδίασης λέει ότι η σελίδα intranet του Wiki-01 είναι απρόσιτη από το PC-Design αφότου πρωί. Η πληκτρολόγηση του ονόματος του ιστότοπου δεν επιστρέφει τίποτα και κανείς δεν έχει αλλάξει τη ροή εργασίας του.",
+            "objective": "Ανακτήστε την ικανότητα του PC-Design να φτάσει το intranet.example.org ανά όνομα.",
+            "hints": [
+                "Το αίτημα από το PC-Design ποτέ δεν προχωρά πέρα από το Switch-Office προς το Router-Edge, και ξεχωριστά, το DNS-Internal ποτέ δεν επιστρέφει ικανοποιητική απάντηση για το όνομα του ιστότοπου.",
+                "Η σύνδεση μεταξύ Switch-Office και Router-Edge είναι φυσικά αποσυνδεδεμένη και το DNS-Internal δεν έχει καμία καταχώρηση που να αντιστοιχεί intranet.example.org στη διεύθυνση του Wiki-01.",
+                "Συνδέστε ένα καλώδιο μεταξύ Switch-Office και Router-Edge, και στη συνέχεια προσθέστε ένα A record στο DNS-Internal που να αντιστοιχεί intranet.example.org σε 10.0.18.1."
+            ],
+            "explanation": "Η ανάλυση ονομάτων απαιτεί τόσο μια λειτουργική διαδρομή προς τον DNS Server όσο και ένα σωστό record σε αυτό. Ένας κομμένος σύνδεσμος σταματά οποιαδήποτε κυκλοφορία να φεύγει από το τμήμα γραφείου, ενώ ένα record που λείπει αφήνει τον DNS Server ανίκανο να απαντήσει ακόμη και όταν είναι προσβάσιμος. Και τα δύο πρέπει να διορθωθούν για να ολοκληρωθεί επιτυχώς η περιήγηση ανά όνομα."
+        },
+        "et": {
+            "title": "Intranetis olev Wiki, mis ei laadu",
+            "story": "Disainitöötajad ütlevad, et Wiki-01 intranetilehte pole võimalik PC-Design'ist kaudu alates sellest hommikust saada. Saidi nime sisestamine ei anna vastust ja keegi pole oma töövoolu muutnud.",
+            "objective": "Taastage PC-Design'i võimalus jõuda intranet.example.org nimega.",
+            "hints": [
+                "Päringu PC-Design'ist blokeerib Switch-Office ja seda ei suureta Router-Edge suunas, ning eraldi DNS-Internal ei tagasta kasutatavat vastust saidi nime jaoks.",
+                "Ühendus Switch-Office ja Router-Edge vahel on füüsiliselt katkestatud ja DNS-Internal'il pole kirjet, mis intranet.example.org vastendaks Wiki-01 aadressiga.",
+                "Ühendage kaabel Switch-Office ja Router-Edge vahele, seejärel lisage A-kirje DNS-Internal'is, mis vastendab intranet.example.org 10.0.18.1-le."
+            ],
+            "explanation": "Domeenin lahendamine nõuab nii töötavat teed DNS-serverini kui ka õiget kirjet serveris. Katkestatud ühendus takistab mingit liiklust kontorisegmendist väljast, samas puuduvat A-kirje jätab DNS-serveri võimetuks vastama isegi kui see on kättesaadav. Nimed lahendamiseks peavad mõlemad parandamised olema tehtud."
+        },
+        "fa": {
+            "title": "ویکی اینترنتی که بارگیری نمی‌شود",
+            "story": "تیم طراحی می‌گوید صفحه اینترنتی Wiki-01 از صبح امروز از PC-Design قابل دسترسی نیست. تایپ کردن نام سایت پاسخی برنمی‌گرداند و هیچ کس گردش کار خود را تغییر نداده است.",
+            "objective": "توانایی PC-Design برای دسترسی به intranet.example.org را براساس نام بازیابی کنید.",
+            "hints": [
+                "درخواست از PC-Design هرگز از Switch-Office به سوی Router-Edge عبور نمی‌کند و جداگانه، DNS-Internal پاسخ قابل استفاده‌ای برای نام سایت برنمی‌گرداند.",
+                "پیوند بین Switch-Office و Router-Edge از لحاظ فیزیکی قطع شده است و DNS-Internal ورودی نقشه‌برداری intranet.example.org به آدرس Wiki-01 ندارد.",
+                "کابل بین Switch-Office و Router-Edge را متصل کنید، سپس ورودی A در DNS-Internal اضافه کنید که intranet.example.org را به 10.0.18.1 نقشه‌برداری کند."
+            ],
+            "explanation": "تفکیک نام به هم نیاز دارد: مسیری فعال به سرور DNS و ورودی صحیح روی آن. پیوند قطع شده تمام ترافیک را از بخش دفتری باز می‌دارد، اما ورودی گمشده باعث می‌شود سرور DNS حتی وقتی دسترسی‌پذیر است نتواند پاسخ دهد. برای موفقیت تفکیک نام هر دو مورد باید اصلاح شوند."
+        },
+        "fi": {
+            "title": "Intranetin wiki, jota ei voi ladata",
+            "story": "Suunnittelutiimi sanoo, että Wiki-01:n intranetin sivua ei ole saavutettavissa PC-Design-laitteesta aamusta lähtien. Sivuston nimen kirjoittaminen ei tuota vastausta ja kukaan ei ole muuttanut työnkulkuaan.",
+            "objective": "Palauta PC-Design-laitteen kyky saavuttaa intranet.example.org nimellä.",
+            "hints": [
+                "Pyyntö PC-Design-laitteelta ei koskaan pääse Switch-Office-vaihteen yli Router-Edge-suuntaan, ja erikseen DNS-Internal ei palauta käyttökelpoista vastausta sivuston nimelle.",
+                "Yhteys Switch-Office-vaihteen ja Router-Edge-reititimen välillä on fyysisesti katkennut, ja DNS-Internal-palvelimella ei ole merkintää, joka yhdistäisi intranet.example.org -nimen Wiki-01:n osoitteeseen.",
+                "Kytke kaapeli Switch-Office-vaihteen ja Router-Edge-reititimen välille, lisää sitten A-tietue DNS-Internal-palvelimelle, joka yhdistää intranet.example.org -nimen osoitteeseen 10.0.18.1."
+            ],
+            "explanation": "Nimipalvelun ratkaiseminen vaatii sekä toimivaa yhteyttä DNS-palvelimeen että oikean tietueen palvelimella. Katkaistu yhteys estää kaiken liikenteen pois toimistoalueelta, kun taas puuttuva tietue jättää DNS-palvelimen kykenemättömäksi vastaamaan, vaikka se olisi saavutettavissa. Nimiä käyttävä selaaminen onnistuu vain, kun molemmat ongelmat on korjattu."
+        },
+        "fil": {
+            "title": "Ang Intranet Wiki na Hindi Nag-Load",
+            "story": "Sinasabi ng design team na ang intranet page ng Wiki-01 ay hindi maaabot mula sa PC-Design simula nang umaga. Ang pag-type ng pangalan ng site ay walang bumabalik, at walang nagbago sa kanilang workflow.",
+            "objective": "Ibalik ang kakayahan ng PC-Design na maabot ang intranet.example.org sa pamamagitan ng pangalan.",
+            "hints": [
+                "Ang request mula sa PC-Design ay hindi kailanman lampas Switch-Office patungo sa Router-Edge, at sa hiwalay, ang DNS-Internal ay hindi nagbabalik ng ginagamit na sagot para sa pangalan ng site.",
+                "Ang koneksyon sa pagitan ng Switch-Office at Router-Edge ay pisikal na nadiskonekta, at ang DNS-Internal ay walang entry na nagmamapa ng intranet.example.org sa address ng Wiki-01.",
+                "Ikonekta ang kable sa pagitan ng Switch-Office at Router-Edge, pagkatapos magdagdag ng A record sa DNS-Internal na nagmamapa ng intranet.example.org sa 10.0.18.1."
+            ],
+            "explanation": "Ang paglutas ng pangalan ay nangangailangan ng pareho: gumagana ang path sa DNS server at ang tamang record dito. Ang putuning koneksyon ay titigil sa lahat ng trapiko mula umalis ang opisina segment, habang ang nawawalang record ay iiwan ang DNS server na walang kakayahang sumagot kahit maaabot. Parehong dapat ayusin para sa tagumpay ng pag-browse sa pangalan."
+        },
+        "gl": {
+            "title": "A Intranet Wiki Que Non Carga",
+            "story": "O equipo de deseño di que a páxina intranet de Wiki-01 é inaccesible desde PC-Design desde esta mañá. Escribir o nome do sitio non devolve nada, e ninguén mudou o seu fluxo de traballo.",
+            "objective": "Restaurar a capacidade de PC-Design para alcanzar intranet.example.org polo nome.",
+            "hints": [
+                "A solicitude de PC-Design nunca vai máis alá de Switch-Office cara a Router-Edge, e por separado, DNS-Internal non devolve unha resposta utilizable para o nome do sitio.",
+                "A ligazón entre Switch-Office e Router-Edge está fisicamente desconectada, e DNS-Internal non ten entradas que mapeen intranet.example.org ao enderezo de Wiki-01.",
+                "Conecta un cable entre Switch-Office e Router-Edge, e logo engade un rexistro A en DNS-Internal mapeando intranet.example.org a 10.0.18.1."
+            ],
+            "explanation": "A resolución de nomes necesita tanto un camiño funcional cara ao Servidor DNS coma un rexistro correcto nel. Unha ligazón cortada detén calquera tráfico que saia do segmento da oficina, mentres que un rexistro A que falta deixa o Servidor DNS incapaz de responder incluso unha vez que sexa accesible. Ambas deben ser arranxadas para que a navegación polo nome teña éxito."
+        },
+        "gu": {
+            "title": "ઇન્ટ્રાનેટ વિકિ જે લોડ નહીં થાય",
+            "story": "ડિઝાઇન ટીમ કહે છે કે Wiki-01 નું ઇન્ટ્રાનેટ પૃષ્ઠ આ સવારથી PC-Design થી અગમ્ય છે. સાઇટનું નામ લખવાથી કોઈ પણ પ્રતિક્રિયા નથી આવતી, અને કોઈ પણ તેમના વર્કફ્લોમાં ફેરફાર કર્યો નથી.",
+            "objective": "PC-Design ને નામ દ્વારા intranet.example.org સુધી પહોંચવાની ક્ષમતા પુનઃસ્થાપિત કરો.",
+            "hints": [
+                "PC-Design નું વિનંતી Switch-Office થી Router-Edge તરફ કદાચ જતું નથી, અને અલગથી, DNS-Internal સાઇટ નામ માટે ઉપયોગી જવાબ આપતું નથી.",
+                "Switch-Office અને Router-Edge વચ્ચેની લિંક શારીરિક રીતે ડિસ્કનેક્ટ છે, અને DNS-Internal પાસે intranet.example.org ને Wiki-01 નાં સરનામાને મેપ કરનો કોઈ પ્રવેશ નથી.",
+                "Switch-Office અને Router-Edge વચ્ચે કેબલ જોડો, પછી DNS-Internal પર A રેકોર્ડ ઉમેરો intranet.example.org ને 10.0.18.1 માટે મેપ કરતા."
+            ],
+            "explanation": "નામ રિઝોલ્યુશન માટે DNS સર્વર તરફ કામકાજ માર્ગ અને તેના પર સાચો રેકોર્ડ બંને જરૂરી છે. તૂટેલી લિંક કોઈ પણ ટ્રાફિક તેને આફિસ સેગમેન્ટમાંથી બહાર જતું અટકાવે છે, જ્યારે ખોવાયેલ A રેકોર્ડ DNS સર્વરને એક વાર દ્રશ્યમાન પણ પછી જવાબ આપવામાં અક્ષમ કરે છે. નામ દ્વારા બ્રાઉઝિંગ સફળ થવા માટે બંને સુધરવા જોઈએ."
+        },
+        "he": {
+            "title": "ויקי אינטראנט שלא נטען",
+            "story": "צוות העיצוב אומר שדף האינטראנט של Wiki-01 אינו נגיש מ-PC-Design מאז הבוקר. הקלדת שם האתר לא מחזירה כלום, ואף אחד לא שינה את זרימת העבודה שלו.",
+            "objective": "שחזר את היכולת של PC-Design להגיע ל-intranet.example.org לפי שם.",
+            "hints": [
+                "הבקשה מ-PC-Design לעולם לא חוצה את Switch-Office לעבר Router-Edge, וכל כך DNS-Internal לא מחזיר תשובה שימושית לשם האתר.",
+                "הקישור בין Switch-Office ו-Router-Edge מנותק מבחינה פיזית, ו-DNS-Internal אין ערך המפה intranet.example.org לכתובת של Wiki-01.",
+                "חבר כבל בין Switch-Office ו-Router-Edge, ואז הוסף רשומת A ב-DNS-Internal המפה intranet.example.org ל-10.0.18.1."
+            ],
+            "explanation": "פתרון שמות דורש גם נתיב עובד לשרת ה-DNS וגם רשומה נכונה עליו. קישור שבור עוצר כל תנועה מעזבת את קטע הרשת של המשרד, בעוד שרשומת A חסרה משאירה את שרת ה-DNS בלתי מסוגל לענות גם ברגע שהוא נגיש. יש לתקן את שניהם כדי שגלישה לפי שם תצליח."
+        },
+        "hr": {
+            "title": "Intranet Wiki koji se ne učitava",
+            "story": "Dizajnerski tim kaže da je intranetna stranica Wiki-01 nedostižna s PC-Design od jutros. Pisanje imena stranice ništa ne vraća, i nitko nije promijenio svoj radni tijek.",
+            "objective": "Obnovite mogućnost PC-Design da dosegne intranet.example.org prema imenu.",
+            "hints": [
+                "Zahtjev s PC-Design nikada ne ide dalje od Switch-Office prema Router-Edge, i odvojeno, DNS-Internal ne vraća upotrebljiv odgovor za naziv stranice.",
+                "Veza između Switch-Office i Router-Edge je fizički prekinuta, a DNS-Internal nema unosa koji mapira intranet.example.org na adresu Wiki-01.",
+                "Priključite kabel između Switch-Office i Router-Edge, zatim dodajte A zapis na DNS-Internal mapiranja intranet.example.org na 10.0.18.1."
+            ],
+            "explanation": "Razrada imena zahtijeva i radnu putanju prema DNS serveru i ispravan zapis na njemu. Prekinuta veza zaustavlja sav promet koji napušta uredski segment, dok nedostajući A zapis ostavlja DNS server neuspješan u odgovoru čak i nakon što je dostižan. Oba moraju biti ispravljena kako bi pretraživanje po imenu uspjelo."
+        },
+        "hu": {
+            "title": "Az intranet Wiki, amely nem töltődik be",
+            "story": "A tervező csapat azt mondja, hogy a Wiki-01 intranetes oldala ma reggel óta nem érhető el a PC-Design-ből. Az oldal nevének begépelése semmit sem ad vissza, és senki sem módosította a munkafolyamatát.",
+            "objective": "Állítsa vissza a PC-Design azon képességét, hogy név szerint elérje az intranet.example.org webhelyet.",
+            "hints": [
+                "A PC-Design kérése soha nem jut túl a Switch-Office-on a Router-Edge felé, és külön-külön, a DNS-Internal nem ad hasznos választ az oldal nevére.",
+                "A Switch-Office és a Router-Edge közötti kapcsolat fizikailag szétkapcsolt, és a DNS-Internal-nek nincs olyan bejegyzése, amely az intranet.example.org-ot a Wiki-01 címére térképezi.",
+                "Csatlakoztasson egy kábelt a Switch-Office és a Router-Edge közé, majd adjon hozzá egy A rekordot a DNS-Internal-en, amely az intranet.example.org-ot a 10.0.18.1-re térképezi."
+            ],
+            "explanation": "A névfeloldáshoz szükséges mind a DNS-szerver felé vezető működő útvonal, mind egy helyes bejegyzés rajta. A szétszakadt kapcsolat megállítja az összes forgalmat, amely elhagyja az iroda szegmensét, miközben egy hiányzó A rekord lehetetlenné teszi a DNS-szerver számára, hogy még akkor is válaszoljon, ha elérhető. Mindkettőt meg kell javítani ahhoz, hogy a név szerinti böngészés sikeres legyen."
+        },
+        "hy": {
+            "title": "Ինտրանետ Wiki-ը, որը չի բեռնվում",
+            "story": "Դիզայն թիմը ասում է, որ Wiki-01-ի ինտրանետ էջը անհասանելի է PC-Design-ից այսօր առավոտից։ Կայքի անունը մուտքագրելը արդյունք չի տալիս, և никто չի փոխել իրենց աշխատանքային գործընթացը։",
+            "objective": "Վերականգնել PC-Design-ի կարողությունը հասնել intranet.example.org անունով:",
+            "hints": [
+                "PC-Design-ից հարցումը երբեք Switch-Office-ից Router-Edge ուղղությամբ չի անցնում, և առանձին, DNS-Internal-ը չի վերադարձնում usable պատասխան կայքի անունի համար:",
+                "Switch-Office-ի և Router-Edge-ի միջև կապը ֆիզիկապես անջատված է, և DNS-Internal-ը չունի entry, որը map-ում է intranet.example.org-ը Wiki-01-ի հասցեին:",
+                "Միացրեք մալուխ Switch-Office-ի և Router-Edge-ի միջև, այնուհետև ավելացրեք A record DNS-Internal-ում, որը map-ում է intranet.example.org-ը 10.0.18.1-ին:"
+            ],
+            "explanation": "Անունների մեկնաբանումը պետք է ունենա ինչպես DNS սերվերին աշխատող ճանապարհ, այնպես էլ ճիշտ record-ը դրա վրա: Կտրված link-ը կանգնեցնում է ցանկացած տրաֆիք办ի office հատվածից դուրս, մինչ missing A record-ը DNS սերվերին անկարող է դարձնում պատասխան տալ, նույնիսկ երբ այն հասանելի է: Երկուսն էլ պետք է շտկել՝ անունով դիտարկելը հաջողվելու համար:"
+        },
+        "is": {
+            "title": "Ný Intranet Wiki sem Hlaðist Ekki",
+            "story": "Hönnunarteymið segir að vefsíða intranet Wiki-01 hafi verið óaðgengileg frá PC-Design síðan í morgun. Þegar við skrifum inn heiti sýðunnar kemur ekkert til baka og enginn hefur breytt verkferlum sínum.",
+            "objective": "Endurheimta getu PC-Design til að ná til intranet.example.org eftir nafni.",
+            "hints": [
+                "Beiðnin frá PC-Design nær aldrei framhjá Switch-Office að Router-Edge, og sérstaklega svarar DNS-Internal ekki með gagnlegum svari fyrir heiti sýðunnar.",
+                "Tengillinn milli Switch-Office og Router-Edge er líkamlega aftengdur, og DNS-Internal hefur ekkert færslu sem varpar intranet.example.org yfir á heimilisfang Wiki-01.",
+                "Tengstu kapli milli Switch-Office og Router-Edge, og bættu síðan A-færslu á DNS-Internal sem varpar intranet.example.org yfir á 10.0.18.1."
+            ],
+            "explanation": "Leysingarferni nafna þarf bæði virka leið að DNS-þjóni og rétta færslu á honum. Slitinn tengill stöðvar umferð frá skrifstofu-hlutanum, en galdraðri A-færslu gerir DNS-þjón ófær um að svara jafnvel þegar hún er aðgengileg. Laga verður hvort tveggja til að vafring eftir nafni gangi vel."
+        },
+        "ka": {
+            "title": "ინტრანეტის Wiki, რომელიც ვერ იტვირთება",
+            "story": "დიზაინის გუნდი ამბობს, რომ Wiki-01-ის ინტრანეტის გვერდი მიუწვდომელი გახდა PC-Design-დან დღეს დილიდან. საიტის სახელის აკრეფა ვერ აბრუნებს არაფერს, და არავინ შეცვალა თავის სამუშაო პროცესი.",
+            "objective": "აღიდგინეთ PC-Design-ის უნარი მიაკწოდოს intranet.example.org სახელით.",
+            "hints": [
+                "PC-Design-დან მოთხოვნა არასოდეს გადის Switch-Office-დან Router-Edge-ს მიმართულებით, და ცალკე, DNS-Internal-ი არ აბრუნებს გამოსადეგ პასუხს საიტის სახელზე.",
+                "კავშირი Switch-Office-სა და Router-Edge-ს შორის ფიზიკურად გათიშულია, და DNS-Internal-ს არ აქვს ჩანაწერი, რომელიც აკავშირებს intranet.example.org-ს Wiki-01-ის მისამართს.",
+                "შეაერთეთ კაბელი Switch-Office-სა და Router-Edge-ს შორის, შემდეგ დაამატეთ A ჩანაწერი DNS-Internal-ზე, რომელიც აკავშირებს intranet.example.org-ს 10.0.18.1-ს."
+            ],
+            "explanation": "საიდენტიფიკაციო სერვისი მოითხოვს როგორც DNS სერვერის მუშა გზას, ასევე სწორ ჩანაწერს მასზე. გაწყვეტილი კავშირი შეჩერებს ნებისმიერ ტრაფიკს ოფისის სეგმენტის გარეთ, ხოლო დაკარგული A ჩანაწერი DNS სერვერს უშუამოდ უცარიელი პასუხის დაბრუნებას აკეთებს. ორივე უნდა შესწორდეს, რომ სახელით გვერდის დახვევა წარმატებული იყოს."
+        },
+        "kk": {
+            "title": "Ынамдас Wiki, орыны жүктелмейді",
+            "story": "Дизайн ұжымы Wiki-01 ынамдас бетінің PC-Design-ден өндіктің басынан бері қолжетімсіз болғанын айтады. Сайт атын терсеңіз, ештеме қайтарылмайды және ешкім ж сала ли қызмет ретімен өзгеріспеген.",
+            "objective": "PC-Design-дің intranet.example.org атымен қол жеткіштігін қалпына келтіріңіз.",
+            "hints": [
+                "PC-Design-ден сұраныс Switch-Office-ден Router-Edge ұстына ешқашан өтпейді және DNS-Internal сайт атына қолданысты жауап бермейді.",
+                "Switch-Office пен Router-Edge арасындағы байланыс физикалық түрде өтін қиылды және DNS-Internal intranet.example.org-ді Wiki-01 мекенжайына сәйкестендіретін жазба ұстаншамайды.",
+                "Switch-Office пен Router-Edge арасына кабель түйіңіз, содан кейін DNS-Internal ішіндегі intranet.example.org-ді 10.0.18.1-ге сәйкестендіретін A жазбасын қосыңыз."
+            ],
+            "explanation": "Аты-ойына айналдыру DNS серверіне жұмысын істейтін жол және ондағы дұрыс жазба қажет етеді. Үзілген байланыс кез келген трафиктің офис сегментінен шығуын тоқтатады, ал жетіспейтін A жазба DNS серверін қол жеткіндіген кезінде де жауап беруге қабілетсіз қылады. Атымен ашу табысты болуы үшін екеуін де түзету қажет."
+        },
+        "ky": {
+            "title": "Жүктөлбөй жаткан Интранет Wiki",
+            "story": "Дизайн командасы Wiki-01 интранет бетинин бүгүнкү таң менен PC-Design компьютеринен жетишүүгө болбой жаткан деп айтышууда. Сайттын атын терип жатса, жооп келби жатат жана эч ким иштөө ысулун өзгөртпөбөйт.",
+            "objective": "PC-Design интранет атуна intranet.example.org сайтына жетүүсүнө мүмкүнчүлүк бериңиз.",
+            "hints": [
+                "PC-Design ден сороо Switch-Office арзуу Router-Edge тарап жүрбөбүйт, ошондой эле DNS-Internal сайттын аты үчүн пайдалуу жооп кайтарбай жатат.",
+                "Switch-Office менен Router-Edge ортосундагы байланыш физикалык жагынан ажырап калган жана DNS-Internal intranet.example.org ты Wiki-01 дин адресине картала турган жазуу жок.",
+                "Switch-Office менен Router-Edge ортосуна кабель туташтырып, андан кийин DNS-Internal ге intranet.example.org ды 10.0.18.1 ге картала турган A жазуусун кошуңуз."
+            ],
+            "explanation": "Аты менен уурруулоо DNS сервери үчүн иштей турган жол жана анын үстүндө туура жазуу экөөнү талап кылат. Үзүлүп калган байланыш офис сегментинен ар кайсы трафикти токтотуп калат, ал эми жокко чыгарылган A жазуусу DNS сервери жетишкили болгон сойносун да жоопто берүүгө мүмкүн болбойт. Аты менен серепчилик ишемеси үчүн экөөнү тең оңдоштуруу зарыл."
+        },
+        "lo": {
+            "title": "ວິກິຂອງ Intranet ທີ່ບໍ່ໂຫຼດ",
+            "story": "ທີມອອກແບບກ່າວວ່າ Wiki-01 ໜ້າ intranet ບໍ່ສາມາດເຂົ້າເຖິງໄດ້ຈາກ PC-Design ນັບແຕ່ເຊົ້າວານີ້. ການພິມຊື່ເວັບໄซ້ບໍ່ໄດ້ຮັບຄໍາຕອບໃດ ແລະ ບໍ່ມີໃຜປ່ຽນວຽກຂອງເຂົາເຈົ້າ.",
+            "objective": "ກູ້ຄືນຄວາມສາມາດຂອງ PC-Design ໃນການເຂົ້າເຖິງ intranet.example.org ໂດຍຊື່.",
+            "hints": [
+                "ຄໍາຂໍຈາກ PC-Design ບໍ່ຜ່ານ Switch-Office ໄປຫາ Router-Edge, ແລະ DNS-Internal ບໍ່ສາມາດສົ່ງຄໍາຕອບທີ່ມີປະໂຫຍດສໍາລັບຊື່ເວັບໄຊ້.",
+                "ການເຊື່ອມຕໍ່ລະຫວ່າງ Switch-Office ແລະ Router-Edge ຖືກວາງຢາງ ແລະ DNS-Internal ບໍ່ມີບົດບັນທຶກທີ່ແມ່ນ intranet.example.org ກັບ Wiki-01 ທີ່ຢູ່.",
+                "ເຊື່ອມຕໍ່ສາຍລະຫວ່າງ Switch-Office ແລະ Router-Edge, ຫຼັງຈາກນັ້ນເພີ່ມບົດບັນທຶກ A ເທິງ DNS-Internal ແທ້ intranet.example.org ກັບ 10.0.18.1."
+            ],
+            "explanation": "ການແກ້ໄຂຊື່ຕ້ອງການທັງບ່ອນທີ່ເຮັດວຽກໄປ DNS Server ແລະບົດບັນທຶກທີ່ຖືກຕ້ອງ. ການຕັດສາຍເຊື່ອມຕໍ່ໃຫຍ່ຫຼຸດຫຼາຍການຈະລາຈອນທີ່ອອກຈາກ ພະແນກຂາងໃນ, ໃນຂະນະທີ່ບົດບັນທຶກທີ່ຂາດໄປກໍ່ໃຫ້ DNS Server ບໍ່ສາມາດຕອບໄດ້ເມື່ອເຂົ້າເຖິງໄດ້. ທັງສອງຕ້ອງໄດ້ປະຕິເສດເພື່ອໃຫ້ການສະຫລາດໂດຍຊື່ສຳເລັດ."
+        },
+        "lt": {
+            "title": "Intranet Wiki, kuri neįkeliama",
+            "story": "Dizaino komanda sako, kad Wiki-01 intranet puslapis nuo šios ryto nėra pasiekiamas iš PC-Design. Rašant svetainės pavadinimą, negrąžinamas joks atsakymas, ir niekas nepakeitė savo darbo eigos.",
+            "objective": "Atkurti PC-Design galimybę pasiekti intranet.example.org pagal pavadinimą.",
+            "hints": [
+                "Prašymas iš PC-Design niekada nepraeina Switch-Office link Router-Edge, o DNS-Internal negrąžina jokio naudingo atsakymo dėl svetainės pavadinimo.",
+                "Ryšys tarp Switch-Office ir Router-Edge yra fiziškai nutrauktas, ir DNS-Internal neturi įrašo, kuris priskirtų intranet.example.org prie Wiki-01 adreso.",
+                "Prijunkite kabelį tarp Switch-Office ir Router-Edge, tada pridėkite A įrašą DNS-Internal, kuris intranet.example.org susietų su 10.0.18.1."
+            ],
+            "explanation": "Pavadinimo skaidymas reikalauja tiek darbo kelio iki DNS Server, tiek teisingo jame esančio įrašo. Nutrauktas ryšys sustabdo bet kokį srautą iš biuro segmento, o trūkstamas A įrašas palieka DNS Server negalinčią atsakyti net kai ji prieinama. Abu turi būti ištaisyti, kad peržiūra pagal pavadinimą veiktų."
+        },
+        "lv": {
+            "title": "Intranet Wiki, kas neielādejas",
+            "story": "Dizaina komanda saka, ka Wiki-01 intranet lapa kopš šī rīta nav pieejama no PC-Design. Vietnes vārda rakstīšana negrąž neko, un neviens nav mainījis savu darbplūsmu.",
+            "objective": "Atjaunot PC-Design spēju sasniegt intranet.example.org pēc nosaukuma.",
+            "hints": [
+                "Pieprasījums no PC-Design nekad neiet caur Switch-Office uz Router-Edge, un DNS-Internal negrąž noderīgu atbildi vietnes nosaukumam.",
+                "Savienojums starp Switch-Office un Router-Edge ir fizikāli pārraukts, un DNS-Internal nav ieraksta, kas kartētu intranet.example.org uz Wiki-01 adresi.",
+                "Pievienojiet kabeli starp Switch-Office un Router-Edge, pēc tam DNS-Internal pievienojiet A ierakstu, kas kartē intranet.example.org uz 10.0.18.1."
+            ],
+            "explanation": "Nosaukuma izšķiršana prasa gan darbojošos ceļu uz DNS Server, gan pareizu tajā esošo ierakstu. Pārtraukts savienojums aptur jebkuru datu plūsmu no biroja segmenta, turpretī trūkstošs A ieraksts atstāj DNS Server nespējīgu atbildēt pat tad, kad tas ir pieejams. Abu ir jāizlabo, lai pārlūkošana pēc nosaukuma darbotos."
+        },
+        "mk": {
+            "title": "Интранет вики што не се вчитува",
+            "story": "Тимот за дизајн вели дека интранет страната на Wiki-01 е недостапна од PC-Design од утро. Пишувањето на називот на страната не враћа ништо, и никој не го променил својот работен процес.",
+            "objective": "Врати способност на PC-Design да стигне до intranet.example.org по име.",
+            "hints": [
+                "Барањето од PC-Design никогаш не поминува покрај Switch-Office кон Router-Edge, и одделно, DNS-Internal никогаш не враћа користлив одговор за називот на страната.",
+                "Врската помеѓу Switch-Office и Router-Edge е физички прекината, и DNS-Internal нема влез што го пресликува intranet.example.org на адресата на Wiki-01.",
+                "Прилепи кабел помеѓу Switch-Office и Router-Edge, потоа додај A запис на DNS-Internal што го пресликува intranet.example.org на 10.0.18.1."
+            ],
+            "explanation": "Решавањето на имињата бара и функционална патека кон DNS сервер и точен запис на него. Прекинатата врска го спречува сообраќајот да напостави од офис сегментот, додека недостасувачкиот A запис го оставува DNS сервер неспособен да одговори дури и кога е достапен. И двата мораат да бидат исправени за да успее прелистување по име."
+        },
+        "ml": {
+            "title": "ലോഡ് ചെയ്യാത്ത ഇൻട്രാനെറ്റ് വിക്കി",
+            "story": "ഡിസൈൻ ടീം പറയുന്നത് Wiki-01-ന്റെ ഇൻട്രാനെറ്റ് പേജ് ഇന്നലെ രാവിലെ മുതൽ PC-Design-ൽ നിന്ന് എത്തിക്കാവുന്നതല്ലെന്നാണ്. സൈറ്റിന്റെ പേരിൽ ടൈപ്പ് ചെയ്യുന്നത് സാധാരണ കാര്യങ്ങൾ തിരികെ നൽകില്ല, ആരും തങ്ങളുടെ പ്രവർത്തനപ്രവാഹം മാറ്റിയിട്ടില്ല.",
+            "objective": "PC-Design-ന്റെ intranet.example.org-ലേക്ക് പേരിലൂടെ എത്തിക്കാവുന്നത് പുനഃസ്ഥാപിക്കുക.",
+            "hints": [
+                "PC-Design-ൽ നിന്നുള്ള ആവശ്യം Switch-Office ബാധകം എന്നത് Router-Edge-ലൂടെ പ്രത്യേകമായി നൽകുന്നതില്ല, കൂടാതെ DNS-Internal സൈറ്റിന്റെ പേരിന് കഴിയുന്ന ഉത്തരം നൽകുന്നതില്ല.",
+                "Switch-Office-നും Router-Edge-നും ഇടയിലുള്ള ബന്ധം ശാരീരികമായി വിച്ഛേദിച്ചിരിക്കുന്നു, കൂടാതെ DNS-Internal-ന് intranet.example.org-നെ Wiki-01-ന്റെ വിലാസത്തിലേക്ക് ബന്ധിപ്പിക്കുന്ന എൻട്രി ഇല്ല.",
+                "Switch-Office-നും Router-Edge-നും ഇടയിൽ ഒരു കേബിൾ ബന്ധിപ്പിക്കുക, പിന്നീട് DNS-Internal-ൽ intranet.example.org-നെ 10.0.18.1-ലേക്ക് ബന്ധിപ്പിക്കുന്ന A റെക്കോർഡ് ചേർക്കുക."
+            ],
+            "explanation": "നാമം പരിഹരിക്കാൻ DNS സെർവറിലേക്ക് പ്രവർത്തിക്കുന്ന പാത ആവശ്യമാണ്, അതുപോലെ ശരിയായ റെക്കോർഡും. വിച്ഛേദിച്ച ബന്ധം ഓഫീസ് സെഗ്‌മെന്റിൽ നിന്ന് ട്രാഫിക്ക് വിട്ടയാൾ്ളിക്കുന്നതിൽ നിന്ന് തടയുന്നു, ആ സമയത്ത് നഷ്ടപ്പെട്ട A റെക്കോർഡ് DNS സെർവറിനെ ആ കാലത്ത് പോലും ഉത്തരം നൽകാൻ അസമർത്ഥനാക്കുന്നു. നാമം മുഖേന ബ്രൗസ് ചെയ്യുന്നത് വിജയിക്കാൻ രണ്ടും നിഷ്കാസനം ചെയ്യേണ്ടതുണ്ട്."
+        },
+        "mn": {
+            "title": "Ачаагдахгүй Интранет Вики",
+            "story": "Дизайн баг Wiki-01-ийн интранет хуудас өнөө өглөөс PC-Design-ээс хүрэх боломжгүй болсон гэж мэдээлэв. Сайтын нэр бичихэд хариу ирдэггүй бөгөөд хэн ч үйл ажиллагааны урсгалыг өөрчлөөгүй байна.",
+            "objective": "PC-Design-ээс intranet.example.org-д нэрээр хүрэх чадварыг сэргээх.",
+            "hints": [
+                "PC-Design-ээс ирсэн хүсэлт Switch-Office-ээс Router-Edge-ын чиглэлээр үргэлж хүрэхгүй, мөн DNS-Internal сайтын нэрийн хувьд ямар нэгэн ашигтай хариу өгөхгүй байна.",
+                "Switch-Office болон Router-Edge-ийн хоорондох холбоо физикээр таслагдсан байна, мөн DNS-Internal-д intranet.example.org-г Wiki-01-ийн хаягруу сэтгэх оруулга байхгүй байна.",
+                "Switch-Office болон Router-Edge-ийн хооронд кабель холбоно, дараа нь DNS-Internal-д intranet.example.org-г 10.0.18.1-д сэтгэх A бүртгэл нэмнэ."
+            ],
+            "explanation": "Нэрийн уусралт нь DNS сервер хүрэх ажилтай замуудыг болон түүнийг зөв бүртгэл хэмжээ шаарддаг. Таслагдсан холбоо алын сегментээс ямар нэгэн хөдөлгөөн явуулахаас сэргийлж, алга болсон A бүртгэл нь DNS сервер ч хүрэхийн хүрээ хэмжээг ч гэсэн хариу өгөхөд чадахгүй болгож өгнө. Нэрээр үзүүлэх амжилтаж авахын тулд хоёулаа засах шаардлагатай."
+        },
+        "mr": {
+            "title": "वरून लोड होणार नाही इंट्रानेट विकी",
+            "story": "डिজाइन टीम म्हणते की Wiki-01 चे इंट्रानेट पेज आज सकाळपासून PC-Design वरून पोहोचू शकत नाही. साइटचे नाव टाइप केल्याने कोणत्याही प्रतिक्रिया मिळत नाहीत, आणि कोणीही आपली कार्यप्रवाह बदलला नाही.",
+            "objective": "PC-Design ला intranet.example.org पर्यंत नावाने पोहोचण्याची क्षमता पुनः स्थापित करा.",
+            "hints": [
+                "PC-Design कडूनची विनंती Switch-Office पास होऊन Router-Edge पर्यंत कधीही पोहोचत नाही, आणि वेगळ्यामुळे, DNS-Internal साइटच्या नावासाठी कोणत्याही उपयुक्त प्रतिक्रिया परत केली जात नाही.",
+                "Switch-Office आणि Router-Edge मधील दुवा शारीरिकरित्या खंडित आहे, आणि DNS-Internal ला intranet.example.org ला Wiki-01 च्या पत्त्यावर मॅप करणारी कोणत्याही नोंद नाही.",
+                "Switch-Office आणि Router-Edge मधील केबल संलग्न करा, नंतर DNS-Internal वर intranet.example.org ला 10.0.18.1 ला मॅप करणारा A रेकॉर्ड जोडा."
+            ],
+            "explanation": "नाव निराकरणासाठी DNS सर्व्हर पर्यंत कार्यक्षम मार्ग आणि त्यावरील योग्य रेकॉर्ड दोन्ही आवश्यक आहेत. तुटलेला दुवा कार्यालय विभागातून कोणतीही ट्रॅफिक निघून जाण्यास प्रतिबंधित करते, तर गायब असलेला A रेकॉर्ड DNS सर्व्हरला पोहोचल्यानंतरही उत्तर देण्यास असमर्थ करते. नावाने ब्राउজिंग यशस्वी होण्यासाठी दोन्हीचे निराकरण करावे लागेल."
+        },
+        "ms": {
+            "title": "Viki Intranet Yang Tidak Memuatkan",
+            "story": "Tim desain mengatakan halaman intranet Wiki-01 tidak dapat dijangkau dari PC-Design sejak pagi tadi. Mengetik nama situs tidak memberikan apa-apa, dan tidak ada yang mengubah aliran kerja mereka.",
+            "objective": "Pulihkan kemampuan PC-Design menjangkau intranet.example.org berdasarkan nama.",
+            "hints": [
+                "Permintaan dari PC-Design tidak pernah melampaui Switch-Office menuju Router-Edge, dan terpisah, DNS-Internal tidak pernah mengembalikan jawaban yang dapat digunakan untuk nama situs.",
+                "Tautan antara Switch-Office dan Router-Edge terputus secara fisik, dan DNS-Internal tidak memiliki entri yang memetakan intranet.example.org ke alamat Wiki-01.",
+                "Pasang kabel antara Switch-Office dan Router-Edge, kemudian tambahkan catatan A pada DNS-Internal yang memetakan intranet.example.org ke 10.0.18.1."
+            ],
+            "explanation": "Resolusi nama memerlukan jalur kerja ke server DNS dan catatan yang benar di dalamnya. Tautan yang terputus menghentikan lalu lintas apa pun meninggalkan segmen kantor, sementara catatan A yang hilang membuat server DNS tidak mampu menjawab bahkan setelah dapat dijangkau. Keduanya harus diperbaiki agar penjelajahan berdasarkan nama berhasil."
+        },
+        "my": {
+            "title": "အစ်ဆဝ Wiki မစ သည်",
+            "story": "ဒီဇိုင်းအဖွဲ့က Wiki-01 ၏ အစ်ဆဝ စာမျက်နှာသည် ဒီမနက်ကမ PC-Design မှ ရောက်လို့မရဟု ပြောကြားလိုက်သည်။ ဆိုဒ်၏ အမည်ကို ရိုက်သည်လည်း ပြန်လည်သည် မရှိပါ။ အဖွဲ့တစ်အိုးမျှ သူတို့၏ အလုပ်အမျိုးအစားကို ပြောင်းလဲခြင်း မရှိသည်။",
+            "objective": "PC-Design ၏ intranet.example.org သို့ အမည်အရ ရောက်ရှိနိုင်သည်ကို ပြန်လည်ရယူပါ။",
+            "hints": [
+                "PC-Design မှ တောင်းခံချက်သည် Switch-Office သည် Router-Edge ထံ မည်သည့်အခါမျှ မသွားပါ။ သီးခြားစွာ DNS-Internal သည် ဆိုဒ်အမည်အတွက် အသုံးပြုနိုင်သည့် အဖြေ မပြန်ပါ။",
+                "Switch-Office နှင့် Router-Edge အကြား ကွန်ယက်ချိတ်ဆက်မှု ရုပ်ပိုင်းဆိုင်ရာ အဖြတ်ခွာသည့် အနေအထားရှိ သည်။ DNS-Internal တွင် intranet.example.org ကို Wiki-01 ၏ လိပ်စာသို့ ကွက်ကြေးသည် မရှိ။",
+                "Switch-Office နှင့် Router-Edge အကြား ကွန်ယက်ကေဖယ်လ် ချိတ်ဆက်ပါ။ ထို့နောက် DNS-Internal တွင် intranet.example.org ကို 10.0.18.1 သို့ ကွက်ကြေးသည့် A မှတ်တမ်း ပေါင်းထည့်ပါ။"
+            ],
+            "explanation": "အမည်ကို ဆန်းစစ်သည်သည် DNS Server သို့ အလုပ်လုပ်ကြသည့် ကွန်ယက်ကွက်လမ်း နှင့် အမှန်တကယ် မှတ်တမ်း နှစ်ခုလုံးကို လိုအပ်သည်။ အဖြတ်ခွာသည့် ကွန်ယက်ကွက်လမ်း သည် ရုံးတွင်း အပိုင်းခွဲမှ အဆင့်မြင့် ကွန်ယက်သို့ ကွန်ယက်သည့် အရာ အားလုံးကို ကာလိုက်သည်။ မှီမဟုတ်သည့် A မှတ်တမ်း သည် DNS Server ကို ရောက်လို့ရ သည်ခါတွင်ပင် DNS Server အဖြေ ပြန်နိုင်ခွင့် မပြုပါ။ အမည်အရ ရှာဖွေခွင့်ကို အောင်မြင်စေရန် နှစ်ခုလုံးကို ပြင်ဆင်ရမည်။"
+        },
+        "ne": {
+            "title": "इनट्रानेट विकि लोड होत नहीं हुन सक्दैन",
+            "story": "डिजाइन टिमले भनेको छ कि Wiki-01 को इनट्रानेट पेज आज बिहान PC-Design बाट पहुँच गर्न सकिएन। साइटको नाम टाइप गर्दा कुनै जवाफ आएन, र कसैले आफ्नो काम परिवर्तन गरेनन्।",
+            "objective": "PC-Design लाई intranet.example.org नामबाट पहुँच गर्न सक्षम गर्नुहोस्।",
+            "hints": [
+                "PC-Design बाट अनुरोध Switch-Office बाट Router-Edge तर्फ कहिलै पनि आगे बढ्दैन, र अलगै DNS-Internal ले साइटको नामको लागि कुनै उपयोगी जवाफ फर्काउँदैन।",
+                "Switch-Office र Router-Edge बीचको लिङ्क भौतिक रूपमा विच्छेद गरिएको छ, र DNS-Internal सँग intranet.example.org लाई Wiki-01 को ठेगानामा म्याप गर्ने कुनै प्रविष्टि छैन।",
+                "Switch-Office र Router-Edge बीच केबल जोड्नुहोस्, त्यसपछि DNS-Internal मा intranet.example.org लाई 10.0.18.1 मा म्याप गर्ने A रेकर्ड थप्नुहोस्।"
+            ],
+            "explanation": "नाम समाधानको लागि DNS Server को कार्यशील पथ र यसमा सही रेकर्ड दुवै आवश्यक छन्। विच्छेद गरिएको लिङ्क कार्यालय खण्डबाट अन्य कहीँ कुनै यातायात नजान रोक्छ, जबकि अनुपस्थित A रेकर्डले DNS Server लाई पहुँच योग्य भएपछि पनि जवाफ दिन असक्षम बनाउँछ। नामबाट ब्राउजिङ सफल हुन दुवै समस्या समाधान गर्नु अनिवार्य छ।"
+        },
+        "nl": {
+            "title": "Het Intranet Wiki dat niet laadt",
+            "story": "Het ontwerpteam zegt dat de intranetpagina van Wiki-01 sinds vanmorgen niet bereikbaar is van PC-Design. Als je de sitenaam typt, krijg je geen antwoord, en niemand heeft zijn workflow gewijzigd.",
+            "objective": "Herstel PC-Design's vermogen om intranet.example.org op naam te bereiken.",
+            "hints": [
+                "Het verzoek van PC-Design gaat nooit verder dan Switch-Office richting Router-Edge, en afzonderlijk geeft DNS-Internal geen bruikbaar antwoord voor de sitenaam.",
+                "De verbinding tussen Switch-Office en Router-Edge is fysiek verbroken, en DNS-Internal heeft geen vermelding die intranet.example.org aan Wiki-01's adres koppelt.",
+                "Verbind een kabel tussen Switch-Office en Router-Edge, voeg vervolgens op DNS-Internal een A-record toe dat intranet.example.org aan 10.0.18.1 koppelt."
+            ],
+            "explanation": "Naamresolutie vereist zowel een werkend pad naar de DNS Server als een correct record erop. Een verbroken verbinding voorkomt dat verkeer het kantoorsegment verlaat, terwijl een ontbrekend A-record de DNS Server onbekwaam maakt om antwoord te geven, zelfs wanneer bereikbaar. Beide moeten worden opgelost om succesvol op naam te kunnen bladeren."
+        },
+        "no": {
+            "title": "Intranettets Wiki som ikke laster",
+            "story": "Designteamet sier at Wiki-01s intranettside har vært uoppnåelig fra PC-Design siden i morges. Når du skriver inn sidens navn, får du ikke svar, og ingen har endret arbeidsflyt.",
+            "objective": "Gjenopprett PC-Design's evne til å nå intranet.example.org ved navn.",
+            "hints": [
+                "Forespørselen fra PC-Design kommer aldri videre enn Switch-Office mot Router-Edge, og separat returnerer DNS-Internal ikke et brukbart svar for sidens navn.",
+                "Forbindelsen mellom Switch-Office og Router-Edge er fysisk frakoblet, og DNS-Internal har ingen oppføring som kartlegger intranet.example.org til Wiki-01's adresse.",
+                "Koble til en kabel mellom Switch-Office og Router-Edge, og legg deretter til en A-post på DNS-Internal som kartlegger intranet.example.org til 10.0.18.1."
+            ],
+            "explanation": "Navneoppløsning krever både en fungerende vei til DNS Server og en korrekt post på den. En brutt forbindelse forhindrer all trafikk fra å forlate kontorsegmentet, mens en manglende A-post gjør DNS Server ute av stand til å svare selv når den er nåbar. Begge må fikses for at surfing etter navn skal lykkes."
+        },
+        "or": {
+            "title": "ଇନ୍ଟ୍ରାନେଟ ୱିକି ଯାହା ଲୋଡ ହୁଏ ନାହିଁ",
+            "story": "ଡିଜାଇନ ଟିମ ଆଜି ସକାଳରୁ Wiki-01 ର ଇନ୍ଟ୍ରାନେଟ ପୃଷ୍ଠ PC-Design ରୁ ପହଂଚାଯୋଗ୍ୟ ନୁହେଁ ବୋଲି କହୁଛନ୍ତି। ସାଇଟର ନାମ ଟାଇପ କଲେ କୌଣସି ଉତ୍ତର ମିଳୁ ନାହିଁ, ଏବଂ କେହି ନିଜ ୱାର୍କଫ୍ଲୋ ପରିବର୍ତ୍ତନ କରିନାହାଁନ୍ତି।",
+            "objective": "PC-Design ର ନାମ ଦ୍ୱାରା intranet.example.org ରେ ପହଂଚିବା କ୍ଷମତା ପୁନରୁଦ୍ଧାର କରନ୍ତୁ।",
+            "hints": [
+                "PC-Design ରୁ ଅନୁରୋଧ Switch-Office ରୁ Router-Edge ତରଫ ଆଗକୁ ଯାଏ ନାହିଁ, ଏବଂ ଅଲଗା ଭାବେ DNS-Internal ସାଇଟ ନାମ ପାଇଁ କୌଣସି ବ୍ୟବହାରଯୋଗ୍ୟ ଉତ୍ତର ଫେରାଏ ନାହିଁ।",
+                "Switch-Office ଏବଂ Router-Edge ମଧ୍ୟରେ ଲିଙ୍କ ଶାରୀରିକଭାବେ ବିଚ୍ଛିନ୍ନ, ଏବଂ DNS-Internal ରେ intranet.example.org କୁ Wiki-01 ର ଠିକଣାରେ ମ୍ୟାପ କରିବାର କୌଣସି ପ୍ରବିଷ୍ଟି ନାହିଁ।",
+                "Switch-Office ଏବଂ Router-Edge ମଧ୍ୟରେ ଏକ କେବୁଲ ସଂଯୁକ୍ତ କରନ୍ତୁ, ତାପରେ DNS-Internal ରେ intranet.example.org କୁ 10.0.18.1 ରେ ମ୍ୟାପ କରିବାର ଏକ A ରେକର୍ଡ ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ନାମ ସମାଧାନ ପାଇଁ DNS Server ର ଏକ କାର୍ଯ୍ୟକାରୀ ପଥ ଏବଂ ଏଥିରେ ଏକ ସଠିକ ରେକର୍ଡ ଉଭୟ ଆବଶ୍ୟକ। ଏକ ଭାଙ୍ଗା ଲିଙ୍କ ଅଫିସ ସେଗମେଣ୍ଟ ରୁ ଯେକୌଣସି ଟ୍ରାଫିକ୍ ଆଗକୁ ଯାଏ ନାହିଁ, ତଥା ଏକ ଅନୁପସ୍ଥିତ A ରେକର୍ଡ DNS Server କୁ ପହଂଚଯୋଗ୍ୟ ହୋଇ ମଧ୍ୟ ଉତ୍ତର ଦେଇପାରେ ନାହିଁ। ନାମ ଦ୍ୱାରା ବ୍ରାଉଜିଂ ସଫଳ ହୋଇବାକୁ ଉଭୟ ସମସ୍ୟା ସମାଧାନ କରିବାକୁ ହବ।"
+        },
+        "pa": {
+            "title": "ਇੰਟਰਨੈੱਟ ਵਿਕੀ ਜੋ ਲੋਡ ਨਹੀਂ ਹੋਵੇਗੀ",
+            "story": "ਡਿਜ਼ਾਈਨ ਟੀਮ ਕਹਿੰਦੀ ਹੈ ਕਿ Wiki-01 ਦਾ ਇੰਟਰਨੈੱਟ ਪਾਣਾ PC-Design ਤੋਂ ਅੱਜ ਸਵੇਰ ਤੋਂ ਪਹੁੰਚਣ ਯੋਗ ਨਹੀਂ ਹੈ। ਸਾਈਟ ਦਾ ਨਾਮ ਟਾਈਪ ਕਰਨ ਨਾਲ ਕੁਝ ਵੀ ਨਹੀਂ ਮਿਲਦਾ, ਅਤੇ ਕਿਸੇ ਨੇ ਆਪਣਾ ਵਰਕਫਲੋ ਨਹੀਂ ਬਦਲਿਆ।",
+            "objective": "PC-Design ਦੁਆਰਾ ਨਾਮ ਦੁਆਰਾ intranet.example.org ਤੱਕ ਪਹੁੰਚਣ ਦੀ ਸਮਰੱਥਾ ਦੁਬਾਰਾ ਬਹਾਲ ਕਰੋ।",
+            "hints": [
+                "PC-Design ਤੋਂ ਬੇਨਤੀ Switch-Office ਤੋਂ Router-Edge ਤੱਕ ਕਦੀ ਨਹੀਂ ਜਾਂਦੀ, ਅਤੇ ਵੱਖਰੇ ਤੌਰ ਤੇ, DNS-Internal ਸਾਈਟ ਨਾਮ ਲਈ ਯੋਗ ਜਵਾਬ ਕਦੀ ਨਹੀਂ ਦਿੰਦਾ।",
+                "Switch-Office ਅਤੇ Router-Edge ਦਰਮਿਆਨ ਲਿੰਕ ਭੌਤਿਕ ਤੌਰ ਤੇ ਜੁੜਿਆ ਨਹੀਂ ਹੈ, ਅਤੇ DNS-Internal ਦੇ ਕੋਲ intranet.example.org ਨੂੰ Wiki-01 ਦੇ ਪਤੇ ਨਾਲ ਮੈਪ ਕਰਨ ਵਾਲੀ ਪ੍ਰਵਿਸ਼ਟੀ ਨਹੀਂ ਹੈ।",
+                "Switch-Office ਅਤੇ Router-Edge ਦਰਮਿਆਨ ਕੇਬਲ ਲਗਾਓ, ਫਿਰ DNS-Internal 'ਤੇ ਇੱਕ A ਰਿਕਾਰਡ ਜੋੜੋ intranet.example.org ਨੂੰ 10.0.18.1 ਨਾਲ ਮੈਪ ਕਰਦੇ ਹੋਏ।"
+            ],
+            "explanation": "ਨਾਮ ਰੈਜ਼ੋਲਿਊਸ਼ਨ ਨੂੰ DNS ਸਰਵਰ ਤੱਕ ਕਾਮ ਕਰਨ ਵਾਲੇ ਮਾਰਗ ਅਤੇ ਇਸ ਉੱਤੇ ਸਹੀ ਰਿਕਾਰਡ ਦੋਨੋਂ ਦੀ ਜ਼ਰੂਰਤ ਹੈ। ਇੱਕ ਕੱਟਿਆ ਹੋਇਆ ਲਿੰਕ ਕਿਸੇ ਵੀ ਟ੍ਰੈਫਿਕ ਨੂੰ ਦਫ਼ਤਰ ਦੇ ਖੰਡ ਤੋਂ ਬਾਹਰ ਜਾਣ ਤੋਂ ਰੋਕਦਾ ਹੈ, ਜਦ ਕਿ ਇੱਕ ਗੁਮਸ਼ੁਦਾ A ਰਿਕਾਰਡ DNS ਸਰਵਰ ਨੂੰ ਯਾਂ ਤਾ ਪਹੁੰਚਣ ਯੋਗ ਹੋਣ ਤੇ ਵੀ ਜਵਾਬ ਦੇਣ ਤੋਂ ਅਸਮਰੱਥ ਕਰਦਾ ਹੈ। ਨਾਮ ਦੁਆਰਾ ਬਰਾ ਉੱਜਲਾ ਕਰਨ ਦੇ ਲਈ ਦੋਨੋਂ ਠੀਕ ਕਰਨੇ ਪਣਦੇ ਹਨ।"
+        },
+        "pl": {
+            "title": "Wiki sieci wewnętrznej, które nie chce się załadować",
+            "story": "Zespół projektowy mówi, że strona intranetowa Wiki-01 jest niedostępna z PC-Design od rana. Wpisanie nazwy witryny nic nie zwraca, a nikt nie zmienił swojego przepływu pracy.",
+            "objective": "Przywróć zdolność PC-Design do osiągnięcia intranet.example.org poprzez nazwę.",
+            "hints": [
+                "Żądanie z PC-Design nigdy nie trafia poza Switch-Office w kierunku Router-Edge, a DNS-Internal nigdy nie zwraca użytecznej odpowiedzi na nazwę witryny.",
+                "Łącze między Switch-Office i Router-Edge jest fizycznie rozłączone, a DNS-Internal nie ma wpisu mapującego intranet.example.org na adres Wiki-01.",
+                "Podłącz kabel między Switch-Office i Router-Edge, a następnie dodaj rekord A na DNS-Internal mapujący intranet.example.org na 10.0.18.1."
+            ],
+            "explanation": "Rozdzielczość nazw wymaga zarówno działającej ścieżki do serwera DNS, jak i poprawnego rekordu na nim. Przerwane łącze uniemożliwia całej ruchu opuszczenie segmentu biurowego, a brakujący rekord A uniemożliwia serwerowi DNS odpowiadanie nawet po osiągnięciu dostępu. Aby przeglądanie po nazwie powiodło się, należy naprawić oba problemy."
+        },
+        "pt-PT": {
+            "title": "O Wiki da Intranet Que Não Carrega",
+            "story": "A equipa de design diz que a página de intranet Wiki-01 não é acessível a partir de PC-Design desde esta manhã. Escrever o nome do site não traz resposta, e ninguém alterou o seu fluxo de trabalho.",
+            "objective": "Restaure a capacidade de PC-Design alcançar intranet.example.org pelo nome.",
+            "hints": [
+                "O pedido de PC-Design nunca vai além de Switch-Office em direcção a Router-Edge, e em separado, DNS-Internal nunca devolve uma resposta utilizável para o nome do site.",
+                "A ligação entre Switch-Office e Router-Edge está fisicamente desligada, e DNS-Internal não tem uma entrada mapeando intranet.example.org para o endereço de Wiki-01.",
+                "Ligue um cabo entre Switch-Office e Router-Edge, depois adicione um registo A em DNS-Internal mapeando intranet.example.org para 10.0.18.1."
+            ],
+            "explanation": "A resolução de nomes requer tanto um caminho funcional para o Servidor DNS como um registo correto nele. Uma ligação cortada impede qualquer tráfego de sair do segmento do escritório, enquanto um registo A em falta deixa o Servidor DNS incapaz de responder mesmo depois de acessível. Ambos devem ser corrigidos para que a navegação pelo nome funcione."
+        },
+        "rm": {
+            "title": "La Wiki da l'intranet che na chargias",
+            "story": "L'equipa da design di che la pagina d'intranet dal Wiki-01 n'è betg uschigliabla da PC-Design dapi sia damaun. Tippar il num dal site na berta nagut, e nuschadun ha midà lur flux da lavur.",
+            "objective": "Restaura la capacitad da PC-Design da arrivair a intranet.example.org tras il num.",
+            "hints": [
+                "La dumonda da PC-Design na va mai pli là da Switch-Office vers Router-Edge, e separadamain, DNS-Internal na turna mai ina risposta utilisabla per il num dal site.",
+                "La connexiun entre Switch-Office e Router-Edge è fisicamain deconnectada, e DNS-Internal n'ha nagin input che mapa intranet.example.org tar l'adressa dal Wiki-01.",
+                "Connectescha in cable entre Switch-Office e Router-Edge, lura agiuntscha in input A sin DNS-Internal che mapa intranet.example.org tar 10.0.18.1."
+            ],
+            "explanation": "La resoluziun dals nums dovra tant ina via funcziunala tar il Servidor DNS sco ina entrada correcta sin el. Ina connexiun interscha blocca tut il traffic da laschar il segment da l'uffizi, mentre che ina entrada A manconta lascha il Servidor DNS incapabel d'answarer eir sche sa pò arrivair ad el. Tuttas duschas duain vegnir reparadas per che la navigaziun tras il num succegia."
+        },
+        "ro": {
+            "title": "Wiki-ul intranet care nu se încarcă",
+            "story": "Echipa de design spune că pagina intranet Wiki-01 este inaccesibilă din PC-Design din această dimineață. Tastând numele site-ului nu se obține nici un răspuns, și nimeni nu și-a schimbat fluxul de lucru.",
+            "objective": "Restaurează capacitatea PC-Design de a accesa intranet.example.org după nume.",
+            "hints": [
+                "Cererea de la PC-Design nu trece niciodată dincolo de Switch-Office spre Router-Edge, iar separat, DNS-Internal nu returnează niciodată un răspuns utilizabil pentru numele site-ului.",
+                "Legătura dintre Switch-Office și Router-Edge este fizic deconectată, iar DNS-Internal nu are nicio intrare mapând intranet.example.org la adresa Wiki-01.",
+                "Conectați un cablu între Switch-Office și Router-Edge, apoi adăugați o înregistrare A pe DNS-Internal mapând intranet.example.org la 10.0.18.1."
+            ],
+            "explanation": "Rezoluția numelor necesită atât o cale funcțională către Server DNS, cât și o înregistrare corectă pe acesta. O legătură întreruptă oprește orice trafic din segmentul biroului, iar o înregistrare A lipsă lasă Server DNS incapabil să răspundă chiar și atunci când este accesibil. Ambele trebuie reparate pentru ca navigarea după nume să reușească."
+        },
+        "si": {
+            "title": "සින්න ගිණුම් විකිය ගククේ ලබා ගැනීම සිදු නොවේ",
+            "story": "ඩිසේයින් කණ්ඩායම සඳහන් කරන්නේ Wiki-01 ගේ අන්තර්ජාල පිටුව අද උදෑසන සිට PC-Design ගෙන් ගැනීමට ඉඩ නොදී ඇති බවයි. වෙබ් අඩවසේ නාමය ටයිප් කිරීම කිසිවක් නොලබන අතර කිසිවකු ඔවුන්ගේ ක්‍රම වෙනස් කර නැත.",
+            "objective": "PC-Design වෙතින් intranet.example.org ට නාමයෙන් ගිණුම් විකිය ලබා ගැනීමේ හැකියාව යืතු කරන්න.",
+            "hints": [
+                "PC-Design ගෙන්වන ඉල්ලීම Switch-Office ඉදිරිපසින් Router-Edge වෙත කිසිවෙකු ගමන් නොකරන අතර, වෙනුවෙන්, DNS-Internal එම නාම සඳහා කිසිදු නිවැරැදි පිළිතුරු ලබා නොදේ.",
+                "Switch-Office සහ Router-Edge අතර සම්බන්ධතා භෞතිකව විසන්ධි කර ඇති අතර DNS-Internal සඳහා intranet.example.org ගේ Wiki-01 ගේ ආවේණිකතාවට ගිණුම් විකිය සඳහා ඇතුලත් කර ඇත.",
+                "Switch-Office සහ Router-Edge අතර කේබලය සවි කරන්න, ඉන්පසු DNS-Internal වලින් intranet.example.org ගේ Wiki-01 ගේ 10.0.18.1 වෙත ගිණුම් විකිය සඳහා A වාර්තා එකතු කරන්න."
+            ],
+            "explanation": "නාම විසඳුම් සඳහා DNS සර්වරයට ක්‍රියාකාරී පිතිකරණ සහ එය විවෘතව ගිණුම් විකිය සඳහා නිවැරැදි පිටුව වැදැල්ලේ පිතිකරණ සහ එය වැදැල්ලේ ඉඩ නොදී සිතින්න. විසන්ධි බන්ධතා කර ඉතින් ඒ ඉඩ නොදී ඇති අතර ගිණුම් විකිය සඳහා ඉඩ නොදී ඇති DNS සර්වරයින් විසඳුම් කිරීම සඳහා ඉඩ නොදේ. ගිණුම් විකිය සඳහා නාමයෙන් ලබා ගැනීම සිදු කිරීම සඳහා දෙකම විසඳුම් කර ඉඩ නොදි ඇත."
+        },
+        "sk": {
+            "title": "Interný Wiki, ktorý sa nenačítava",
+            "story": "Návrhárske tím uvádza, že intranetová stránka Wiki-01 nie je dosahnuteľná z PC-Design od rána. Zadanie názvu lokality nič neprinieslo a nikto nezmenil svoj pracovný postup.",
+            "objective": "Obnovte schopnosť PC-Design dosiahnuť intranet.example.org podľa názvu.",
+            "hints": [
+                "Požiadavka z PC-Design nikdy neprejde cez Switch-Office k Router-Edge a oddelene DNS-Internal nevracia použiteľnú odpoveď pre názov lokality.",
+                "Spojenie medzi Switch-Office a Router-Edge je fyzicky odpojené a DNS-Internal nemá záznam mapujúci intranet.example.org na adresu Wiki-01.",
+                "Pripojte kábel medzi Switch-Office a Router-Edge, potom pridajte A záznam na DNS-Internal mapujúci intranet.example.org na 10.0.18.1."
+            ],
+            "explanation": "Rozlíšenie mien vyžaduje funkčnú cestu k DNS serveru a správny záznam naň. Preťatá spojka zastaví akýkoľvek súbor opúšťajúci kancelársky segment, zatiaľ čo chýbajúci A záznam nechá DNS server neschopný odpovedať aj po dosiahnutí. Aby sa prehliadanie podľa názvu podarilo, musia sa opraviť obe problémy."
+        },
+        "sl": {
+            "title": "Intranet Wiki, ki se ne naloži",
+            "story": "Oblikovalska ekipa navaja, da intranetna stran Wiki-01 ni dosegljiva iz PC-Design od jutra. Vnos imena spletnega mesta ne da ničesar, nihče pa ni spremenil svojega delovnega postopka.",
+            "objective": "Obnovite sposobnost PC-Design doseganja intranet.example.org po imenu.",
+            "hints": [
+                "Zahtevek iz PC-Design nikoli ne gre mimo Switch-Office k Router-Edge in ločeno, DNS-Internal ne vrne uporabnega odgovora za ime spletnega mesta.",
+                "Povezava med Switch-Office in Router-Edge je fizično prekinjena in DNS-Internal nima vnosa, ki bi mapiral intranet.example.org na naslov Wiki-01.",
+                "Priključite kabel med Switch-Office in Router-Edge, nato na DNS-Internal dodajte zapis A, ki maprira intranet.example.org na 10.0.18.1."
+            ],
+            "explanation": "Razreševanje imen zahteva tako delujoče povezavo do DNS strežnika kot pravilen zapis nanj. Prekinjena povezava ustavi vsa prometa zapuščanja pisarniške segmenta, medtem ko manjkajoči zapis A pusti DNS strežnik nezmožen odgovoriti tudi po doseganju. Oba moramo popraviti, da se brskanje po imenu uspešno izvede."
+        },
+        "sq": {
+            "title": "Wiki-ja e Intranetit që nuk ngarkohet",
+            "story": "Ekipi i projektimit thotë se faqja e intranetit Wiki-01 nuk është e arritshme nga PC-Design që nga këtë në mëngjes. Shkrimi i emrit të faqes nuk jep asgjë dhe askush nuk ka ndryshuar rrjedhën e tyre të punës.",
+            "objective": "Rivendosni aftësinë e PC-Design për të arritur intranet.example.org sipas emrit.",
+            "hints": [
+                "Kërkesa nga PC-Design nuk shkon kurrë përtej Switch-Office drejt Router-Edge, dhe veçmas, DNS-Internal nuk kthen një përgjigje të përdorshme për emrin e faqes.",
+                "Lidhja midis Switch-Office dhe Router-Edge është fizikisht e shkëputur, dhe DNS-Internal nuk ka një hyrje që të hartëzojë intranet.example.org në adresën e Wiki-01.",
+                "Lidhni një kabllo midis Switch-Office dhe Router-Edge, pastaj shtoni një rekord A në DNS-Internal që hartëzon intranet.example.org në 10.0.18.1."
+            ],
+            "explanation": "Rezolucioni i emrave kërkon si një rrugë të punueshme drejt serverit DNS ashtu edhe një rekord të saktë në të. Një lidhje e prishur ndalon çdo trafik që largohet nga segmenti i zyrës, ndërsa një rekord A që mungon e lë serverin DNS të paaftë të përgjigjet edhe pasi të arrihet. Të dyja duhet të rregullohen për që shfletimi sipas emrit të ketë sukses."
+        },
+        "sr": {
+            "title": "Интранет вики који се не учитава",
+            "story": "Тим за дизајн наводи да интранет страница Wiki-01 није достижна из PC-Design од јутро. Куцање назива веб-локације не враћа ништа, а нико није променио свој радни ток.",
+            "objective": "Обновите способност PC-Design да дође до intranet.example.org по имену.",
+            "hints": [
+                "Захтев из PC-Design никад не пролази кроз Switch-Office ка Router-Edge, и одвојено, DNS-Internal не враћа употребљив одговор за назив веб-локације.",
+                "Веза између Switch-Office и Router-Edge је физички одключена, а DNS-Internal нема уноса који мапира intranet.example.org на адресу Wiki-01.",
+                "Прикључите кабл између Switch-Office и Router-Edge, затим додајте А запис на DNS-Internal који мапира intranet.example.org на 10.0.18.1."
+            ],
+            "explanation": "Разрешавање имена захтева и функционалну путању ка DNS серверу и исправан запис на њем. Пукнута веза заустављања све саобраћаја из канцеларијског сегмента, док недостајући А запис остављава DNS сервер неспособан да одговори чак и након доласка. Оба мора да се поправе да би прегледање по имену успело."
+        },
+        "sv": {
+            "title": "Det interna wiki som inte läses in",
+            "story": "Designteamet säger att Wiki-01s intranätsida är otillgänglig från PC-Design sedan denna morgon. Om man skriver webbplatsens namn får man inget svar, och ingen har ändrat sitt arbetsflöde.",
+            "objective": "Återställ PC-Design's möjlighet att nå intranet.example.org efter namn.",
+            "hints": [
+                "Begäran från PC-Design kommer aldrig förbi Switch-Office mot Router-Edge, och separat svarar DNS-Internal aldrig med ett användbart svar för webbplatsens namn.",
+                "Länken mellan Switch-Office och Router-Edge är fysiskt frånkopplad, och DNS-Internal saknar post som mappar intranet.example.org till Wiki-01's adress.",
+                "Anslut en kabel mellan Switch-Office och Router-Edge, lägg sedan till en A-post på DNS-Internal som mappar intranet.example.org till 10.0.18.1."
+            ],
+            "explanation": "Namnupplösning kräver både en fungerande väg till DNS-servern och en korrekt post på den. En bruten länk stoppar all trafik från att lämna kontorsegmentet, medan en saknad A-post lämnar DNS-servern oförmögen att svara även när den är nåbar. Båda måste åtgärdas för att surfning efter namn ska lyckas."
+        },
+        "sw": {
+            "title": "Wiki ya Intraneti Ambayo Haipaswi Kwa Pakia",
+            "story": "Timu ya muundo inasema kurasa ya intraneti ya Wiki-01 haiwezi kupatikana kutoka PC-Design tangu asubuhi hii. Kuandika jina la tovuti hakirudi chochote, na hakuna aliyebadilisha mtiririko wake wa kazi.",
+            "objective": "Rejesha uwezo wa PC-Design kufikia intranet.example.org kwa jina.",
+            "hints": [
+                "Ombi kutoka PC-Design halipati kamwe zaidi ya Switch-Office kuelekea Router-Edge, na tofauti, DNS-Internal haisemi jibu lenye matumizi kwa jina la tovuti.",
+                "Kiunganisho kati ya Switch-Office na Router-Edge kilichotengana kimwili, na DNS-Internal haina ingizo linalolingana intranet.example.org na anwani ya Wiki-01.",
+                "Ambatanisha kebo kati ya Switch-Office na Router-Edge, kisha ongeza rekodi ya A kwenye DNS-Internal inayolingana intranet.example.org na 10.0.18.1."
+            ],
+            "explanation": "Suluhisho la jina linahitaji njia inayofanya kazi kwenye seva ya DNS na rekodi sahihi juu yake. Kiunganisho kilichovunjwa kinasimamisha trafiki zote kutoka sehemu ya ofisi, wakati rekodi inayokosa inawacha seva ya DNS kutoweza kujibu hata ikipokuwa inaweza kupatikana. Zote mbili lazima kutengenezwa ili kusurfu kwa jina kufanikiwa."
+        },
+        "ta": {
+            "title": "பதிவிறக்க முடியாத உள்நெட்வொர்க் விக்கி",
+            "story": "வடிவமைப்பு குழு Wiki-01 இன் உள்நெட்வொர்க் பக்கம் இந்த காலை முதல் PC-Design இல் இருந்து அணுகக்கூடியதாக இல்லை என்று கூறுகிறது. தளத்தின் பெயரை தட்டினால் எதுவும் திரும்பாது, மேலும் யாரும் தங்கள் பணிப்பாய்வை மாற்றவில்லை.",
+            "objective": "PC-Design இன் intranet.example.org ஐ பெயரால் அணுகும் திறனை மீட்டெடுக்கவும்.",
+            "hints": [
+                "PC-Design இ​​ல் இருந்து வரும் கோரிக்கை Switch-Office ஐ கடந்து Router-Edge க்கு ஒருபோதும் செல்லாது, மேலும் DNS-Internal தளத்தின் பெயருக்கு பயனுள்ள பதিலை திரும்பி கொடுக்காது.",
+                "Switch-Office க்கும் Router-Edge க்கும் இடையிலான இணைப்பு உடல்ரீதியாக துண்டிக்கப்பட்டுள்ளது, மேலும் DNS-Internal ல் intranet.example.org ஐ Wiki-01 ​​இன் முகவரிக்கு மேப் செய்யும் நுழைவு இல்லை.",
+                "Switch-Office க்கும் Router-Edge க்கும் இடையில் ஒரு கேபிள் இணைக்கவும், பின்னர் DNS-Internal ல் intranet.example.org ஐ 10.0.18.1 க்கு மேப் செய்யும் A பதிவைச் சேர்க்கவும்."
+            ],
+            "explanation": "பெயர் தீர்மானம் DNS சர்வர்க்கு செயல்படும் பாதை மற்றும் அதன் மீது சரியான பதிவு இரண்டையும் தேவை செய்கிறது. துண்டிக்கப்பட்ட இணைப்பு அலுவலக பிரிவிலிருந்து அனைத்து தகவல்களையும் நிறுத்துகிறது, அதே சமயம் பதிவு இல்லாதது DNS சர்வரை அணுகக்கூடிய நிலையிலும் பதிலளிக்க முடியாமல் விடுகிறது. பெயரால் உலாவல் வெற்றியடைய இரண்டையுமே சரிசெய்ய வேண்டும்."
+        },
+        "uk": {
+            "title": "Вікі інтранету, яка не завантажується",
+            "story": "Команда дизайну каже, що сторінка інтранету Wiki-01 недоступна з PC-Design з цього ранку. Введення назви сайту не дає ніякої відповіді, і ніхто не змінив свій робочий процес.",
+            "objective": "Відновіть здатність PC-Design досягти intranet.example.org за назвою.",
+            "hints": [
+                "Запит з PC-Design ніколи не проходить Switch-Office до Router-Edge, і окремо, DNS-Internal ніколи не повертає корисну відповідь для назви сайту.",
+                "Зв'язок між Switch-Office і Router-Edge фізично розірваний, і DNS-Internal не має запису, який відображає intranet.example.org на адресу Wiki-01.",
+                "Підключіть кабель між Switch-Office і Router-Edge, потім додайте запис A на DNS-Internal, який відображає intranet.example.org на 10.0.18.1."
+            ],
+            "explanation": "Розпізнавання назв вимагає як робочої маршрути до сервера DNS, так і правильного запису на ньому. Розірваний зв'язок зупиняє весь трафік, що виходить з офісного сегмента, тоді як відсутній запис залишає сервер DNS неспроможним відповідати навіть коли він доступний. Обидва повинні бути виправлені, щоб перегляд за назвою вдався."
+        },
+        "ur": {
+            "title": "انٹرنیٹ Wiki جو لوڈ نہیں ہو رہا",
+            "story": "ڈیزائن ٹیم کہتی ہے کہ Wiki-01 کا انٹرانیٹ صفحہ PC-Design سے صبح سے رسائی سے باہر ہے۔ سائٹ کا نام ٹائپ کرنے سے کوئی جواب نہیں آتا، اور کسی نے بھی اپنے کام کے طریقے میں کوئی تبدیلی نہیں کی۔",
+            "objective": "PC-Design کی طرف سے intranet.example.org تک نام کے ذریعے رسائی کی صلاحیت بحال کریں۔",
+            "hints": [
+                "PC-Design سے درخواست Switch-Office سے آگے Router-Edge کی طرف نہیں جاتی، اور الگ طور پر، DNS-Internal سائٹ کے نام کے لیے کوئی قابل استعمال جواب واپس نہیں کرتا۔",
+                "Switch-Office اور Router-Edge کے درمیان لنک جسمانی طور پر منقطع ہے، اور DNS-Internal کے پاس intranet.example.org کو Wiki-01 کے ایڈریس سے منسلک کرنے والی کوئی entry نہیں ہے۔",
+                "Switch-Office اور Router-Edge کے درمیان کیبل لگائیں، پھر DNS-Internal پر ایک A record شامل کریں جو intranet.example.org کو 10.0.18.1 سے منسلک کرے۔"
+            ],
+            "explanation": "نام کی تبدیلی کے لیے DNS Server تک کام کرنے والا راستہ اور اس پر صحیح entry دونوں کی ضرورت ہے۔ ایک کٹا ہوا لنک دفتر کے حصے سے کوئی بھی ٹریفک نکلنے سے روکتا ہے، جبکہ ایک گمشدہ A record DNS Server کو رسائی میں آنے کے بعد بھی جواب دینے میں ناکام رکھتا ہے۔ نام کے ذریعے براؤزنگ کے کامیاب ہونے کے لیے دونوں کو ٹھیک کرنا ضروری ہے۔"
+        },
+        "zu": {
+            "title": "I-Wiki Ye-Intranet Engasebenzi",
+            "story": "Ithimba le-design litsho ukuthi ikhasi le-intranet elingu-Wiki-01 liphuthelisile ukufika ku-PC-Design kusukela ekuseni. Ukuthayipisha igama lesayithi akubuyisi lutho, futhi akekho owaguqule indlela yakhe yokusebenza.",
+            "objective": "Buyisela ikhono lika-PC-Design lokufika ku-intranet.example.org ngebizo.",
+            "hints": [
+                "Isicelo esisuka ku-PC-Design asihluphi hamba ngaphezu kwe-Switch-Office eya ku-Router-Edge, futhi ngokwehlukile, i-DNS-Internal ayiphindi ibuye ngempendulo esebenzisekayo kuya ebizweni lesayithi.",
+                "Isixhwago esisuka e-Switch-Office siyo ku-Router-Edge sikalile ngokwengqondo, futhi i-DNS-Internal ayinabinzuzo elibheki ku-intranet.example.org kuya ekheli lika-Wiki-01.",
+                "Namnatha i-cable phakathi kwe-Switch-Office ne-Router-Edge, bese uyengeza i-A record ku-DNS-Internal elibheki intranet.example.org ku-10.0.18.1."
+            ],
+            "explanation": "Ukuxazulula igama kudinga kokubili: indlela esebenzayo eya ku-DNS Server kanye nerecord elungile ku-yo. Isixhwago esikalile sivimbela lutho lwenethiwekhi ukuthi livele isegmenthi yeovisini, kanti i-A record eyosiwayo ivimbela i-DNS Server ukuthi iphendule phansi noma nabe yafike. Kokubili kufanele kulungiswe uphumela ekusungulweni ngegama."
+        },
+        "vi": {
+            "title": "Trang Wiki Nội bộ Không Tải Được",
+            "story": "Nhóm thiết kế báo cáo rằng trang nội bộ intranet.example.org của Wiki-01 không thể truy cập được từ PC-Design kể từ sáng nay. Nhập tên trang web không được phản hồi, và không ai thay đổi quy trình làm việc của họ.",
+            "objective": "Khôi phục khả năng của PC-Design để truy cập intranet.example.org theo tên.",
+            "hints": [
+                "Yêu cầu từ PC-Design không bao giờ qua Switch-Office hướng tới Router-Edge, và riêng biệt, DNS-Internal không trả lại câu trả lời hữu ích cho tên trang.",
+                "Liên kết giữa Switch-Office và Router-Edge bị ngắt vật lý, và DNS-Internal không có bản ghi ánh xạ intranet.example.org tới địa chỉ của Wiki-01.",
+                "Kết nối cáp giữa Switch-Office và Router-Edge, sau đó thêm bản ghi A trên DNS-Internal ánh xạ intranet.example.org tới 10.0.18.1."
+            ],
+            "explanation": "Phân giải tên cần cả đường dẫn hoạt động tới Máy chủ DNS và bản ghi chính xác trên nó. Liên kết bị đứt ngăn chặn bất kỳ lưu lượng nào rời khỏi phân đoạn văn phòng, trong khi bản ghi bị thiếu khiến Máy chủ DNS không thể trả lời ngay cả khi có thể truy cập được. Cả hai phải được sửa để duyệt web theo tên thành công."
+        },
+        "eu": {
+            "title": "Intranetaren Wiki Orria Ez da Kargatzen",
+            "story": "Diseinu taldeak adierazi du Wiki-01en intranet.example.org orria ez dela eskuragarri PC-Designtik gaur goizean. Gunaren izena idazteak ez du erantzunik ematen, eta inork ez dute beren laneko prozesua aldatu.",
+            "objective": "Berrezarri PC-Designen gaitasuna intranet.example.org izenez atzitzeko.",
+            "hints": [
+                "PC-Designtik datorren eskaera ez da Switch-Officetatik Router-Edgerantz pasatzen, eta bereizita, DNS-Internal ez du intranet.example.org izenaren erantzun erabilgarririk emaiten.",
+                "Switch-Office eta Router-Edge arteko lotura fisikoki moztu da, eta DNS-Internal ez du DNS-Internal batzuk intranet.example.org Wiki-01en helbidearekin mapatzen.",
+                "Kablatu Switch-Office eta Router-Edge artean, ondoren gehitu A erregistro bat DNS-Internalen intranet.example.org 10.0.18.1 helbiderarekin mapatuz."
+            ],
+            "explanation": "Izenaren ebazpenak bide langilea behar du DNS zerbitzarira eta erregistro zuzena. Moztu den lotura Buleguko segmentutik irteten den edozein trafikoa blokeatzen du, baina A erregistro falak DNS zerbitzaria erantzun ahal izatea oztopatzen du. Biak zuzendatu behar dira webaren izenez nabigatzea osatzeko."
+        },
+        "km": {
+            "title": "ទំព័រ Wiki នៃ Intranet ដែលមិនដំណើរការ",
+            "story": "ក្រុមរចនាបង្ហាញថា ទំព័រ intranet.example.org របស់ Wiki-01 មិនអាចចូលប្រើបានពី PC-Design ចាប់តាំងពីព្រឹក។ ការវាយលេខកូដនៃឈ្មោះគេហទំព័រមិនទទួលបានអ្វីឡើយ ហើយគ្មាននរណាម្នាក់បានផ្លាស់ប្តូរលំហូរការងារដែលរបស់គេ។",
+            "objective": "ស្ដារលក្ខណៈសម្បត្តិរបស់ PC-Design ដើម្បីឈានដល់ intranet.example.org តាមឈ្មោះ។",
+            "hints": [
+                "សំណើពី PC-Design មិនដែលឆ្លងកាត់ Switch-Office ឆ្ពោះទៅ Router-Edge ហើយដោយឡែកពេក DNS-Internal មិនបង្ហាញលទ្ធផលដែលប្រើប្រាស់បានសម្រាប់ឈ្មោះគេហទំព័រ។",
+                "ការតភ្ជាប់ពីរវាង Switch-Office និង Router-Edge ត្រូវបានផ្ដាច់ពីលក្ខណៈរូបវន្ត ហើយ DNS-Internal មិនមាន entry ដែលផ្គូផ្គង intranet.example.org ទៅលេខសម្គាល់របស់ Wiki-01។",
+                "ភ្ជាប់ខ្សែ រវាង Switch-Office និង Router-Edge ឯកសារយោង បន្ទាប់មក បន្ថែម A record នៅលើ DNS-Internal ដែលផ្គូផ្គង intranet.example.org ទៅ 10.0.18.1។"
+            ],
+            "explanation": "ការដោះស្រាយឈ្មោះត្រូវការផ្លូវដែលដំណើរការទៅ DNS Server និង record ត្រឹមត្រូវ។ ការតភ្ជាប់ដែលផ្ដាច់ពិលឧបាධារបស់ស្ថានីយ៍ ខណៈពេលដែល A record ដែលបាត់បង់ DNS Server មិនអាច ឆ្លើយបាន។ វត្ថុទាំងពីរត្រូវតែកែលម្អដើម្បីឱ្យការលើកទឹកចិត្តដោយឈ្មោះដំណើរការបានគ។"
+        },
+        "kn": {
+            "title": "ಇಂಟ್ರಾನೆಟ್ ವಿಕಿ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ",
+            "story": "ಡಿজೈನ್ ಟೀಮ್ ಅನುಸಾರ Wiki-01 ನ intranet.example.org ಪುಟವು ಇಂದು ಬೆಳಿಗ್ಗೆ PC-Design ನಿಂದ ಅಲ್ಪ್ರಾಪ್ಯವಾಗಿದೆ. ಸೈಟ್ನ ಹೆಸರನ್ನು ಟೈಪ್ ಮಾಡುವುದರಿಂದ ಯಾವುದೇ ಪ್ರತಿಕ್ರಿಯೆ ನಮೂದಾಗುತ್ತಿಲ್ಲ, ಮತ್ತು ಯಾವುದೇ ವ್ಯಕ್ತಿಯು ತಮ್ಮ ವರ್ಕ್ಫ್ಲೋ ಬದಲಾಯಿಸಿಲ್ಲ.",
+            "objective": "PC-Design ಹೆಸರಿನಿಂದ intranet.example.org ನಿಂದ ಆಗುವ ಸಾಧ್ಯತೆಯನ್ನು ಮರುಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Design ನಿಂದ ಮನವಿ Switch-Office ಮೂಲಕ Router-Edge ಕಡೆಗೆ ಹೋಗುತ್ತಿಲ್ಲ, ಮತ್ತು ಪ್ರತ್ಯೇಕವಾಗಿ, DNS-Internal ಸೈಟ್ ಹೆಸರಿನ ಸಾಧ್ಯವಾದ ಉತ್ತರವನ್ನು ನೀಡುತ್ತಿಲ್ಲ.",
+                "Switch-Office ಮತ್ತು Router-Edge ನಡುವಿನ ಲಿಂಕ್ ಭೌತಿಕವಾಗಿ ಸಂಪರ್ಕ ತಪ್ಪಿದೆ, ಮತ್ತು DNS-Internal ಎರಡೂ intranet.example.org Wiki-01 ನ ವಿಳಾಸಕ್ಕೆ ನಕ್ಷೆ ನಿರ್ಮಾಣ ಆಗಿಲ್ಲ.",
+                "Switch-Office ಮತ್ತು Router-Edge ನಡುವೆ ಕೇಬಲ್ ಲಗತ್ತಿಸಿ, ನಂತರ DNS-Internal ನಲ್ಲಿ A ರೆಕಾರ್ಡ್ ಸೇರಿಸಿ intranet.example.org ಅನ್ನು 10.0.18.1 ಗೆ ನಕ್ಷೆ ಮಾಡಿ."
+            ],
+            "explanation": "ಹೆಸರು ರೆಸಮ್ಭರೆಸಿ DNS Server ಗೆ ಕೆಲಸ ಮಾಡುವ ಮಾರ್ಗ ಮತ್ತು ಅದರ ಮೇಲೆ ಸರಿಯಾದ ರೆಕಾರ್ಡ್ ಪ್ರಮುಖ ಲಿಂಕ್ ಆಗುತ್ತಿರುವ ಸಂಸ್ಕರಣೆಯು ಸರಿಪಡಿಸುವುದು ಮುಖ್ಯ ಮತ್ತು A ರೆಕಾರ್ಡ್ ರೆಸಮ್ಭರೆಸಿ ಅನುಮತಿಸುವುದೇ ಮುಖ್ಯ. ಹೆಸರಿನಿಂದ ವೆಬ್ ಸಂಚರಣಾ ಯಶಸ್ವಿಯಾಗುವ ಸಲುವಾಗಿ ಎರಡೂ ನಿರ್ಧರಿತವಾಗಿರಬೇಕು."
+        },
+        "te": {
+            "title": "ఇంట్రానెట్ వికీ లోడ్ కాలేదు",
+            "story": "డిజైన్ టీమ్ Wiki-01 యొక్క intranet.example.org పేజీ ఈ ఉదయం PC-Design నుండి చేరుకోలేనిది అని చెప్పారు. సైట్ పేరు టైప్ చేయడం ఎటువంటి సమాధానం ఇవ్వదు, మరియు ఎవరూ తమ వర్క్‌ఫ్లో ను మార్చలేదు.",
+            "objective": "PC-Design నుండి intranet.example.org పేరు ద్వారా చేరుకోవడానికి సామర్థ్యాన్ని పునరుద్ధరించండి.",
+            "hints": [
+                "PC-Design నుండి అభ్యర్థన Switch-Office నుండి Router-Edge వైపు ఎప్పుడూ వెళ్లదు, మరియు విడిగా, DNS-Internal సైట్ పేరుకు ఉపయోగకరమైన సమాధానం ఇవ్వదు.",
+                "Switch-Office మరియు Router-Edge మధ్య లింక్ భౌతికంగా డిస్‌కనెక్ట్ చేయబడింది, మరియు DNS-Internal ఏ intranet.example.org ను Wiki-01 యొక్క చిరునామకు మ్యాప్‌చేసే ఎంట్రీ ఉండదు.",
+                "Switch-Office మరియు Router-Edge మధ్య కేబల్‌ను అటాచ్ చేసి, తర్వాత DNS-Internal పై intranet.example.org ను 10.0.18.1 కు మ్యాప్‌చేసే A రికార్డ్‌ను జోడించండి."
+            ],
+            "explanation": "పేరు రిజల్యూషన్ DNS Server కు పనిచేసే పాత మరియు దానిపై సరిగ్గా ఉన్న రికార్డ్ రెండూ అవసరం. విచ్ఛిన్న లింక్ కార్యాలయ సెగ్మెంట్ నుండి ఏ ట్రాఫిక్ నిష్క్రమించకుండా నిరోధిస్తుంది, లేదా లేని A రికార్డ్ DNS Server చేరుకోగలిగినప్పటికీ సమాధానం ఇవ్వకుండా నిరోధిస్తుంది. పేరు ద్వారా విహారణ సఫలమైనందుకు రెండూ సరిపరచవలసి ఉంది."
+        }
+    }
+}

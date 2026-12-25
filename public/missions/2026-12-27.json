@@ -1,0 +1,1218 @@
+{
+    "schemaVersion": 1,
+    "id": "2026-12-27",
+    "number": 98,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": true,
+    "archetype": "lb_farm",
+    "faultIds": [
+        "lb_no_backend",
+        "wrong_default_gateway"
+    ],
+    "concepts": [
+        "load-balancer",
+        "physical-link",
+        "default-gateway"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.11.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.24.10",
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.11.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "ipAddress": "10.0.24.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-lb1": {
+                "id": "dev-lb1",
+                "type": "LOAD_BALANCER",
+                "name": "LB-01",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-lb1-p0",
+                        "index": 0,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.24.10",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p1",
+                        "index": 1,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p2",
+                        "index": 2,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p3",
+                        "index": 3,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p4",
+                        "index": 4,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p5",
+                        "index": 5,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p6",
+                        "index": 6,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p7",
+                        "index": 7,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Web-01",
+                "x": 80.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.24.1",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.24.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server2": {
+                "id": "dev-server2",
+                "type": "SERVER",
+                "name": "Web-02",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server2-p0",
+                        "index": 0,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.24.2",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p1",
+                        "index": 1,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p2",
+                        "index": 2,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p3",
+                        "index": 3,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.24.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server3": {
+                "id": "dev-server3",
+                "type": "SERVER",
+                "name": "Web-03",
+                "x": 320.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server3-p0",
+                        "index": 0,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.24.3",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p1",
+                        "index": 1,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p2",
+                        "index": 2,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p3",
+                        "index": 3,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.24.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-lb1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-lb1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-lb1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-router1",
+            "dev-lb1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 4
+    },
+    "text": {
+        "en": {
+            "title": "Reception's Website Request Goes Nowhere",
+            "story": "The receptionist at the front desk says the company website has stopped loading at all today. No page, no error screen, just nothing comes back.",
+            "objective": "Restore an HTTP GET from PC-Reception to LB-01 so it gets a response.",
+            "hints": [
+                "The packet from PC-Reception never even leaves its own desk segment toward the router; separately, LB-01 is holding requests it has nowhere to send.",
+                "PC-Reception is pointed at LB-01's address as its gateway instead of the real router, so the packet is dropped immediately; meanwhile LB-01 has no cables to any of the three servers to hand work off to.",
+                "Set PC-Reception's default gateway to 10.0.11.254, then connect cables from LB-01 to Web-01, Web-02, and Web-03."
+            ],
+            "explanation": "A default gateway must be an actual router on your own subnet, not a far-away device's address — otherwise packets get dropped before leaving the local segment. Separately, a load balancer is useless without physical links to the backend servers it is meant to distribute traffic to."
+        },
+        "ja": {
+            "title": "受付のウェブサイトへのリクエストがどこにも届かない",
+            "story": "受付の担当者から、今日になって会社のウェブサイトが全く表示されなくなったと報告がありました。ページも表示されず、エラー画面すら出ず、何の応答もありません。",
+            "objective": "PC-ReceptionからLB-01へのHTTP GETを復旧させ、応答が返ってくるようにします。",
+            "hints": [
+                "PC-Receptionから送られたパケットは、そもそも自分のデスク側のセグメントからルーターへ出ていっていません。別の問題として、LB-01はリクエストを受け取っても送り先がなく、そのまま留まっています。",
+                "PC-Receptionのゲートウェイには、本来のルーターではなくLB-01のアドレスが設定されているため、パケットはすぐに破棄されてしまいます。また、LB-01は3台のサーバーのどれともケーブルがつながっておらず、処理を振り分けられません。",
+                "PC-Receptionのデフォルトゲートウェイを10.0.11.254に設定してください。その上で、LB-01からWeb-01、Web-02、Web-03へそれぞれケーブルを接続してください。"
+            ],
+            "explanation": "デフォルトゲートウェイには、遠く離れた機器のアドレスではなく、自分と同じサブネット上にある実在のルーターを指定する必要があります。そうしないと、パケットはローカルセグメントを出る前に破棄されてしまいます。また、ロードバランサーは、振り分け先となるバックエンドサーバーへの物理的な接続がなければ機能しません。"
+        },
+        "zh-CN": {
+            "title": "前台的网站请求无处可去",
+            "story": "前台员工说公司网站今天根本打不开了。没有页面，没有错误屏幕，什么都没有返回。",
+            "objective": "恢复从 PC-Reception 到 LB-01 的 HTTP GET 请求，使其获得响应。",
+            "hints": [
+                "来自 PC-Reception 的数据包甚至没有离开其所在的办公段去往路由器；与此同时，LB-01 持有的请求无处可转发。",
+                "PC-Reception 将 LB-01 的地址作为其默认网关而非真正的路由器，导致数据包立即被丢弃；同时 LB-01 没有连接到三台服务器中任何一台的网线。",
+                "将 PC-Reception 的默认网关设置为 10.0.11.254，然后从 LB-01 连接网线到 Web-01、Web-02 和 Web-03。"
+            ],
+            "explanation": "默认网关必须是您自己子网上的真实路由器，而不是远处设备的地址——否则数据包会在离开本地段前被丢弃。另外，负载均衡器如果没有到后端服务器的物理链路就没有作用，它的目的就是向这些服务器分配流量。"
+        },
+        "zh-TW": {
+            "title": "前台的網站請求無處可去",
+            "story": "前台員工說公司網站今天根本打不開了。沒有頁面，沒有錯誤畫面，什麼都沒有返回。",
+            "objective": "恢復從 PC-Reception 到 LB-01 的 HTTP GET 請求，使其獲得回應。",
+            "hints": [
+                "來自 PC-Reception 的封包甚至沒有離開其所在的辦公段前往路由器；與此同時，LB-01 持有的請求無處可轉發。",
+                "PC-Reception 將 LB-01 的位址作為其預設閘道而非真正的路由器，導致封包立即被丟棄；同時 LB-01 沒有連接到三台伺服器中任何一台的網線。",
+                "將 PC-Reception 的預設閘道設定為 10.0.11.254，然後從 LB-01 連接網線到 Web-01、Web-02 和 Web-03。"
+            ],
+            "explanation": "預設閘道必須是您自己子網上的真實路由器，而不是遠處裝置的位址——否則封包會在離開本機網段前被丟棄。另外，負載平衡器如果沒有到後端伺服器的實體連結就沒有作用，它的目的就是向這些伺服器分配流量。"
+        },
+        "ko": {
+            "title": "전무실 웹사이트 요청이 갈 곳이 없다",
+            "story": "전무실 직원이 회사 웹사이트가 오늘 완전히 로드되지 않는다고 말합니다. 페이지도 없고, 오류 화면도 없고, 아무것도 돌아오지 않습니다.",
+            "objective": "PC-Reception에서 LB-01로의 HTTP GET을 복구하여 응답을 받도록 합니다.",
+            "hints": [
+                "PC-Reception에서 온 패킷이 자신의 사무실 세그먼트에서 라우터로 나가지도 않습니다. 한편 LB-01은 보낼 곳이 없는 요청을 보유하고 있습니다.",
+                "PC-Reception이 실제 라우터 대신 LB-01의 주소를 기본 게이트웨이로 설정되어 있어서 패킷이 즉시 삭제됩니다. 동시에 LB-01은 세 개의 서버 중 어느 것에도 연결된 케이블이 없습니다.",
+                "PC-Reception의 기본 게이트웨이를 10.0.11.254로 설정한 후 LB-01에서 Web-01, Web-02, Web-03으로 케이블을 연결합니다."
+            ],
+            "explanation": "기본 게이트웨이는 먼 곳의 디바이스 주소가 아니라 자신의 서브넷에 있는 실제 라우터여야 합니다. 그렇지 않으면 패킷이 로컬 세그먼트를 떠나기 전에 삭제됩니다. 또한 로드 밸런서는 백엔드 서버로의 물리적 연결이 없으면 쓸모가 없습니다. 로드 밸런서의 목적은 트래픽을 이러한 서버로 분산시키는 것입니다."
+        },
+        "es": {
+            "title": "La solicitud web de recepción no va a ningún lado",
+            "story": "El recepcionista dice que el sitio web de la empresa ha dejado de cargar completamente hoy. Sin página, sin pantalla de error, simplemente nada regresa.",
+            "objective": "Restaurar una solicitud HTTP GET de PC-Reception a LB-01 para que reciba una respuesta.",
+            "hints": [
+                "El paquete de PC-Reception ni siquiera sale de su propio segmento de escritorio hacia el router; mientras tanto, LB-01 retiene solicitudes que no tiene a dónde enviar.",
+                "PC-Reception está configurado con la dirección de LB-01 como su gateway predeterminado en lugar del router real, por lo que el paquete se descarta inmediatamente; LB-01 no tiene cables conectados a ninguno de los tres servidores.",
+                "Establece el gateway predeterminado de PC-Reception en 10.0.11.254, luego conecta cables desde LB-01 a Web-01, Web-02 y Web-03."
+            ],
+            "explanation": "Un gateway predeterminado debe ser un router real en tu propia subred, no la dirección de un dispositivo lejano. De lo contrario, los paquetes se descartan antes de salir del segmento local. Además, un balanceador de carga es inútil sin enlaces físicos a los servidores backend que se supone debe distribuir el tráfico."
+        },
+        "pt-BR": {
+            "title": "A requisição web da recepção não vai a lugar nenhum",
+            "story": "O recepcionista diz que o site da empresa parou completamente de carregar hoje. Sem página, sem tela de erro, simplesmente nada volta.",
+            "objective": "Restaurar uma requisição HTTP GET de PC-Reception para LB-01 para que ela receba uma resposta.",
+            "hints": [
+                "O pacote de PC-Reception nem mesmo sai de seu próprio segmento de mesa em direção ao roteador; enquanto isso, LB-01 retém requisições que não tem para onde enviar.",
+                "PC-Reception está apontado para o endereço de LB-01 como seu gateway padrão em vez do roteador real, então o pacote é descartado imediatamente; LB-01 não tem cabos para nenhum dos três servidores.",
+                "Defina o gateway padrão de PC-Reception como 10.0.11.254 e então conecte cabos de LB-01 para Web-01, Web-02 e Web-03."
+            ],
+            "explanation": "Um gateway padrão deve ser um roteador real em sua própria subnet, não o endereço de um dispositivo distante — caso contrário, os pacotes são descartados antes de deixar o segmento local. Além disso, um balanceador de carga é inútil sem links físicos para os servidores backend aos quais deveria distribuir o tráfego."
+        },
+        "de": {
+            "title": "Anfrage der Rezeption an Website führt ins Leere",
+            "story": "Die Rezeptionistin am Empfangsschalter sagt, dass die Unternehmenswebsite heute überhaupt nicht mehr geladen wird. Keine Seite, kein Fehlerbildschirm, einfach nichts kommt zurück.",
+            "objective": "Stellen Sie eine HTTP GET von PC-Reception zu LB-01 wieder her, damit sie eine Antwort erhält.",
+            "hints": [
+                "Das Paket von PC-Reception verlässt sein eigenes Schreibtischsegment zum Router überhaupt nicht; separat hat LB-01 Anfragen, an die es nichts weitergeben kann.",
+                "PC-Reception verwendet die Adresse von LB-01 als Standard-Gateway statt des echten Routers, daher wird das Paket sofort verworfen; LB-01 hat unterdessen keine Kabel zu den drei Servern zum Verteilen der Last.",
+                "Stellen Sie den Standard-Gateway von PC-Reception auf 10.0.11.254 ein, und verbinden Sie dann Kabel von LB-01 zu Web-01, Web-02 und Web-03."
+            ],
+            "explanation": "Ein Standard-Gateway muss ein echter Router in Ihrem eigenen Subnetz sein, nicht die Adresse eines entfernten Geräts – sonst werden Pakete verworfen, bevor sie das lokale Segment verlassen. Separat ist ein Load Balancer ohne physische Verbindungen zu den Backend-Servern, an die er Datenverkehr verteilen soll, nutzlos."
+        },
+        "fr": {
+            "title": "La demande du site web de la réception n'aboutit nulle part",
+            "story": "La réceptionniste à l'accueil dit que le site web de l'entreprise ne charge plus du tout aujourd'hui. Pas de page, pas d'écran d'erreur, rien ne revient.",
+            "objective": "Rétablissez une requête HTTP GET de PC-Reception vers LB-01 pour qu'elle reçoive une réponse.",
+            "hints": [
+                "Le paquet de PC-Reception ne quitte jamais son propre segment de bureau vers le routeur ; en parallèle, LB-01 retient les demandes auxquelles il n'a nulle part à envoyer.",
+                "PC-Reception est pointé vers l'adresse de LB-01 comme Passerelle par défaut au lieu du vrai routeur, le paquet est donc immédiatement rejeté ; en même temps, LB-01 n'a pas de câbles vers les trois serveurs pour transmettre le travail.",
+                "Définissez la Passerelle par défaut de PC-Reception sur 10.0.11.254, puis connectez les câbles de LB-01 vers Web-01, Web-02 et Web-03."
+            ],
+            "explanation": "Une Passerelle par défaut doit être un vrai routeur sur votre propre sous-réseau, pas l'adresse d'un appareil lointain — sinon les paquets sont rejetés avant de quitter le segment local. Séparément, un équilibreur de charge est inutile sans liaisons physiques vers les serveurs backend qu'il est censé distribuer le trafic."
+        },
+        "hi": {
+            "title": "रिसेप्शन का वेबसाइट अनुरोध कहीं नहीं जाता",
+            "story": "सामने के डेस्क पर रिसेप्शनिस्ट कहती हैं कि कंपनी की वेबसाइट आज बिल्कुल भी लोड नहीं हो रही है। कोई पेज नहीं, कोई एरर स्क्रीन नहीं, कुछ भी वापस नहीं आता।",
+            "objective": "PC-Reception से LB-01 के लिए एक HTTP GET पुनः स्थापित करें ताकि इसे प्रतिक्रिया मिले।",
+            "hints": [
+                "PC-Reception से पैकेट अपने डेस्क सेगमेंट से राउटर की ओर जाता ही नहीं; अलग से, LB-01 के पास ऐसे अनुरोध हैं जिन्हें भेजने के लिए कोई जगह नहीं है।",
+                "PC-Reception असली राउटर के बजाय LB-01 के पते को डिफ़ॉल्ट गेटवे के रूप में इंगित करता है, इसलिए पैकेट तुरंत छोड़ दिया जाता है; इसी बीच LB-01 के पास तीनों सर्वर के लिए कोई केबल नहीं है।",
+                "PC-Reception का डिफ़ॉल्ट गेटवे 10.0.11.254 पर सेट करें, फिर LB-01 से Web-01, Web-02 और Web-03 में केबल कनेक्ट करें।"
+            ],
+            "explanation": "एक डिफ़ॉल्ट गेटवे आपकी अपनी सबनेट पर एक वास्तविक राउटर होना चाहिए, किसी दूर की डिवाइस का पता नहीं — अन्यथा पैकेट स्थानीय सेगमेंट छोड़ने से पहले ही छोड़ दिए जाते हैं। अलग से, एक लोड बैलेंसर बैकएंड सर्वर के लिए भौतिक लिंक के बिना बेकार है जिसके लिए इसे ट्रैफिक वितरित करना चाहिए।"
+        },
+        "id": {
+            "title": "Permintaan Website Resepsi Tidak Ke Mana-Mana",
+            "story": "Resepsionis di meja depan mengatakan bahwa situs web perusahaan tidak memuat sama sekali hari ini. Tidak ada halaman, tidak ada layar kesalahan, tidak ada yang kembali.",
+            "objective": "Pulihkan HTTP GET dari PC-Reception ke LB-01 agar menerima respons.",
+            "hints": [
+                "Paket dari PC-Reception tidak pernah meninggalkan segmen meja sendirinya menuju router; terpisah, LB-01 menahan permintaan yang tidak memiliki tempat untuk dikirim.",
+                "PC-Reception menunjuk ke alamat LB-01 sebagai Gateway Default daripada router sebenarnya, jadi paket langsung ditolak; sementara itu LB-01 tidak memiliki kabel ke ketiga server untuk meneruskan pekerjaan.",
+                "Atur Gateway Default PC-Reception ke 10.0.11.254, kemudian hubungkan kabel dari LB-01 ke Web-01, Web-02, dan Web-03."
+            ],
+            "explanation": "Gateway Default harus berupa router sebenarnya di subnet Anda sendiri, bukan alamat perangkat yang jauh — jika tidak, paket akan ditolak sebelum meninggalkan segmen lokal. Terpisah, penyeimbang beban tidak berguna tanpa tautan fisik ke server backend yang seharusnya mendistribusikan lalu lintas."
+        },
+        "ru": {
+            "title": "Запрос веб-сайта Рецепции никуда не поступает",
+            "story": "Секретарь на стойке приёма говорит, что сегодня сайт компании вообще не загружается. Ни страницы, ни экрана ошибки, ничего не возвращается.",
+            "objective": "Восстановите HTTP GET от PC-Reception к LB-01, чтобы получить ответ.",
+            "hints": [
+                "Пакет от PC-Reception даже не покидает собственный сегмент стола в сторону маршрутизатора; отдельно LB-01 держит запросы, которые ему некуда отправить.",
+                "PC-Reception указывает на адрес LB-01 как Шлюз по умолчанию вместо реального маршрутизатора, поэтому пакет сразу отклоняется; тем временем LB-01 не имеет кабелей к трём серверам для распределения нагрузки.",
+                "Установите Шлюз по умолчанию PC-Reception на 10.0.11.254, затем подключите кабели от LB-01 к Web-01, Web-02 и Web-03."
+            ],
+            "explanation": "Шлюз по умолчанию должен быть реальным маршрутизатором в вашей собственной подсети, а не адресом удалённого устройства — иначе пакеты будут отклонены до того, как покинут локальный сегмент. Отдельно балансировщик нагрузки бесполезен без физических связей с серверами, которые он должен распределять трафик."
+        },
+        "it": {
+            "title": "La richiesta del sito web della reception non va da nessuna parte",
+            "story": "L'addetto della reception dice che il sito web aziendale non si carica più affatto oggi. Nessuna pagina, nessuna schermata di errore, semplicemente nulla ritorna.",
+            "objective": "Ripristina una richiesta HTTP GET da PC-Reception a LB-01 in modo che riceva una risposta.",
+            "hints": [
+                "Il pacchetto da PC-Reception non esce nemmeno dal suo segmento verso il router; LB-01 trattiene richieste che non ha dove inviare.",
+                "PC-Reception punta all'indirizzo di LB-01 come suo Gateway predefinito anziché al vero router, quindi il pacchetto viene scartato immediatamente; LB-01 non ha cavi verso nessuno dei tre server per delegare il lavoro.",
+                "Imposta il Gateway predefinito di PC-Reception a 10.0.11.254, quindi collega i cavi da LB-01 a Web-01, Web-02 e Web-03."
+            ],
+            "explanation": "Un Gateway predefinito deve essere un vero Router sulla tua stessa subnet, non l'indirizzo di un dispositivo lontano — altrimenti i pacchetti vengono scartati prima di lasciare il segmento locale. Inoltre, un Load Balancer è inutile senza link fisici ai server backend che dovrebbe distribuire il traffico."
+        },
+        "tr": {
+            "title": "Resepsiyon'un Web Sitesi İsteği Hiçbir Yere Gitmiyor",
+            "story": "Ön masada çalışan resepsiyon görevlisi, şirketin web sitesinin bugün tamamen yüklenmediğini söylüyor. Ne sayfa, ne hata ekranı, hiçbir şey geri gelmiyor.",
+            "objective": "PC-Reception'dan LB-01'e bir HTTP GET isteği gönder; böylece yanıt alır.",
+            "hints": [
+                "PC-Reception'dan gelen paket kendi masasının segmentinden routera doğru ayrılmaz; LB-01 ise hiçbir yere gönderemediği istekleri tutuyor.",
+                "PC-Reception, gerçek router yerine LB-01'in adresini Varsayılan ağ geçidi olarak gösteriyor, bu nedenle paket hemen bırakılıyor; LB-01'in iş devretmesi için üç serverden hiçbirine kablosu yok.",
+                "PC-Reception'un Varsayılan ağ geçidini 10.0.11.254 olarak ayarla, sonra LB-01'den Web-01, Web-02 ve Web-03'e kablolar bağla."
+            ],
+            "explanation": "Varsayılan ağ geçidi kendi alt ağınızdaki gerçek bir Router olmalı, uzaktaki bir cihazın adresi değil — aksi takdirde paketler yerel segmenti terk etmeden bırakılır. Ayrıca, Load Balancer arka uç sunuculara fiziksel bağlantılar olmadan işe yaramaz."
+        },
+        "vi": {
+            "title": "Yêu cầu Web của Reception Không Đi Đâu Hết",
+            "story": "Người tiếp tân ở bàn tiếp đón nói rằng trang web của công ty hoàn toàn không tải được hôm nay. Không trang nào, không màn hình lỗi, chỉ là không có gì quay lại.",
+            "objective": "Khôi phục yêu cầu HTTP GET từ PC-Reception tới LB-01 để nó nhận được phản hồi.",
+            "hints": [
+                "Gói tin từ PC-Reception không bao giờ rời khỏi phân đoạn của nó hướng đến Router; LB-01 đang giữ các yêu cầu mà nó không có nơi nào để gửi.",
+                "PC-Reception hướng tới địa chỉ của LB-01 như Cổng mặc định thay vì Router thực tế, vì vậy gói tin bị loại bỏ ngay lập tức; LB-01 không có cáp nào tới bất kỳ máy chủ nào trong ba máy chủ để chuyển giao công việc.",
+                "Đặt Cổng mặc định của PC-Reception thành 10.0.11.254, sau đó kết nối cáp từ LB-01 tới Web-01, Web-02 và Web-03."
+            ],
+            "explanation": "Cổng mặc định phải là một Router thực tế trên mạng con của chính bạn, không phải địa chỉ của thiết bị ở xa — nếu không gói tin sẽ bị loại bỏ trước khi rời khỏi phân đoạn cục bộ. Ngoài ra, Load Balancer không có ích gì nếu không có liên kết vật lý tới các máy chủ backend mà nó dự định phân phối lưu lượng."
+        },
+        "af": {
+            "title": "Resepsie se Webwerf-aanvraag Gaan Nêrens Heen",
+            "story": "Die resepsioniste by die voordeur sê dat die maatskappywebwerf vandag helemaal nie laai nie. Geen bladsy, geen foutskerm, niks kom terug nie.",
+            "objective": "Herstel 'n HTTP GET-aanvraag van PC-Reception na LB-01 sodat dit 'n reaksie ontvang.",
+            "hints": [
+                "Die pakket van PC-Reception verlaat nie eens sy eie desksektor in die rigting van die Router nie; LB-01 hou aanvraag vas waarvan dit nêrens heen kan stuur nie.",
+                "PC-Reception wys na LB-01 se adres as sy Verstek-gateway in stede van die werklike Router, dus word die pakket onmiddellik weggegooi; LB-01 het geen kabels na enige van die drie Servers om werk af te gee nie.",
+                "Stel PC-Reception se Verstek-gateway op 10.0.11.254, daarna verbind kabels van LB-01 na Web-01, Web-02 en Web-03."
+            ],
+            "explanation": "'n Verstek-gateway moet 'n werklike Router op jou eie subnet wees, nie 'n adres van 'n verre toestel nie — anders word pakkette weggegooi voordat hulle die lokale segment verlaat. Voorts is 'n Load Balancer nutteloos sonder fisiese skakels na die backendservers waarvan dit verkeer moet versprei."
+        },
+        "am": {
+            "title": "የReception ድር ጣቢያ ጥያቄ አስቲዋ ይሄዳል",
+            "story": "በቅድመ ጣቢያው ላይ ያሉ ተቀባይ አይነት ሠራተኞች ሪሴፕሽን ተብሎ የሚታወቀው ሰራተኛ ዛሬ ድር ጣቢያ ሙሉ በሙሉ ሊጫን አቁም ብለዋል። ምንም ገጽ አይታይም፣ ምንም ስህተት ማያ ገጽ አይታይም፣ ምንም ምላሽ የለም።",
+            "objective": "HTTP GET ከ PC-Reception ወደ LB-01 ወደ ምላሽ ለማሳካት ወደ ኋላ ተመልስ።",
+            "hints": [
+                "ከ PC-Reception የመጣው ፓኬት ወደ ማቀዲያ አቅማ ወደ ሩተር ሳይወጣ በራሱ ራሱ ቢሮ ክፍል ውስጥ አቅቀብል። ተለያይ፣ LB-01 ወደ ምንም ሳይላክ የሚፈልገው ጥያቄ ይዞ ይቅመት ነበር።",
+                "PC-Reception LB-01 ስብስብ አድራሻ ወደ ትክክለኛ ሩተር ጋር ምትክ ምሪት ደንብ ሆነ አሳልፈ ተመደበ፤ ሆኖም LB-01 ወደ ሦስቱ ሰርቬር ማንኛውም ገመድ የለበትም ወደ ስራ ለመልካት።",
+                "Set PC-Reception's default gateway to 10.0.11.254, then connect cables from LB-01 to Web-01, Web-02, and Web-03."
+            ],
+            "explanation": "ነባሪ ጌትዌይ በራስዎ ሱቤት ላይ ትክክለኛ ሩተር መሆን አለበት። ርቅ መሣሪያ ስብስብ አድራሻ መሆን አይችልም - በሌላ መንገድ ፓኬቶች ከ ሎካል ክፍሉ ወደ ወጣ ሳያልፍ ይወድቃሉ። ተለያይ: ጫናታ ሚዛናዊ ወደ ኋላ ሰርቬር ተስተካካይ ገመድ ወደ ምንም ያልሆነ - ምቹ አይደለም።"
+        },
+        "ar": {
+            "title": "طلب موقع Reception على الويب لا يذهب إلى أي مكان",
+            "story": "تقول موظفة الاستقبال في مكتب الاستقبال أن موقع الشركة على الويب لم يعد يتحمل على الإطلاق اليوم. لا توجد صفحة، لا شاشة خطأ، لا شيء يعود.",
+            "objective": "استعادة HTTP GET من PC-Reception إلى LB-01 بحيث يحصل على استجابة.",
+            "hints": [
+                "الحزمة من PC-Reception لا تغادر حتى قطاع المكتب الخاص بها باتجاه الموجه؛ بشكل منفصل، LB-01 يحتفظ بالطلبات التي لا مكان لإرسالها إليه.",
+                "PC-Reception موجهة إلى عنوان LB-01 كبوابة افتراضية بدلاً من الموجه الحقيقي، لذا تُحذف الحزمة على الفور؛ وفي الوقت نفسه، LB-01 ليس لديه كابلات لأي من الخوادم الثلاثة لنقل العمل إليها.",
+                "عيّن البوابة الافتراضية PC-Reception إلى 10.0.11.254، ثم قم بتوصيل الكابلات من LB-01 إلى Web-01، و Web-02، و Web-03."
+            ],
+            "explanation": "البوابة الافتراضية يجب أن تكون موجهاً فعلياً في الشبكة الفرعية الخاصة بك، وليس عنوان جهاز بعيد - وإلا فإن الحزم تُحذف قبل أن تترك القطاع المحلي. بشكل منفصل، معادل التحميل بلا فائدة بدون روابط فعلية لخوادم الواجهة الخلفية التي من المفروض أن توزع حركة المرور عليها."
+        },
+        "az": {
+            "title": "Reception-in Veb Saytı Sorğusu Heçbir Yerə Getmir",
+            "story": "Qabulhanenin firması veb saytının tamamilə yüklənməyi dayandırdığını deyir. Heç bir səhifə, heç bir xəta ekranı, heç bir şey geri gəlmir.",
+            "objective": "PC-Reception-dən LB-01-ə HTTP GET bərpa edin ki, cavab alınsın.",
+            "hints": [
+                "PC-Reception-dən gələn paket öz masası seqmentindən marşrutlayıcıya heç gəlmir; ayrı olaraq, LB-01 göndərəcəyi yeri olmayan sorğuları tutur.",
+                "PC-Reception LB-01-in ünvanına real marşrutlayıcı yerinə defolt şlüz olaraq göstərilir, buna görə paket dərhal atılır; eyni zamanda LB-01-in üç server-dən heçbirinin kabel bağlantısı yoxdur.",
+                "PC-Reception-in defolt şlüzünü 10.0.11.254-ə ayarlayın, sonra LB-01-dən Web-01, Web-02 və Web-03-ə kabel bağlayın."
+            ],
+            "explanation": "Defolt şlüz öz subneti-nizdə real bir Router olmalıdır, uzaq cihazın ünvanı deyil - əks halda paketlər yerli seqmenti tərk etməzdən əvvəl atılır. Ayrıca, Load Balancer arxa tərəf serverlərinə fiziki bağlantılar olmadan faydasızdır."
+        },
+        "be": {
+            "title": "Запыт вэб-сайта Reception ніякуды не ідзе",
+            "story": "Рэцэпцыёніст па вул сказаў, што вэб-сайт кампаніі сёння зупініўся загружацца. Нікакіх старонак, нікакіх экранаў памылак, нічога не вяртаецца.",
+            "objective": "Аднавіць HTTP GET ад PC-Reception да LB-01, каб ён атрымаў адказ.",
+            "hints": [
+                "Пакет ад PC-Reception нават не пакідае ўласны сегмент сталу да маршрутызатара; адасоблена, LB-01 трымае запыты, якія ён нягде адправіць.",
+                "PC-Reception наказана адрас LB-01 як Шлюз па змаўчанні замест рэальнага маршрутызатара, таму пакет адразу апускаецца; адначасова LB-01 не мае кабеляў да ніякога з трох сервераў.",
+                "Установіце Шлюз па змаўчанні PC-Reception на 10.0.11.254, потым падключыце кабелі ад LB-01 да Web-01, Web-02 і Web-03."
+            ],
+            "explanation": "Шлюз па змаўчанні павінен быць рэальным Router на вашай сетцы, а не адрасам далёкага прыстасавання - інакш пакеты апускаюцца да пакідання мясцовага сегмента. Адасоблена, балансіровач нагрузкі бесцікавы без фізічных сувязей з серверамі бэк-энду, якім ён павінен распрацоўваць трафік."
+        },
+        "bg": {
+            "title": "Заявката на уебсайта на Reception никъде не отива",
+            "story": "Рецепцката на фронт-деска казва, че корпоративния вебсайт напълно спря да се зарежда днес. Няма страница, няма екран на грешка, нищо не се връща.",
+            "objective": "Възстановете HTTP GET от PC-Reception до LB-01, така че да получи отговор.",
+            "hints": [
+                "Пакетът от PC-Reception дори не напуска собствения си сегмент на бюро към маршрутизатора; отделно, LB-01 задържа заявки, които няма къде да изпрати.",
+                "PC-Reception е насочена към адреса на LB-01 като Шлюз по подразбиране вместо истинския маршрутизатор, така че пакетът се пуска веднага; временно LB-01 няма кабели към ни един от трите сървъра, за да предаде работа.",
+                "Задайте Шлюз по подразбиране на PC-Reception на 10.0.11.254, след това свържете кабелите от LB-01 към Web-01, Web-02 и Web-03."
+            ],
+            "explanation": "Шлюзът по подразбиране трябва да бъде реален Router в собственото вам подмрежа, не адреса на далечно устройство - иначе пакетите се пускат преди да напуснат местния сегмент. Отделно, балансирът на натоварване е безполезен без физически връзки към серверите на бекенда, на които трябва да разпредели трафика."
+        },
+        "bn": {
+            "title": "রিসেপশনের ওয়েবসাইট অনুরোধ কোথাও যায় না",
+            "story": "ফ্রন্ট ডেস্কের রিসেপশনিস্ট বলছেন যে আজ কোম্পানির ওয়েবসাইট একেবারেই লোড হচ্ছে না। কোনো পাতা নেই, কোনো ত্রুটি স্ক্রিন নেই, কিছুই ফিরে আসছে না।",
+            "objective": "PC-Reception থেকে LB-01 এ একটি HTTP GET পুনরুদ্ধার করুন যাতে এটি একটি প্রতিক্রিয়া পায়।",
+            "hints": [
+                "PC-Reception থেকে আসা প্যাকেট এমনকি রাউটারের দিকে নিজের ডেস্ক সেগমেন্ট ছেড়েও যায় না; আলাদাভাবে, LB-01 এর কাছে এমন কোথাও নেই যেখানে কাজ সরিয়ে দিতে পারে।",
+                "PC-Reception আসল রাউটারের পরিবর্তে LB-01 এর ঠিকানায় তার ডিফল্ট গেটওয়ে নির্দেশ করছে, তাই প্যাকেট অবিলম্বে ড্রপ হয়ে যায়; একই সাথে LB-01 এর কাছে তিনটি সার্ভারের কোনো তার নেই যেখানে কাজ সরিয়ে দিতে পারে।",
+                "PC-Reception এর ডিফল্ট গেটওয়ে 10.0.11.254 এ সেট করুন, তারপর LB-01 থেকে Web-01, Web-02 এবং Web-03 এ তার সংযোগ করুন।"
+            ],
+            "explanation": "একটি ডিফল্ট গেটওয়ে অবশ্যই আপনার নিজের সাবনেটে একটি প্রকৃত রাউটার হতে হবে, দূরের কোনো ডিভাইসের ঠিকানা নয় — অন্যথায় প্যাকেটগুলি স্থানীয় সেগমেন্ট ছেড়ে যাওয়ার আগেই ড্রপ হয়ে যায়। আলাদাভাবে, একটি লোড ব্যালান্সার ব্যাকএন্ড সার্ভারগুলির কাছে ট্রাফিক বিতরণ করার জন্য বোঝানো শারীরিক লিঙ্ক ছাড়া নিরর্থক।"
+        },
+        "ca": {
+            "title": "La sol·licitud web de Recepció no va a cap lloc",
+            "story": "La receptora de la recepció diu que el lloc web de l'empresa ha deixat de carregar completament avui. Cap pàgina, cap pantalla d'error, res retorna.",
+            "objective": "Restablir una sol·licitud HTTP GET de PC-Reception a LB-01 perquè obtingui una resposta.",
+            "hints": [
+                "El paquet de PC-Reception mai no surt del seu propi segment de taula ni cap al router; al mateix temps, LB-01 manté sol·licituds que no té a on enviar.",
+                "PC-Reception apunta a l'adreça de LB-01 com a passarel·la per defecte en lloc del router real, de manera que el paquet es descarta immediatament; mentre que LB-01 no té cables cap a cap dels tres servidors per distribuir la feina.",
+                "Establiu la passarel·la per defecte de PC-Reception a 10.0.11.254, després connecteu els cables de LB-01 a Web-01, Web-02 i Web-03."
+            ],
+            "explanation": "Una passarel·la per defecte ha de ser un router real a la vostra pròpia subxarxa, no l'adreça d'un dispositiu llunyà — en cas contrari, els paquets es descarten abans de deixar el segment local. Per separat, un equilibrador de càrrega és inútil sense enllaços físics als servidors de backend als quals ha de distribuir el tràfic."
+        },
+        "cs": {
+            "title": "Žádost o web recepce nikam nevedou",
+            "story": "Recepční na přepážce říká, že podniková webová stránka dnes vůbec nenačítá. Žádná stránka, žádná chybová obrazovka, nic se nevrací.",
+            "objective": "Obnovte HTTP GET z PC-Reception do LB-01 tak, aby obdržel odpověď.",
+            "hints": [
+                "Paket z PC-Reception nikdy neopustí svůj vlastní segment kanceláře směrem k routeru; zároveň LB-01 drží požadavky, kam nemá kam je poslat.",
+                "PC-Reception je namířen na adresu LB-01 jako jeho výchozí brána místo skutečného routeru, takže paket je okamžitě zahozen; LB-01 mezitím nemá kabely k žádnému ze tří serverů, aby na ně distribuoval práci.",
+                "Nastavte výchozí bránu PC-Reception na 10.0.11.254, poté připojte kabely z LB-01 k Web-01, Web-02 a Web-03."
+            ],
+            "explanation": "Výchozí brána musí být skutečný router ve vaší vlastní podsíti, ne adresa vzdálného zařízení — jinak se pakety vyhazují ještě předtím, než opustí místní segment. Zároveň je vyrovnávač zátěže zbytečný bez fyzických spojení k back-endovým serverům, na které má distribuovat provoz."
+        },
+        "da": {
+            "title": "Receptions websted-anmodning går ingen steder",
+            "story": "Receptionen ved receptionen siger, at virksomhedens websted helt er holdt op med at indlæse i dag. Ingen side, ingen fejlskærm, intet kommer tilbage.",
+            "objective": "Gendan en HTTP GET fra PC-Reception til LB-01, så den får svar.",
+            "hints": [
+                "Pakken fra PC-Reception forlader aldrig sit eget skrivebordssegment mod routeren; samtidigt har LB-01 anmodninger, som den ikke har steder at sende.",
+                "PC-Reception peger på LB-01s adresse som sin standardgateway i stedet for den rigtige router, så pakken droppes med det samme; LB-01 har ingen kabler til nogle af de tre servere at videredistribuere arbejde til.",
+                "Angiv PC-Reception standardgateway til 10.0.11.254, og forbind derefter kabler fra LB-01 til Web-01, Web-02 og Web-03."
+            ],
+            "explanation": "En standardgateway skal være en faktisk router på dit eget undernet, ikke en fjern enheds adresse — ellers bliver pakker droplet, før de forlader det lokale segment. Samtidigt er en belastningsudligner ubrugelig uden fysiske forbindelser til de backend-servere, den skal fordele trafik til."
+        },
+        "el": {
+            "title": "Το αίτημα ιστότοπου της Υποδοχής δεν πηγαίνει πουθενά",
+            "story": "Η υποδοχή στην πύλη λέει ότι ο ιστότοπος της εταιρείας έχει σταματήσει να φορτώνεται σήμερα. Καμία σελίδα, καμία οθόνη σφάλματος, τίποτα δεν επιστρέφει.",
+            "objective": "Επαναφέρετε ένα HTTP GET από PC-Reception σε LB-01 ώστε να λάβει απάντηση.",
+            "hints": [
+                "Το πακέτο από PC-Reception δεν φεύγει ποτέ από το δικό του τμήμα γραφείου προς το router· ταυτόχρονα, το LB-01 κρατά αιτήματα που δεν έχει πού να τα στείλει.",
+                "Το PC-Reception δείχνει στη διεύθυνση του LB-01 ως προεπιλεγμένη πύλη αντί του πραγματικού router, έτσι το πακέτο απορρίπτεται αμέσως· το LB-01 δεν έχει καλώδια σε κανέναν από τους τρεις servers για να διανέμει εργασία.",
+                "Ορίστε την προεπιλεγμένη πύλη του PC-Reception σε 10.0.11.254, στη συνέχεια συνδέστε καλώδια από το LB-01 στα Web-01, Web-02 και Web-03."
+            ],
+            "explanation": "Μια προεπιλεγμένη πύλη πρέπει να είναι ένας πραγματικός router στο δικό σας υποδίκτυο, όχι η διεύθυνση ενός μακρινού συσκευής — διαφορετικά τα πακέτα απορρίπτονται πριν φύγουν από το τοπικό τμήμα. Ταυτόχρονα, ένας εξισορροπητής φορτίου είναι άχρηστος χωρίς φυσικές συνδέσεις με τους back-end servers στους οποίους υποτίθεται ότι διανέμει κίνηση."
+        },
+        "et": {
+            "title": "Vastuvõtu veebisaidi päring jääb kuhugi jääma",
+            "story": "Vastuvõtuletis ütleb, et ettevõtte veebisait on tänast täielikult laadimise lõpetanud. Pole lehte, pole veateadet, midagi ei tule tagasi.",
+            "objective": "Taastage HTTP GET PC-Receptionilt LB-01-le, et see saab vastuse.",
+            "hints": [
+                "Pakett PC-Receptionilt ei lahku isegi oma laua segmendist ruuteri poole; samal ajal LB-01 hoiab taotlusi, kuhu tal pole kuhugi saata.",
+                "PC-Reception osutab LB-01 aadressile oma vaikelüüsina päris ruuteri asemel, seega pakett visatakse kohe välja; samal ajal LB-01-l pole ühtegi kaablit kolmele serverile, kuhu töö edasi anda.",
+                "Määrake PC-Reception vaikelüüsiks 10.0.11.254, seejärel ühendage kaablid LB-01-st Web-01-le, Web-02-le ja Web-03-le."
+            ],
+            "explanation": "Vaikelüüs peab olema tegelik ruuter teie enda alamvõrgus, mitte kaugel asuva seadme aadress — muidu visatakse paketid enne kohalikust segmendist väljumist välja. Samuti on koormusjaotur kasutuseta ilma füüsiliste linkideta teiste serveritega, kuhu ta peaks liiklust jaotama."
+        },
+        "fa": {
+            "title": "درخواست وب پذیرش به جای نامعلومی می‌رود",
+            "story": "کارمند پذیرش در ميز ترجيحى گفت وب‌سایت شرکت امروز به طور کامل بارگیری نشده‌ای. بدون صفحه، بدون صفحة خطا، هیچ چیز برنمی‌گردد.",
+            "objective": "درخواست HTTP GET از PC-Reception به LB-01 را بازیابی کنید تا پاسخ دریافت کند.",
+            "hints": [
+                "بسته از PC-Reception حتی از قطعة میز خود به سمت روتر نمی‌رود؛ به طور جداگانه، LB-01 درخواست‌هایی را نگاه می‌دارد که هیچ جای دیگری برای ارسال ندارد.",
+                "PC-Reception بر روی آدرس LB-01 به عنوان دروازة پیش‌فرض خود اشاره می‌کند نه روتر واقعی، بنابراین بسته بلافاصله حذف می‌شود؛ در همان حال، LB-01 هیچ کابلی به هیچ یک از سه سرور برای انتقال کار ندارد.",
+                "دروازة پیش‌فرض PC-Reception را روی 10.0.11.254 تنظیم کنید، سپس کابل‌ها را از LB-01 به Web-01، Web-02 و Web-03 متصل کنید."
+            ],
+            "explanation": "دروازة پیش‌فرض باید یک روتر واقعی در شبکة شما باشد، نه آدرس دستگاهی دور — در غیر این صورت بسته‌ها قبل از ترک قطعة محلی حذف می‌شوند. به طور جداگانه، متوازن‌کننده بار بدون پیوندهای فیزیکی به سرورهای پشتیبانی که قرار است ترافیک را توزیع کند بی‌فایده است."
+        },
+        "fi": {
+            "title": "Vastaanottopalvelun verkkopyyntö häviää",
+            "story": "Vastaanottopisteellä työskentelevä sanoo yrityksen verkkosivun lakkautuneen latautumasta kokonaan tänään. Ei sivua, ei virheruutua, mitään ei tule takaisin.",
+            "objective": "Palauta HTTP GET PC-Receptionilta LB-01-lle, jotta se saa vastauksen.",
+            "hints": [
+                "PC-Receptionin paketti ei edes poistu omasta pöytäsegmentistään reitittimen suuntaan; erillään LB-01 pitää hallussaan pyyntöjä, joilla ei ole minne lähettää.",
+                "PC-Reception osoittaa LB-01-n osoitteeseen oletusyhdyskäytävänä todellisen reitittimen sijaan, joten paketti pudotetaan välittömästi; samaan aikaan LB-01-llä ei ole johtoja mihinkään kolmesta palvelimesta työntekijöiden siirtämiseksi.",
+                "Aseta PC-Reception oletusyhdyskäytäväksi 10.0.11.254, liitä sitten johdot LB-01-ltä Web-01-lle, Web-02-lle ja Web-03-lle."
+            ],
+            "explanation": "Oletusyhdyskäytävän on oltava todellinen reititin omassa aliverkossasi, ei kaukaisen laitteen osoite — muuten paketit pudotetaan ennen paikallisen segmentin poistumista. Erikseen kuormantasaaja on hyödytön ilman fyysisiä yhteyksiä taustaselvityspalvelimiin, joihin sen on tarkoitus jakaa liikennettä."
+        },
+        "fil": {
+            "title": "Ang Web Request ng Reception ay Naglalaho",
+            "story": "Ang receptionist sa harapan ay nagsabi na ang website ng kumpanya ay tumigil nang buo sa pag-load ngayong araw. Walang pahina, walang error screen, walang bumabalik.",
+            "objective": "Ibalik ang HTTP GET mula sa PC-Reception sa LB-01 upang makakuha ng tugon.",
+            "hints": [
+                "Ang packet mula sa PC-Reception ay hindi na umalis mula sa sariling desk segment tungo sa router; magkakasama, ang LB-01 ay humahawak ng mga request na wala siyang pupuntahan.",
+                "Ang PC-Reception ay nakaturo sa address ng LB-01 bilang kanyang default gateway sa halip na ang tunay na router, kaya ang packet ay agad na tinatanggal; at ang LB-01 ay walang mga kable sa kahit alin sa tatlong servers upang ipadala ang trabaho.",
+                "Itakda ang default gateway ng PC-Reception sa 10.0.11.254, pagkatapos ay ikonekta ang mga kable mula sa LB-01 sa Web-01, Web-02, at Web-03."
+            ],
+            "explanation": "Ang default gateway ay dapat na isang tunay na router sa iyong sariling subnet, hindi ang address ng malayong device — kung hindi, ang mga packet ay na-drop bago umalis sa local segment. Magkakasama, ang load balancer ay walang silbi nang walang mga pisikal na link sa mga backend servers na ito ay dapat maghatid ng trapiko."
+        },
+        "gl": {
+            "title": "O pedido do sitio web da receición vai a ningures",
+            "story": "A recepcionista da mesa de entrada di que o sitio web da empresa deixou de cargarse completamente hoxe. Ningunha páxina, ningunha pantalla de erro, nada volve.",
+            "objective": "Restaurar un GET HTTP desde PC-Reception a LB-01 para que reciba unha resposta.",
+            "hints": [
+                "O paquete desde PC-Reception nin sequera sae do seu propio segmento de escritorio cara ao router; por outro lado, LB-01 está retendo solicitudes que non ten para onde enviar.",
+                "PC-Reception está apuntado ao enderezo de LB-01 como a súa pasarela predeterminada en lugar do router real, polo que o paquete se descarta inmediatamente; mentres tanto, LB-01 non ten cables a ningún dos tres servidores para delegar o traballo.",
+                "Establece a pasarela predeterminada de PC-Reception en 10.0.11.254, logo conecta cables desde LB-01 a Web-01, Web-02 e Web-03."
+            ],
+            "explanation": "Unha pasarela predeterminada debe ser un router real na túa propia subrede, non o enderezo dun dispositivo distante; en caso contrario, os paquetes se descartan antes de deixar o segmento local. Á parte, un equilibrador de carga é inútil sen ligazas físicas aos servidores backend que se supoñe que debe distribuír o tráfico."
+        },
+        "gu": {
+            "title": "રિસેપ્શનની વેબસાઇટ રિક્વેસ્ટ ક્યાંય જતી નથી",
+            "story": "ફ્રન્ટ ડેસ્કની રિસેપ્શનિસ્ટ કહે છે કે કંપનીની વેબસાઇટ આજે સંપૂર્ણપણે લોડ થવાનું બંધ કરી દીધું છે. કોઈ પૃષ્ઠ નથી, કોઈ ભૂલ સ્ક્રીન નથી, કંઈ જ પાછું આવતું નથી.",
+            "objective": "PC-Reception થી LB-01 સુધી HTTP GET પુનઃસ્થાપિત કરો જેથી તેને પ્રતિક્રિયા મળે.",
+            "hints": [
+                "PC-Reception પાસેથીનો પેકેટ તેના પોતાના ડેસ્ક સેગમેન્ટ પણ રાઉટર તરફ છોડતો નથી; અલગતાથી, LB-01 એવી રિક્વેસ્ટ્સ રાખી રહ્યો છે જેને તે ક્યાંય મોકલવાને નથી.",
+                "PC-Reception વાસ્તવિક રાઉટર ને બદલે તેના ગેટવે તરીકે LB-01 ના સરનામે તરફ નિર્દેશિત છે, તેથી પેકેટ તરત જ હટાવવામાં આવે છે; આ દરમિયાન, LB-01 ને કામ હસ્તાંતરણ કરવા માટે ત્રણ સર્વર્સમાંથી કોઈ પણને કેબલ નથી.",
+                "PC-Reception નો ડિફૉલ્ટ ગેટવે 10.0.11.254 પર સેટ કરો, પછી LB-01 થી Web-01, Web-02 અને Web-03 સુધી કેબલ જોડો."
+            ],
+            "explanation": "ડિફૉલ્ટ ગેટવે તમારા પોતાના સબનેટ પર વાસ્તવિક રાઉટર હોવો જોઈએ, દૂરના ઉપકરણના સરનામે નહીં — અન્યથા પેકેટ્સ સ્થાનિક સેગમેન્ટ પણ છોડે તે પહેલાં હટાવવામાં આવે છે. અલગતાથી, લોડ બેલેન્સર તે બેકએન્ડ સર્વર્સ માટે શારીરિક કડી વિના નકામું છે જે તેને ટ્રાફિક વિતરણ કરવાનું છે."
+        },
+        "he": {
+            "title": "בקשת אתר הקבלה לא הולכת לשום מקום",
+            "story": "הפקידה בדלפק הקבלה אומרת שאתר החברה הפסיק לטעון לחלוטין היום. אין עמוד, אין מסך שגיאה, שום דבר לא חוזר.",
+            "objective": "שחזר GET HTTP מ-PC-Reception ל-LB-01 כדי שיקבל תגובה.",
+            "hints": [
+                "החבילה מ-PC-Reception אפילו לא עוזבת את קטע השולחן שלה לכיוון הנתב; בנפרד, LB-01 מחזיק בבקשות שאין לו לאן לשלוח אותן.",
+                "PC-Reception מצביע לכתובת של LB-01 כשער ברירת המחדל שלו במקום הנתב האמיתי, אז החבילה מושלכת מיד; בינתיים, ל-LB-01 אין כבלים לאף אחד משלוש השרתים כדי למסור עבודה.",
+                "הגדר את שער ברירת המחדל של PC-Reception ל-10.0.11.254, ואז חבר כבלים מ-LB-01 ל-Web-01, Web-02 ו-Web-03."
+            ],
+            "explanation": "שער ברירת המחדל חייב להיות נתב אמיתי בתת-רשת שלך, לא כתובת של מכשיר רחוק — אחרת חבילות מושלכות לפני שעוזבות את הקטע המקומי. בנפרד, מאזן עומס חסר תועלת ללא קישורים פיזיים לשרתי הגב שהוא אמור להפיץ תנועה אליהם."
+        },
+        "hr": {
+            "title": "Zahtjev za web-stranicu recepcije nigdje ne ide",
+            "story": "Recepcijska radnica na pultу recepcije kaže da se web-stranica poduzeća danas uopće nije učitavala. Nema stranice, nema zaslona greške, ništa se ne vraća.",
+            "objective": "Obnovite HTTP GET s PC-Reception na LB-01 kako bi dobio odgovor.",
+            "hints": [
+                "Paket s PC-Reception čak ni ne napušta vlastiti segment stola prema Routeru; odvojeno, LB-01 drži zahtjeve koje nema gdje poslati.",
+                "PC-Reception je usmjeren na adresu LB-01 kao zadani pristupnik umjesto stvarnog Routera, pa se paket odmah odbacuje; u međuvremenu, LB-01 nema kabela ni jednom od tri Servera za prosljeđivanje posla.",
+                "Postavite zadani pristupnik PC-Reception na 10.0.11.254, zatim spojite kablove s LB-01 na Web-01, Web-02 i Web-03."
+            ],
+            "explanation": "Zadani pristupnik mora biti stvarni Router na vašoj vlastitoj podmreži, a ne adresa udaljenog uređaja — inače se paketi odbacuju prije nego što napuste lokalni segment. Odvojeno, Load Balancer je beskoristan bez fizičkih veza do backend Servera kojem je trebao distribuirati promet."
+        },
+        "hu": {
+            "title": "A recepció webhelyre vonatkozó kérése sehova nem jut",
+            "story": "Az előcsarnok pultjában ülő recepciós azt mondja, hogy a vállalat webhelye ma teljesen nem töltött be. Nincs oldal, nincs hibakijelzés, semmi nem érkezik vissza.",
+            "objective": "Állítsa vissza a HTTP GET-et PC-Reception-ből LB-01-be, hogy kapjon választ.",
+            "hints": [
+                "A PC-Reception-ből származó csomag még az asztali szegmentumét sem hagyja el az Router felé; külön-külön az LB-01 olyan kéréseket tart, amelyeket sehova nem tud küldeni.",
+                "PC-Reception a LB-01 címére mutat, mint az alapértelmezett átjáróra az igazi Router helyett, ezért a csomag azonnal eldobódik; közben az LB-01-nek nincs kábele az egyik Serverhez sem, hogy delegálja a munkát.",
+                "Állítsa PC-Reception alapértelmezett átjáróját 10.0.11.254-re, majd csatlakoztassa a kábelt LB-01-ből a Web-01-hez, Web-02-höz és Web-03-hoz."
+            ],
+            "explanation": "Az alapértelmezett átjárónak valódi Router-nek kell lennie a saját alhálózaton, nem pedig egy távoli eszköz címének — ellenkező esetben a csomagok a helyi szegmentum elhagyása előtt elvesznek. Külön-külön a Load Balancer hasznavehetetlen a háttér-Serverek felé vezető fizikai kapcsolatok nélkül, amelyeknek a forgalmat elosztania kellene."
+        },
+        "hy": {
+            "title": "Ընդունելության կայքի հարցումը ոչ մի վայրում չի հասնում",
+            "story": "Օգտասիրի վրա նստած ընդունիչ մեկը ասում է, որ ընկերության կայքը այսօր կատարյալ կերպով դադարել է բեռնվել։ Ոչ էջ, ոչ սխալի էկրան, ընդամենը ոչ մի բան չի վերադառնում։",
+            "objective": "Վերականգնել HTTP GET-ը PC-Reception-ից LB-01-ի վրա, որպեսզի այն պատասխան ստանա։",
+            "hints": [
+                "PC-Reception-ից փաթեթը երբեք չի լինում այն փակ հատվածից դեպի ուղղորդ; առանձին, LB-01-ը պահում է հարցումներ, որոնց որեւէ տեղ ուղարկել չունի։",
+                "PC-Reception-ը մատնացուցում է LB-01-ի հասցեն իր դարպասի փոխարեն իրական ուղղորդի փոխարեն, ուստի փաթեթը անմիջապես ընկնում է; մինչդեռ LB-01-ը չունի որեւէ մալուխներ երեք սերվերներից որեւէ մեկի հետ կապի համար։",
+                "Սահմանել PC-Reception-ի Լռելյայն դարպասը 10.0.11.254, այնուհետ միացրեք մալուխներ LB-01-ից Web-01, Web-02 և Web-03-ի հետ:"
+            ],
+            "explanation": "Լռելյայն դարպասը պետք է լինի իրական Router-ի վրա ձեր սեփական Subnet-ի վրա, այլ ոչ վեր ոստիկանի սարքի հասցե — այլապես փաթեղեթները ընկնում են տեղական հատվածից դուրս լինելուց առաջ: Առանձին, Load Balancer-ը անօգուտ է ֆիզիկական միացումներ վերջին սերվերների հետ, որոնց հետ այն ցանկացածր տրաֆիկ բաժանել:"
+        },
+        "is": {
+            "title": "Vefsíðabeiðni afgreiðslunnar endalaust hvergi",
+            "story": "Afgreiðslustúlkan á móttökunni segir að vefsvæði fyrirtækisins hafi alveg hætt að hlaðast í dag. Engin síða, engir villuglærir, ekkert kemur til baka.",
+            "objective": "Endurheimta HTTP GET frá PC-Reception til LB-01 svo það fái svar.",
+            "hints": [
+                "Pakki frá PC-Reception yfirgefur aldrei eigin skrifstofuhluta til Router; sérstaklega er LB-01 halda beiðnum sem það hefur engin leið til að senda.",
+                "PC-Reception bendir á heimilisfang LB-01 sem gátt sína í stað raunverulegs Router, svo pakkinn er fellinn strax; en á meðan hefur LB-01 engin kaðla til neinna af þremur Server til að falla af sér.",
+                "Settu Sjálfgefin gátt PC-Reception á 10.0.11.254, síðan tengdu kaðla frá LB-01 til Web-01, Web-02 og Web-03."
+            ],
+            "explanation": "Sjálfgefin gátt verður að vera raunveruleg Router á eigin Subnet þinni, ekki heimilisfang langt burtu einingarinnar — annars verða pakkar felldir fyrir en þeir yfirgefa staðbundinn hluta. Sérstaklega er Load Balancer gagnlaus án líkamlegra tengja til aftursérveraanna sem honum er ætlað að dreifia umferð til."
+        },
+        "ka": {
+            "title": "მიმღები საიტის მოთხოვნა ნამდვილად არის დაკარგული",
+            "story": "მიმღები მნიშვნელოვნებაზე მაგიდაზე ამბობს, რომ კომპანიის ვებსაიტი დღეს ჯამური განაწილებით დაიკარგა. არ არის გვერდი, არ არის შეცდომის ეკრანი, მხოლოდ ზღვარი არაფერი.",
+            "objective": "HTTP GET-ის დაბრუნება PC-Reception-დან LB-01-ში, ის სპილო აკეთებს.",
+            "hints": [
+                "PC-Reception-დან ჯაბებული მოჩემებული მიდის სამკერძო საფუძველზე Router-ისკენ; ხელი მისაღებ, LB-01 იწერტილი მოთხოვნებს, რომელიც აქვს არსადი გამოიწერ.",
+                "PC-Reception-ი მიმართავს LB-01-ის მისამართს მისი ნაგულისხმევი შლუზი, გარდა რეალური Router-ის, და ამ ჯაბებული ვარდება მაშინვე; LB-01-ს გზა არ აქვს სამი მოწვევებისაკენ.",
+                "დაადგინე PC-Reception-ის ნაგულისხმევი შლუზი 10.0.11.254-ში, შემდეგი გათეხი მოწვევები LB-01-დან Web-01, Web-02 და Web-03-ისკენ."
+            ],
+            "explanation": "ნაგულისხმევი შლუზი უნდა იყოს რეალური Router თქვენი სამკერძო Subnet-ზე, და არა მოტეხილი გამოწვევის მისამართი - სხვა დროს ჯაბებული მოჩემებული მოჰარდებული ადგილობრივი სეგმენტისგან გარე. რაც შეეხება, Load Balancer არის საუბარი ფიზიკური სადებ ჯამური შეფასებისა წინააღმდეგ."
+        },
+        "kk": {
+            "title": "Қабылдау сайтысының сұрауы ешқайда жоқ",
+            "story": "Алдыңғы стол сыртын жүргіткен қабылдау клеркі бүгін компания вебсайты толығына жүктелуді тоқтатты деп айтады. Бет жоқ, қате экраны жоқ, ештеме қайтамын.",
+            "objective": "PC-Reception-дан LB-01-ге HTTP GET-ті қалпына келтіріңіз, сол жауап алсын.",
+            "hints": [
+                "PC-Reception-дағы пакет өзінің masa сегментінен Router-ге ешқашан шықпайды; LB-01 жіберу орны жоқ сұрауларын ұстайды.",
+                "PC-Reception құрылымы LB-01-нің мекенжайын оның Әдепкі шлюзі ретінде қойды, нақты Router емес, сондықтан пакет бірден құлпырады; LB-01-де үш Серверлеріне ешбір сым байланысы жоқ.",
+                "PC-Reception-ның Әдепкі шлюзін 10.0.11.254-ке орнатыңыз, содан кейін LB-01-дан Web-01, Web-02 және Web-03-ке сымдарды қосыңыз."
+            ],
+            "explanation": "Әдепкі шлюз өзіңіздің Subnet-інде нақты Router болуы керек, алыс Серверінің мекенжайы емес — әйтпесе пакеттер жергіліктік сегменттен шыққанға дейін құлпырады. Өзінше, Load Balancer оның сатып салуы керек Серверлеріне физикалық сымы жоқ пайдасыз."
+        },
+        "km": {
+            "title": "សូត្រស្វាគមន៍គេហទំព័រដែលស្វាគមន៍គ្មានកន្លែងណា",
+            "story": "មន្ត្រីឧទ្ឋមព្រឹត្តិការនៅតុផ្នែកខាងមុខបាននិយាយថាគេហទំព័ររបស់ក្រុមហ៊ុនបានឈប់ផ្ទុកទាំងស្រុងថ្ងៃនេះ។ គ្មានទំព័រទេ គ្មានអេក្រង់គុកប្រឆាំងទេ មានតែគ្មានអ្វីត្រឡប់មកវិញទេ។",
+            "objective": "ស្ដារលម HTTP GET ពីរ PC-Reception ទៅ LB-01 ដើម្បីឱ្យវាទទួលបានការឆ្លើយ។",
+            "hints": [
+                "ប្រពន្ធប័ណ្ណ PC-Reception មិនដែលចាកចេញពីផ្នែក Router នេះទេ។ ដូចគ្នា LB-01 ដក់សាកល្បង ដែលវាមិនមានកន្លែងផ្ញើទេ។",
+                "PC-Reception ឈានទៅលើអាសយដ្ឋាននៃ LB-01 ជាលម្អិតលម្អិតរបស់វា ជាជាងលម្អិតលម្អិត Router ពិតប្រាកដ ដូច្នេះប្រពន្ធប័ណ្ណក្នុងម៉ាលចង់ដែលស្វាលចាប់ផ្តើម។ ដូចគ្នា LB-01 គ្មានខ្សែភ្ជាប់ទៅគេហទំព័រទាំងបី។",
+                "កំណត់លម្អិតលម្អិត PC-Reception ទៅ 10.0.11.254 ហើយឯកសារខ្សែភ្ជាប់ពី LB-01 ដល់ Web-01, Web-02 និង Web-03 ។"
+            ],
+            "explanation": "លម្អិតលម្អិតឯកឯងត្រូវតែជាលម្អិតលម្អិត Router នៅលើ Subnet របស់អ្នក មិនមែនបណ្ដាញឆ្ងាយទេ — មិនដូច្នេះទេ ប្រពន្ធប័ណ្ណក្នុងម៉ាលចង់ដែលស្វាលចាប់ផ្តើម។ ដូចគ្នា Load Balancer មិនមាននូវប្រយោជន៍ដោយគ្មានខ្សែភ្ជាប់កាយ Servers ដែលវាដែលចង់ធ្វើទេ។"
+        },
+        "kn": {
+            "title": "ರಿಸೆಪ್ಶನ್‌ನ ವೆಬ್‌ಸೈಟ್ ವಿನಂತಿ ಎಲ್ಲೂ ಹೋಗುತ್ತಿಲ್ಲ",
+            "story": "ಮುಂಭಾಗದ ಡೆಸ್ಕ್‌ನಲ್ಲಿರುವ ರಿಸೆಪ್ಶನಿಸ್ಟ್ ಹೇಳುತ್ತಾರೆ ಕಂಪನಿಯ ವೆಬ್‌ಸೈಟ್ ಇಂದು ಪೂರ್ಣವಾಗಿ ಲೋಡ್ ಆಗುವುದನ್ನು ನಿಲ್ಲಿಸಿದೆ. ಯಾವುದೇ ಪುಟ, ಯಾವುದೇ ದೋಷ ಪರದೆ ಇಲ್ಲ, ಸರಳವಾಗಿ ಯಾವುದೂ ಹಿಂತಿರುಗುತ್ತಿಲ್ಲ.",
+            "objective": "PC-Reception ರಿಂದ LB-01 ಗೆ HTTP GET ಅನ್ನು ಪುನರುಸ್ಥಾಪಿಸಿ ಇದರಿಂದ ಅದು ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯುತ್ತದೆ.",
+            "hints": [
+                "PC-Reception ನಿಂದ ಪ್ಯಾಕೆಟ್ ಅದರ ಸ್ವಂತ ಡೆಸ್ಕ್ ಸೆಗ್ಮೆಂಟ್‌ನಿಂದ Router ಕಡೆಗೆ ಸರಿಸುದೆ ಬಿಟ್ಟುಕೊಡುತ್ತಿಲ್ಲ; ಪ್ರತ್ಯೇಕವಾಗಿ, LB-01 ವಿನಂತಿಗಳನ್ನು ಹೊಂದಿಲ್ಲ ಎಲ್ಲೂ ಕಳುಹಿಸುವುದಕ್ಕೆ.",
+                "PC-Reception ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಆಗಿ LB-01 ನ ವಿಳಾಸವನ್ನು ಎತ್ತರಿಸಿದೆ ನೈಜ Router ಬದಲಾಗಿ, ಆದ್ದರಿಂದ ಪ್ಯಾಕೆಟ್ ತಕ್ಷಣವೇ ಡ್ರಾಪ್ ಆಗುತ್ತದೆ; ಮತ್ತೊಂದೆಡೆ LB-01 ಮೂರು Server ಗಳಿಗೆ ಯಾವುದೇ ತಂತಿಗಳನ್ನು ಹೊಂದಿಲ್ಲ.",
+                "PC-Reception ನ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ 10.0.11.254 ಗೆ ಸೆಟ್ ಮಾಡಿ, ನಂತರ LB-01 ನಿಂದ Web-01, Web-02 ಮತ್ತು Web-03 ಗೆ ತಂತಿಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            ],
+            "explanation": "ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ನಿಮ್ಮ ಸ್ವಂತ ಸಬ್‌ನೆಟ್‌ನಲ್ಲಿರುವ ನೈಜ Router ಆಗಿರಬೇಕು, ದೂರದ ಸಾಧನದ ವಿಳಾಸ ಅಲ್ಲ — ಇಲ್ಲದಿದ್ದರೆ ಪ್ಯಾಕೆಟ್‌ಗಳು ಸ್ಥಳೀಯ ಸೆಗ್ಮೆಂಟ್ ತೊರೆಯುವ ಮೊದಲೇ ಡ್ರಾಪ್ ಆಗುತ್ತವೆ. ಪ್ರತ್ಯೇಕವಾಗಿ, Load Balancer ಬ್ಯಾಕೆಂಡ್ Server ಗಳಿಗೆ ಭೌತಿಕ ಸಂಪರ್ಕಗಳಿಲ್ಲದೆ ಪ್ರಯೋಜನರಹಿತವಾಗಿದೆ."
+        },
+        "ky": {
+            "title": "Кабул алуучунун веб-сайты эч жакка барбайт",
+            "story": "Алдыңкы стол кызматчысы компаниялык веб-сайт бүгүн толугу менен ачылбай калды дейет. Эч бир барак, эч бир ката экрани жок, жөн эле эч нерсе кайтып келбейт.",
+            "objective": "PC-Reception тан LB-01 га HTTP GET жөндө ошол жоопко ээ болсун.",
+            "hints": [
+                "PC-Reception тан пакет анын өз стол сегментинен Router га барууга кадам кошпостон; өзүнчө, LB-01 сурамдарды кармап турат жана кайси жакка жөндө жиберүүчөсү жок.",
+                "PC-Reception чыныгы Router ордуна LB-01 нин дарекси катыктуу демейки шлюз кылып коюлган, ошондуктан пакет дароо таштала турат; ал эми LB-01 үч Server тин биринде кабелдери жок.",
+                "PC-Reception тин демейки шлюзун 10.0.11.254 кылып коюңуз, андан соң LB-01 тан Web-01, Web-02 жана Web-03 кизге кабелдерди туташтырыңыз."
+            ],
+            "explanation": "Демейки шлюз сиздин өз подсетинде чыныгы Router болушу керек, алыста турган сайттын дарекси эмес — болбосо пакеттер жергиликтүү сегментти таштабай эле таштала турат. Өзүнчө, Load Balancer трафикти бөлүштүрүүчү арткы Server лерге физикалык байланышсыз пайдасыз болуп калат."
+        },
+        "lo": {
+            "title": "요청ເວັບໄຊທ໌ຂອງ Reception ບໍ່ໄປທີ່ໃດ",
+            "story": "ພະນັກງານຍ່າງໜ້າຢູ່ໂຕະກ່າວວ່າເວັບໄຊທ໌ຂອງບໍລິສັດໄດ້ຫຼຸດຜ່ອນການໂຫລດຢ່າງສຳເລັດວັນນີ້. ບໍ່ມີຫນ້າໃດ, ບໍ່ມີຫນ້າຈໍຂໍ້ຜິດພາດ, ພຽງແຕ່ບໍ່ມີຫຍັງກັບຄືນ.",
+            "objective": "ກູ້ຄືນ HTTP GET ຈາກ PC-Reception ໄປຫາ LB-01 ເພື່ອໃຫ້ມັນໄດ້ຮັບການຕອບສະຫນອງ.",
+            "hints": [
+                "ແພັກເກັດຈາກ PC-Reception ບໍ່ເຄີຍອອກຈາກສ່ວນໂຕະຂອງມັນເອງໄປຫາ Router; ແຍກອອກ, LB-01 ກຳລັງຖືຄຳຮ້ອງທີ່ບໍ່ມີບ່ອນໃດຫຼາຍໆແຫ່ງ.",
+                "PC-Reception ກຳລັງໄປຫາທີ່ຢູ່ຂອງ LB-01 ເປັນ default gateway ແທນ Router ທີ່ແທ້ຈິງ, ດັ່ງນັ້ນແພັກເກັດຈຶ່ງຖືກລົບລ້າງທັນທີ; ໃນຂະນະດຽວກັນ LB-01 ບໍ່ມີສາຍໄຟເທິງທີ່ສາມ Server ໃດໆເພື່ອສົ່ງວຽກ.",
+                "ກຳນົດ default gateway ຂອງ PC-Reception ເປັນ 10.0.11.254, ຈາກນັ້ນເຊື່ອມຕໍ່ສາຍໄຟຈາກ LB-01 ໄປຍັງ Web-01, Web-02 ແລະ Web-03."
+            ],
+            "explanation": "Default gateway ຕ້ອງເປັນ Router ທີ່ແທ້ຈິງໃນ subnet ຂອງທ່ານ, ບໍ່ແມ່ນທີ່ຢູ່ຂອງອຸປະກອນໄກໄກ — ຖ້າບໍ່ດັ່ງນັ້ນ, ແພັກເກັດຈະຖືກລົບລ້າງກ່ອນອອກຈາກສ່ວນທ້ອງຖິ່ນ. ແຍກອອກ, Load Balancer ບໍ່ມີປະໂຫຍດໂດຍບໍ່ມີຂໍ້ມູលທາງກາຍະພາບ server ເບກເອນ."
+        },
+        "lt": {
+            "title": "Priėmimo tinklalapio prašymas niekur neina",
+            "story": "Priėmimo darbuotoja prie priekio stalo sako, kad bendrovės tinklalapis šiandien visiškai nustojo krauties. Jokios puslapiai, jokio klaidos ekrano, tiesiog nieko negrįžta.",
+            "objective": "Atkurti HTTP GET iš PC-Reception į LB-01 kad ji gautų atsakymą.",
+            "hints": [
+                "Paketą iš PC-Reception niekada net nepalikta jo paties stalo segmento link Router; atskirai, LB-01 laiko prašymus kuriems ji niekur negali siųsti.",
+                "PC-Reception nukreipta į LB-01 adresą kaip į numatytąjį šliuzą vietoj tikro Router, todėl paketą iš karto praleidžiama; tuo tarpu LB-01 neturi kabelių prie trijų Server jokio darbo perduoti.",
+                "Nustatykite PC-Reception numatytąjį šliuzą į 10.0.11.254, tada prijunkite kabelius iš LB-01 prie Web-01, Web-02 ir Web-03."
+            ],
+            "explanation": "Numatytasis šliuzas turi būti tikras Router jūsų tinkle, ne toli esančio įrenginio adresas — priešingu atveju paketai numetami prieš išeinant iš vietos segmento. Atskirai, Load Balancer yra nenaudingas be fizinių sąsajų su galiniais Server, kuriems jis turėtų paskirstyti srautą."
+        },
+        "lv": {
+            "title": "Recepcijas tīmekļa lapas pieprasījums nekur neizt",
+            "story": "Recepcijas darbinieks pie priekšpuses saka, ka uzņēmuma tīmekļa vietne šodien pilnībā pārstājusi ielādēties. Nav lapas, nav kļūdas ekrāna, vienkārši neko neatgriež.",
+            "objective": "Atjaunojiet HTTP GET no PC-Reception uz LB-01, lai tas saņemtu atbildi.",
+            "hints": [
+                "Pakets no PC-Reception nekad pat neiznāk no sava galda segmenta Router virzienā; atsevišķi, LB-01 tur pieprasījumus kam tai nav kur nosūtīt.",
+                "PC-Reception norādīts uz LB-01 adresi kā noklusējuma vārteja vietā patiesā Router, tāpēc pakets tiek pamet uzreiz; tāpat LB-01 nav kabeļu uz kādu no trim Server līdz darbu pārdošanai.",
+                "Iestatiet PC-Reception noklusējuma vārteja uz 10.0.11.254, pēc tam savienojiet kabelus no LB-01 uz Web-01, Web-02 un Web-03."
+            ],
+            "explanation": "Noklusējuma vārteja ir jābūt patiesam Router jūsu tīklā, nevis attālas ierīces adresei — pretējā gadījumā paketi tiek atmesti pirms iziešanas no lokālā segmenta. Atsevišķi, Load Balancer ir bezjēdzīgs bez fizisku savienojumu uz Server, kuriem tam jāsadala pārvads."
+        },
+        "mk": {
+            "title": "Веб барање на рецепцијата не иде никаде",
+            "story": "Рецепционерката на фронт дескот вели дека веб-сајтот на компанијата стопирал да се вчитува денес. Нема страница, нема екран за грешка, едноставно ничего не се враќа назад.",
+            "objective": "Восстановете HTTP GET од PC-Reception до LB-01 за да добие одговор.",
+            "hints": [
+                "Пакетот од PC-Reception никогаш не го напушта сегментот на негова маса кон рутерот; одделно, LB-01 держи барања која нема каде да ги испрати.",
+                "PC-Reception е насочена кон адресата на LB-01 како Default gateway наместо вистинскиот рутер, па пакетот е исфрлен веднаш; во исто време LB-01 нема кабли до ниеден од трите сервери за да раздели работата.",
+                "Поставете Default gateway на PC-Reception на 10.0.11.254, потоа поврзете кабли од LB-01 до Web-01, Web-02 и Web-03."
+            ],
+            "explanation": "Default gateway мора да биде вистински Router во вашата собствена подмрежа, а не адреса на далечна опрема — инаку пакетите се исфрлаат пред да го напустат локалниот сегмент. Одделно, load balancer е неупотребален без физички врски до backend серверите кои требаше да распределува трафик."
+        },
+        "ml": {
+            "title": "റിസെപ്ഷനിലെ വെബ്‌സൈറ്റ് അപേക്ഷ എവിടെയും പോകുന്നില്ല",
+            "story": "ഫ്രണ്ട് ഡെസ്കിലെ റിസെപ്ഷനിസ്റ്റ് പറയുന്നതു് കമ്പനി വെബ്‌സൈറ്റ് ഇന്ന് പൂർണ്ണമായി ലോഡ് ചെയ്യുന്നത് നിലച്ചിരിക്കുന്നു. പേജ് ഇല്ല, പിശക് സ്‌ക്രീൻ ഇല്ല, ഒന്നും തിരികെ വരുന്നില്ല.",
+            "objective": "PC-Reception-ൽ നിന്ന് LB-01-ലേക്ക് HTTP GET പുനഃസ്ഥാപിച്ച് പ്രതികരണം ലഭിക്കാൻ.",
+            "hints": [
+                "PC-Reception-ൽ നിന്നുള്ള പാക്കറ്റ് തന്റെ ഡെസ്ക് സെഗ്‌മെന്റ് നിന്ന് റൂട്ടറിലേക്ക് പോലും പോകുന്നില്ല; അതിനപ്പുറം, LB-01 അതിന് അയയ്‌ക്കാൻ കഴിയാത്ത അപേക്ഷകൾ പിടിച്ച് വയ്‌ക്കുന്നു.",
+                "PC-Reception ഡിഫോൾട്ട് ഗേറ്റ്‌വേ ആയി ശരിയായ റൂട്ടറിന് പകരം LB-01-ന്റെ വിലാസത്തിലേക്ക് ചൂണ്ടിക്കാണിക്കുന്നു, അതിനാൽ പാക്കറ്റ് തൽക്ഷണം വിസർജ്ജനം ചെയ്യപ്പെടുന്നു; അതേ സമയത്ത് LB-01-നു് മൂന്ന് സെർവറുകളിലേക്കും കേബിളുകൾ ഇല്ല.",
+                "PC-Reception-ന്റെ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ 10.0.11.254 ആയി സജ്ജീകരിച്ച്, പിന്നെ LB-01-ൽ നിന്ന് Web-01, Web-02, Web-03 വരെ കേബിൾ ബന്ധിപ്പിക്കുക."
+            ],
+            "explanation": "ഡിഫോൾട്ട് ഗേറ്റ്‌വേ നിങ്ങളുടെ സ്വന്തം സബ്‌നെറ്റിലെ ഒരു യഥാർത്ഥ റൂട്ടർ ആയിരിക്കണം, അകലെയുള്ള ഉപകരണത്തിന്റെ വിലാസം അല്ല — അതല്ലെങ്കിൽ പാക്കറ്റുകൾ പ്രാദേശിക സെഗ്‌മെന്റ് ഉപേക്ഷിക്കുന്നതിന് മുമ്പ് നഷ്ടപ്പെടുന്നു. പൃഥകമായി, ലോഡ് ബാലാൻസർ ബാക്കൻഡ് സെർവറുകളിലേക്കുള്ള ഫിസിക്കൽ ലിങ്കുകൾ ഇല്ലാതെ ഉപയോഗശൂന്യമാണ്."
+        },
+        "mn": {
+            "title": "Ресепшнийн вэб-сайтын хүсэлт хаашаа ч явдаггүй",
+            "story": "Фронт дескийн ресепшнист компанийн вэб-сайт өнөөдөр бүрэн ачиж чаддаггүй болсон гэж хэлдэг. Хуудас алга, алдааны дэлгэц алга, юу ч буцаж ирдэггүй.",
+            "objective": "PC-Reception-ээс LB-01 руу HTTP GET сэргээж, хариу авахаар.",
+            "hints": [
+                "PC-Reception-ээс ирэх пакет түүний ширээний сегментээс рүүтэр рүү явахаас ч урьд нь явдаггүй; үүнээс гадна LB-01 илгээх газаргүйгээр хүсэлтүүдийг түлхэнэ.",
+                "PC-Reception нь зөв рүүтэр биш харин LB-01-ийн хаягийг Default gateway гэж сонгосон байгаа тул пакет шууд хаягдана; үүний зэрэгцээ LB-01 гурван серверийнхээ ямар ч нэгтэй кабельгүй байна.",
+                "PC-Reception-ийн Default gateway-ийг 10.0.11.254-лүү сегнээ, дараа LB-01-ээс Web-01, Web-02, Web-03 руу кабель холбоо."
+            ],
+            "explanation": "Default gateway нь хол байгаа төхөөрөмжийн хаяг биш харин өөрийн сабнэт дахь бодит Router байх ёстой — эс тэгвэл пакетууд нутгийн сегмент оршихоосоо өмнө алдагдана. Тус тус, Load Balancer нь төгсгөлийн серверүүд рүү трафик идэвхтэй хуваарилах физик холболтгүй бол хэрэгцээгүй."
+        },
+        "mr": {
+            "title": "रिसेप्शनचे वेबसाइट विनंती कुठेही जात नाही",
+            "story": "फ्रंट डेस्कवरील रिसेप्शनिस्ट म्हणते की कंपनीची वेबसाइट आज पूर्णपणे लोड होणे बंद झाले. कोणताही पेज नाही, कोणती त्रुटी स्क्रीन नाही, काहीच परत येत नाही.",
+            "objective": "PC-Reception मधून LB-01 पर्यंत HTTP GET पुनः स्थापित करा जेणेकरून प्रतिक्रिया मिळेल.",
+            "hints": [
+                "PC-Reception मधून आलेला पॅकेट त्याचे स्वतःचे डेस्क सेगमेंट रूटरकडे जातच नाही; अलीकडे, LB-01 त्या विनंत्या धरते ज्या तेथे पाठवायच्या नाहीत.",
+                "PC-Reception योग्य रूटराऐवजी LB-01 च्या पत्त्याकडे डिफॉल्ट गेटवे म्हणून निर्देशित आहे, त्यामुळे पॅकेट लगेच सोडला जातो; तसेच LB-01 कडे तीनही सर्व्हरला कोणत्याही केबलीचा नाही.",
+                "PC-Reception चा डिफॉल्ट गेटवे 10.0.11.254 वर सेट करा, नंतर LB-01 पासून Web-01, Web-02 आणि Web-03 पर्यंत केबल जोडा."
+            ],
+            "explanation": "डिफॉल्ट गेटवे हा तुमच्या स्वतःच्या सबनेटवर वास्तविक Router असणे आवश्यक आहे, दूरचा उपकरण नाही — अन्यथा पॅकेट स्थानिक सेगमेंट सोडण्यापूर्वी हरवतात. वेगळेपणे, Load Balancer हे ट्रॅफिक वितरित करायला ज्या बॅकएंड सर्व्हरला भौतिक लिंक नाहीत त्या शिवाय अकेला आहे."
+        },
+        "ms": {
+            "title": "Permintaan Laman Web Resepsionis Tidak Ke Mana-mana",
+            "story": "Penerima di meja depan mengatakan bahawa laman web syarikat telah berhenti memuatkan sama sekali hari ini. Tiada halaman, tiada skrin ralat, tiada apa-apa yang kembali.",
+            "objective": "Pulihkan HTTP GET dari PC-Reception ke LB-01 supaya menerima respons.",
+            "hints": [
+                "Paket dari PC-Reception tidak pernah meninggalkan segmen mejanya sendiri menuju penghalaan; secara terpisah, LB-01 memegang permintaan yang tidak ada tempat untuk dihantar.",
+                "PC-Reception menunjuk ke alamat LB-01 sebagai Get Laluan Lalai daripada penghalaan sebenar, jadi paket dibuang dengan segera; sementara itu LB-01 tidak mempunyai kabel ke mana-mana daripada tiga pelayan untuk menyerahkan kerja.",
+                "Tetapkan Get Laluan Lalai PC-Reception ke 10.0.11.254, kemudian sambungkan kabel dari LB-01 ke Web-01, Web-02 dan Web-03."
+            ],
+            "explanation": "Get Laluan Lalai mesti menjadi Router sebenar pada sSubnet anda sendiri, bukan alamat peranti jauh — sebaliknya paket hilang sebelum meninggalkan segmen tempatan. Secara berasingan, penyeimbang beban tidak berguna tanpa pautan fizikal ke pelayan latar belakang yang sepatutnya mengedarkan trafik."
+        },
+        "my": {
+            "title": "Reception ရဲ့ ဝဘ်ဆိုက်တောင်းဆိုမှု ကျေးဇူး ရောက်မည်မ",
+            "story": "ခေတ္တ ပုံတင်ခန်းမရှိ ကျွန်ေတွ်အဆိုအရ ကုမ္ပဏီ ဝဘ်ဆိုက်သည် ယနေ့ လုံးလုံးတင်းတင်း ဖွင့်မ မည်ရှိ။ စာမျက်နှာမျှ၊ အမှားအခြင်း မျက်နှာမျှ၊ ပြန်လည်ရောက်ရှိမှု မည်ရှိ။",
+            "objective": "PC-Reception မှ LB-01 သို့ HTTP GET ပြန်လည်အလုပ်လုပ်အောင်ပြုလုပ်ပါ။",
+            "hints": [
+                "PC-Reception မှ Packet သည် ကိုယ်ပိုင်စက်ပွဲအပိုင်းမှ router ဆီသို့ မည်ကဲ့သို့မျှ မထွက်ရှိ။ LB-01 သည် ပို့ဆောင်ရန်ရှိသည့် အဆင့်သတ်မှတ်မှုမျာ ကိုင်တွယ်ထားသည်။",
+                "PC-Reception သည် LB-01 ၏ လက်ခံရန်လိပ်စာ ကို ကိုယ်ပိုင် gateway အဖြစ်ထည့်သွင်းထားရာ Packet အသုံးပြုမှု ချက်ချင်း ရပ်တန့်ရသည်။ LB-01 သည် ကွန်ရက်ချိတ်ဆက်မှုမျဆ သုံးစွဲသည့် servers သို့ ချိတ်ဆက်မှုမျ မည်ရှိ။",
+                "PC-Reception ၏ gateway အဖြစ် 10.0.11.254 ထည့်သွင်းပြီး LB-01 မှ Web-01, Web-02, Web-03 သို့ ချိတ်ဆက်သည့် ကြိုးမျာ ချိတ်ဆက်ပါ။"
+            ],
+            "explanation": "default gateway သည် ကိုယ်ပိုင် ကွန်ရက်ပေါ်ရှိ ရိုးရှင်းသည့် Router ဖြစ်ရမည်၊ မည်သည့်ကွဲလွဲသည့် လုပ်ငန်းခွင်ရှိ မည်ကဲ့သို့ရှိ device မည်ကဲ့သို့မျှ မဖြစ်ရ။ ထို့အပြင် load balancer သည် ကွန်ရက်အချိတ်မှီခိုက အလုပ်လုပ်သည့် servers သို့ ရူပ ချိတ်ဆက်မှုမျ ကင်းမဲ့ကြသည်။"
+        },
+        "ne": {
+            "title": "रिसेप्सन को वेबसाइट अनुरोध कहीं पनि जाँदैन",
+            "story": "अग्रभागको डेस्कमा काम गर्ने रिसेप्सनिस्टले भने कि कम्पनीको वेबसाइट आज पूरै लोड हुन बन्द भएको छ। कुनै पेज छैन, कुनै त्रुटि स्क्रीन छैन, केही पनि आउँदैन।",
+            "objective": "PC-Reception बाट LB-01 मा HTTP GET काम गर्न सक्ने गरी पुनः स्थापना गर्नुहोस् ताकि यसले प्रतिक्रिया पाउँछ।",
+            "hints": [
+                "PC-Reception बाट आएको प्याकेट आफ्नै डेस्क सेगमेन्टबाट राउटरको दिशामा पनि जाँदैन; अलग गरी, LB-01 ले आएका अनुरोधहरु राख्दै छ जहाँ यसको कहीं गन्तव्य छैन।",
+                "PC-Reception लाई LB-01 को ठेगानालाई वास्तविक राउटरको सट्टा आफ्नो डिफल्ट गेटवे को रूपमा तोकिएको छ, त्यसैले प्याकेट तुरुन्तै खसाइ दिइन्छ; साथै LB-01 सँग तीन सर्भरहरुमा काम गर्ने ढाँचा छैन।",
+                "PC-Reception को डिफल्ट गेटवे को रूपमा 10.0.11.254 सेट गर्नुहोस्, त्यसपछि LB-01 बाट Web-01, Web-02, र Web-03 मा क्याबल जोर्नुहोस्।"
+            ],
+            "explanation": "डिफल्ट गेटवे आपको आफ्नै सबनेटमा भएको वास्तविक राउटर हुनु पर्छ, अलि सानो उपकरणको ठेगाना होइन — अन्यथा प्याकेटहरु स्थानीय सेगमेन्ट छोड्ने पहिले नै खसाइ दिइन्छ। अलग गरी, लोड ब्यालेन्सर बिना यसले सर्भरहरुमा ट्राफिक वितरण गर्न भौतिक लिङ्क रहित बेकार छ।"
+        },
+        "nl": {
+            "title": "Website-verzoek van receptie gaat nergens heen",
+            "story": "De receptionist aan de balie zegt dat de bedrijfswebsite vandaag helemaal niet meer laadt. Geen pagina, geen foutscherm, helemaal niets komt terug.",
+            "objective": "Zorg dat een HTTP GET van PC-Reception naar LB-01 werkt zodat het een antwoord krijgt.",
+            "hints": [
+                "Het pakket van PC-Reception verlaat niet eens zijn eigen desksegment naar de router; ondertussen heeft LB-01 verzoeken die nergens kunnen heen.",
+                "PC-Reception wijst naar het adres van LB-01 als gateway in plaats van de echte router, dus het pakket wordt direct verwijderd; LB-01 heeft geen verbindingen naar de drie servers waar het verkeer naar toe moet sturen.",
+                "Stel de Standaardgateway van PC-Reception in op 10.0.11.254, maak dan kabels aan van LB-01 naar Web-01, Web-02 en Web-03."
+            ],
+            "explanation": "Een Standaardgateway moet een echte router op uw eigen subnet zijn, niet het adres van een ver apparaat — anders worden pakketten verwijderd voordat ze het lokale segment verlaten. Bovendien is een load balancer nutteloos zonder fysieke verbindingen naar de back-end servers waar het verkeer naar toe moet worden verdeeld."
+        },
+        "no": {
+            "title": "Resepsjonistens nettstedsforespørsel fører ingensteder",
+            "story": "Resepsjonisten ved skranken sier at bedriftens nettsted sluttet å laste helt i dag. Ingen side, ingen feilskjerm, ingenting kommer tilbake.",
+            "objective": "Gjør en HTTP GET fra PC-Reception til LB-01 slik at den får svar.",
+            "hints": [
+                "Pakken fra PC-Reception forlater ikke engang sitt eget kontorsegment mot ruteren; samtidig holder LB-01 forespørsler den ikke har noe å sende videre.",
+                "PC-Reception er innstilt til LB-01s adresse som Standard gateway i stedet for den ekte ruteren, så pakken blir droppet umiddelbart; LB-01 mangler kabler til alle tre serverne som den skal distribuere trafikk til.",
+                "Sett Standard gateway på PC-Reception til 10.0.11.254, og koble deretter kabler fra LB-01 til Web-01, Web-02 og Web-03."
+            ],
+            "explanation": "En Standard gateway må være en riktig ruter på ditt eget nett, ikke adressen til en fjern enhet — ellers slippes pakker før de forlater det lokale segmentet. I tillegg er en belastningsfordeler ubrukelig uten fysiske forbindelser til bak-endsystemene som skal fordele trafikk."
+        },
+        "or": {
+            "title": "ରିସେପ୍ସନର ୱେବସାଇଟ ଅନୁରୋଧ କୌଣସି ସ୍ଥାନକୁ ଯାଏ ନାହିଁ",
+            "story": "ଅଗ୍ରଭାଗର ଡେସ୍କରେ ରିସେପ୍ସନିଷ୍ଟ କହିଛନ୍ତି ଯେ ଆଜ କମ୍ପାନୀର ୱେବସାଇଟ ସମ୍ପୂର୍ଣ୍ଣ ଭାବେ ଲୋଡ ହେଉ ନାହିଁ। କୌଣସି ପୃଷ୍ଠା ନାହିଁ, ତ୍ରୁଟି ସ୍କ୍ରୀନ ନାହିଁ, କିଛି ନାହିଁ ଫେରି ଆସେ ନାହିଁ।",
+            "objective": "PC-Reception ରୁ LB-01 କୁ HTTP GET କାମ କରାନ୍ତୁ ଯାହାଦ୍ୱାରା ଏହା ପ୍ରତିକ୍ରିୟା ପାଏ।",
+            "hints": [
+                "PC-Reception ରୁ ଆସିବା ପ୍ୟାକେଟ ନିଜର ଡେସ୍କ ସେଗମେଣ୍ଟ ରୁ ରାଉଟର ଦିକକୁ ମଧ୍ୟ ଯାଏ ନାହିଁ; ଏଥି ସହିତ, LB-01 ଅନୁରୋଧ ଧରିରଖିଛି ଯେଠାକୁ ଏହାର କୌଣସି ଗନ୍ତବ୍ୟ ନାହିଁ।",
+                "PC-Reception ରେ LB-01 ର ଠିକାଣା ବାସ୍ତବ ରାଉଟରଠାରୁ ଡିଫଲ୍ଟ ଗେଟୱେ ଭାବେ ସେଟ ରହିଛି, ତେଣୁ ପ୍ୟାକେଟ ତତ୍ଷଣାତ୍ ମୁଛିଯାଏ; ମଧ୍ୟବର୍ତ୍ତୀ ସମୟରେ LB-01 ର ତିନଟି ସର୍ଭରକୁ କେବୁଲ ନାହିଁ।",
+                "PC-Reception ର ଡିଫଲ୍ଟ ଗେଟୱେ 10.0.11.254 ରେ ସେଟ କରନ୍ତୁ, ତାପରେ LB-01 ରୁ Web-01, Web-02 ଏବଂ Web-03 କୁ ତାର ସଂଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ ଡିଫଲ୍ଟ ଗେଟୱେ ଆପଣାର ନିଜ ସବନେଟରେ ଥିବା ଏକ ପ୍ରକୃତ ରାଉଟର ହେବା ଆବଶ୍ୟକ, ଦୂରବର୍ତ୍ତୀ ଡିଭାଇସର ଠିକାଣା ନୁହେଁ — ଅନ୍ୟଥା ପ୍ୟାକେଟ ସ୍ଥାନୀୟ ସେଗମେଣ୍ଟ ଛାଡିବା ପୂର୍ବରୁ ଛାଡି ଦିଆଯାଏ। ଏଥି ସହିତ, ଏକ ଲୋଡ ବ୍ୟାଲେନ୍ସର ବ୍ୟାକଏଣ୍ଡ ସର୍ଭରଗୁଡିକୁ ଟ୍ରାଫିକ ବଣ୍ଟନ କରିବାର ଶାରୀରିକ ଲିଙ୍କ ବିନା ଅଦରକାରୀ।"
+        },
+        "pa": {
+            "title": "ਰਿসੈਪਸ਼ਨ ਦੀ ਵੈਬਸਾਈਟ ਦੀ ਬੇਨਤੀ ਕਿਧਰੇ ਨਹੀਂ ਜਾਂਦੀ",
+            "story": "ਫ੍ਰੰਟ ਡੈਸਕ ਦਾ ਰਿਸੈਪਸ਼ਨਿਸਟ ਕਹਿੰਦਾ ਹੈ ਕਿ ਕੰਪਨੀ ਦੀ ਵੈਬਸਾਈਟ ਅੱਜ ਬਿਲਕੁਲ ਲੋਡ ਹੋਣਾ ਬੰਦ ਹੋ ਗਈ ਹੈ। ਕੋਈ ਪਨਾ ਨਹੀਂ, ਕੋਈ ਗ਼ਲਤੀ ਦੀ ਸਕ੍ਰੀਨ ਨਹੀਂ, ਸਿਰਫ ਕੁਝ ਵੀ ਵਾਪਸ ਨਹੀਂ ਆਉਂਦਾ।",
+            "objective": "PC-Reception ਤੋਂ LB-01 ਤੱਕ ਇੱਕ HTTP GET ਮੁੜ ਬਹਾਲ ਕਰੋ ਤਾਂ ਕਿ ਇਸ ਨੂੰ ਇੱਕ ਜਵਾਬ ਮਿਲੇ।",
+            "hints": [
+                "PC-Reception ਤੋਂ ਪੈਕੇਟ ਆਪਣੇ ਡੇਸਕ ਸੈਗਮੈਂਟ ਤੋਂ ਰਾਊਟਰ ਵੱਲ ਕਦੇ ਨਹੀਂ ਨਿਕਲਦਾ; ਵੱਖ ਤੋਂ, LB-01 ਉਹ ਬੇਨਤੀਆਂ ਰੱਖ ਰਿਹਾ ਹੈ ਜਿਨ੍ਹਾਂ ਕੋਲ ਕਿਧਰੇ ਵੀ ਭੇਜਣ ਲਈ ਨਹੀਂ ਹੈ।",
+                "PC-Reception ਨੂੰ LB-01 ਦੇ ਪਤੇ 'ਤੇ ਆਪਣਾ ਡਿਫਾਲਟ ਗੇਟਵੇ ਨਿਰਧਾਰਤ ਕੀਤਾ ਗਿਆ ਹੈ ਅਸਲ ਰਾਊਟਰ ਦੀ ਬਜਾਏ, ਇਸ ਲਈ ਪੈਕੇਟ ਤੁਰੰਤ ਡ੍ਰੌਪ ਹੋ ਜਾਂਦਾ ਹੈ; ਇਸ ਦੌਰਾਨ LB-01 ਕੋਲ ਤਿੰਨਾਂ ਸਰਵਰਾਂ ਵਿੱਚ ਕੋਈ ਕੇਬਲ ਨਹੀਂ ਹੈ।",
+                "PC-Reception ਦਾ ਡਿਫਾਲਟ ਗੇਟਵੇ 10.0.11.254 'ਤੇ ਸੈੱਟ ਕਰੋ, ਫਿਰ LB-01 ਤੋਂ Web-01, Web-02, ਅਤੇ Web-03 ਤੱਕ ਕੇਬਲ ਜੋੜੋ।"
+            ],
+            "explanation": "ਇੱਕ ਡਿਫਾਲਟ ਗੇਟਵੇ ਆਪਣੇ ਸਬਨੈੱਟ 'ਤੇ ਇੱਕ ਅਸਲ ਰਾਊਟਰ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ, ਦੂਰ ਦੇ ਡਿਵਾਈਸ ਦਾ ਪਤਾ ਨਹੀਂ — ਨਹੀਂ ਤਾਂ ਪੈਕੇਟ ਲੋਕਲ ਸੈਗਮੈਂਟ ਛੱਡਣ ਤੋਂ ਪਹਿਲਾਂ ਡ੍ਰੌਪ ਹੋ ਜਾਂਦੇ ਹਨ। ਵੱਖ ਤੋਂ, ਇੱਕ ਲੋਡ ਬੈਲੇਂਸਰ ਬੈਕਐਂਡ ਸਰਵਰਾਂ ਦੇ ਲਈ ਭੌਤਿਕ ਲਿੰਕ ਤੋਂ ਬਿਨਾਂ ਬੇਕਾਰ ਹੈ ਜਿਨ੍ਹਾਂ ਕੋਲ ਟ੍ਰੈਫਿਕ ਵੰਡਣਾ ਹੈ।"
+        },
+        "pl": {
+            "title": "Żądanie witryny Recepcji idzie donikąd",
+            "story": "Recepcjonista w biurze podawczym mówi, że dzisiaj witryna internetowa firmy całkowicie przestała się ładować. Żadna strona, żaden ekran błędu, nic się nie zwraca.",
+            "objective": "Przywróć HTTP GET z PC-Reception do LB-01, aby otrzymać odpowiedź.",
+            "hints": [
+                "Pakiet z PC-Reception nigdy nie opuszcza nawet własnego segmentu biurkowego w stronę routera; jednocześnie LB-01 wstrzymuje żądania, które nigdzie nie może wysłać.",
+                "PC-Reception wskazuje na adres LB-01 jako bramę domyślną zamiast rzeczywistego routera, więc pakiet jest natychmiast odrzucany; tymczasem LB-01 nie ma kabli do żadnego z trzech serwerów, aby przekazać pracę.",
+                "Ustaw bramę domyślną PC-Reception na 10.0.11.254, następnie podłącz kable z LB-01 do Web-01, Web-02 i Web-03."
+            ],
+            "explanation": "Brama domyślna musi być rzeczywistym routerem w Twojej sieci, a nie adresem urządzenia z daleka — w przeciwnym razie pakiety są odrzucane przed opuszczeniem segmentu lokalnego. Osobno, moduł równoważenia obciążenia jest bezużyteczny bez fizycznych połączeń do serwerów wewnętrznych, którym ma dystrybuować ruch."
+        },
+        "pt-PT": {
+            "title": "Pedido do Website da Receção Não Vai Para Lado Nenhum",
+            "story": "A recepcionista na receção diz que o website da empresa parou completamente de carregar hoje. Nenhuma página, nenhum ecrã de erro, nada volta.",
+            "objective": "Restaurar um HTTP GET de PC-Reception para LB-01 para que receba uma resposta.",
+            "hints": [
+                "O pacote de PC-Reception nunca sai do seu próprio segmento de secretária em direção ao router; separadamente, LB-01 está a reter pedidos que não tem para onde enviar.",
+                "PC-Reception aponta para o endereço LB-01 como seu gateway predefinido em vez do router real, portanto o pacote é descartado imediatamente; enquanto isso, LB-01 não tem cabos para nenhum dos três servidores para passar o trabalho.",
+                "Defina o gateway predefinido de PC-Reception para 10.0.11.254, depois ligue cabos de LB-01 para Web-01, Web-02 e Web-03."
+            ],
+            "explanation": "Um gateway predefinido deve ser um router real na sua própria sub-rede, não o endereço de um dispositivo distante — caso contrário, os pacotes são descartados antes de sair do segmento local. Separadamente, um balanceador de carga é inútil sem ligações físicas aos servidores de back-end para os quais está destinado a distribuir tráfego."
+        },
+        "rm": {
+            "title": "Preschentaziun da la gonda dal website va en ingün lieu",
+            "story": "L'impiegada da la receziun al techen diart che il website dal tgesa n'è betg pli chargà uossa. Nessuna pagina, nessun ecran d'errur, nagin che turna back.",
+            "objective": "Restaurar in HTTP GET da PC-Reception a LB-01 per che el retschaiva ina resposta.",
+            "hints": [
+                "Il paket da PC-Reception n'enstagia betg ni l'exit dal seum segment dal techen versas il router; separadamain, LB-01 stoppa requests che n'ha impustürt nu zua da trametter.",
+                "PC-Reception è puntà a l'adressa da LB-01 sco sia default gateway empè il router real, si che il paket vegn dumbrada directamain; entratantvart LB-01 n'ha bab cables a nischiun dals trais servers per trametter il lavur.",
+                "Definir il default gateway da PC-Reception a 10.0.11.254, pü tard connectar cables da LB-01 a Web-01, Web-02, e Web-03."
+            ],
+            "explanation": "In default gateway sto esser in router real sin tia propria subrait, betg l'adressa d'in apparat avantat — altrmain vegnan packets dumbradus avant che els enstagin dal segment local. Separadamain, in Load Balancer è senza utüla schon he abusche linchias physicas als back-end servers a la quala el sto distribuir il traffic."
+        },
+        "ro": {
+            "title": "Cererea site-ului Recepției nu merge nicăieri",
+            "story": "Recepționera de la recepție spune că site-ul companiei a încetat complet să se încarce astazi. Nicio pagină, niciun ecran de eroare, nimic nu se întoarce.",
+            "objective": "Restaurează o cerere HTTP GET de la PC-Reception la LB-01 pentru a primi un răspuns.",
+            "hints": [
+                "Pachetul de la PC-Reception nici nu părăsește propriul segment de birou către router; separat, LB-01 ține cererile pentru care nu are nicio destinație.",
+                "PC-Reception este indicat pe adresa LB-01 ca gateway implicit în loc de router-ul real, deci pachetul este eliminat imediat; între timp, LB-01 nu are cabluri către niciunul din cei trei serveri pentru a transmite munca.",
+                "Setează gateway-ul implicit al PC-Reception la 10.0.11.254, apoi conectează cabluri de la LB-01 la Web-01, Web-02 și Web-03."
+            ],
+            "explanation": "Un gateway implicit trebuie să fie un router real pe propria ta rețea, nu adresa unui dispozitiv îndepărtat — altfel pachetele sunt eliminate înainte de a părăsi segmentul local. Separat, un balancer de sarcină este inutil fără conexiuni fizice la serverele din spate la care trebuie să distribuie traficul."
+        },
+        "si": {
+            "title": "Reception's Website Request Goes Nowhere",
+            "story": "ඉදිරිපස මේසේ ගිණුම්කරු සමාගමේ වෙබ් අඩවිය අද සම්පූර්ණයෙන් පූරණය වීම නැවතී ඇතැයි කියයි. පිටුවක්, දෝෂ තිරයක්, කිසිවක් ආපසු නොපැමිණේ.",
+            "objective": "PC-Reception සිට LB-01 වෙත HTTP GET යෙදීම পুන઼ස්ථාපනය කරන්න එවිට එය ප්‍රතිඵලයක් ලබයි.",
+            "hints": [
+                "PC-Reception සිට පැමිණෙන පැකට් එහි නිම්න ගෙස් කොටස මගින් දිගට ඉවත් නොවේ; වෙනම ලෙසින්, LB-01 එහි යැවිය යුතු ඉල්ලීම්ට අතරර්ගතයි.",
+                "PC-Reception සැබෑ දිගටුවට ගැතිවුණු ලබ-01 ගේට්වේ ලෙසින් යොමු කර ඇති බැවින් පැකට් එක්ඩිතව අතිශයින්ම නෙරපනු ලැබේ; අතරතුරින් LB-01 ට සේවාදායක තිනකට හෙවත් Web-01, Web-02 සහ Web-03 වෙත ජාලයක් නැත.",
+                "PC-Reception හි පෙරනිමි ගේට්වේ 10.0.11.254 ට සකසන්න, එවිට LB-01 සිට Web-01, Web-02, සහ Web-03 වෙත ජාල සම්බන්ධ කරන්න."
+            ],
+            "explanation": "පෙරනිමි ගේට්වේ සඳහා නිහිතයෙන් එම දිගටුවේ ඉහළ ගෙස් කොටසක පිහිටි දිගටුවක් තිබිය යුතු බඩුවක් නොවෙයි - එසේ නැතිනම් පැකට්ගැසිය ස්ථානීය කොටස මුදා කිරීමට පෙර නෙරපනු ලැබේ. වෙනම ලෙසින්, බර සමතුලනකරණයක් එයින් බෙහෙවින් කාර්යක්ෂම දෙයක් නැත එලෙස එයින් ගතිකරණ සේවාදායක ගතිකරණ සහිතව භෝතික සම්බන්ධතා නැත."
+        },
+        "sk": {
+            "title": "Požiadavka webu recepcie sa nikam nezasiela",
+            "story": "Recepčná pracovníčka na recepcii hovorí, že webová stránka spoločnosti dnes úplne prestala načítavať. Žiadna stránka, žiadna chybová obrazovka, nič sa nevracia.",
+            "objective": "Obnovte HTTP GET z PC-Reception do LB-01, aby dostal odpoveď.",
+            "hints": [
+                "Paket z PC-Reception nikdy neopustí svoj vlastný segment kancelárskej tabuľky smerom k smerovaču; LB-01 nateraz má požiadavky, ktoré nemá kam odoslať.",
+                "PC-Reception je nasmerovaná na adresu LB-01 ako na svoju bránu namiesto skutočného smerovania, takže paket je okamžite vyradený; LB-01 medzitým nemá žiadne káble k žiadnemu z troch serverov, aby mohol prácu prenesúť.",
+                "Nastavte predvolené bránku PC-Reception na 10.0.11.254, potom pripojte káble z LB-01 do Web-01, Web-02 a Web-03."
+            ],
+            "explanation": "Predvolená brána musí byť skutočný smerovač na vašej vlastnej sieti, nie adresa ďalekého zariadenia — inak sa pakety vyraďujú pred opustením lokálneho segmentu. Oddelene, Load Balancer je zbytočný bez fyzických spojení k serverom v pozadí, ktoré má distribuovať prevádzku."
+        },
+        "sl": {
+            "title": "Zahtevek spletne strani recepcije nikamor",
+            "story": "Recepcijska delavka na recepciji pravi, da se podjetna spletna stran danes sploh ne naloži. Nobena stran, noben zaslon napake, nič se ne vrne.",
+            "objective": "Obnovite HTTP GET iz PC-Reception do LB-01, da dobite odgovor.",
+            "hints": [
+                "Paket iz PC-Reception nikoli ne zapusti svojega lastnega predmeta segmenta proti usmerjevalniku; ločeno LB-01 drži zahtevke, ki jih nima kam poslati.",
+                "PC-Reception je usmerjena na naslov LB-01 kot na privzeti prehod namesto pravega usmerjevalnika, zato je paket takoj zavrnjen; ločeno LB-01 nima nobenih kablov do nobenega od treh strežnikov, da bi delo predal.",
+                "Nastavite privzeti prehod PC-Reception na 10.0.11.254, nato povežite kable iz LB-01 do Web-01, Web-02 in Web-03."
+            ],
+            "explanation": "Privzeti prehod mora biti pravi usmejevalnik na vašem lastnem omrežju, ne naslov oddaljenega naprave — sicer se paketi zavrnejo pred zapustitvijo lokalnega segmenta. Ločeno, Load Balancer je neuporaben brez fizičnih povezav s strežniki v ozadju, katerim je namenjena distribucija prometa."
+        },
+        "sq": {
+            "title": "Kërkesa e faqes së pritjeve nuk shkon askund",
+            "story": "Recepsionistja në pultin e parë thotë se faqja e internetit të kompanisë nuk ngarkohej fare sot. Nuk ka faqe, nuk ka ekran gabimi, asgjë nuk kthehet.",
+            "objective": "Rivendosni HTTP GET nga PC-Reception në LB-01 në mënyrë që të merrni një përgjigje.",
+            "hints": [
+                "Paketa nga PC-Reception nuk e lë asnjëherë segmentin e vet drejt rrugëzuesit; veçmas, LB-01 po mban kërkesa që nuk ka ku të dërgojë.",
+                "PC-Reception tregon drejt adresës së LB-01 si porta e paracaktuar në vend të rrugëzuesit real, kështu që paketa zvaritet menjëherë; ndërkohë LB-01 nuk ka kabllo për asnjë nga tre serverët për të kaluar punën.",
+                "Cilësoni porta e paracaktuar e PC-Reception në 10.0.11.254, pastaj lidhni kabllot nga LB-01 në Web-01, Web-02 dhe Web-03."
+            ],
+            "explanation": "Porta e paracaktuar duhet të jetë një rrugëzues i vërtetë në rrjetin tuaj, jo adresa e një zacaktimi larg — përndryshe paketat hidhen para se të lëshojnë segmentin lokal. Veçmas, një Load Balancer është i padobishëm pa lidhje fizike me serverët në sfond që ai synon të shpërndajë trafikun."
+        },
+        "sr": {
+            "title": "Захтев веб странице рецепције не иде никуда",
+            "story": "Рецепционерка на фронт деску говори да веб странице компаније уопште не учитавају данас. Нема странице, нема екрана грешке, ништа се не враћа.",
+            "objective": "Обновите HTTP GET из PC-Reception у LB-01 да добијете одговор.",
+            "hints": [
+                "Пакет из PC-Reception никада чак не напушта свој сегмент радног стола prema рутеру; одвојено, LB-01 задржава захтеве које нема где да пошаље.",
+                "PC-Reception је усмерена на адресу LB-01 као подразумеву мрежни пролаз уместо правог рутера, тако да је пакет одмах одбачен; LB-01 овако нема кабле до ниједног од три сервера да би прослеђивао посао.",
+                "Поставите подразумевани мрежни пролаз PC-Reception на 10.0.11.254, затим повежите кабле из LB-01 до Web-01, Web-02 и Web-03."
+            ],
+            "explanation": "Подразумевани мрежни пролаз мора бити прави рутер на вашој сопственој подмрежи, а не адреса удаљеног уређаја — иначе се пакети баце пре него што напусте локални сегмент. Одвојено, балансер оптерећења је бесполезан без физичких веза до позадинских сервера на које је намењен да дистрибуира саобраћај."
+        },
+        "sv": {
+            "title": "Receptionistens webbplatsbegäran försvinner",
+            "story": "Receptionisten vid receptionen säger att företagets webbplats har slutat att ladda helt och hållet idag. Ingen sida, inget felmeddelande, ingenting kommer tillbaka.",
+            "objective": "Återställ en HTTP GET från PC-Reception till LB-01 så att den får ett svar.",
+            "hints": [
+                "Paketet från PC-Reception lämnar aldrig sitt eget skrivbordssegment mot routern; separat håller LB-01 begäranden som den inte har någonstans att skicka.",
+                "PC-Reception är inställd på LB-01:s adress som sin Standardgateway istället för den verkliga routern, så paketet slängs omedelbar; LB-01 saknar samtidigt kablar till någon av de tre servrarna för att delegera arbete.",
+                "Ställ in PC-Reception:s Standardgateway till 10.0.11.254, anslut sedan kablar från LB-01 till Web-01, Web-02 och Web-03."
+            ],
+            "explanation": "En Standardgateway måste vara en faktisk Router på ditt eget subnät, inte en långt borta enhets adress — annars slängs paket innan de lämnar det lokala segmentet. Separat är en Load Balancer värdelös utan fysiska anslutningar till de backend-servrar som den är avsedd att distribuera trafik till."
+        },
+        "sw": {
+            "title": "Ombi la Wavuti wa Reception Haufiki Mahali",
+            "story": "Mpokeaji katika bango la uzinduzi anasema wavuti ya kampuni imesimama kutumiwa kabisa leo. Hakuna ukurasa, hakuna skrini ya hitilafu, hapana linalorudi.",
+            "objective": "Rejesha HTTP GET kutoka PC-Reception hadi LB-01 ili ipokee jibu.",
+            "hints": [
+                "Paketi kutoka PC-Reception hailiki hata inapoondoka sehemu yake mwenyewe ya meza kuelekea ukaramu; kando, LB-01 inaishia ombi ambazo haina mahali pa kutumiwa.",
+                "PC-Reception imeelekeza kwa anwani ya LB-01 kama Lango chaguo-msingi badala ya ukaramu wa kweli, kwa hivyo paketi hufa haraka; wakati huo huo LB-01 haina kebo kwa mitandao yoyote ya wajibu-nyuma ili kupatanisha kazi.",
+                "Weka Lango chaguo-msingi la PC-Reception kuwa 10.0.11.254, kisha unganisha kebo kutoka LB-01 hadi Web-01, Web-02, na Web-03."
+            ],
+            "explanation": "Lango chaguo-msingi lazima liwe Router halisi katika mtandao wako mwenyewe, si anwani ya kifaa kilicho mbali — vinginevyo paketiliko hufa kabla yaondoke sehemu ya ndani. Kando, Load Balancer haina thamani bila miunganisho ya kimwili kwa wajibu-nyuma ili kusambaza trafiki."
+        },
+        "ta": {
+            "title": "ரிசেப்‌ஷன் வெப்‌சைட் கோரிக்கை தொலைந்து விடுகிறது",
+            "story": "முன்னணி மேজையில் உள்ள ரிசெப்‌ஷனிஸ்ட் நிறுவனத்தின் வெப்‌சைட் முழுவதுமாக இன்று ஏற்றப்படுவதை நிறுத்திவிட்டதாக கூறுகிறார். எந்த பக்கமும் இல்லை, பிழை திரையும் இல்லை, எதுவும் திரும்பி வரவில்லை.",
+            "objective": "PC-Reception இலிருந்து LB-01 க்கு HTTP GET ஐ மீட்டெடுத்து பதிலைப் பெறவும்.",
+            "hints": [
+                "PC-Reception இலிருந்து வந்த தொகுப்பு தனது சொந்த மேজை பிரிவிலிருந்து Router க்கு செல்வதில்லை; தனித்தனியாக, LB-01 க்கு இடம் உள்ள கோரிக்கைகளை வைத்திருக்கிறது.",
+                "PC-Reception உண்மையான Router க்கு பதிலாக LB-01 இன் முகவரியை இயல்புநிலை கேட்வே ஆக குறிப்பிட்டுள்ளது, எனவே தொகுப்பு உடனடியாக கைவிடப்படுகிறது; LB-01 க்கு மூன்று Server களுக்கான கேபிள்கள் இல்லை.",
+                "PC-Reception இன் இயல்புநிலை கேட்வே ஐ 10.0.11.254 ஆக அமைக்கவும், பிறகு LB-01 இலிருந்து Web-01, Web-02 மற்றும் Web-03 க்கு கேபிள்களை இணையவும்."
+            ],
+            "explanation": "இயல்புநிலை கேட்வே உங்கள் சொந்த சாபநெட்டில் உள்ள உண்மையான Router ஆக இருக்க வேண்டுமே தவிர, தூரவதிகாரியின் முகவரி அல்ல — இல்லையெனில் தொகுப்புகள் உள்ளூர் பிரிவை விட்டு செல்வதற்கு முன்பே கைவிடப்படுகின்றன. தனித்தனியாக, Load Balancer பின்னணி Server களுக்கான உடல் இணைப்பு இல்லாமல் பயனற்றதாக இருக்கும்."
+        },
+        "te": {
+            "title": "ఖాతపత్ర వెబ్‌సైట్ అభ్యర్థన కోల్పోయిపోయింది",
+            "story": "ఎంట్రీ డెస్క్‌లో రిసెప్‌షనిస్ట్ ఆ నిర్దిష్ట కంపెనీ వెబ్‌సైట్ ఆజ్ఞ సరిగా ఆపివేయబడ్డదని చెప్పారు. ఎటువంటి పేజీ లేదు, ఎటువంటి ఎర్రర్ స్క్రీన్ లేదు, ఏమీ తిరిగి రాలేదు.",
+            "objective": "PC-Reception నుండి LB-01 కు HTTP GET ను పునరుద్ధరించి ప్రతిస్పందన పొందండి.",
+            "hints": [
+                "PC-Reception నుండి వచ్చిన ప్యాకెట్ తనయొక్క డెస్క్ సెగ్‌మెంట్ నుండి Router కి కూడా వెళ్లదు; విడిగా, LB-01 కి పంపించాల్సిన అభ్యర్థనలను పట్టుకుంది.",
+                "PC-Reception నిజమైన Router కి బదులుగా LB-01 చిరునామాను డిఫాల్ట్ గేట్‌వే గా సూచిస్తుంది, కనుక ప్యాకెట్ తక్షణమే విస్మరించబడుతుంది; LB-01 మూడు Server ల్కు కేబిళ్ళ లేనందున పని కోసం చేయవలసిన రంగం సేవకులకు రాలేదు.",
+                "PC-Reception యొక్క డిఫాల్ట్ గేట్‌వే ను 10.0.11.254 కు సెట్ చేయండి, ఆపై LB-01 నుండి Web-01, Web-02 మరియు Web-03 కు కేబిళ్ళను కనెక్ట్ చేయండి."
+            ],
+            "explanation": "డిఫాల్ట్ గేట్‌వే అవश్యం మీ సొంత సబ్‌నెట్‌పై నిజమైన Router ఉండాలి, దూరవర్తీ పరికరం చిరునామా కాదు — లేనిచో ప్యాకెట్‌లు స్థానిక సెగ్‌మెంట్ వదిలివేయడానికి ముందు దూరమైనవి. విడిగా, Load Balancer పిండీ Server ల కు శారీరక సంబంధాలు లేకుండా నిరుపయోగకరమైనది."
+        },
+        "uk": {
+            "title": "Запит веб-сайту рецепції зникає",
+            "story": "Секретар на стійці реєстрації каже, що веб-сайт компанії сьогодні повністю перестав завантажуватися. Жодної сторінки, жодного екрана помилки, нічого не повертається.",
+            "objective": "Відновіть HTTP GET від PC-Reception до LB-01, щоб отримати відповідь.",
+            "hints": [
+                "Пакет від PC-Reception навіть не залишає власний сегмент робочого столу до Router; окремо, LB-01 утримує запити, яким немає куди передавати.",
+                "PC-Reception спрямований на адресу LB-01 як Шлюз за замовчуванням замість справжнього Router, тому пакет миттєво відкидається; водночас LB-01 немає кабелів до жодного з трьох Server для делегування роботи.",
+                "Встановіть Шлюз за замовчуванням PC-Reception на 10.0.11.254, потім підключіть кабелі від LB-01 до Web-01, Web-02 та Web-03."
+            ],
+            "explanation": "Шлюз за замовчуванням має бути справжнім Router на вашій власній підмережі, а не адресою далекого пристрою — інакше пакети видаляються перед тим, як покинути локальний сегмент. Окремо, Load Balancer бездоповідний без фізичних зв'язків до backend Server, яким він мав розподіляти трафік."
+        },
+        "ur": {
+            "title": "ریسیپشن کی ویب سائٹ درخواست کہیں نہیں جاتی",
+            "story": "کمپنی کے سامنے والے ڈیسک پر موجود ریسپشنسٹ کہتی ہے کہ آج کمپنی کی ویب سائٹ بالکل بھی لوڈ نہیں ہو رہی۔ کوئی صفحہ نہیں، کوئی خرابی کی اسکرین نہیں، کچھ بھی واپس نہیں آ رہا۔",
+            "objective": "PC-Reception سے LB-01 تک HTTP GET کو بحال کریں تاکہ اسے جواب ملے۔",
+            "hints": [
+                "PC-Reception سے بھیجا گیا پیکٹ اپنے ڈیسک سیگمنٹ سے روٹر کی طرف بھی نہیں جاتا؛ الگ سے، LB-01 ایسی درخواستیں روک رہا ہے جس کے پاس بھیجنے کے لیے کوئی جگہ نہیں ہے۔",
+                "PC-Reception کو اپنے اصل روٹر کی بجائے LB-01 کے پتے کو ڈیفالٹ گیٹ وے کے طور پر سیٹ کیا گیا ہے، اس لیے پیکٹ فوری طور پر ڈالا جاتا ہے؛ اس دوران LB-01 کے پاس تینوں سرورز میں سے کسی کو بھی کام منتقل کرنے کے لیے کوئی کیبلیں نہیں ہیں۔",
+                "Set PC-Reception کا ڈیفالٹ گیٹ وے 10.0.11.254 پر سیٹ کریں، پھر LB-01 سے Web-01، Web-02 اور Web-03 تک کیبلیں جوڑیں۔"
+            ],
+            "explanation": "ایک ڈیفالٹ گیٹ وے آپ کے اپنے سب نیٹ پر ایک اصل Router ہونا چاہیے، دور دراز ڈیوائس کا پتہ نہیں — ورنہ پیکٹ مقامی سیگمنٹ سے باہر جانے سے پہلے ہی ڈال دیے جاتے ہیں۔ الگ سے، ایک Load Balancer ان بیک اینڈ سرورز کے فزیکل لنکس کے بغیر بیکار ہے جس کے لیے یہ ٹریفک تقسیم کرنے کے لیے موجود ہے۔"
+        },
+        "zu": {
+            "title": "Isicelo Sewebsayithi SeReception Ayingeni Ndawo",
+            "story": "Umuntu osebenza ku-reception ebangeni elingu-front desk usho ukuthi iwebhusayithi yenkampani ayilwali nalolo lonke ilanga. Ayikho ikhasi, ayikho isikrin sephosile, akukho okubuyeselayo.",
+            "objective": "Buyisela i-HTTP GET esuka ku-PC-Reception ukuya ku-LB-01 ukuze ithole impendulo.",
+            "hints": [
+                "Ipakiti esuka ku-PC-Reception ayishiye nokuqeda isegimenti yayo ekhetheni; ngakolunye uhlangothi, i-LB-01 ibamba izicelo enazindawo ezingaphansi kwayo ezokuzithumela kuzo.",
+                "I-PC-Reception ikhomba kukheli lwe-LB-01 njengei-gateway yayo esikhundleni se-Router yangempela, ngakho ipakiti iyalahlekelwa ngokushesha; okuhambisana nalokho, i-LB-01 ayinakho amakheble okuxhumana nazo izinhlaka zeseva zokusakaza umsebenzi kuzo.",
+                "Setha i-default gateway ye-PC-Reception ibe 10.0.11.254, bese uxhumela amakheble kusuka ku-LB-01 ukuya ku-Web-01, Web-02, ne-Web-03."
+            ],
+            "explanation": "I-default gateway kufanele ibe i-Router yangempela kusubnethiwekhi yakho, hhayi ikheli likadivaysi ekude — okungenye indlela, amapakiti ayalahlekelwa ngaphambi kokukhona isegimenti yendawo. Nangempela, i-Load Balancer ayilula kwanele ngaphandle kwamakheble akhona e-backend servers ayoba ngawo ukusasaza umthwalo wokukhuluma kuwo."
+        },
+        "th": {
+            "title": "ร้องขอเว็บไซต์ของ Reception ไปไหนสักแห่ง",
+            "story": "เจ้าหน้าที่ต้อนรับที่เคาน์เตอร์บอกว่าเว็บไซต์ของบริษัทไม่สามารถโหลดได้เลยในวันนี้ ไม่มีหน้าเว็บ ไม่มีหน้าจอข้อผิดพลาด แค่ไม่มีอะไรกลับมาเลย",
+            "objective": "เรียกใช้ HTTP GET จาก PC-Reception ไปยัง LB-01 เพื่อให้ได้รับการตอบกลับ",
+            "hints": [
+                "แพกเก็ตจาก PC-Reception ไม่ได้ออกจากส่วน Desk ของมันเองไปยัง Router เลย นอกจากนี้ LB-01 กำลังค้างคำร้องที่ไม่มีที่จะส่งต่อ",
+                "PC-Reception ชี้ไปที่ที่อยู่ของ LB-01 ว่าเป็น เกตเวย์เริ่มต้น แทนที่จะเป็น Router จริง ดังนั้นแพกเก็ตจึงถูกปล่อย LB-01 ไม่มีสายเคเบิลเชื่อมต่อไปยังเซิร์ฟเวอร์ทั้งสามตัว",
+                "ตั้งค่า เกตเวย์เริ่มต้น ของ PC-Reception เป็น 10.0.11.254 จากนั้นเชื่อมต่อสายเคเบิลจาก LB-01 ไปยัง Web-01, Web-02 และ Web-03"
+            ],
+            "explanation": "เกตเวย์เริ่มต้น ต้องเป็น Router จริงๆ บนซับเน็ตของคุณเอง มิฉะนั้นแพกเก็ตจะถูกปล่อยก่อนออกจากส่วน Local นอกจากนี้ Load Balancer ไร้ประโยชน์หากไม่มีลิงก์ทางกายภาพไปยังเซิร์ฟเวอร์ Backend ที่มีไว้สำหรับการกระจายการเข้าถึง"
+        }
+    }
+}
