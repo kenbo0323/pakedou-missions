@@ -1,0 +1,1270 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-02",
+    "number": 104,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "missing_default_gateway",
+        "wrong_next_hop"
+    ],
+    "concepts": [
+        "default-gateway",
+        "static-route",
+        "next-hop"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Lab",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.26.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.26.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.9.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.12.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.9.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Branch",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.9.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.12.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.26.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.9.1",
+                            "portIndex": 5
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Branch",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Portal-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.12.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.12.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 3
+    },
+    "text": {
+        "en": {
+            "title": "Portal Unreachable from the Lab",
+            "story": "Staff at the Lab PC report that since this morning they cannot open Portal-01 at all, not even a single page loads. IT has not changed anything on the workstation itself and wants the page reachable again.",
+            "objective": "Restore HTTP access from PC-Lab to Portal-01.",
+            "hints": [
+                "The very first attempt from PC-Lab never leaves the machine at all; it stops right there before even reaching Switch-HQ. Separately, traffic that does get to Router-Branch cannot find its way back toward PC-Lab's subnet.",
+                "PC-Lab has no default gateway set, so it has no idea where to send traffic bound for other networks. On Router-Branch, the return route to PC-Lab's subnet points out the wrong port instead of the link toward Router-HQ.",
+                "On PC-Lab, set the default gateway to 10.0.26.254. On Router-Branch, delete the existing route to 10.0.26.0/255.255.255.0 and add a new one via 10.0.9.1 on port 0."
+            ],
+            "explanation": "Every host needs a default gateway to reach networks outside its own subnet; without one, packets never leave the machine. Static routes must name both the correct network and the correct outgoing interface, or return traffic gets sent out the wrong link and never arrives."
+        },
+        "ja": {
+            "title": "ラボからポータルに接続できない",
+            "story": "ラボのPCを使うスタッフから、今朝からPortal-01が全く開けない、1ページも表示されないとの報告がありました。IT部門はワークステーション自体には何も変更しておらず、ページに再び接続できるようにしたいと考えています。",
+            "objective": "PC-LabからPortal-01へのHTTPアクセスを復旧させます。",
+            "hints": [
+                "PC-Labからの最初の通信は、そもそも機器の外に出て行かず、Switch-HQに届く前に止まっています。これとは別に、Router-Branchまで届いた通信も、PC-Labのサブネットへの戻り道が見つかりません。",
+                "PC-Labにはデフォルトゲートウェイが設定されていないため、他のネットワーク宛ての通信をどこに送ればよいか分かりません。また、Router-Branchでは、PC-Labのサブネットへの戻りルートが、Router-HQへの回線ではなく誤ったポートを向いています。",
+                "PC-Labでは、デフォルトゲートウェイを10.0.26.254に設定します。Router-Branchでは、10.0.26.0/255.255.255.0への既存のルートを削除し、中継先(ネクストホップ)10.0.9.1、ポート0で新しいルートを追加します。"
+            ],
+            "explanation": "どのホストも、自分のサブネット外のネットワークに到達するにはデフォルトゲートウェイが必要です。これが設定されていないと、パケットは機器の外に出ることすらできません。また、スタティックルートは正しい宛先ネットワークと正しい出力インターフェースの両方を指定する必要があり、そうでないと戻りの通信が誤った回線へ送られ、相手に届かなくなります。"
+        },
+        "zh-CN": {
+            "title": "从实验室 PC 无法访问门户",
+            "story": "实验室 PC 的员工报告说，从今早开始就无法打开 Portal-01，甚至单个页面都无法加载。IT 未对工作站本身进行任何更改，希望恢复对该页面的访问。",
+            "objective": "恢复从 PC-Lab 到 Portal-01 的 HTTP 访问。",
+            "hints": [
+                "PC-Lab 的第一次尝试根本无法离开该机器，在到达 Switch-HQ 之前就停止了。另外，到达 Router-Branch 的流量无法找到返回 PC-Lab 子网的路由。",
+                "PC-Lab 没有设置默认网关，所以它不知道如何发送流量到其他网络。在 Router-Branch 上，返回 PC-Lab 子网的路由指向错误的端口，而不是指向 Router-HQ 的链接。",
+                "在 PC-Lab 上，将默认网关设置为 10.0.26.254。在 Router-Branch 上，删除到 10.0.26.0/255.255.255.0 的现有路由，并添加一条经由 10.0.9.1 在端口 0 的新路由。"
+            ],
+            "explanation": "每个主机都需要默认网关来访问自己子网外的网络；没有默认网关，数据包永远无法离开该机器。静态路由必须同时指定正确的网络和正确的出站接口，否则返回流量会从错误的链接发送出去，永远无法到达。"
+        },
+        "zh-TW": {
+            "title": "從實驗室 PC 無法訪問入口網站",
+            "story": "實驗室 PC 的員工報告說，從今早開始就無法打開 Portal-01，甚至單個頁面都無法載入。IT 未對工作站本身進行任何變更，希望恢復對該頁面的訪問。",
+            "objective": "恢復從 PC-Lab 到 Portal-01 的 HTTP 訪問。",
+            "hints": [
+                "PC-Lab 的第一次嘗試根本無法離開該機器，在到達 Switch-HQ 之前就停止了。另外，到達 Router-Branch 的流量無法找到返回 PC-Lab 子網的路由。",
+                "PC-Lab 沒有設定預設閘道，所以它不知道如何傳送流量到其他網路。在 Router-Branch 上，返回 PC-Lab 子網的路由指向錯誤的連接埠，而不是指向 Router-HQ 的連結。",
+                "在 PC-Lab 上，將預設閘道設定為 10.0.26.254。在 Router-Branch 上，刪除到 10.0.26.0/255.255.255.0 的現有路由，並新增一條經由 10.0.9.1 在連接埠 0 的新路由。"
+            ],
+            "explanation": "每個主機都需要預設閘道來訪問自己子網外的網路；沒有預設閘道，資料封包永遠無法離開該機器。靜態路由必須同時指定正確的網路和正確的出站介面，否則返回流量會從錯誤的連結傳送出去，永遠無法到達。"
+        },
+        "ko": {
+            "title": "랩 PC에서 포털 접근 불가",
+            "story": "랩 PC의 직원들이 오늘 아침부터 Portal-01에 접속할 수 없다고 보고했습니다. 단 하나의 페이지도 로드되지 않습니다. IT는 워크스테이션 자체에는 아무것도 변경하지 않았으며, 페이지에 다시 접근할 수 있기를 원합니다.",
+            "objective": "PC-Lab에서 Portal-01로의 HTTP 접근을 복구합니다.",
+            "hints": [
+                "PC-Lab의 첫 시도는 머신을 떠나지 못하고 Switch-HQ에 도달하기 전에 멈춥니다. 별도로, Router-Branch에 도달한 트래픽은 PC-Lab의 서브넷으로 돌아가는 경로를 찾을 수 없습니다.",
+                "PC-Lab에는 기본 게이트웨이가 설정되지 않아서 다른 네트워크로 트래픽을 보낼 위치를 모릅니다. Router-Branch에서 PC-Lab의 서브넷으로 돌아가는 경로가 Router-HQ 방향의 링크 대신 잘못된 포트를 가리킵니다.",
+                "PC-Lab에서 기본 게이트웨이를 10.0.26.254로 설정합니다. Router-Branch에서 10.0.26.0/255.255.255.0로의 기존 경로를 삭제하고 10.0.9.1을 통해 포트 0에서 새 경로를 추가합니다."
+            ],
+            "explanation": "모든 호스트가 자신의 서브넷 외 네트워크에 접근하려면 기본 게이트웨이가 필요합니다. 기본 게이트웨이가 없으면 패킷이 머신을 떠나지 못합니다. 정적 경로는 올바른 네트워크와 올바른 나가는 인터페이스를 모두 지정해야 하며, 그렇지 않으면 반환 트래픽이 잘못된 링크로 나가 절대 도착하지 않습니다."
+        },
+        "es": {
+            "title": "Portal inaccesible desde el laboratorio",
+            "story": "El personal del laboratorio reporta que desde esta mañana no puede abrir Portal-01, ni siquiera una sola página se carga. IT no ha realizado cambios en la estación de trabajo y quiere que la página sea accesible de nuevo.",
+            "objective": "Restaurar el acceso HTTP desde PC-Lab a Portal-01.",
+            "hints": [
+                "El primer intento desde PC-Lab nunca sale de la máquina; se detiene antes de llegar a Switch-HQ. Por separado, el tráfico que llega a Router-Branch no encuentra el camino de regreso hacia la subred de PC-Lab.",
+                "PC-Lab no tiene Gateway predeterminado configurado, por lo que desconoce hacia dónde enviar el tráfico destinado a otras redes. En Router-Branch, la ruta de retorno a la subred de PC-Lab apunta al puerto incorrecto en lugar del enlace hacia Router-HQ.",
+                "En PC-Lab, configure el Gateway predeterminado a 10.0.26.254. En Router-Branch, elimine la ruta existente a 10.0.26.0/255.255.255.0 y agregue una nueva a través de 10.0.9.1 en puerto 0."
+            ],
+            "explanation": "Todo host necesita un Gateway predeterminado para alcanzar redes ajenas a su propia subred; sin uno, los paquetes nunca salen de la máquina. Las rutas estáticas deben especificar tanto la red correcta como la interfaz de salida correcta, de lo contrario el tráfico de retorno se envía por el enlace incorrecto y nunca llega."
+        },
+        "pt-BR": {
+            "title": "Portal inacessível a partir do Laboratório",
+            "story": "Funcionários do Laboratório relatam que desde esta manhã não conseguem abrir o Portal-01, nem sequer uma única página é carregada. A TI não fez alterações na estação de trabalho e deseja que a página seja acessível novamente.",
+            "objective": "Restaurar o acesso HTTP de PC-Lab para Portal-01.",
+            "hints": [
+                "A primeira tentativa de PC-Lab nunca sai da máquina; ela para antes mesmo de chegar a Switch-HQ. Separadamente, o tráfego que chega a Router-Branch não consegue encontrar o caminho de volta para a subrede de PC-Lab.",
+                "PC-Lab não tem Gateway padrão configurado, então desconhece para onde enviar tráfego destinado a outras redes. Em Router-Branch, a rota de retorno para a subrede de PC-Lab aponta para a porta incorreta em vez do link em direção a Router-HQ.",
+                "Em PC-Lab, configure o Gateway padrão como 10.0.26.254. Em Router-Branch, delete a rota existente para 10.0.26.0/255.255.255.0 e adicione uma nova via 10.0.9.1 na porta 0."
+            ],
+            "explanation": "Todo host precisa de um Gateway padrão para alcançar redes fora de sua própria subrede; sem um, os pacotes nunca saem da máquina. Rotas estáticas devem especificar tanto a rede correta quanto a interface de saída correta; caso contrário, o tráfego de retorno é enviado pela ligação errada e nunca chega."
+        },
+        "de": {
+            "title": "Portal nicht erreichbar vom Lab",
+            "story": "Mitarbeiter am Lab-PC berichten, dass sie seit heute Morgen Portal-01 überhaupt nicht öffnen können – es lädt nicht mal eine einzige Seite. Die IT hat auf der Workstation selbst nichts geändert und möchte, dass die Seite wieder erreichbar ist.",
+            "objective": "HTTP-Zugriff von PC-Lab auf Portal-01 wiederherstellen.",
+            "hints": [
+                "Der erste Versuch von PC-Lab verlässt die Maschine überhaupt nicht; er stoppt direkt dort, bevor er Switch-HQ erreicht. Separat kann Verkehr, der zu Router-Branch ankommt, keinen Weg zurück zu PC-Labs Subnetz finden.",
+                "PC-Lab hat keinen Standard-Gateway eingestellt, daher weiß es nicht, wohin es Verkehr für andere Netzwerke senden soll. Bei Router-Branch verweist die Rückkehrroute zu PC-Labs Subnetz auf den falschen Port statt auf die Verbindung zu Router-HQ.",
+                "Stellen Sie auf PC-Lab das Standard-Gateway auf 10.0.26.254 ein. Auf Router-Branch löschen Sie die bestehende Route zu 10.0.26.0/255.255.255.0 und fügen eine neue Route via 10.0.9.1 an Port 0 hinzu."
+            ],
+            "explanation": "Jeder Host benötigt einen Standard-Gateway, um Netzwerke außerhalb seines eigenen Subnetzes zu erreichen; ohne einen verlassen Pakete die Maschine nie. Statische Routen müssen sowohl das richtige Netzwerk als auch die richtige ausgehende Schnittstelle angeben, sonst wird Rückverkehr über die falsche Verbindung versendet und kommt nie an."
+        },
+        "fr": {
+            "title": "Portail inaccessible depuis le Lab",
+            "story": "Le personnel du PC Lab rapporte qu'ils ne peuvent pas du tout accéder à Portal-01 depuis ce matin – aucune page ne charge. L'IT n'a rien modifié sur le poste de travail lui-même et souhaite que la page soit à nouveau accessible.",
+            "objective": "Rétablir l'accès HTTP de PC-Lab vers Portal-01.",
+            "hints": [
+                "La première tentative depuis PC-Lab ne quitte jamais la machine; elle s'arrête dès le départ avant d'atteindre Switch-HQ. Séparément, le trafic qui arrive à Router-Branch ne trouve aucun chemin de retour vers le sous-réseau de PC-Lab.",
+                "PC-Lab n'a pas de Passerelle par défaut configurée, il ne sait donc pas où envoyer le trafic destiné à d'autres réseaux. Sur Router-Branch, la route de retour vers le sous-réseau de PC-Lab pointe vers le mauvais port au lieu du lien vers Router-HQ.",
+                "Sur PC-Lab, réglez la Passerelle par défaut sur 10.0.26.254. Sur Router-Branch, supprimez la route existante vers 10.0.26.0/255.255.255.0 et ajoutez une nouvelle route via 10.0.9.1 sur le port 0."
+            ],
+            "explanation": "Tout hôte a besoin d'une Passerelle par défaut pour accéder aux réseaux extérieurs à son propre sous-réseau; sans elle, les paquets ne quittent jamais la machine. Les routes statiques doivent spécifier à la fois le bon réseau et la bonne interface sortante, sinon le trafic de retour est envoyé vers le mauvais lien et n'arrive jamais."
+        },
+        "hi": {
+            "title": "पोर्टल लैब से अप्राप्य",
+            "story": "लैब पीसी के कर्मचारियों की रिपोर्ट है कि वे आज सुबह से Portal-01 को बिल्कुल नहीं खोल सकते – कोई भी पृष्ठ लोड नहीं हो रहा। IT ने वर्कस्टेशन पर कुछ नहीं बदला है और पृष्ठ को फिर से पहुंचने योग्य बनाना चाहता है।",
+            "objective": "PC-Lab से Portal-01 तक HTTP पहुंच पुनः स्थापित करें।",
+            "hints": [
+                "PC-Lab से पहला प्रयास मशीन को कभी नहीं छोड़ता; यह Switch-HQ तक पहुंचने से पहले वहीं रुक जाता है। अलग से, जो ट्रैफिक Router-Branch तक पहुंचता है, वह PC-Lab के सबनेट की ओर वापसी का कोई रास्ता नहीं ढूंढ सकता।",
+                "PC-Lab में कोई डिफ़ॉल्ट गेटवे सेट नहीं है, इसलिए यह नहीं जानता कि अन्य नेटवर्क के लिए ट्रैफिक कहां भेजे। Router-Branch पर, PC-Lab के सबनेट का रिटर्न रूट गलत पोर्ट की ओर इशारा करता है, न कि Router-HQ की ओर जाने वाली लिंक की ओर।",
+                "PC-Lab पर डिफ़ॉल्ट गेटवे को 10.0.26.254 पर सेट करें। Router-Branch पर, 10.0.26.0/255.255.255.0 का मौजूदा रूट हटाएं और 10.0.9.1 के माध्यम से पोर्ट 0 पर एक नया रूट जोड़ें।"
+            ],
+            "explanation": "अपनी सबनेट के बाहर नेटवर्क तक पहुंचने के लिए हर होस्ट को एक डिफ़ॉल्ट गेटवे की आवश्यकता होती है; इसके बिना, पैकेट कभी भी मशीन को नहीं छोड़ते। स्टेटिक रूट को सही नेटवर्क और सही आउटगोइंग इंटरफेस दोनों को नाम देना चाहिए, अन्यथा रिटर्न ट्रैफिक गलत लिंक पर भेजा जाता है और कभी नहीं पहुंचता।"
+        },
+        "id": {
+            "title": "Portał Tidak Dapat Diakses dari Lab",
+            "story": "Staf di Lab PC melaporkan bahwa sejak pagi ini mereka tidak dapat membuka Portal-01 sama sekali – bahkan satu halaman pun tidak memuat. IT tidak mengubah apa pun pada workstation itu sendiri dan ingin halaman dapat diakses lagi.",
+            "objective": "Pulihkan akses HTTP dari PC-Lab ke Portal-01.",
+            "hints": [
+                "Percobaan pertama dari PC-Lab tidak pernah meninggalkan mesin sama sekali; ia berhenti tepat di sana sebelum mencapai Switch-HQ. Secara terpisah, lalu lintas yang mencapai Router-Branch tidak dapat menemukan jalan kembali ke subnet PC-Lab.",
+                "PC-Lab tidak memiliki Gateway Default yang ditetapkan, jadi tidak tahu ke mana mengirim lalu lintas untuk jaringan lain. Di Router-Branch, rute kembali ke subnet PC-Lab menunjuk ke port yang salah, bukan ke tautan menuju Router-HQ.",
+                "Di PC-Lab, atur Gateway Default ke 10.0.26.254. Di Router-Branch, hapus rute yang ada ke 10.0.26.0/255.255.255.0 dan tambahkan rute baru melalui 10.0.9.1 di port 0."
+            ],
+            "explanation": "Setiap host memerlukan Gateway Default untuk mencapai jaringan di luar subnet-nya sendiri; tanpanya, paket tidak pernah meninggalkan mesin. Rute statik harus menyebutkan baik jaringan yang tepat maupun interface keluar yang tepat, atau lalu lintas kembali dikirim melalui tautan yang salah dan tidak pernah tiba."
+        },
+        "ru": {
+            "title": "Портал недоступен из лаборатории",
+            "story": "Сотрудники лаборатории сообщают, что с этого утра они вообще не могут открыть Portal-01 — не загружается ни одна страница. ИТ ничего не изменил на самой рабочей станции и хочет, чтобы страница снова стала доступной.",
+            "objective": "Восстановить доступ HTTP от PC-Lab к Portal-01.",
+            "hints": [
+                "Первая попытка с PC-Lab никогда не покидает машину; она останавливается прямо там, прежде чем достичь Switch-HQ. Отдельно трафик, поступающий на Router-Branch, не может найти обратный путь к подсети PC-Lab.",
+                "На PC-Lab не установлен Шлюз по умолчанию, поэтому он не знает, куда отправлять трафик для других сетей. На Router-Branch обратный маршрут к подсети PC-Lab указывает на неправильный порт вместо ссылки на Router-HQ.",
+                "На PC-Lab установите Шлюз по умолчанию на 10.0.26.254. На Router-Branch удалите существующий маршрут к 10.0.26.0/255.255.255.0 и добавьте новый маршрут через 10.0.9.1 на порт 0."
+            ],
+            "explanation": "Каждому хосту требуется Шлюз по умолчанию для доступа к сетям вне его собственной подсети; без него пакеты никогда не покидают машину. Статические маршруты должны указывать как правильную сеть, так и правильный исходящий интерфейс, иначе ответный трафик будет отправлен по неправильной ссылке и никогда не прибудет."
+        },
+        "it": {
+            "title": "Portal Unreachable from the Lab",
+            "story": "Lo staff del PC Lab segnala che da questa mattina non riesce ad aprire Portal-01, nemmeno una singola pagina si carica. L'IT non ha modificato nulla sulla workstation stessa e vuole che la pagina sia di nuovo raggiungibile.",
+            "objective": "Ripristinare l'accesso HTTP da PC-Lab a Portal-01.",
+            "hints": [
+                "Il primo tentativo da PC-Lab non esce dalla macchina; si ferma prima di raggiungere Switch-HQ. Separatamente, il traffico che raggiunge Router-Branch non riesce a trovare la strada di ritorno verso la subnet di PC-Lab.",
+                "PC-Lab non ha un Gateway predefinito configurato, quindi non sa dove inviare il traffico destinato ad altre reti. Su Router-Branch, il percorso di ritorno verso la subnet di PC-Lab punta alla porta sbagliata invece del collegamento verso Router-HQ.",
+                "Su PC-Lab, imposta il Gateway predefinito a 10.0.26.254. Su Router-Branch, elimina il percorso esistente verso 10.0.26.0/255.255.255.0 e aggiungi uno nuovo tramite 10.0.9.1 sulla porta 0."
+            ],
+            "explanation": "Ogni host ha bisogno di un Gateway predefinito per raggiungere reti al di fuori della sua subnet; senza uno, i pacchetti non lasciano mai la macchina. I percorsi statici devono indicare sia la rete corretta che l'interfaccia in uscita corretta, altrimenti il traffico di ritorno viene inviato sul collegamento sbagliato e non arriva mai."
+        },
+        "tr": {
+            "title": "Portale Laboratuvardan Erişilemiyor",
+            "story": "Lab PC'deki personel, bu sabahtan beri Portal-01'i hiç açamadığını ve tek bir sayfanın bile yüklenmediğini bildiriyor. BT, workstation üzerinde hiçbir değişiklik yapmadı ve sayfanın yeniden erişilebilir olmasını istiyor.",
+            "objective": "PC-Lab'den Portal-01'e HTTP erişimini geri yükle.",
+            "hints": [
+                "PC-Lab'den ilk deneme makineden hiç çıkmaz; Switch-HQ'ya ulaşmadan durur. Ayrıca Router-Branch'e ulaşan trafik PC-Lab'ın alt ağına geri dönüş yolunu bulamaz.",
+                "PC-Lab'de varsayılan ağ geçidi ayarlanmamış, bu nedenle diğer ağlara giden trafiği nereye göndereceğini bilmiyor. Router-Branch'de, PC-Lab'ın alt ağına geri dönüş yolu Router-HQ'ya bağlantı yerine yanlış porta işaret ediyor.",
+                "PC-Lab'de varsayılan ağ geçidini 10.0.26.254 olarak ayarla. Router-Branch'de 10.0.26.0/255.255.255.0 adresine giden mevcut yolu sil ve sonraki sıçrama 10.0.9.1, port 0 üzerinden yeni bir yol ekle."
+            ],
+            "explanation": "Her bilgisayarın kendi alt ağı dışındaki ağlara ulaşmak için varsayılan bir ağ geçidine ihtiyacı vardır; biri olmadan paketler asla makineden çıkmaz. Statik yollar hem doğru ağı hem de doğru giden arayüzü belirtmelidir, aksi takdirde dönüş trafiği yanlış bağlantıya gönderilir ve asla ulaşmaz."
+        },
+        "th": {
+            "title": "ไม่สามารถเข้าถึง Portal จากห้องแล็บ",
+            "story": "พนักงานที่ PC Lab รายงานว่าตั้งแต่เช้านี้ไม่สามารถเปิด Portal-01 ได้เลย แม้กระทั่งหน้าเดียวก็ไม่โหลด ทีม IT ไม่ได้เปลี่ยนแปลงสิ่งใดบนเวิร์กสเตชันและต้องการให้หน้าเว็บสามารถเข้าถึงได้อีกครั้ง",
+            "objective": "กู้คืนการเข้าถึง HTTP จาก PC-Lab ไปยัง Portal-01",
+            "hints": [
+                "ความพยายามครั้งแรกจาก PC-Lab ไม่ออกจากเครื่องเลย หยุดลงก่อนเข้าถึง Switch-HQ อีกด้านหนึ่ง ทรัฟฟิกที่ไปถึง Router-Branch ไม่สามารถหาทางกลับไปยังซับเน็ตของ PC-Lab ได้",
+                "PC-Lab ไม่มีการตั้งค่าเกตเวย์เริ่มต้น ดังนั้นจึงไม่รู้ว่าจะส่งทรัฟฟิกที่มีจำหน่ายให้กับเครือข่ายอื่นไปที่ใด บน Router-Branch เส้นทางกลับไปยังซับเน็ตของ PC-Lab ชี้ไปที่พอร์ตที่ผิดแทนที่จะเป็นลิงก์ไปยัง Router-HQ",
+                "บน PC-Lab ตั้งค่าเกตเวย์เริ่มต้นเป็น 10.0.26.254 บน Router-Branch ลบเส้นทางที่มีอยู่ไปยัง 10.0.26.0/255.255.255.0 และเพิ่มเส้นทางใหม่ผ่านฮ็อปถัดไป 10.0.9.1 บนพอร์ต 0"
+            ],
+            "explanation": "โฮสต์ทุกตัวต้องมีเกตเวย์เริ่มต้นเพื่อเข้าถึงเครือข่ายนอกซับเน็ตของตัวเอง โดยไม่มีเกตเวย์ แพ็กเก็ตจะไม่ออกจากเครื่องเลย เส้นทางคงที่ต้องระบุทั้งเครือข่ายที่ถูกต้องและอินเทอร์เฟซขาออกที่ถูกต้อง มิฉะนั้นทรัฟฟิกกลับจะถูกส่งออกทางลิงก์ที่ผิดและไม่เคยถึง"
+        },
+        "vi": {
+            "title": "Không thể truy cập Portal từ Lab",
+            "story": "Nhân viên tại PC Lab báo cáo rằng từ sáng nay họ không thể mở Portal-01 lên được, thậm chí không tải được một trang duy nhất. IT không có thay đổi gì trên chính máy trạm và muốn trang web có thể truy cập lại được.",
+            "objective": "Khôi phục quyền truy cập HTTP từ PC-Lab đến Portal-01.",
+            "hints": [
+                "Lần cố gắng đầu tiên từ PC-Lab hoàn toàn không rời khỏi máy; nó dừng ngay trước khi tới Switch-HQ. Ngoài ra, lưu lượng truy cập đến Router-Branch không tìm được đường quay về mạng con của PC-Lab.",
+                "PC-Lab không có cổng mặc định được đặt, do đó nó không biết gửi lưu lượng truy cập dành cho các mạng khác đến đâu. Trên Router-Branch, tuyến đường quay về mạng con của PC-Lab chỉ đến cổng sai thay vì liên kết dẫn tới Router-HQ.",
+                "Trên PC-Lab, đặt cổng mặc định thành 10.0.26.254. Trên Router-Branch, xóa tuyến đường hiện có đến 10.0.26.0/255.255.255.0 và thêm tuyến đường mới qua hop tiếp theo 10.0.9.1 trên cổng 0."
+            ],
+            "explanation": "Mỗi máy chủ cần một cổng mặc định để truy cập các mạng bên ngoài mạng con của nó; nếu không có, các gói dữ liệu không bao giờ rời khỏi máy. Tuyến đường tĩnh phải chỉ định cả mạng đúng và giao diện gửi đi đúng, nếu không lưu lượng truy cập quay về sẽ được gửi ra liên kết sai và không bao giờ tới được."
+        },
+        "ar": {
+            "title": "المجمع غير قابل للوصول من المختبر",
+            "story": "يُفيد الموظفون في مختبر الحاسوب بأنهم منذ هذا الصباح لا يستطيعون فتح Portal-01 على الإطلاق، حتى لا تُحمل صفحة واحدة. لم تقم تكنولوجيا المعلومات بتغيير أي شيء على محطة العمل نفسها وتريد أن تكون الصفحة قابلة للوصول مرة أخرى.",
+            "objective": "استعد الوصول HTTP من PC-Lab إلى Portal-01.",
+            "hints": [
+                "المحاولة الأولى جداً من PC-Lab لا تترك الجهاز على الإطلاق؛ تتوقف مباشرة قبل الوصول حتى إلى Switch-HQ. بشكل منفصل، حركة المرور التي تصل إلى Router-Branch لا يمكنها العودة إلى شبكة PC-Lab.",
+                "PC-Lab بدون بوابة افتراضية محددة، لذا فهي لا تعرف أين ترسل حركة المرور الموجهة إلى شبكات أخرى. على Router-Branch، المسار العائد إلى شبكة PC-Lab 10.0.26.0/255.255.255.0 يشير إلى منفذ خاطئ بدلاً من الرابط نحو Router-HQ.",
+                "على PC-Lab، اضبط البوابة الافتراضية على 10.0.26.254. على Router-Branch، احذف المسار الموجود إلى 10.0.26.0/255.255.255.0 وأضف مسار جديد عبر 10.0.9.1 على المنفذ 0."
+            ],
+            "explanation": "كل مضيف يحتاج إلى بوابة افتراضية للوصول إلى الشبكات خارج شبكته الخاصة؛ بدونها، لا تترك الحزم الجهاز. يجب أن تحدد المسارات الثابتة كلاً من الشبكة الصحيحة والواجهة الخارجية الصحيحة، وإلا تُرسل حركة المرور العائدة عبر الرابط الخاطئ ولا تصل أبداً."
+        },
+        "az": {
+            "title": "Portal Laboratoriyadən Əlçatmaz",
+            "story": "Laboratoriya Kompüterində işçilər bu sabahdan etibarən Portal-01-ə heç bir şəkildə daxil ola bilmirlər, hətta bir səhifə də yüklənmir. İT işçi stansiyası ətrafında heç nə dəyişməmiş və səhifənin yenidən əlçatmaz olması istəmiş.",
+            "objective": "PC-Lab-dan Portal-01-ə HTTP girişini bərpa edin.",
+            "hints": [
+                "PC-Lab-dan ilk cəhd maşından heç vaxt çıxmır; Switch-HQ-ya çatmadan əvvəl orada dayanır. Ayrıca, Router-Branch-a çatan trafik PC-Lab alt şəbəkəsinə qayıda bilmir.",
+                "PC-Lab Defolt şlüz dəstəkləməyən, buna görə digər şəbəkələr üçün trafiki haraya göndərəcəyini bilmir. Router-Branch-da, PC-Lab alt şəbəkəsinə (10.0.26.0/255.255.255.0) geri yolu Router-HQ bağlantısı əvəzinə yanlış porta göstərir.",
+                "PC-Lab-da Defolt şlüzü 10.0.26.254 olaraq ayarlayın. Router-Branch-da 10.0.26.0/255.255.255.0 marşrutu silin və Növbəti keçid 10.0.9.1 Port 0 üzərində yeni marşrut əlavə edin."
+            ],
+            "explanation": "Hər bir host öz alt şəbəkəsi kənarında şəbəkələrə çatmaq üçün Defolt şlüz lazımdır; bu olmadan, paketlər maşından çıxmır. Statik marşrutlar doğru şəbəkə və doğru çıxış interfeysini təsvir etməlidir, əks halda geri trafik yanlış bağlantıdan çıxarılır və heç vaxt çatmır."
+        },
+        "be": {
+            "title": "Портал недаступны з Лабараторыі",
+            "story": "Персанал у Лабараторыі паведамляе, што з утра яны не могуць адкрыць Portal-01 наогул, нават адна старонка не загружаецца. ІТ не змяніла нічога на рабочай станцыі і хоча, каб старонка была зноў даступна.",
+            "objective": "Восстановить HTTP-доступ от PC-Lab к Portal-01.",
+            "hints": [
+                "Первая спроба с PC-Lab наогул не пакідаеце машыну; яна спыняецца там жа да достапу да Switch-HQ. Асобна, трафік, які дабраўся да Router-Branch, не можа знайсці шлях вяртання да сеткі PC-Lab.",
+                "PC-Lab не мае ніякага Шлюза па змаўчанні, таму ён не ведае, куды адправіць трафік, прызначаны для іншых сетак. На Router-Branch маршрут вяртання да сеткі PC-Lab (10.0.26.0/255.255.255.0) адзначае на няправільны порт замест звязку на Router-HQ.",
+                "На PC-Lab усталюйце Шлюз па змаўчанні на 10.0.26.254. На Router-Branch выдаліце існуючы маршрут да 10.0.26.0/255.255.255.0 і дадайце новы маршрут праз Наступны пераход 10.0.9.1 на порце 0."
+            ],
+            "explanation": "Кожны хост мае Шлюз па змаўчанні для доступу да сетак па-за сваёй сеткай; без яго, пакеты не пакідаюць машыну. Статычныя маршруты павінны задавіць обаў правільныя сеткі і правільны інтэрфейс вых­ада, а то трафік вяртання адправіцца па няправільнай звязку і не прыйдзе."
+        },
+        "bg": {
+            "title": "Портал Недостъпен от Лабораторията",
+            "story": "Персоналът в лабораторията съобщава, че от тази сутрин не могат да отворят Portal-01 изобщо, дори една страница не се зарежда. ИТ не е направила никакви промени на работната станция и иска страницата да бъде достъпна отново.",
+            "objective": "Възстановете HTTP достъпа от PC-Lab до Portal-01.",
+            "hints": [
+                "Първата опит от PC-Lab никога не напуска машината; спира още там, преди да стигне до Switch-HQ. Поотделно, трафикът, който достигне Router-Branch, не може да намери пътя обратно към подмрежата на PC-Lab.",
+                "PC-Lab няма зададен Шлюз по подразбиране, така че не знае куда да праща трафика предназначен за други мрежи. На Router-Branch маршрутът, връщащ се към подмрежата на PC-Lab (10.0.26.0/255.255.255.0), сочи към неправилния порт вместо връзката към Router-HQ.",
+                "На PC-Lab задайте Шлюз по подразбиране на 10.0.26.254. На Router-Branch изтрийте съществуващия маршрут към 10.0.26.0/255.255.255.0 и добавете нов маршрут чрез Следващ преход 10.0.9.1 на порт 0."
+            ],
+            "explanation": "Всеки хост се нуждае от Шлюз по подразбиране за достъп до мрежи извън собствената му подмрежа; без него пакетите никога не напускат машината. Статичните маршрути трябва да посочат както правилната мрежа, така и правилния изходящ интерфейс, иначе възвращаният трафик се насочва към неправилния канал и никога не пристига."
+        },
+        "bn": {
+            "title": "ল্যাব থেকে Portal-01 পৌঁছানো যাচ্ছে না",
+            "story": "ল্যাবের কর্মীরা জানাচ্ছেন যে আজ সকাল থেকে তারা Portal-01 একেবারেই খুলতে পারছেন না, একটি পৃষ্ঠাও লোড হচ্ছে না। IT ওয়ার্কস্টেশনে কোনো পরিবর্তন করেনি এবং পৃষ্ঠা আবার পৌঁছানোর ব্যবস্থা চায়।",
+            "objective": "PC-Lab থেকে Portal-01-এ HTTP অ্যাক্সেস পুনরুদ্ধার করুন।",
+            "hints": [
+                "PC-Lab থেকে প্রথম প্রচেষ্টা মেশিন ছাড়িয়ে যায় না; Switch-HQ-এ পৌঁছানোর আগেই থেমে যায়। আলাদাভাবে, Router-Branch-এ পৌঁছানো ট্রাফিক PC-Lab-এর সাবনেটের দিকে ফিরতে পারে না।",
+                "PC-Lab-এ ডিফল্ট গেটওয়ে সেট করা নেই, তাই অন্য নেটওয়ার্কের জন্য ট্রাফিক কোথায় পাঠাবে তা জানে না। Router-Branch-এ, PC-Lab-এর সাবনেটের রিটার্ন রুট Router-HQ-এর লিংকের পরিবর্তে ভুল পোর্টের দিকে নির্দেশ করে।",
+                "PC-Lab-এ ডিফল্ট গেটওয়ে 10.0.26.254-এ সেট করুন। Router-Branch-এ, 10.0.26.0/255.255.255.0-এর বিদ্যমান রুট মুছুন এবং 10.0.9.1-এ পোর্ট 0-এ নেক্সট হপ সহ একটি নতুন রুট যোগ করুন।"
+            ],
+            "explanation": "প্রতিটি হোস্টের নিজের সাবনেটের বাইরে নেটওয়ার্ক পৌঁছানোর জন্য ডিফল্ট গেটওয়ে প্রয়োজন; ছাড়া পাকেট মেশিন ছাড়ে না। স্ট্যাটিক রুট সঠিক নেটওয়ার্ক এবং সঠিক আউটগোয়িং ইন্টারফেস উভয়ই নাম দিতে হবে, নইলে রিটার্ন ট্রাফিক ভুল লিংক দিয়ে পাঠায় এবং কখনো পৌঁছায় না।"
+        },
+        "cs": {
+            "title": "Portal-01 nedostupný z laboru",
+            "story": "Personál v laboru hlásí, že si od dnešního rána nemohou Portal-01 vůbec otevřít, nenahrává se ani jedna stránka. IT v pracovní stanici nic nezměnil a chce, aby byla stránka opět dosažitelná.",
+            "objective": "Obnovit přístup HTTP z PC-Lab do Portal-01.",
+            "hints": [
+                "První pokus z PC-Lab nikdy neopustí daný stroj; zastaví se tam ještě předtím, než se vůbec dostane do Switch-HQ. Zvlášť, provoz, který se dostane do Router-Branch, nemůže najít cestu zpět k podsíti PC-Lab.",
+                "PC-Lab nemá nastavenou žádnou Výchozí bránu, takže neví, kam poslat provoz určený pro jiné sítě. Na Router-Branch ruta zpět k podsíti PC-Lab ukazuje na špatný port místo spojení směrem k Router-HQ.",
+                "Na PC-Lab nastavte Výchozí bránu na 10.0.26.254. Na Router-Branch odstraňte existující trasu na 10.0.26.0/255.255.255.0 a přidejte novou s Dalším skokem 10.0.9.1 na portu 0."
+            ],
+            "explanation": "Každý hostitel potřebuje Výchozí bránu, aby mohl dosáhnout sítě mimo svou vlastní podsíť; bez ní pakety neopustí stroj. Statické trasy musí pojmenovat jak správnou síť, tak správné odchozí rozhraní, jinak se zpáteční provoz pošle na špatný odkaz a nikdy nedorazí."
+        },
+        "da": {
+            "title": "Portal-01 uret fra Lab'en",
+            "story": "Personalet i Lab'en rapporterer, at de siden i morges slet ikke kan åbne Portal-01, ikke engang en eneste side indlæses. IT har ikke ændret noget på arbejdsstationen selv og ønsker, at siden skal være tilgængelig igen.",
+            "objective": "Gendan HTTP-adgang fra PC-Lab til Portal-01.",
+            "hints": [
+                "Det allerførste forsøg fra PC-Lab forlader aldrig maskinen; det stopper lige der før det når engang Switch-HQ. Separat, trafik der når Router-Branch kan ikke finde vej tilbage til PC-Lab's netværksundervis.",
+                "PC-Lab har ingen Standardgateway indstillet, så den ved ikke, hvor trafik til andre netværk skal sendes. På Router-Branch peger returterruten til PC-Lab's netværksundermask på den forkerte port i stedet for forbindelsen mod Router-HQ.",
+                "På PC-Lab skal du indstille Standardgateway til 10.0.26.254. På Router-Branch skal du slette den eksisterende rute til 10.0.26.0/255.255.255.0 og tilføje en ny via 10.0.9.1 på port 0."
+            ],
+            "explanation": "Hver vært har brug for en Standardgateway for at nå netværk uden for sit eget netværksundervis; uden en forlader pakker aldrig maskinen. Statiske ruter skal angive både det korrekte netværk og det korrekte udgående interface, eller returtrafikken sendes ud ad det forkerte link og ankommer aldrig."
+        },
+        "el": {
+            "title": "Το Portal-01 δεν είναι προσβάσιμο από το Lab",
+            "story": "Το προσωπικό του Lab αναφέρει ότι εξ ημερίας δεν μπορεί να ανοίξει καθόλου το Portal-01, δεν φορτώνεται ούτε μια σελίδα. Το IT δεν έχει αλλάξει τίποτα στο workstation και θέλει η σελίδα να είναι πάλι προσβάσιμη.",
+            "objective": "Επαναφορά της πρόσβασης HTTP από το PC-Lab στο Portal-01.",
+            "hints": [
+                "Η πολύ πρώτη προσπάθεια από το PC-Lab δεν φεύγει ποτέ από τη μηχανή. σταματά εκεί πριν καν φτάσει το Switch-HQ. Χωριστά, η κίνηση που φτάνει το Router-Branch δεν μπορεί να βρει τον δρόμο επιστροφής προς το υποδίκτυο του PC-Lab.",
+                "Το PC-Lab δεν έχει ρυθμιστεί Προεπιλεγμένη πύλη, οπότε δεν ξέρει πού να στείλει την κίνηση προορισμένη για άλλα δίκτυα. Στο Router-Branch, η διαδρομή επιστροφής προς το υποδίκτυο του PC-Lab δείχνει το λάθος θύρα αντί του συνδέσμου προς το Router-HQ.",
+                "Στο PC-Lab, ορίστε την Προεπιλεγμένη πύλη στο 10.0.26.254. Στο Router-Branch, διαγράψτε την υπάρχουσα διαδρομή προς 10.0.26.0/255.255.255.0 και προσθέστε μια νέα με Επόμενο βήμα (next hop) 10.0.9.1 στη θύρα 0."
+            ],
+            "explanation": "Κάθε host χρειάζεται μια Προεπιλεγμένη πύλη για να φτάσει δίκτυα έξω από το δικό του υποδίκτυο· χωρίς αυτήν, τα πακέτα δεν φεύγουν ποτέ από τη μηχανή. Οι στατικές διαδρομές πρέπει να ονοματίσουν τόσο το σωστό δίκτυο όσο και τη σωστή διεπιστημονική διεπιφάνεια, διαφορετικά η κίνηση επιστροφής αποστέλλεται στον λάθος σύνδεσμο και δεν φτάνει ποτέ."
+        },
+        "et": {
+            "title": "Portaal Lab-ilt pole kättesaadav",
+            "story": "Lab-i töötajad teatavad, et alates tänast hommikust ei saa nad Portal-01 avada, isegi ühte lehte ei laadi. IT pole tööjaamale ise midagi muutnud ja soovib lehte taas kättesaadavaks teha.",
+            "objective": "Taastage HTTP-ühendus PC-Lab-ilt Portal-01-le.",
+            "hints": [
+                "Esimene katse PC-Lab-ilt ei lahku aparatuuri üldse; see peatub kohe enne Switch-HQ jõudmist. Eraldi, liiklus, mis Router-Branch-isse jõuab, ei leia teed tagasi PC-Lab-i alamvõrku.",
+                "PC-Lab-il pole Vaikelüüs määratud, seega ei tea see, kuhu saata muude võrkude poole suunatud liiklus. Router-Branch-is viitab PC-Lab-i alamvõrku kuuluv marsruut valele portile, mitte Link-ile Router-HQ suunas.",
+                "PC-Lab-il seadke Vaikelüüs väärtusele 10.0.26.254. Router-Branch-is kustutage olemasolev marsruut 10.0.26.0/255.255.255.0 ja lisage uus marsruut ülse 10.0.9.1 pordil 0."
+            ],
+            "explanation": "Igal hostil peab olema Vaikelüüs, et jõuda oma alamvõrgu välise võrkudeni; ilma selleta paketid aparatuuri ei lahku. Staatilised marsruudid peavad nimetama nii õiget võrku kui ka õigesti väljaminevat liidest, muidu läheb vastustliiklus valest lingist välja ja ei saavuta sihtkohta."
+        },
+        "eu": {
+            "title": "Portala ez dago Lab-etik eskuragarri",
+            "story": "Lab-eko langileak aditzera dituzte, gaur goizean ez dutela Portal-01 irekitzea lortu, ez baita orririk kargatu. ITk ez du talkastean ezer aldatu eta nahi du orria berriz eskuragarri izatea.",
+            "objective": "Leheneratzea HTTP sarbidea PC-Lab-etik Portal-01-era.",
+            "hints": [
+                "Lehen saiakera PC-Lab-etik ez da makinatik irteten; geldituta geratzen da Switch-HQ-ra iritsi baino lehen. Bestalde, Router-Branch-era iritsitako trafikoak ez du biderik aurkitzen PC-Lab-aren sarea itzuleratzeko.",
+                "PC-Lab-ek ez du Atebide lehenetsia definituta, beraz ez daki non bidali beste sare batzuetara bideratutako trafikoa. Router-Branch-en, PC-Lab-aren sarean itzulera-bia portuga okerrera seinalatzen du, ez Router-HQ zuzenbidean dagoen loturara.",
+                "PC-Lab-en, ezarri Atebide lehenetsia 10.0.26.254-ra. Router-Branch-en, ezabatu dagoen bia 10.0.26.0/255.255.255.0-ra eta gehitu berria 10.0.9.1 bidez ataka 0-ean."
+            ],
+            "explanation": "Atebide lehenetsia behar dute host guztiiek beren sare bakunaren kanpoko sareak iristeko; horrek gabe, paketeak ez dira makinatik irteten. Bia finkoak sarean zein irteera-interfazean zuzena izan behar dute, bestela itzulera trafikoa hari okerra batera igortzen da eta ez da heltzen."
+        },
+        "fi": {
+            "title": "Portaali ei ole saavutettavissa laboratoriosta",
+            "story": "Laboratorion henkilökunnan mukaan he eivät ole pystyneet avaamaan Portal-01-ta tänä aamuna, eivätkä yksittäiset sivut lataudu. IT ei ole tehnyt muutoksia työasemalle, ja se haluaa sivun olevan jälleen saavutettavissa.",
+            "objective": "Palauta HTTP-yhteys PC-Lab-sta Portal-01-een.",
+            "hints": [
+                "Ensimmäinen yritys PC-Lab-sta ei koskaan poistu koneelta; se pysähtyy heti ennen Switch-HQ:n saavuttamista. Erillään, liikenne, joka saavuttaa Router-Branch-in, ei löydä polkua takaisin PC-Lab-in aliverkkoon.",
+                "PC-Lab-lla ei ole Oletusyhdyskäytävää määritetty, joten se ei tiedä mihin lähettää liikennettä muihin verkkoihin. Router-Branch-issa palautusreitti PC-Lab-in aliverkkoon osoittaa väärään porttiin sen sijaan, että se osoittaisi yhteyteen kohti Router-HQ-ta.",
+                "Aseta PC-Lab-lla Oletusyhdyskäytävä arvoon 10.0.26.254. Poista Router-Branch-issa olemassa oleva reitti 10.0.26.0/255.255.255.0 ja lisää uusi reitti 10.0.9.1 kautta portissa 0."
+            ],
+            "explanation": "Jokaisella isännällä on oltava Oletusyhdyskäytävä muiden verkkojen saavuttamiseksi omansa ulkopuolella; ilman sitä paketit eivät koskaan poistu koneelta. Staattiset reitit on nimitettävä sekä oikean verkon että oikean lähtöliitännän mukaan, muutoin paluuliikenne lähetetään väärästä linkistä eikä koskaan saavuta määränpäätä."
+        },
+        "fil": {
+            "title": "Hindi Maaabot ang Portal mula sa Lab",
+            "story": "Ang mga empleyado sa Lab ay nag-ulat na simula ngayong umaga ay hindi nila mabuksan ang Portal-01, kahit isang pahina pa lamang ang hindi nag-load. Ang IT ay walang pagbabago sa workstation at gusto nyang muli itong maabot.",
+            "objective": "Ibalik ang HTTP access mula sa PC-Lab tungo sa Portal-01.",
+            "hints": [
+                "Ang unang pagsubok mula sa PC-Lab ay hindi umalis sa makina; ito ay tumigil bago pa man makarating sa Switch-HQ. Hiwalay, ang trapiko na umabot sa Router-Branch ay hindi makahanap ng daan pabalik sa subnet ng PC-Lab.",
+                "Ang PC-Lab ay walang default gateway na itinakda, kaya hindi ito alam kung saan ipadala ang trapiko para sa ibang network. Sa Router-Branch, ang return route sa 10.0.26.0/255.255.255.0 ay tumutukoy sa maling port imbes sa link tungo sa Router-HQ.",
+                "Sa PC-Lab, itakda ang default gateway sa 10.0.26.254. Sa Router-Branch, burahin ang umiiral na ruta sa 10.0.26.0/255.255.255.0 at magdagdag ng bago sa pamamagitan ng 10.0.9.1 sa port 0."
+            ],
+            "explanation": "Bawat host ay kailangan ng default gateway upang maabot ang mga network sa labas ng sariling subnet; nang wala ito, ang mga pakete ay hindi umalis sa makina. Ang static routes ay dapat pangalanan ang tamang network at ang tamang outgoing interface, o ang return traffic ay ipapadala sa maling link at hindi kailanman darating."
+        },
+        "gl": {
+            "title": "Portal Unreachable from the Lab",
+            "story": "O persoal do PC-Lab reporta que desde esta mañá non pode abrir Portal-01, nin sequera unha soa páxina se carga. TI non cambiou nada na estación de traballo e quere que a páxina sexa accesible de novo.",
+            "objective": "Restaurar acceso HTTP desde PC-Lab a Portal-01.",
+            "hints": [
+                "O primeiro intento desde PC-Lab nunca sae da máquina; detense alí antes de chegar a Switch-HQ. Por separado, o tráfico que chega a Router-Branch non pode atopar o camiño de volta cara a súa subrede.",
+                "PC-Lab non ten Pasarela predeterminada configurada, polo que non sabe onde enviar tráfico destinado a outras redes. En Router-Branch, a ruta de retorno cara á subrede de PC-Lab apunta ao porto incorrecto en lugar da ligazón cara a Router-HQ.",
+                "En PC-Lab, configura a Pasarela predeterminada a 10.0.26.254. En Router-Branch, elimina a ruta existente a 10.0.26.0/255.255.255.0 e engade unha nova mediante 10.0.9.1 no porto 0."
+            ],
+            "explanation": "Todo equipo necesita unha Pasarela predeterminada para alcanzar redes fora da súa propia subrede; sen unha, os paquetes nunca saen da máquina. As rutas estáticas deben indicar tanto a rede correcta como a interface de saída correcta, ou o tráfico de retorno envíase por unha ligazón incorrecta e nunca chega."
+        },
+        "gu": {
+            "title": "Portal Lab પાસેથી અસંગત છે",
+            "story": "Lab PC પર કર્મચારીઓ અહેવાલ આપે છે કે આજે સવારથી તેઓ Portal-01 ખોલી શકતા નથી, એક પણ પૃષ્ઠ લોડ થતું નથી. IT એ વર્કસ્ટેશન પર કશું બદલ્યું નથી અને પૃષ્ઠને ફરી સુલભ બનાવવા માંગે છે.",
+            "objective": "PC-Lab થી Portal-01 સુધી HTTP ઍક્સેસ પુનર્સ્થાપિત કરો.",
+            "hints": [
+                "PC-Lab થી પ્રથમ પ્રયાસ કદી મશીન છોડતો નથી; તે Switch-HQ સુધી પહોંચ્યા પહેલા અહીં અટકી જાય છે. અલગ રીતે, જે ટ્રાફિક Router-Branch સુધી પહોંચે છે તે PC-Lab ના સબનેટ તરફ પાછી જવાનો માર્ગ શોધી શકતું નથી.",
+                "PC-Lab પાસે ડિફૉલ્ટ ગેટવે સેટ નથી, તેથી તેને અન્ય નેટવર્ક માટે બંધાયેલ ટ્રાફિક ક્યાં મોકલવું તે ખબર નથી. Router-Branch પર, PC-Lab ના સબનેટ તરફ પરત ફર્યો માર્ગ Router-HQ તરફ લિંકની જગાએ ખોટા પોર્ટ તરફ નિર્દેશ કરે છે.",
+                "PC-Lab પર, ડિફૉલ્ટ ગેટવે 10.0.26.254 પર સેટ કરો. Router-Branch પર, 10.0.26.0/255.255.255.0 માટે હાલનો માર્ગ કાઢો અને 10.0.9.1 ને પોર્ટ 0 પર નવો જોડો."
+            ],
+            "explanation": "દરેક હોસ્ટને તેના પોતાના સબનેટ બહારના નેટવર્ક સુધી પહોંચવા માટે ડિફૉલ્ટ ગેટવે જોઈએ; તેના વિના, પેકેટ કદી મશીન છોડતા નથી. સ્થિર માર્ગો બંને સાચું નેટવર્ક અને સાચું આઉટગોઇંગ ઈન્ટરફેસ નામ આપવું જોઈએ, અથવા પરત ટ્રાફિક ખોટા લિંક પર મોકલવામાં આવે છે અને ક્યારેય પહોંચતું નથી."
+        },
+        "he": {
+            "title": "Portal לא נגיש מן המעבדה",
+            "story": "כוח האדם ב-PC-Lab מדווחים שמאז בוקר זה הם לא יכולים לפתוח את Portal-01 כלל, אפילו דף יחיד לא נטען. ה-IT לא שינה כלום בתחנת העבודה עצמה והוא רוצה שהדף יהיה נגיש שוב.",
+            "objective": "שחזר גישת HTTP מ-PC-Lab אל Portal-01.",
+            "hints": [
+                "הניסיון הראשון מ-PC-Lab לא עוזב את המכונה כלל; הוא עוצר כאן לפני שאפילו מגיע אל Switch-HQ. בנפרד, תעבורה שמגיעה אל Router-Branch לא יכולה למצוא דרך חזרה לכיוון רשת PC-Lab.",
+                "PC-Lab אין שער ברירת מחדל מוגדר, אז הוא לא יודע לאן לשלוח תעבורה המיועדת לרשתות אחרות. ב-Router-Branch, המסלול חזרה לרשת PC-Lab מצביע ליציאה הלא נכונה במקום הקישור לכיוון Router-HQ.",
+                "ב-PC-Lab, הגדר שער ברירת מחדל ל-10.0.26.254. ב-Router-Branch, מחק את המסלול הקיים ל-10.0.26.0/255.255.255.0 והוסף אחד חדש דרך 10.0.9.1 ביציאה 0."
+            ],
+            "explanation": "כל מארח זקוק לשער ברירת מחדל כדי להגיע לרשתות מחוץ לתת-הרשת שלו; ללא כזה, חבילות לא עוזבות את המכונה. מסלולים סטטיים חייבים לציין גם את הרשת הנכונה וגם את ממשק היציאה הנכון, אחרת תעבורה חוזרת נשלחת בקישור הלא נכון ולא מגיעה לעולם."
+        },
+        "hr": {
+            "title": "Portal nedostižan iz Lab-a",
+            "story": "Osoblje na PC-Lab prijavljuje da od jutros ne može otvoriti Portal-01, čak ni jedna stranica se ne učitava. IT nije promijenio ništa na radnoj stanici i želi da stranica bude dostupna ponovo.",
+            "objective": "Obnovi HTTP pristup s PC-Lab na Portal-01.",
+            "hints": [
+                "Prvi pokušaj s PC-Lab nikad ne napušta stroj; zaustavlja se ovdje prije nego što čak stigne do Switch-HQ. Odvojeno, promet koji stigne do Router-Branch ne može pronaći put natrag prema PC-Lab subnetu.",
+                "PC-Lab nema postavljenog zadanog pristupnika, zato ne zna gdje poslati promet namijenjen ostalim mrežama. Na Router-Branch, povratna ruta prema PC-Lab subnetu pokazuje na pogrešan port umjesto veze prema Router-HQ.",
+                "Na PC-Lab postavi zadani pristupnik na 10.0.26.254. Na Router-Branch obriši postojeću rutu na 10.0.26.0/255.255.255.0 i dodaj novu preko 10.0.9.1 na portu 0."
+            ],
+            "explanation": "Svaki domaćin trebao pristupnik za pristup mrežama izvan svoje podmreže; bez njega, paketi nikad ne napuštaju stroj. Statičke rute moraju navesti i ispravnu mrežu i ispravan izlazni interfejs, inače se povratni promet šalje pogrešnom vezom i nikad ne stigne."
+        },
+        "hu": {
+            "title": "A Portal nem elérhető a Labból",
+            "story": "A PC-Lab munkatársai azt jelentik, hogy ma reggel óta egyáltalán nem tudják megnyitni a Portal-01-et, még egyetlen oldal sem töltődik be. Az IT nem módosított semmit a munkaállomáson, és szeretné, ha az oldal újra elérhető lenne.",
+            "objective": "Állítsd vissza a HTTP-hozzáférést PC-Lab-ról a Portal-01-re.",
+            "hints": [
+                "Az első kísérlet a PC-Lab-ról soha nem hagyja el a gépet; itt megáll, mielőtt eljutna a Switch-HQ-hoz. Külön: a Router-Branch-be jutó forgalom nem találja meg az utat PC-Lab alhálózata felé.",
+                "A PC-Lab-on nincs alapértelmezett átjáró beállítva, ezért nem tudja, hová küldje az egyéb hálózatok felé irányított forgalmat. A Router-Branch-en a PC-Lab alhálózatára vezető visszavezető útvonal a hibás port felé mutat, ahelyett hogy a Router-HQ felé vezető kapcsolat lenne.",
+                "A PC-Lab-on állítsd az alapértelmezett átjárót 10.0.26.254-re. A Router-Branch-en töröld a meglévő útvonalat a 10.0.26.0/255.255.255.0 felé, és adj hozzá egy újat a 10.0.9.1 porton, a 0-s porton keresztül."
+            ],
+            "explanation": "Minden gazdagépnek szüksége van alapértelmezett átjáróra, hogy a saját alhálózatán kívüli hálózatokhoz férhessen hozzá; anélküle a csomagok soha nem hagyják el a gépet. A statikus útvonalaknak mind a helyes hálózatot, mind a helyes kimeneti interfészt meg kell adniuk, különben a visszatérő forgalom rossz linken kerül elküldésre és soha nem érkezik meg."
+        },
+        "hy": {
+            "title": "Portal-01-ն անհասանելի Lab-ից",
+            "story": "Lab PC-ում գտնվող անձնակցերը հաղորդում են, որ այս առավոտից սկսած նրանք չեն կարող բացել Portal-01-ը, նույնիսկ մեկ էջ չի բեռնվում: IT-ը ընդհանրապես չի փոխել աշխատանքային կայանի վրա և ցանկանում է, որ էջը դարձյալ հասանելի լինի:",
+            "objective": "Վերականգնել HTTP հասանելիությունը PC-Lab-ից Portal-01-ին:",
+            "hints": [
+                "PC-Lab-ից առաջին փորձն ընդամենը չի լքում մեքենան, այն կանգ է առնում հենց այդտեղ, նույնիսկ Switch-HQ-ին չհասնելով: Առանձին, Router-Branch-ին հասած տրաֆիկն չի գտնում ճանապարհ PC-Lab-ի ցանցի ուղղությամբ ետ դառնալու համար:",
+                "PC-Lab-ի վրա լռելյայն դարպասը սահմանված չէ, ուստ այն չգիտի, թե որտեղ ուղարկել այլ ցանցերի համար իր տրաֆիկը: Router-Branch-ի վրա PC-Lab-ի ցանցի վերադարձի ճանապարհն ուղղում է սխալ պորտին, այլ ոչ թե Router-HQ-ի ուղղությամբ միացմանը:",
+                "PC-Lab-ի վրա լռելյայն դարպասը սահմանել 10.0.26.254-ին: Router-Branch-ի վրա հեռացնել 10.0.26.0/255.255.255.0 ճանապարհը և ավելացնել նոր մեկը 10.0.9.1-ի միջոցով 0 պորտի վրա:"
+            ],
+            "explanation": "Յուրաքանչյուր հոսթ ունի անհրաժեշտ լռելյայն դարպասի սահմանում իր ածանցի դուրս գտնվող ցանցերին հասելու համար, առանց դրա փաթեթերն ընդամենը չեն լքում մեքենան: Ստատիկ ճանապարհները պետք է նշանակեն ճիշտ ցանցը և ճիշտ ելքային ինտերֆեյսը, հակառակ դեպքում վերադարձի տրաֆիկը սխալ միացման միջով ուղարկվում է և երբեք չի հասնում:"
+        },
+        "is": {
+            "title": "Portal-01 óaðgengilegt frá Lab",
+            "story": "Starfsfólk á Lab PC tilkynna að frá í morgun geta þau ekki opnað Portal-01 yfirleitt, ekki einu sinni ein síða hleðst. IT hefur ekki breytt neinu á vinnustöðinni sjálfri og vill að síðan sé aftur aðgengileg.",
+            "objective": "Endurkoma HTTP-aðgangur frá PC-Lab til Portal-01.",
+            "hints": [
+                "Fyrsti tilraun frá PC-Lab fer aldrei út af vélunni, hún stoppar þar sama stað áður en hún nær til Switch-HQ. Sérstaklega, umferð sem komst til Router-Branch getur ekki fundið leið til baka á netsvæði PC-Lab.",
+                "PC-Lab hefur enga sjálfgefna gátt stillt, svo það veit ekki hvert á að senda umferð sem er fyrir önnur net. Á Router-Branch, endurkoma leiðin til 10.0.26.0/255.255.255.0 benda á ranga tengju í stað tengilsins til Router-HQ.",
+                "Á PC-Lab, stilltu sjálfgefna gátt á 10.0.26.254. Á Router-Branch, eyðu núverandi leið til 10.0.26.0/255.255.255.0 og bættu við neirri nýrri gegnum 10.0.9.1 á tengi 0."
+            ],
+            "explanation": "Hver hýsill þarf sjálfgefna gátt til að komast á net utan eigin netsvæðis; án hennar, fara pakkar aldrei út af vélunni. Kyrrstæðar leiðir verða að nefna bæði rétt net og réttan úthleða viðmót, annars sendir endurkoma umferð út á ranga tengju og kemst aldrei fram."
+        },
+        "ka": {
+            "title": "Portal-01 მიუწვდომელი Lab-დან",
+            "story": "Lab-ის PC-ზე მომუშავე თანამშრომლები აცხადებენ, რომ დღე დილიდან მათ არ შეუძლიათ Portal-01-ის გახსნა საერთოდ, მაშინაც კი ერთი გვერდი არ ტვირთება. IT-მ ვერაფერი შეცვლილა თავად სამუშაო სადგურზე და სურთ გვერდი ისევ მიუწვდომელი გახდეს.",
+            "objective": "აღადგინეთ HTTP წვდომა PC-Lab-დან Portal-01-ზე.",
+            "hints": [
+                "PC-Lab-დან პირველი მცდელობა არასოდეს ტოვებს მანქანას, იგი მიდის იქ, პირადაც კი Switch-HQ-მდე არ მიდის. ცალკე, ტრაფიკი, რომელიც Router-Branch-ს მიუწვდება, ვერ პოულობს ბილიკს PC-Lab-ის ქსელის მიმართულებით უკან დასაბრუნებლად.",
+                "PC-Lab-ს არ აქვს დაყენებული ნაგულისხმევი შლუზი, ამიტომ იგი არ იცის სად გაუზიაროს ტრაფიკი სხვა ქსელებისთვის. Router-Branch-ზე, უკან დაბრუნების ბილიკი PC-Lab-ის ქსელზე მიუთითებს არასწორ პორტზე იმის ნაცვლად, რომ Router-HQ-ის ხელმისაწვდომობის ბილიკზე:",
+                "PC-Lab-ზე დააყენეთ ნაგულისხმევი შლუზი 10.0.26.254-ზე. Router-Branch-ზე შეშლით 10.0.26.0/255.255.255.0-ის სხვადსხვა ბილიკი და დაამატეთ ახალი 10.0.9.1-ის საშუალებით პორტი 0-ზე."
+            ],
+            "explanation": "ყველა ჰოსტს სჭირდება ნაგულისხმევი შლუზი თავისი ქვე-ქსელის გარეთ ქსელებზე წვდომის მისაღებად; მის გარეშე, პაკეტები არასოდეს ტოვებენ მანქანას. სტატიკური მარშრუტები უნდა დასახელებდეს სწორი ქსელი და სწორი გამომავალი ინტერფეისი, ან უკან დაბრუნების ტრაფიკი ხელმოკიდებულია არასწორი ბმული და არასოდეს მდგომარეობს."
+        },
+        "kk": {
+            "title": "Portal-01 Lab-дан қол жетпейді",
+            "story": "Lab PC-дегі қызметкерлер бүгін ертең мынадан бери Portal-01-ді ашай алмайтындығын хабарлайды, тіпті бір бет қана жүктелмейді. IT өзі жұмыс станциясында ештеме өзгертпеген және беттің қайтадан қол жетпейтін болуын қалайды.",
+            "objective": "PC-Lab-дан Portal-01-ге арналған HTTP қолжетімділігін қалпына келтіріңіз.",
+            "hints": [
+                "PC-Lab-дан алғашқы талпыныс мүлде машинадан шықпайды, ол сол жерде тоқталып қалады және Switch-HQ-ге да жетпейді. Өзінше, Router-Branch-ке келген трафик PC-Lab ңің ұйымдастырылған желісіне қайта оралу жолын таба алмайды.",
+                "PC-Lab әдепкі шлюзі орнатылмаған, сондықтан ол басқа желілерге арналған трафикті қайда жіберу керектігін білмейді. Router-Branch-та, PC-Lab ңің желісіне қайта оралу маршруты Router-HQ қа арайтын сілтеменің орнына қате портқа сілтеме жасайды.",
+                "PC-Lab-та әдепкі шлюзін 10.0.26.254-ке орнатыңыз. Router-Branch-та 10.0.26.0/255.255.255.0-ға дейінгі болып саналатын маршрутты жойыңыз және 0 портында 10.0.9.1 арқылы жаңасын қосыңыз."
+            ],
+            "explanation": "Әрбір хост өзінің ішінде қимас ұйымдастырылған желісінен тыс желілерге қол жетіп алу үшін әдепкі шлюз қажет; ол болмасса, пакеттер ешқашан машинадан шықпайды. Статикалық маршруттар өзінің дұрыс желісін және дұрыс шығатын интерфейсін атап өтуге тиіс, әйтпесе қайта оралатын трафик қате сілтемеден шығарылады және ешқашан келе бермейді."
+        },
+        "km": {
+            "title": "Portal-01 មិនអាចចូលដំណើរការពី Lab",
+            "story": "បុគ្គលិកនៅ Lab PC របាយការណ៍ថា ចាប់តាំងពីព្រឹក ពួកគេមិនអាចបើក Portal-01 ដោះស្រាយបាន សូម្បីតែទំព័រតែមួយក៏មិនផ្ទុកឡើយ។ IT មិនបានផ្លាស់ប្តូរអ្វីៗលើស្ថានីយការងារដោយខ្លួនឯងហើយចង់ឱ្យទំព័រអាចរៀងរាល់កាលបរិច្ឆេទវិញ។",
+            "objective": "ស្ដារលម្អិតលម្អិត HTTP ពី PC-Lab ទៅ Portal-01។",
+            "hints": [
+                "ការព្យាយាមដំបូងពី PC-Lab មិនដែលចាកចេញពីម៉ាស៊ីនទេ វាឈប់នៅទីនោះ មុនពេលយូរទេ Switch-HQ។ ដោយឡែកទៀត ចរាចរណ៍ដែលទៅដល់ Router-Branch មិនអាចស្វែងរកផ្លូវត្រឡប់ទៅបណ្ដាញរបស់ PC-Lab បាននោះទេ។",
+                "PC-Lab មិនមានលម្អិតលម្អិតថាប្ដូរ ដូច្នេះវាមិនដឹងថាកន្លែងណាដែលផ្ញើចរាចរណ៍សម្រាប់បណ្ដាញផ្សេងទៀត។ នៅលើ Router-Branch ផ្លូវត្រឡប់ទៅបណ្ដាញ 10.0.26.0/255.255.255.0 ចង្អុលទៅច្រកខុស ជាជាងតំណភ្ជាប់ពីរំដោះ Router-HQ។",
+                "នៅលើ PC-Lab កំណត់ដឹកនាំលម្អិតលម្អិត 10.0.26.254។ នៅលើ Router-Branch លុបផ្លូវដែលមាន 10.0.26.0/255.255.255.0 ហើយបន្ថែមលេខដែលថ្មីក្នុងលក្ខណៈ 10.0.9.1 នៅលើច្រក 0។"
+            ],
+            "explanation": "ម៉ាស៊ីនម៉ាន់ដ្រាយនីមួយៗត្រូវការលម្អិតលម្អិតដែលផ្ដល់ដោយលម្រាប់ដើម្បីឈានដល់បណ្ដាញក្រៅសបនិងលម្អិតរបស់វា; ដោយគ្មាននោះ កញ្ចប់មិនដែលចាកចេញពីម៉ាស៊ីនទេ។ ផ្លូវស្ថីរភាពគឺត្រូវតែកំណត់ឈ្មោះរបស់បណ្ដាញត្រឹមត្រូវនិងចំណុចដែលស័ក្តិសមរបស់វា ឬចរាចរណ៍ត្រឡប់មកវិញត្រូវបានផ្ញើលើតំណភ្ជាប់មិនត្រឹមត្រូវ ហើយមិនដែលមកដល់។"
+        },
+        "kn": {
+            "title": "ಲ್ಯಾಬ್‌ನಿಂದ Portal-01 ತಲುಪಲಾಗುತ್ತಿಲ್ಲ",
+            "story": "ಲ್ಯಾಬ್ PC ನಲ್ಲಿನ ಸಿಬ್ಬಂದಿ ಆವರಿಸಿದ ಪ್ರಕಾರ, ಈ ಬೆಳಿಗ್ಗೆ ಅವರು Portal-01 ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ, ಒಂದೇ ಪುಟವೂ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ. IT ವರ್ಕ್‌ಸ್ಟೇಷನ್‌ನಲ್ಲಿ ಏನನ್ನೂ ಬದಲಾಯಿಸಿಲ್ಲ ಮತ್ತು ಪುಟವನ್ನು ಮತ್ತೆ ತಲುಪಲಾಗುವಂತೆ ಮಾಡಬೇಕೆಂದು ಬಯಸುತ್ತದೆ.",
+            "objective": "PC-Lab ನಿಂದ Portal-01 ಗೆ HTTP ನೀತಿ ಪುನಃಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Lab ನಿಂದ ಮೊದಲ ಪ್ರಯತ್ನವು ಯಂತ್ರವನ್ನು ಬಿಟ್ಟು ಹೋಗುತ್ತಿಲ್ಲ; ಅದು Switch-HQ ಅನ್ನು ಮುಟ್ಟುವ ಮೊದಲೇ ಅಲ್ಲೇ ನಿಲ್ಲುತ್ತದೆ. ಪ್ರತ್ಯೇಕವಾಗಿ, Router-Branch ಗೆ ತಲುಪುವ ಟ್ರಾಫಿಕ್ PC-Lab ನ ಸಬ್‌ನೆಟ್‌ನ ಕಡೆಗೆ ಹಿಂತಿರುಗಿ ಹೋಗಲು ರಸ್ತೆ ಕಂಡುಹಿಡಿಯುತ್ತಿಲ್ಲ.",
+                "PC-Lab ಗೆ ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಹೊಂದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದರ ಅನ್ಯ ನೆಟ್‌ವರ್ಕ್‌ಗಳಿಗೆ ಟ್ರಾಫಿಕ್ ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕೆಂದು ತಿಳಿದಿಲ್ಲ. Router-Branch ನಲ್ಲಿ, PC-Lab ನ ಸಬ್‌ನೆಟ್‌ಗೆ ರಿಟರ್ನ ರೂಟ್ Router-HQ ಕಡೆಗೆ ಲಿಂಕ್‌ನ ಬದಲಿಗೆ ತಪ್ಪು ಪೋರ್ಟ್‌ನ ಕಡೆಗೆ ತೋರಿಸುತ್ತದೆ.",
+                "PC-Lab ನಲ್ಲಿ, ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಅನ್ನು 10.0.26.254 ಗೆ ಸೆಟ್ ಮಾಡಿ. Router-Branch ನಲ್ಲಿ, 10.0.26.0/255.255.255.0 ಗೆ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ ರೂಟ್ ಅನ್ನು ಅಳಿಸಿ ಮತ್ತು ನೆಕ್ಸ್ಟ್ ಹಾಪ್ 10.0.9.1, ಪೋರ್ಟ್ ಸಂಖ್ಯೆ 0 ನಲ್ಲಿ ಹೊಸ ರೂಟ್ ಸೇರಿಸಿ."
+            ],
+            "explanation": "ಪ್ರತಿಯೊಂದು ಹೋಸ್ಟ್‌ನ ತನ್ನ ಸ್ವಂತ ಸಬ್‌ನೆಟ್‌ನ ಹೊರಗಿನ ನೆಟ್‌ವರ್ಕ್‌ಗಳನ್ನು ತಲುಪಲು ಡೀಫಾಲ್ಟ್ ಗೇಟ್‌ವೇ ಅಗತ್ಯವಿದೆ; ಇದಿಲ್ಲದೆ, ಪ್ಯಾಕೆಟ್‌ಗಳು ಯಂತ್ರವನ್ನು ಎಂದಿಗೂ ಬಿಡುವುದಿಲ್ಲ. ಸ್ಟ್ಯಾಟಿಕ್ ರೂಟ್‌ಗಳು ಸರಿಯಾದ ನೆಟ್‌ವರ್ಕ್ ಮತ್ತು ಸರಿಯಾದ ಹೊರಹೋಗುವ ಇಂಟರ್‌ಫೇಸ್ ಎರಡೂ ಹೆಸರಿಸಬೇಕು, ಅಥವಾ ರಿಟರ್ನ ಟ್ರಾಫಿಕ್ ತಪ್ಪು ಲಿಂಕ್‌ನ ಮೂಲಕ ಕಳುಹಿಸಲ್ಪಟ್ಟು ಆಗಮನ ಆಗುತ್ತಿಲ್ಲ."
+        },
+        "ky": {
+            "title": "Portal-01 Лабораториядан жетишпей жатат",
+            "story": "Лабораториянын PC компьютеринин иштеген адамдары айтып жатышат, бүгүн өйүнөн баштап Portal-01 ачалбай жатат, бирде бир барак жүктөлбөйт. IT компьютерде эч нерсе өзгөртпөгөн жана барактын кайра жетишүүсүн каалайт.",
+            "objective": "PC-Lab ден Portal-01 ге HTTP алмашынуусун калыбына келтир.",
+            "hints": [
+                "PC-Lab ден биринчи аракет машинадан чыкпай жатат; Switch-HQ ке чейин жеткенче ошол жерде токтоп калат. Өзүнчө, Router-Branch ге жеткен трафик PC-Lab ынын подтармакка карай кайра бара чыга албайт.",
+                "PC-Lab демейки шлюзсүз жатат, андыктан ал башка тармактарга трафикти кайда жөнөтүүсүн билбейт. Router-Branch кте PC-Lab ынын подтармакка орол маршрутту Router-HQ га чейинки байланыштын ордуна жаңылыш портка көрсөтүп жатат.",
+                "PC-Lab де демейки шлюзду 10.0.26.254 ке коюңуз. Router-Branch де 10.0.26.0/255.255.255.0 га болгон существующий маршрутту өчүңүз жана кийинки түйүн 10.0.9.1, порт номери 0 аркылуу жаңы маршрутту кошуңуз."
+            ],
+            "explanation": "Ар бир хост өз подтармагынан сыртка калган тармактарга жеткиши үчүн демейки шлюзге ээ болушу керек; андай жок болсо, пакеттер машинадан эч качан чыкпайт. Статик маршруттар туура тармакты жана туура чыгыш интерфейсин айтып берүүсү керек, болбосо кайра келген трафик жаңылыш байланыш аркылуу жөнөтүлүп баштапкы кабыл алгычка жеткен жокпу."
+        },
+        "lo": {
+            "title": "Portal-01 ບໍ່ສາມາດເຂົ້າເຖິງໄດ້ຈາກໂຮງແລັບ",
+            "story": "ພະນັກງານຢູ່ PC ຂອງໂຮງແລັບລາຍງານວ່າຕັ້ງແຕ່ເຊົ້າວັນນີ້ພວກເຂົາບໍ່ສາມາດເປີດ Portal-01 ໄດ້ເລີຍ, ແມ່ນແຕ່ໜ້າດຽວກໍ່ບໍ່ໂຫຼດ. IT ບໍ່ໄດ້ປ່ຽນແປງສິ່ງໃດໜ້າວຽກສະຖານີ ແລະຕ້ອງການໃຫ້ໜ້າດັ່ງກ່າວສາມາດເຂົ້າເຖິງໄດ້ອີກເທື່ອ.",
+            "objective": "ຟື້ນຟູການເຂົ້າເຖິງ HTTP ຈາກ PC-Lab ໄປຫາ Portal-01.",
+            "hints": [
+                "ຄວາມພະຍາຍາມທໍາອິດຈາກ PC-Lab ບໍ່ໄດ້ອອກຈາກເຄື່ອງເລີຍ; ມັນຢຸດຢູ່ທີ່ນັ້ນກ່ອນເຖິງ Switch-HQ. ແຍກອອກ, ການຈະລາຈອນທີ່ເຂົ້າ Router-Branch ບໍ່ສາມາດຫາທາງກັບຄືນໄປຫາຊັ້ນລະ IP ຂອງ PC-Lab ໄດ້.",
+                "PC-Lab ບໍ່ມີ default gateway ກໍານົດ, ສະນັ້ນມັນບໍ່ຮູ້ວ່າຈະສົ່ງທາງວຽກໄປໃສ່ເພື່ອເຂົ້າເຖິງເຄືອຂ່າຍອື່ນໆ. ກ່ຽວກັບ Router-Branch, ເສັ້ນທາງກັບຄືນໄປຫາຊັ້ນລະ IP ຂອງ PC-Lab ຊີ້ໄປທີ່ພອດທີ່ຜິດແທນທີ່ຈະຊີ້ໄປທາງລີ້ງໄປຫາ Router-HQ.",
+                "ກ່ຽວກັບ PC-Lab, ກໍານົດ default gateway ເປັນ 10.0.26.254. ກ່ຽວກັບ Router-Branch, ລຶບເສັ້ນທາງທີ່ມີຢູ່ກ່ອນໄປຫາ 10.0.26.0/255.255.255.0 ແລະເພີ່ມເສັ້ນທາງໃໝ່ໂດຍຜ່ານ 10.0.9.1 ກ່ຽວກັບພອດ 0."
+            ],
+            "explanation": "ຈຸກໂຮສທຸກໆຕົວຕ້ອງມີ default gateway ເພື່ອເຂົ້າເຖິງເຄືອຂ່າຍນອກຊັ້ນລະຂອງມັນເອງ; ຫາກບໍ່ມີ, ແພັກເກັດຈະບໍ່ອອກຈາກເຄື່ອງເລີຍ. ເສັ້ນທາງທີ່ກໍານົດໃຫ້ຕ້ອງມີຊື່ທີ່ຖືກຕ້ອງທັງເຄືອຂ່າຍ ແລະອິນເຕີເຟສອອກທີ່ຖືກຕ້ອງ, ຫຼືການຈະລາຈອນກັບຄືນອາດຈະຖືກສົ່ງອອກພາຍນອກລີ້ງທີ່ຜິດ ແລະບໍ່ເຄີຍມາຮອດ."
+        },
+        "lt": {
+            "title": "Portal-01 nepasiekiama iš laboratorijos",
+            "story": "Laboratorijos PC darbuotojai praneša, kad šią rytą jie negali atidaryti Portal-01, net vienas puslapis neužsikrauna. IT nepakeitė nieko pačioje darbo stotyje ir nori, kad puslapis būtų pasiekiamas dar kartą.",
+            "objective": "Atkurti HTTP prieigą iš PC-Lab į Portal-01.",
+            "hints": [
+                "Pirmasis bandymas iš PC-Lab niekada nepalieka mašinos; jis sustoja čia prieš net pasiekiant Switch-HQ. Atskirai, srautai, kurie pasiekia Router-Branch, negali rasti kelio atgal į PC-Lab podsistemą.",
+                "PC-Lab nėra nustatytasis šliuzas, todėl jis nežino, kur siųsti srautą kitiem tinklams. Router-Branch grąžinimo maršrutas į PC-Lab podsistemą rodo klaidingą prievadą vietoj jungties link Router-HQ.",
+                "PC-Lab nustatykite numatytąjį šliuzą į 10.0.26.254. Router-Branch ištrinkite esamą maršrutą į 10.0.26.0/255.255.255.0 ir pridėkite naują maršrutą per 10.0.9.1 portą 0."
+            ],
+            "explanation": "Kiekvienas mazgas turi turti numatytąjį šliuzą, kad pasiektų tinklus už savo podsistemos ribų; be jo, paketai niekada neišvyksta iš mašinos. Statiniai maršrutai turi nurodyti tinkamą tinklą ir tinkamą išeinančią sąsają, priešingu atveju grąžinti srautai bus išsiųsti per klaidingą nuorodą ir niekada neatvyks."
+        },
+        "lv": {
+            "title": "Portal-01 nav pieejama no laboratorijas",
+            "story": "Laboratorijas PC darbinieki ziņo, ka kopš šī rīta viņi nevar atvērt Portal-01 vispār, pat viena lapa neielādējas. IT nav mainījis neko pašā darbstacijā un vēlas, lai lapa būtu pieejama atkal.",
+            "objective": "Atjaunot HTTP piekļuvi no PC-Lab uz Portal-01.",
+            "hints": [
+                "Pirmais mēģinājums no PC-Lab nekad neatstāj mašīnu; tas apstājas tur pat priekš Switch-HQ sasniegšanas. Atsevišķi, dati, kas nonāk Router-Branch, neatrod ceļu atpakaļ uz PC-Lab apakštīklu.",
+                "PC-Lab nav iestatīta noklusējuma vārteja, tāpēc tas nezina, kur sūtīt datus uz citiem tīkliem. Router-Branch atpakaļceļš uz PC-Lab apakštīklu norāda uz nepareizu portu, nevis uz saiti pret Router-HQ.",
+                "PC-Lab iestatiet noklusējuma vārtejo uz 10.0.26.254. Router-Branch dzēsiet esošo maršrutu uz 10.0.26.0/255.255.255.0 un pievienojiet jaunu maršrutu ar nākamo lēcienu 10.0.9.1, porta numuru 0."
+            ],
+            "explanation": "Katram mezglam ir jābūt noklusējuma vārtejai, lai piekļūtu tīkliem ārpus tā paša apakštīkla; bez tās paketes nekad neatstāj mašīnu. Statiskiem maršrutiem jānorāda pareizi tīkls un pareiza izejošā saskarne, pretējā gadījumā atpakaļejoši dati tiek nosūtīti pa nepareizu saiti un nekad nenonāk galamērķī."
+        },
+        "mk": {
+            "title": "Portal недостижна од лабораторијата",
+            "story": "Персоналот на лабораторијата пријавува дека од денес не може да го отворат Portal-01 воопште, ни една страница не се вчитува. IT одделот не направи никакви промени на работната станица и го сака портилот да биде достапен повторно.",
+            "objective": "Восстановете HTTP пристап од PC-Lab до Portal-01.",
+            "hints": [
+                "Првиот обид од PC-Lab никогаш не ја напушта машината; застанува таму пред да дојде до Switch-HQ. Одделно, сообраќајот што доаѓа до Router-Branch не може да пронајде пат назад кон подмрежата на PC-Lab.",
+                "PC-Lab нема постав Default gateway, па не знае каде да испраћа сообраќај наменет за други мрежи. На Router-Branch, маршрутата за враћање кон подмрежата на PC-Lab покажува на погрешниот порт наместо врската кон Router-HQ.",
+                "На PC-Lab, поставете Default gateway на 10.0.26.254. На Router-Branch, избришете ја постоечката рутирачка табела за 10.0.26.0/255.255.255.0 и додајте нова преку 10.0.9.1 на porto 0."
+            ],
+            "explanation": "Секој хост мора да има Default gateway за да достигне мрежи надвор од своја подмрежа; без него, пакетите никогаш не ја напушта машината. Статичките маршрути мораат да имаат правилно име на мрежата и правилна интерфејс за излез, иначе сообраќајот за враћање се испраќа на погрешната врска и никогаш не пристигнува."
+        },
+        "ml": {
+            "title": "പോർട്ടൽ ലാബിൽ നിന്ന് എത്തിക്കാൻ കഴിയാത്തതാണ്",
+            "story": "ലാബിലെ ജീവനക്കാർ റിപോർട്ട് ചെയ്യുന്നത് ഇന്ന് രാവിലെ മുതൽ Portal-01 തുറക്കാൻ കഴിയാത്തതാണ്, ഒരു പേജ് പോലും ലോഡ് ആകുന്നില്ല. IT വർക്കസ്റ്റേഷനിൽ ഒരു സ്ഥാനാന്തരവും നടത്തിയിട്ടില്ല, കൂടാതെ പോർട്ടൽ വീണ്ടും ആക്സസ് ചെയ്യാൻ ആഗ്രഹിക്കുന്നു.",
+            "objective": "PC-Lab ից Portal-01 വരെ HTTP ആക്സസ് പുനഃസ്ഥാപിക്കുക.",
+            "hints": [
+                "PC-Lab ൽ നിന്നുള്ള ആദ്യ ശ്രമം മെഷീൻ ഉപേക്ഷിച്ച് ഒരിക്കലും നടത്തുന്നില്ല; Switch-HQ ന് മുമ്പ് നിൽക്കും. പ്രത്യേകമായി, Router-Branch ൽ എത്തുന്ന ട്രാഫിക് PC-Lab ന്റെ സബ്നെറ്റിലേക്ക് തിരികെ പോകാൻ പ്രതിപാദിക്കാൻ കഴിയാത്തതാണ്.",
+                "PC-Lab ന് ഡിഫോൾട്ട് ഗേറ്റ്‌വേ സെറ്റ് നിൻ ഉണ്ടല്ല, അതിനാൽ ഇത് മറ്റ് നെറ്റ്‌വർക്കിലേക്ക് അയയ്ക്കാൻ അത് നിർണ്ണയിക്കാൻ കഴിയാത്തതാണ്. Router-Branch ൽ, PC-Lab ന്റെ സബ്നെറ്റിലേക്കുള്ള റിട്ടേൺ റുട്ട് Router-HQ ലേക്കുള്ള ലിങ്കിന് പകരം തെറ്റായ പോർട്ടിലേക്ക് സൂചിപ്പിക്കുന്നു.",
+                "PC-Lab ൽ, ഡിഫോൾട്ട് ഗേറ്റ്‌വേയെ 10.0.26.254 ൽ സെറ്റ് ചെയ്യുക. Router-Branch ൽ, 10.0.26.0/255.255.255.0 വരെയുള്ള നിലവിലെ റുട്ട് ഡിലീറ്റ് ചെയ്യുക കൂടാതെ 10.0.9.1 വഴി പോർട്ട് 0 ൽ ഒരു പുതിയ റുട്ട് ചേർക്കുക."
+            ],
+            "explanation": "ഓരോ ഹോസ്റ്റിനും അതിന്റെ സ്വന്തം സബ്നെറ്റിന് പുറത്തുള്ള നെറ്റ്‌വർക്കിലേക്ക് എത്തിക്കാൻ ഡിഫോൾട്ട് ഗേറ്റ്‌വേ ആവശ്യമാണ്; അതില്ലാതെ, പാക്കറ്റുകൾ ഒരിക്കലും മെഷീൻ ഉപേക്ഷിച്ച് നടത്തുന്നില്ല. സ്ഥിരമായ റുട്ടുകൾ രണ്ടും ശരിയായ നെറ്റ്‌വർക്കും ശരിയായ ഔട്ട്‌ഗോയിംഗ് ഇന്റർഫേസും പേരിടേണ്ടതാണ്, അല്ലെങ്കിൽ റിട്ടേൺ ട്രാഫിക് തെറ്റായ ലിങ്കിന് പുറത്തേക്ക് അയയ്ക്കുകയും ഒരിക്കലും എത്തിക്കാതെ പോകുകയും ചെയ്യുന്നു."
+        },
+        "mn": {
+            "title": "Лабораторийн өрөөнөөс Portal-д хүрэх боломжгүй",
+            "story": "Лабораторийн ажилтнууд өнөө өглөөнөөс Portal-01-ийг огт нээх боломжгүй болсон гэж мэдэгдэж байна, нэг ч хуудас ачигддаггүй байна. IT тэнд ажилтны станцад ямар ч өөрчлөлт хийгээгүй бөгөөд портилыг дахин хүрэх боломжтой болохыг хүсэж байна.",
+            "objective": "PC-Lab-ээс Portal-01 хүртэл HTTP хүрэлцэхүүнийг сэргээлэх.",
+            "hints": [
+                "PC-Lab-ээс анхны оролдлого машин дээрээ ямар ч үл орхигдоогүй; Switch-HQ-д хүрэхийн өмнө зогсч байна. Салангид байдлаар, Router-Branch-д хүрсэн хөдөлгөөн PC-Lab-ын подсүлжээ рүү буцаж ирэх аргыг олох боломжгүй байна.",
+                "PC-Lab-д Default gateway тохируулагдаагүй байна, иймээс энэ нь бусад сүлжээнүүдэд хөдөлгөөн илгээхээр хаана илгээхээ мэддэггүй. Router-Branch-д PC-Lab-ын подсүлжээ рүү буцаж ирэх маршрут Router-HQ-д холбогдох холбоосын оронд буруу портыг заана.",
+                "PC-Lab-д Default gateway-г 10.0.26.254 болгон тохируулаарай. Router-Branch-д 10.0.26.0/255.255.255.0-н одоо байгаа Чиглүүлэлтийн хүснэгтийг устгаж, 10.0.9.1-ийн дундуур портын 0-д шинэ хүүхэлбэр нэмэх."
+            ],
+            "explanation": "Сүлжээ бүрийн хост нь өөрийн подсүлжээний гадна сүлжээнд хүрэхийн тулд Default gateway шаардлагатай; үүнийгүй бол пакетууд машин дээрээ ямар ч үл орхигдоогүй. Статик маршрутууд нь зөв сүлжээ болон зөв гаралтын интерфэйсийг хоёулаа нэрлэх ёстой, эс тэгвэл буцаж ирэх хөдөлгөөн буруу холбоосоор гаралт болж, хэзээ ч хүрэхгүй."
+        },
+        "mr": {
+            "title": "पोर्टल प्रयोगशाळा से अपहुंचनीय है",
+            "story": "प्रयोगशाळेतील कर्मचारी अहवालित करतात की आज सकाळपासून Portal-01 उघडू शकत नाहीत, एक पृष्ठही लोड होत नाही. IT ने वर्कस्टेशनवर कोणतेही बदल केले नाहीत आणि पृष्ठ पुन्हा पहुंचनीय असावे असे हवे आहे.",
+            "objective": "PC-Lab पासून Portal-01 पर्यंत HTTP प्रवेश पुनः स्थापित करा.",
+            "hints": [
+                "PC-Lab पासून प्रथम प्रयत्न मशीन सोडत नाहीत; Switch-HQ वर पोचण्यापूर्वी तेथे थांबतो. वेगळेपणे, Router-Branch पर्यंत पोचलेला ट्रॅफिक PC-Lab च्या सबनेटकडे परत जाण्याचा मार्ग शोधू शकत नाही.",
+                "PC-Lab वर डिफॉल्ट गेटवे सेट नाही, त्यामुळे त्याला इतर नेटवर्कना वाहतूक पाठविणे कोठे आहे हे माहित नाही. Router-Branch वर, PC-Lab च्या सबनेटकडे परतीचा मार्ग Router-HQ ला असलेल्या लिंकऐवजी चुकीचे पोर्ट निर्दिष्ट करतो.",
+                "PC-Lab वर, डिफॉल्ट गेटवे 10.0.26.254 वर सेट करा. Router-Branch वर, 10.0.26.0/255.255.255.0 साठीचा विद्यमान राउटिंग टेबल हटवा आणि 10.0.9.1 द्वारा पोर्ट 0 वर नवीन जोडा."
+            ],
+            "explanation": "प्रत्येक होस्टला आपल्या सबनेटच्या बाहेरील नेटवर्कपर्यंत पोचण्यासाठी डिफॉल्ट गेटवे आवश्यक आहे; त्याशिवाय पॅकेट कधीही मशीन सोडत नाहीत. स्थिर मार्गांनी योग्य नेटवर्क आणि योग्य आउटगोइंग इंटरफेस दोन्ही नाव दिले पाहिजे, अन्यथा परत येणारी वाहतूक चुकीच्या लिंकद्वारे पाठविली जाते आणि कधीही येत नाही."
+        },
+        "ms": {
+            "title": "Portal Tidak Dapat Dijangkau dari Makmal",
+            "story": "Staf di Makmal melaporkan bahwa sejak pagi ini mereka tidak dapat membuka Portal-01 sama sekali, tidak ada satu pun halaman yang dimuat. IT tidak telah mengubah apa pun di stesen kerja itu sendiri dan menginginkan halaman dapat dijangkau lagi.",
+            "objective": "Pulihkan akses HTTP dari PC-Lab ke Portal-01.",
+            "hints": [
+                "Percubaan pertama dari PC-Lab tidak pernah meninggalkan mesin sama sekali; ia berhenti di sana sebelum mencapai Switch-HQ. Secara terpisah, lalu lintas yang mencapai Router-Branch tidak dapat menemukan jalan kembali ke subnet PC-Lab.",
+                "PC-Lab tidak mempunyai Get Laluan Lalai yang ditetapkan, jadi ia tidak tahu ke mana mengirim lalu lintas yang ditujukan untuk rangkaian lain. Di Router-Branch, rute kembali ke subnet PC-Lab menunjuk ke port yang salah sebagai ganti pautan ke Router-HQ.",
+                "Di PC-Lab, tetapkan Get Laluan Lalai ke 10.0.26.254. Di Router-Branch, hapus Jadual Penghalaan yang ada untuk 10.0.26.0/255.255.255.0 dan tambahkan yang baru melalui 10.0.9.1 pada port 0."
+            ],
+            "explanation": "Setiap hos memerlukan Get Laluan Lalai untuk mencapai rangkaian di luar subnet mereka sendiri; tanpanya, paket tidak pernah meninggalkan mesin. Rute statik mesti menamakan kedua-dua rangkaian yang betul dan antarmuka keluar yang betul, atau lalu lintas kembali dihantar keluar pautan yang salah dan tidak pernah sampai."
+        },
+        "my": {
+            "title": "ဓါတ်အုပ်စုမှ Portal မသွားလို့ရှိ",
+            "story": "ဓါတ်အုပ်စု၏ PC-Lab သုံးသူများက ယနေ့နံနက်ပိုင်းကစ၍ Portal-01 ကို လုံးဝဖွင့်လို့ မရဘဲ ပင်လယ်တစ်စာမျက်နှာပါ မတင်သည်တည်းဟူသည့် အခြေအနေကို အစီရင်ခံနေပါသည်။ IT အဖွဲ့သည် ကွန်ပျူတာမိုင်းခြင်းခြင်းတွင် အဘယ်သည်ကို မျှ ပြောင်းလဲခြင်း မပြုမိ ဘဲ မျက်နှာမူလ်အသုံးပြုမှုကို ပြန်လည်အသုံးပြုအောင် လိုအပ်သည်။",
+            "objective": "PC-Lab မှ Portal-01 သို့ HTTP သုံးစွဲခွင့်ကို ပြန်လည်ရယူအခြင်း။",
+            "hints": [
+                "PC-Lab မှ ပထမဦးဆုံးစမ်းသပ်မှုသည် ကွန်ပျူတာမှ ထွက်မိုက်မခြင်းသည်သည် Switch-HQ သို့ ကမ်းခံမခြင်း ှေ့သည်။ သီးခြားစွာ၊ Router-Branch သို့ရောက်ရှိသည့် အဆင့်သည် PC-Lab စာမျက်နှာသို့ ပြန်လည်ရောက်ရှိမှုမည်သည့်အရာမျိုးကို တွေ့ရှိမည်သည်။",
+                "PC-Lab တွင် အပြစ်မဲ့တစ်သျှူကံန၍ မည်သည့်ကွန်ယက်သို့မျှ သုံးစွဲခွင့်မရှိ။ Router-Branch တွင် PC-Lab ကွန်ယက်သို့ ပြန်လည်သွားရောက်မှုစည်းမျဉ်းသည် Router-HQ သို့ ချိတ်ဆက်မှုအစား မှားတွေ့ရှိသည့် အဆင့်ကို ညွှန်ပြသည်။",
+                "PC-Lab တွင် အပြစ်မဲ့တစ်သျှူကံ 10.0.26.254 အဖြစ် သတ်မှတ်အခြင်း။ Router-Branch တွင် 10.0.26.0/255.255.255.0 သို့ သွားရောက်မှုစည်းမျဉ်းကို ဖျက်သိမ်းခြင်း၊ 10.0.9.1 နှင့် Port 0 အမျိုးအစားဖြင့် အသစ်ထည့်သွင်းခြင်း။"
+            ],
+            "explanation": "ကွန်ပျူတာတစ်ခုစီမှ သူ့ကွန်ယက်အပြင်ငါးဝင်ကွန်ယက်သို့ သွားရောက်ရန်အတွက် အပြစ်မဲ့တစ်သျှူကံ လိုအပ်သည်။ အဆင့်တစ်ခု မရှိလျှင် အချက်အလက်သည် ကွန်ပျူတာမှ ထွက်မိုက်မသည်။ အစီရစ်သည့်အဆင့်တွင် မှန်ကန်သည့်ကွန်ယက်နှင့် မှန်ကန်သည့်အဝင်အထွက်အဆင့်ကို ကြေးကြယ်သည်။ သို့မဟုတ် အဖြန်ခံ အချက်အလက်သည် မှားတွေ့ရှိသည့် အဆင့်တွင် စေလွှတ်သည်။"
+        },
+        "nl": {
+            "title": "Portal onbereikbaar vanaf het Lab",
+            "story": "Personeel op het Lab meldt dat ze sinds vanmorgen Portal-01 helemaal niet kunnen openen; geen enkele pagina laadt. IT heeft niets aan het werkstation zelf gewijzigd en wil de pagina weer bereikbaar maken.",
+            "objective": "HTTP-toegang van PC-Lab naar Portal-01 herstellen.",
+            "hints": [
+                "De eerste poging van PC-Lab verlaat het apparaat niet eens; deze stopt voordat deze Switch-HQ bereikt. Afzonderlijk kan verkeer dat Router-Branch bereikt niet terugvinden naar het subnet van PC-Lab.",
+                "PC-Lab heeft geen Standaardgateway ingesteld, dus het weet niet waarheen verkeer voor andere netwerken moet worden verzonden. Op Router-Branch wijst de terugvoerroutering naar PC-Lab's subnet naar de verkeerde poort in plaats van de verbinding naar Router-HQ.",
+                "Stel op PC-Lab de Standaardgateway in op 10.0.26.254. Op Router-Branch verwijdert u de bestaande route naar 10.0.26.0/255.255.255.0 en voegt u een nieuwe toe via 10.0.9.1 op poort 0."
+            ],
+            "explanation": "Elke host heeft een Standaardgateway nodig om netwerken buiten zijn eigen subnet te bereiken; zonder een routering blijven pakketten op het apparaat zitten. Statische routes moeten zowel het juiste netwerk als de juiste uitgaande interface benoemen, anders wordt retourverkeer via de verkeerde link verzonden en wordt niet geleverd."
+        },
+        "no": {
+            "title": "Portal uåpnelig fra Lab",
+            "story": "Ansatte ved Lab PC melder at de siden i morges ikke kan åpne Portal-01 i det hele tatt; ikke en eneste side lastes inn. IT har ikke gjort noen endringer på arbeidsstasjonen selv og vil ha siden tilgjengelig igjen.",
+            "objective": "Gjenopprett HTTP-tilgang fra PC-Lab til Portal-01.",
+            "hints": [
+                "Det første forsøket fra PC-Lab forlater ikke maskinen i det hele tatt; det stopper rett før det når Switch-HQ. Separat kan trafikk som når Router-Branch ikke finne veien tilbake mot PC-Lab sitt nett.",
+                "PC-Lab har ingen Standard gateway satt, så den vet ikke hvor den skal sende trafikk beregnet for andre nettverk. På Router-Branch peker returveien til PC-Lab sitt nett ut på feil port i stedet for koblingen mot Router-HQ.",
+                "På PC-Lab setter du Standard gateway til 10.0.26.254. På Router-Branch sletter du den eksisterende ruten til 10.0.26.0/255.255.255.0 og legger til en ny via 10.0.9.1 på port 0."
+            ],
+            "explanation": "Hver vert trenger en Standard gateway for å nå nettverk utenfor sitt eget nett; uten en blir pakker aldri sendt fra maskinen. Statiske ruter må angi både riktig nettverk og riktig utgående grensesnitt, ellers blir returtrafikk sendt ut den feil linken og kommer aldri frem."
+        },
+        "or": {
+            "title": "ଲ୍ୟାବରୁ Portal ପହୁଞ୍ଚ ଯୋଗ୍ୟ ନୁହେଁ",
+            "story": "ଲ୍ୟାବ PC-Lab ରେ କର୍ମଚାରୀମାନେ ରିପୋର୍ଟ କରୁଛନ୍ତି ଯେ ଆଜ ସକାଳ ଠାରୁ ସେମାନେ Portal-01 ଖୋଲିପାରିନି, ଏକୋ ପୃଷ୍ଠା ଲୋଡ ହୁଏ ନାହିଁ। IT ୱାର୍କସ୍ଟେସନରେ କିଛି ମଧ୍ୟ ପରିବର୍ତ୍ତନ କରିନଥିବେ ଏବଂ ପୃଷ୍ଠଟି ପୁନରାୟ ପହୁଞ୍ଚୟୋଗ୍ୟ କରିବାକୁ ଚାହାଁ।",
+            "objective": "PC-Lab ରୁ Portal-01 କୁ HTTP ଏକସେସ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ।",
+            "hints": [
+                "PC-Lab ରୁ ପ୍ରଥମ ପ୍ରୟାସ ମେସିନ ଛାଡି ନାହିଁ; ଏହା Switch-HQ ରେ ପହୁଁଚିବାର ଆଗରୁ ରୁକିଯାଏ। ଅଲଗା ଭାବେ, Router-Branch ରେ ପହୁଁଚିବା ଟ୍ରାଫିକ PC-Lab ର ସବନେଟ ଦିଗକୁ ଫେରିବାର ରାସ୍ତା ଖୋଜି ପାରେ ନାହିଁ।",
+                "PC-Lab ରେ ଡିଫଲ୍ଟ ଗେଟୱେ ସେଟ ନାହିଁ, ତେଣୁ ଅନ୍ୟ ନେଟୱର୍କ ପାଇଁ ଟ୍ରାଫିକ କୁଆଡେ ପଠାଇବେ ତାହା ଜାଣେ ନାହିଁ। Router-Branch ରେ, PC-Lab ର ସବନେଟକୁ ରିଟର୍ନ ରୁଟ Router-HQ ର ଲିଙ୍କ ବଦଳେ ଭୁଲ ପୋର୍ଟ ତରଫ ନିର୍ଦ୍ଦେଶ କରେ।",
+                "PC-Lab ରେ, ଡିଫଲ୍ଟ ଗେଟୱେ 10.0.26.254 ରେ ସେଟ କରନ୍ତୁ। Router-Branch ରେ, 10.0.26.0/255.255.255.0 କୁ ବିଦ୍ୟମାନ ରୁଟ ଡିଲିଟ କରନ୍ତୁ ଏବଂ 10.0.9.1 ଉପରେ ନେକ୍ସଟ ହପ, ପୋର୍ଟ 0 ରେ ନୂତନ ରୁଟ ଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ପ୍ରତିଟି ହୋଷ୍ଟକୁ ନିଜ ସବନେଟ ବାହାରେ ନେଟୱର୍କରେ ପହୁଁଚିବାକୁ ଡିଫଲ୍ଟ ଗେଟୱେ ଦରକାର; ଏହା ବିନା ପ୍ୟାକେଟ କଦେ ମେସିନ ଛାଡେ ନାହିଁ। ସ୍ଟାଟିକ ରୁଟ ନିଶ୍ଚିତ ଭାବେ ସଠିକ ନେଟୱର୍କ ଏବଂ ସଠିକ ଆଉଟଗୋଇଙ୍ଗ ଇଣ୍ଟରଫେସ ନାମ ଦେଇଥିବେ, ନତୁବା ରିଟର୍ନ ଟ୍ରାଫିକ ଭୁଲ ଲିଙ୍କ ମାଧ୍ୟମରେ ପଠାଯାଏ ଏବଂ ଆଗେ ଆସେ ନାହିଁ।"
+        },
+        "pa": {
+            "title": "ਲੈਬ ਤੋਂ Portal-01 ਤੱਕ ਪਹੁੰਚ ਨਾ ਹੋਣਾ",
+            "story": "ਲੈਬ ਵਿੱਚ ਸਟਾਫ ਦੱਸ ਰਿਹਾ ਹੈ ਕਿ ਅੱਜ ਸਵੇਰੇ ਤੋਂ ਉਹ Portal-01 ਖੋਲ ਨਹੀਂ ਸਕਦੇ, ਇੱਕ ਵੀ ਪੰਨਾ ਲੋਡ ਨਹੀਂ ਹੋ ਰਿਹਾ। IT ਨੇ ਵਰਕਸਟੇਸ਼ਨ ਉੱਤੇ ਕੁਝ ਨਹੀਂ ਬਦਲਿਆ ਹੈ ਅਤੇ ਪੰਨਾ ਮੁੜ ਪਹੁੰਚਮਈ ਚਾਹੁੰਦੇ ਹਨ।",
+            "objective": "PC-Lab ਤੋਂ Portal-01 ਤੱਕ HTTP ਪਹੁੰਚ ਮੁੜ ਬਹਾਲ ਕਰੋ।",
+            "hints": [
+                "PC-Lab ਤੋਂ ਸਭ ਤੋਂ ਪਹਲਾ ਪ੍ਰਯਾਸ ਮਸ਼ੀਨ ਤੋਂ ਕਦੀ ਨਿਕਲਦਾ ਹੀ ਨਹੀਂ; ਇਹ Switch-HQ ਤਕ ਪਹੁੰਚਣ ਤੋਂ ਪਹਲਾਂ ਰੁਕ ਜਾਂਦਾ ਹੈ। ਵੱਖਰੇ ਤੌਰ ਤੇ, Router-Branch ਤੱਕ ਪਹੁੰਚਣ ਵਾਲਾ ਟ੍ਰਾਫਿਕ PC-Lab ਦੇ ਸਬਨੈੱਟ ਵੱਲ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਜਾ ਸਕਦਾ।",
+                "PC-Lab ਕੋਲ ਕੋਈ ਡਿਫਾਲਟ ਗੇਟਵੇ ਸੈਟ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਉਸ ਕੋਲ ਦੂਜੀਆਂ ਨੈੱਟਵਰਕਾਂ ਲਈ ਟ੍ਰਾਫਿਕ ਕਿੱਥੇ ਭੇਜਣਾ ਹੈ ਪਤਾ ਨਹੀਂ। Router-Branch ਉੱਤੇ, PC-Lab ਦੇ ਸਬਨੈੱਟ ਵੱਲ ਵਾਪਸੀ ਰੂਟ ਗਲਤ ਪੋਰਟ ਵੱਲ ਇਸ਼ਾਰਾ ਕਰ ਰਿਹਾ ਹੈ ਨਾ ਕਿ Router-HQ ਵੱਲ ਲਿੰਕ ਵੱਲ।",
+                "PC-Lab ਉੱਤੇ, ਡਿਫਾਲਟ ਗੇਟਵੇ ਨੂੰ 10.0.26.254 ਵਜੋਂ ਸੈਟ ਕਰੋ। Router-Branch ਉੱਤੇ, 10.0.26.0/255.255.255.0 ਪ੍ਰਤਿ ਮੌਜੂਦਾ ਰੂਟ ਨੂੰ ਹਟਾਓ ਅਤੇ ਇੱਕ ਨਵਾਂ ਰੂਟ 10.0.9.1 ਦੁਆਰਾ ਪੋਰਟ 0 ਉੱਤੇ ਜੋੜੋ।"
+            ],
+            "explanation": "ਹਰ ਮੇਜ਼ਬਾਨ ਨੂੰ ਆਪਣੇ ਸਬਨੈੱਟ ਦੀ ਬਾਹਰਲੀ ਨੈੱਟਵਰਕਾਂ ਤੱਕ ਪਹੁੰਚ ਲਈ ਇੱਕ ਡਿਫਾਲਟ ਗੇਟਵੇ ਦੀ ਜ਼ਰੂਰਤ ਹੈ; ਇਸ ਤੋਂ ਬਿਨਾਂ, ਪੈਕੇਟ ਮਸ਼ੀਨ ਤੋਂ ਕਦੀ ਨਿਕਲਦੇ ਹੀ ਨਹੀਂ। ਸਟੈਟਿਕ ਰੂਟ ਨੂੰ ਸਹੀ ਨੈੱਟਵਰਕ ਅਤੇ ਸਹੀ ਆਊਟਗੋਇੰਗ ਇੰਟਰਫੇਸ ਦੋਵੇਂ ਦੱਸਣੇ ਲਾਜ਼ਮੀ ਹਨ, ਜਾਂ ਵਾਪਸੀ ਟ੍ਰਾਫਿਕ ਗਲਤ ਲਿੰਕ ਤੋਂ ਭੇਜੀ ਜਾਂਦੀ ਹੈ ਅਤੇ ਕਦੀ ਪਹੁੰਚਦੀ ਨਹੀਂ।"
+        },
+        "pl": {
+            "title": "Portal niedostępny z Laboratorium",
+            "story": "Pracownicy w Laboratorium zgłaszają, że od tego ranka nie mogą otworzyć Portal-01, a nawet żadna strona się nie ładuje. Informatyka nic nie zmieniała na samej stacji roboczej i chce, żeby strona była znowu dostępna.",
+            "objective": "Przywróć dostęp HTTP z PC-Lab do Portal-01.",
+            "hints": [
+                "Pierwsza próba z PC-Lab nigdy nie opuści samej maszyny; zatrzymuje się tam, zanim dotrze do Switch-HQ. Z drugiej strony ruch, który dociera do Router-Branch, nie potrafi znaleźć drogi z powrotem do sieci PC-Lab.",
+                "PC-Lab nie ma ustawionej Bramy domyślnej, więc nie wie, dokąd wysłać ruch do innych sieci. Na Router-Branch trasa powrotna do sieci 10.0.26.0/255.255.255.0 wskazuje na niewłaściwy port zamiast łącza w stronę Router-HQ.",
+                "Na PC-Lab ustaw Bramę domyślną na 10.0.26.254. Na Router-Branch usuń istniejącą trasę do 10.0.26.0/255.255.255.0 i dodaj nową trasę przez 10.0.9.1 na porcie 0."
+            ],
+            "explanation": "Każdy host potrzebuje Bramy domyślnej, aby dotrzeć do sieci poza swoją podsieć; bez niej pakiety nigdy nie opuszczą maszyny. Trasy statyczne muszą określić zarówno poprawną sieć, jak i prawidłowy interfejs wychodzący, inaczej ruch powrotny zostaje wysłany przez złącze wychodzące nie tam, gdzie trzeba, i nigdy nie dotrze do celu."
+        },
+        "pt-PT": {
+            "title": "Portal inacessível do Laboratório",
+            "story": "O pessoal no Laboratório relata que desde esta manhã não consegue abrir Portal-01, nem mesmo uma única página carrega. A TI não alterou nada na estação de trabalho e quer que a página fique acessível novamente.",
+            "objective": "Restaurar o acesso HTTP de PC-Lab para Portal-01.",
+            "hints": [
+                "A primeira tentativa de PC-Lab nunca sai da máquina; para logo antes de chegar a Switch-HQ. Separadamente, o tráfego que chega a Router-Branch não consegue encontrar o caminho de volta para a sub-rede de PC-Lab.",
+                "PC-Lab não tem um Gateway predefinido configurado, portanto não sabe para onde enviar o tráfego para outras redes. Em Router-Branch, a rota de retorno para a rede 10.0.26.0/255.255.255.0 aponta para a porta errada em vez do link em direção a Router-HQ.",
+                "Em PC-Lab, defina o Gateway predefinido para 10.0.26.254. Em Router-Branch, elimine a rota existente para 10.0.26.0/255.255.255.0 e adicione uma nova via 10.0.9.1 na porta 0."
+            ],
+            "explanation": "Cada host precisa de um Gateway predefinido para alcançar redes fora da sua sub-rede; sem um, os pacotes nunca saem da máquina. As rotas estáticas devem nomear tanto a rede correta quanto a interface de saída correta, caso contrário o tráfego de retorno é enviado pela ligação errada e nunca chega."
+        },
+        "rm": {
+            "title": "Portal na tut accessibel dal Lavuratori",
+            "story": "Il persunal dal Lavuratori rapporta che dal matina odierna na po betg avrir Portal-01, ni ina sola pagina na chargia. La TI na ha betg mudà nossatgi sin la staziun da lavur e vul che la pagina vegnia puspè accessibla.",
+            "objective": "Restaurar l'access HTTP da PC-Lab vers Portal-01.",
+            "hints": [
+                "Pruma tentativa da PC-Lab na partescha mai la maschina; ella sa stoppa avant che rivescha a Switch-HQ. Separadamain, il traffic che rivan a Router-Branch na trova betg il viafier da ritor envers la subnet da PC-Lab.",
+                "PC-Lab na has betg in Default gateway configurà, per quai na sa betg nua che senda il traffic per autras retschas. Sin Router-Branch, la ruta da ritor vers la rait 10.0.26.0/255.255.255.0 cunta sin in port neffondà, en liug dal link envers Router-HQ.",
+                "Sin PC-Lab, configura il Default gateway a 10.0.26.254. Sin Router-Branch, stizza la ruta existenta vers 10.0.26.0/255.255.255.0 e agiuntscha ina nova ruta via 10.0.9.1 sin port 0."
+            ],
+            "explanation": "Mintga host dovra in Default gateway per ragiuntschar retschas ordaifer sia propria subnet; senza quai, ils pachets na parteschan mai la maschina. Rutas statichas ston nominar tant la rait correcta sco ina interfaccha da sortigna correcta, dastgaisa schi il traffic da ritor vegn tramess ordaifer in link neffondà e na rivan mai al destinatur."
+        },
+        "ro": {
+            "title": "Portal inaccesibil din Laborator",
+            "story": "Personalul din Laborator raportează că din această dimineață nu pot deschide Portal-01, nici măcar o singură pagină nu se încarcă. IT nu a schimbat nimic pe stația de lucru și dorește ca pagina să fie din nou accesibilă.",
+            "objective": "Restabilește accesul HTTP de la PC-Lab la Portal-01.",
+            "hints": [
+                "Prima încercare de la PC-Lab nu pleacă niciodată din mașină; se oprește acolo înainte de a ajunge la Switch-HQ. Separat, traficul care ajunge la Router-Branch nu poate găsi drumul înapoi către subretea PC-Lab.",
+                "PC-Lab nu are setat un Gateway implicit, deci nu știe unde să trimită traficul pentru alte rețele. Pe Router-Branch, ruta de întoarcere către rețea 10.0.26.0/255.255.255.0 indică portul greșit în loc de legătura spre Router-HQ.",
+                "Pe PC-Lab, setează Gateway-ul implicit la 10.0.26.254. Pe Router-Branch, șterge ruta existentă către 10.0.26.0/255.255.255.0 și adaugă una nouă via 10.0.9.1 pe portul 0."
+            ],
+            "explanation": "Fiecare gazdă are nevoie de un Gateway implicit pentru a ajunge la rețele în afara propriei subrețele; fără acesta, pachetele nu părăsesc niciodată mașina. Rutele statice trebuie să specifice atât rețea corectă cât și interfață de ieșire corectă, altfel traficul de întoarcere este trimis pe legătura greșită și nu ajunge niciodată la destinație."
+        },
+        "si": {
+            "title": "Portal ගබඩාවේ සිට ළඟා නොයනු ලැබේ",
+            "story": "ගබඩා PC හි कর්මীවරු වාර්තා කරනු ලබන්නේ අද උදෑසන සිට ඔවුන්ට Portal-01 ඊට එක් පිටුවක්වත් බ්‍රවුස් කළ නොහැකි බවයි. IT විසින් කර්මාන්තශිල්පිතාවේ කිසිවක් වෙනස් කර නොමැති අතර පිටුව නැවත ලබා ගැනීමට අවශ්‍ය ය.",
+            "objective": "PC-Lab සිට Portal-01 වෙත HTTP ප්‍රවේශ ප්‍රතিස්ථාපනය කරන්න.",
+            "hints": [
+                "PC-Lab සිට පළමු උත්සාහය කිසිවිටෙක යන්ත්‍රයෙන් පිටින්න ලැබන්නේ නැත; එය Switch-HQ ට ළඟා වීමට පෙර එතැනින්ම නතර වේ. වෙනම ලෙස, Router-Branch ට ගිය ට්‍රැෆික් PC-Lab හි සබ්නෙට් දෙසට ආපසු ගිය යුතු බවට හේතුවක් සොයා ගත නොහැක.",
+                "PC-Lab සිට පෙරනිමි ගේට්වේ සකසා නොමැත, එබැවින් එයට වෙනත් ජාල වෙත එවිය යුතු ස්ථානය ගැන අදහසක් නැත. Router-Branch හි, PC-Lab හි සබ්නෙට් වෙත ආපසු ගිය මාර්ගය Router-HQ දෙසින් සබැඳි වෙනුවෙන් වැරදි පෝට් දිකුneighbourhood ඉඩ දේ.",
+                "PC-Lab හි, පෙරනිමි ගේට්වේ 10.0.26.254 වෙත සකසන්න. Router-Branch හි, 10.0.26.0/255.255.255.0 වෙතින් දැනට ඇති ගමනාර්ථ මකා දමා, නව එකක් 10.0.9.1 හි ඊළඟ හොප් ලෙස පෝට් 0 හි එක් කරන්න."
+            ],
+            "explanation": "සෑම ධාරකයකටම තම සබ්නෙට්වලින් එතර ජාල දෙසට ඇවිහිමිට පෙරනිමි ගේට්වේ අවශ්‍ය වේ; එය නොමැතිව, පැකට ගণන් කිසිවිටෙක යන්ත්‍රයෙන් පිටින්න ලැබන්නේ නැත. ස්ථිර ගමනාර්ථ නාමය සඳහා නිවැරදි ජාලය සහ නිවැරදි පිටතට ගිය අතුරු මුහුණත් දෙකම නම් කළ යුතු ය, එසේ නොමැතිනම් ආපසු ගිය ට්‍රැෆික් වැරදි සබැඳි ඉඩ දී ගිහින් කිසිවිටෙක ළඟා නොයනු ලැබේ."
+        },
+        "sk": {
+            "title": "Portál je nedostupný z laboratória",
+            "story": "Zamestnanci v laboratóriu hlásia, že od dnešného rána sa nedajú otvoriť Portal-01 vôbec, ani jedna stránka sa nenačítava. IT na pracovnej stanici nič nezmenili a požadujú, aby bola stránka znova dostupná.",
+            "objective": "Obnovte prístup HTTP z PC-Lab na Portal-01.",
+            "hints": [
+                "Prvý pokus z PC-Lab nikdy neopustí samotný stroj; zastaví sa tam skôr, ako by sa dostali na Switch-HQ. Súčasne, linka, ktorá sa dostane na Router-Branch, nevie nájsť cestu späť k podsieťi PC-Lab.",
+                "PC-Lab nemá nastavenú predvolenú bránu, takže nevie, kam má poslať lienky určené pre ostatné siete. Na Router-Branch cesta späť k podsieťi PC-Lab ukazuje na nesprávny port namiesto spoja k Router-HQ.",
+                "Na PC-Lab nastavte predvolenú bránu na 10.0.26.254. Na Router-Branch zmazať existujúcu cestu do 10.0.26.0/255.255.255.0 a pridajte novú cestu cez 10.0.9.1 na porte 0."
+            ],
+            "explanation": "Každý hostiteľ potrebuje predvolenú bránu, aby sa dostal do sietí mimo svojej podsietě; bez nej sa pakety nikdy neopustia stroj. Statické cesty musia uvádzať správnu sieť aj správne výstupné rozhranie, inak sa návratné linky posielajú nesprávnym spájom a nikdy sa nedostanú."
+        },
+        "sl": {
+            "title": "Portal ni dosegljiv iz laboratorija",
+            "story": "Zaposleni v laboratoriju poročajo, da od letos zjutraj ne morejo odpreti Portal-01 sploh, niti ena stran se ne naloži. IT na delovni postaji ničesar ni spremenil in želi, da bo stran spet dostopna.",
+            "objective": "Obnovite dostop HTTP iz PC-Lab do Portal-01.",
+            "hints": [
+                "Prvi poskus iz PC-Lab nikoli ne zapusti samega stroja; ustavi se tam, preden sploh doseže Switch-HQ. Ločeno, promet, ki doseže Router-Branch, ne najde poti nazaj k podseti PC-Lab.",
+                "PC-Lab nima nastavljenega privzetega prehoda, zato ne ve, kam poslati promet, namenjen drugim omrežjem. Na Router-Branch smer nazaj k podseti PC-Lab kaže na napačna vrata namesto povezave proti Router-HQ.",
+                "Na PC-Lab nastavite privzeti prehod na 10.0.26.254. Na Router-Branch izbrišite obstoječo smer do 10.0.26.0/255.255.255.0 in dodajte novo preko 10.0.9.1 na vratih 0."
+            ],
+            "explanation": "Vsak gostitelj potrebuje privzeti prehod, da doseže omrežja zunaj lastne podseti; brez njega paketi nikoli ne zapustijo stroj. Statične smeri morajo navedti pravilno omrežje in pravilni izhodni vmesnik, sicer se vrnjeni promet pošlje napačno povezavo in nikoli ne prispe."
+        },
+        "sq": {
+            "title": "Portali është i paarritshëm nga laboratori",
+            "story": "Punonjësit në laborator raportin se që këtë mëngjes nuk mund të hapen Portal-01 fare, as një faqe nuk ngarkohet. IT nuk ka ndryshuar asgjë në stacion pune dhe dëshiron që faqja të jetë përsëri e arritshme.",
+            "objective": "Rivendosni aksesin HTTP nga PC-Lab në Portal-01.",
+            "hints": [
+                "Përpjekja e parë nga PC-Lab nuk largohet kurrë nga vetë makina; ndalet atje përpara se të arrihet Switch-HQ. Ndaras, trafiku që arrin Router-Branch nuk gjen rrugën përsëri drejt nënrrjetit të PC-Lab.",
+                "PC-Lab nuk ka të vendosur portën e paracaktuar, kështu që nuk e di se ku të dërgojë trafikun për rrjete të tjera. Në Router-Branch, rruga kthimi drejt nënrrjetit të PC-Lab tregon drejt portit të gabuar në vend të lidhjes drejt Router-HQ.",
+                "Në PC-Lab, vendosni portën e paracaktuar në 10.0.26.254. Në Router-Branch, fshini rrugën ekzistuese drejt 10.0.26.0/255.255.255.0 dhe shtoni një të re përmes 10.0.9.1 në portin 0."
+            ],
+            "explanation": "Çdo host ka nevojë për një portë paracaktuar për të arritur rrjete jashtë nënrrjetit të vet; pa të, paketat nuk largohen kurrë nga makina. Rruget statike duhet të emërojnë si rrjetin e saktë ashtu edhe ndërfaqen e saktë dalëse, përndryshe trafiku i kthimit dërgohet përmes lidhjes së gabuar dhe nuk mbërritet kurrë."
+        },
+        "sr": {
+            "title": "Портал није доступан из лабораторије",
+            "story": "Особље у лабораторији пријављује да од данас јутра не могу да отворе Portal-01 уопште, ни једна страница се не учитава. IT није ничего променио на радној станици и жели да страница буде поново доступна.",
+            "objective": "Обновите HTTP приступ из PC-Lab до Portal-01.",
+            "hints": [
+                "Первошови покушај из PC-Lab никада не напусти саму машину; зауставља се тамо пре него што уопште дође до Switch-HQ. Одвојено, саобраћај који стигне до Router-Branch не може да нађе пут назад ка подмрежи PC-Lab.",
+                "PC-Lab нема подразумеваног мрежног пролаза, тако да не зна куда да пошаље саобраћај намењен другим мрежама. На Router-Branch, повратни маршрут ка подмрежи PC-Lab показује на погрешан порт уместо везе ка Router-HQ.",
+                "На PC-Lab поставите подразумевани мрежни пролаз на 10.0.26.254. На Router-Branch обришите постојећи маршрут до 10.0.26.0/255.255.255.0 и додајте нови преко 10.0.9.1 на порту 0."
+            ],
+            "explanation": "Сваки хост има потребу за подразумеваним мрежним пролазом да би достигао мреже изван своје подмреже; без њега, пакети никада не напуштају машину. Статички маршрути морају назвати и правилну мрежу и правилно одлазни интерфејс, иначе повратни саобраћај буде послан кроз погрешну везу и никада не стигне."
+        },
+        "sv": {
+            "title": "Portal otillgänglig från Lab",
+            "story": "Personal på Lab PC rapporterar att de sedan denna morgon inte kan öppna Portal-01 alls – inte ens en enda sida läses in. IT har inte ändrat något på själva arbetsstationen och vill att sidan är tillgänglig igen.",
+            "objective": "Återställ HTTP-åtkomst från PC-Lab till Portal-01.",
+            "hints": [
+                "Första försöket från PC-Lab lämnar aldrig maskinen; det stannar redan innan Switch-HQ nås. Separat kan trafik som når Router-Branch inte hitta vägen tillbaka till PC-Labs undernät.",
+                "PC-Lab saknar Standardgateway, så den vet inte vart den ska skicka trafik till andra nätverk. På Router-Branch pekar returvägen till PC-Labs undernät på fel port istället för länken mot Router-HQ.",
+                "På PC-Lab, ange Standardgateway till 10.0.26.254. På Router-Branch, ta bort den befintliga vägen till 10.0.26.0/255.255.255.0 och lägg till en ny med Nästa hopp 10.0.9.1 på port 0."
+            ],
+            "explanation": "Varje värd behöver en Standardgateway för att nå nätverk utanför sitt eget undernät; utan en stannar paket på maskinen. Statiska vägar måste ange både rätt nätverk och rätt utgående gränssnitt, annars skickas returrtrafik på fel länk och kommer aldrig fram."
+        },
+        "ta": {
+            "title": "Portal-01 ஆனது Lab இலிருந்து அணுகமுடியாதது",
+            "story": "Lab PC இல் உள்ள பணியாளர்கள் இந்த காலை முதல் Portal-01 ஐ கூட திறக்க முடியாமல் இருக்கிறார்கள் – ஒரு பக்கம் கூட ஏற்றப்படவில்லை. IT பணிநிலையில் எதையும் மாற்றவில்லை மற்றும் பக்கம் மீண்டும் அணுகக்கூடியதாக வேண்டுகிறார்கள்.",
+            "objective": "PC-Lab இலிருந்து Portal-01 க்கு HTTP அணுகலை மீட்டெடுக்கவும்.",
+            "hints": [
+                "PC-Lab இலிருந்து முதல் முயற்சி இயந்திரத்தை விட்டுவிடாமல் நின்றுவிடுகிறது; Switch-HQ ஐ கூட எட்ட முன் நின்றுபோகிறது. தனிபட்ட முறையில், Router-Branch ஐ எட்டிய ট்ராஃபிக் PC-Lab இன் நெட்வொர்க்குக்கு திரும்பக் கூட வழி கண்டுபிடிக்க முடியாமல் இருக்கிறது.",
+                "PC-Lab க்கு இயல்புநிலை கேட்வே அமைக்கப்படவில்லை, எனவே மற்ற நெட்வொர்க்குகளுக்கான ட்ராஃபிக்கை எங்கு அனுப்பவேண்டும் என்று தெரியாமல் இருக்கிறது. Router-Branch இல், PC-Lab இன் நெட்வொர்க்குக்கான திரும்பிய ப்ண்ணு Router-HQ இன் இணைப்பை விட தவறான போர்ட் ஆக சுட்டிக்கிறது.",
+                "PC-Lab இல், இயல்புநிலை கேட்வே ஐ 10.0.26.254 ஆக அமைக்கவும். Router-Branch இல், 10.0.26.0/255.255.255.0 க்கான ஆக்கியுள்ள ரூட்டிங் அட்டவணை ஐ நீக்கி, 10.0.9.1 வழியே போர்ட் 0 இல் புதிதாக சேர்க்கவும்."
+            ],
+            "explanation": "ஒவ்வொரு ஹோஸ்ட் உம் அதன் சொந்த நெட்வொர்க் வெளியே உள்ள நெட்வொர்க்குகளை அணுக இயல்புநிலை கேட்வே தேவைப்படுகிறது; இல்லாமல், பாக்கெட்டுகள் இயந்திரத்தை விட்டுவிடாமல் நின்றுபோகின்றன. நிலையான ரூட்டுகள் சரியான நெட்வொர்க்கையும் சரியான வெளியீடு இணைப்பையும் பெயரிட வேண்டும், இல்லாமல் திரும்பிய ட்ராஃபிக் தவறான இணைப்பில் அனுப்பப்பட்டு ஒருபோதும் வராது."
+        },
+        "te": {
+            "title": "Portal-01 Lab నుండి చేరుకోలేనిది",
+            "story": "Lab PC వద్ద ఉన్న సిబ్బంది ఈ ఉదయం నుండి Portal-01 ను ఖచ్చితంగా తెరవలేకపోతున్నారని నివేదించారు – ఒక పేజీ కూడా లోడ్ కాదు. IT వర్కస్టేషన్‌పై ఏమీ మార్చలేదు మరియు పేజీ మళ్లీ చేరుకోలేనిదిగా ఉండాలని కోరుకుంటారు.",
+            "objective": "PC-Lab నుండి Portal-01 కు HTTP యాక్సెస్‌ను పునరుద్ధరించండి.",
+            "hints": [
+                "PC-Lab నుండి మొదటి ప్రయత్నం యంత్రం నుండి బయటపడదు; Switch-HQ కూడా చేరుకోలేదు. విడిగా, Router-Branch కు చేరిన ట్రాఫిక్ PC-Lab సబ్‌నెట్‌కు తిరిగి రాకు మార్గం కనుగొనలేకపోతుంది.",
+                "PC-Lab కు డిఫాల్ట్ గేట్‌వే సెట్ కాలేదు, కనుక ఇతర నెట్‌వర్కుకు ట్రాఫిక్ ఎక్కడ పంపాలో తెలియదు. Router-Branch పై, PC-Lab సబ్‌నెట్‌కు తిరిగి రాకు మార్గం Router-HQ వైపు లింక్ కంటే తప్పు పోర్ట్ చూపుతుంది.",
+                "PC-Lab పై, డిఫాల్ట్ గేట్‌వే ను 10.0.26.254 కు సెట్ చేయండి. Router-Branch పై, 10.0.26.0/255.255.255.0 కు ఉన్న రూటింగ్ టేబుల్ ను తీసివేసి, 10.0.9.1 ద్వారా పోర్ట్ 0 పై కొత్త రూటింగ్ టేబుల్ చేర్చండి."
+            ],
+            "explanation": "ప్రతి హోస్ట్ దాని సబ్‌నెట్‌కు బయటన ఉన్న నెట్‌వర్కుకు చేరుకోవడానికి డిఫాల్ట్ గేట్‌వే అవసరం; లేనిచో, ప్యాకెట్‌లు యంత్రం నుండి బయటపడవు. స్టాటిక్ రూట్‌లు సరైన నెట్‌వర్క్ మరియు సరైన బయటకు వచ్చే ఇంటర్‌ఫేస్ రెండింటిని పేర్కొనాలి, లేదా తిరిగి రాకు ట్రాఫిక్ తప్పు లింక్ ద్వారా పంపబడి ఎప్పుడూ రాదు."
+        },
+        "uk": {
+            "title": "Портал недоступний з Lab",
+            "story": "Персонал на Lab PC повідомляє, що з цього ранку вони взагалі не можуть відкрити Portal-01 – навіть одна сторінка не завантажується. IT не змінили нічого на самій робочій станції і хочуть, щоб сторінка була доступна знову.",
+            "objective": "Відновіть доступ HTTP від PC-Lab до Portal-01.",
+            "hints": [
+                "Перша спроба від PC-Lab взагалі не покидає машину; вона зупиняється навіть до того, як досягти Switch-HQ. Окремо, трафік, який потрапляє на Router-Branch, не може знайти дорогу назад до підмережі PC-Lab.",
+                "На PC-Lab не встановлено Шлюз за замовчуванням, тому невідомо, куди надсилати трафік для інших мереж. На Router-Branch маршрут повернення до підмережі PC-Lab вказує на неправильний порт замість зв'язку до Router-HQ.",
+                "На PC-Lab встановіть Шлюз за замовчуванням на 10.0.26.254. На Router-Branch видаліть існуючий маршрут до 10.0.26.0/255.255.255.0 та додайте новий через 10.0.9.1 на порту 0."
+            ],
+            "explanation": "Кожному хосту потрібен Шлюз за замовчуванням для доступу до мереж поза його власною підмережею; без нього пакети не покидають машину. Статичні маршрути повинні вказувати правильну мережу та правильний вихідний інтерфейс, інакше зворотний трафік буде відправлений неправильним каналом і ніколи не прибуде."
+        },
+        "ur": {
+            "title": "Lab سے Portal تک رسائی غیر دستیاب",
+            "story": "Lab کے PC پر کام کرنے والے اہل کار رپورٹ کر رہے ہیں کہ آج صبح سے وہ Portal-01 کو بالکل کھول نہیں سکتے، ایک بھی صفحہ لوڈ نہیں ہو رہا۔ IT نے ورک سٹیشن میں کوئی تبدیلی نہیں کی ہے اور یہ چاہتے ہیں کہ صفحہ دوبارہ قابل رسائی ہو۔",
+            "objective": "PC-Lab سے Portal-01 تک HTTP رسائی بحال کریں۔",
+            "hints": [
+                "PC-Lab سے بہت پہلی کوشش مشین کو بالکل نہیں چھوڑتی؛ یہ Switch-HQ تک پہنچنے سے پہلے وہیں رک جاتی ہے۔ الگ الگ، جو ٹریفک Router-Branch تک پہنچتی ہے وہ PC-Lab کے subnet کی طرف واپسی کا راستہ نہیں ڈھونڈ سکتی۔",
+                "PC-Lab میں کوئی Default Gateway سیٹ نہیں ہے، اس لیے وہ نہیں جانتا کہ دوسری networks کے لیے ٹریفک کہاں بھیجنی ہے۔ Router-Branch پر، PC-Lab کے subnet کی واپسی کا راستہ Router-HQ کی طرف کے لنک کی جگہ غلط پورٹ کی طرف اشارہ کر رہا ہے۔",
+                "PC-Lab پر Default Gateway کو 10.0.26.254 پر سیٹ کریں۔ Router-Branch پر، 10.0.26.0/255.255.255.0 تک موجودہ ماسک کو ڈیلیٹ کریں اور 10.0.9.1 کے ذریعے port 0 پر نیا ماسک شامل کریں۔"
+            ],
+            "explanation": "ہر host کو اپنے subnet سے باہر کی networks تک رسائی کے لیے Default Gateway کی ضرورت ہے؛ بغیر اس کے، packets مشین سے کبھی نہیں نکلتے۔ Static routes کو صحیح network اور صحیح outgoing interface دونوں کا نام دینا ہوگا، ورنہ واپسی کی ٹریفک غلط لنک سے باہر بھیجی جاتی ہے اور کبھی نہیں پہنچتی۔"
+        },
+        "zu": {
+            "title": "Portal Ayikwazi Kufikelela Kusuka eLab",
+            "story": "Abakhazi ePC eLab baxoxa ukuthi kusukela ngomanyana akakwazi ukuvula Portal-01 kahle, ncane ngane ikhasi elilodwa alifundwe. I-IT ayenzanga lutho kumuntu wendlalelo futhi basfuna ikhasi libe sesithabalala futhi.",
+            "objective": "Buyisela i-HTTP access kusuka ku-PC-Lab ukuya ku-Portal-01.",
+            "hints": [
+                "Umzamo wokuqala kusuka ku-PC-Lab akusukeli emshini njalo; umisa khona ngaphambi kokuba uze ku-Switch-HQ. Ngokwahlukaniselwe, ithrafikhi eyafika ku-Router-Branch ayikwazi ukuthola indlela ibuye emuva ku-subnet ye-PC-Lab.",
+                "I-PC-Lab ayinayo i-default gateway ehlanganisiwe, ngakho ayazi ukuthi ikhiphele khona ithrafikhi ethunyelwe kwamanye amanethiwekhi. Ku-Router-Branch, indlela yobuye ku-subnet ye-PC-Lab ibheka ku-phothi engalungile esikhundleni sohlobo olukumumuva ku-Router-HQ.",
+                "Ku-PC-Lab, hlela i-default gateway ku-10.0.26.254. Ku-Router-Branch, susa umzila okhona ku-10.0.26.0/255.255.255.0 bese wengeza umzila omsha ngokusebenzisa i-10.0.9.1 ku-port 0."
+            ],
+            "explanation": "Imisebenzi yonke idinga i-default gateway ukuze ifinyelele kwamanethiwekhi angaphandle kwe-subnet yayo; ngaphandle kwayo, amaphakedi awasulele emshini. Umzila oqinile kufanele ube nenethiwekhi elungile kanye nesikhundla sokuhambisa olungile, noma ithrafikhi yobuye ithunyelwe ngephothi elingalungile futhi ayikaze ifinyelele."
+        },
+        "sw": {
+            "title": "Portal Haiwezi Kufikiwa kutoka Lab",
+            "story": "Wafanyakazi katika PC-Lab wanaridhia kuwa tangu asubuhi hii hawana uwezo wa kufungua Portal-01 kabisa, hata ukurasa mmoja hauundi. IT haijabadilisha chochote kwenye kituo cha kazi mwenyewe na inataka ukurasa uwe unakobili tena.",
+            "objective": "Rejesha ufikiaji wa HTTP kutoka PC-Lab hadi Portal-01.",
+            "hints": [
+                "Jaribio la kwanza kabisa kutoka PC-Lab halisisogii macheni hata kidogo; linasimama hapo tu kabla halijafika Switch-HQ. Kando yake, trafiki inayofika Router-Branch haiwezi kujua njia ya kurudi kwenye subnet ya PC-Lab.",
+                "PC-Lab haina Lango chaguo-msingi iliyowekwa, kwa hivyo haina habari gani ili kutuma trafiki inayoelekezwa kwa mitandao mingine. Kwenye Router-Branch, njia ya kurudi kwenye subnet ya PC-Lab inaelekeza port kosa badala ya kiungo kinachokwenda Router-HQ.",
+                "Kwenye PC-Lab, weka Lango chaguo-msingi kuwa 10.0.26.254. Kwenye Router-Branch, futa njia iliyopo kwa 10.0.26.0/255.255.255.0 na ongeza mpya kupitia 10.0.9.1 kwenye port 0."
+            ],
+            "explanation": "Kila mwenyeji unahitaji Lango chaguo-msingi ili kufika mitandao nje ya subnet yake mwenyewe; bila moja, paketi hazijumwenzi kwenye mashine. Njia za tuli lazima zipe jina wazi mtandao sahihi na kiungo sahihu cha uondoke, au trafiki ya kurudi inapeleweka kupitia kiungo kosa na haiwezi kusomeka."
+        }
+    }
+}
