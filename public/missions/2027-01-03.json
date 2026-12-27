@@ -1,0 +1,1295 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-03",
+    "number": 105,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "cable_unplugged",
+        "missing_route"
+    ],
+    "concepts": [
+        "physical-link",
+        "static-route"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Sales",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.5.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.5.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Tokyo",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Tokyo",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.5.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.25.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.13.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.25.2",
+                            "portIndex": 1
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Osaka",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.25.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.13.254",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Osaka",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Intranet-01",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.13.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.13.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "Osaka Intranet Unreachable",
+            "story": "Staff at the Osaka office report that PC-Sales in Tokyo cannot open the intranet page hosted on Intranet-01. The issue has persisted since this morning and nobody can explain why.",
+            "objective": "Restore an HTTP GET from PC-Sales to Intranet-01 so it receives a response.",
+            "hints": [
+                "Trace the path from PC-Sales: it never gets past Router-Osaka, and the link between Router-Osaka and Switch-Osaka shows no activity at all.",
+                "Router-Osaka has no entry for reaching the 10.0.5.0 network, so it discards the reply traffic; also the cable between Router-Osaka and Switch-Osaka appears disconnected, cutting the path.",
+                "On Router-Osaka add a static route to 10.0.5.0/255.255.255.0 via 10.0.25.1 on port 0, and connect a cable between Router-Osaka and Switch-Osaka."
+            ],
+            "explanation": "Reaching a remote server needs both a physical path and a routing entry on every router along the way. A missing cable breaks the link entirely, while a missing route lets a router discard return traffic even if the link exists. Both must be fixed for the connection to succeed."
+        },
+        "ja": {
+            "title": "大阪イントラネットに接続できない",
+            "story": "大阪オフィスのスタッフから、東京のPC-SalesがIntranet-01にホストされているイントラネットページを開けないと報告がありました。この問題は今朝から続いており、原因が分からない状態です。",
+            "objective": "PC-SalesからIntranet-01へのHTTP GETを復旧させ、応答を受け取れるようにします。",
+            "hints": [
+                "PC-Salesからの経路をたどると、Router-Osakaより先に進めていません。Router-OsakaとSwitch-Osaka間のリンクには通信がまったく見られません。",
+                "Router-Osakaには10.0.5.0ネットワークへの到達経路が登録されておらず、応答トラフィックを破棄しています。また、Router-OsakaとSwitch-Osaka間のケーブルが外れているように見え、経路が途切れています。",
+                "Router-Osakaに、宛先ネットワーク10.0.5.0/255.255.255.0へのスタティックルートを、中継先(ネクストホップ)10.0.25.1、ポート0で追加し、Router-OsakaとSwitch-Osakaの間にケーブルを接続してください。"
+            ],
+            "explanation": "リモートサーバーに到達するには、物理的な経路と、経路上のすべてのルーターにおけるルーティング情報の両方が必要です。ケーブルが外れていると通信経路自体が断たれ、ルートが設定されていないとリンクが存在していても応答トラフィックがルーターで破棄されてしまいます。接続を成功させるには、この両方を修正する必要があります。"
+        },
+        "zh-CN": {
+            "title": "大阪内网无法访问",
+            "story": "大阪办公室的员工报告说，东京的 PC-Sales 无法打开托管在 Intranet-01 上的内网页面。该问题自今天上午以来一直存在，没有人能解释原因。",
+            "objective": "恢复从 PC-Sales 到 Intranet-01 的 HTTP GET 请求，使其能够收到响应。",
+            "hints": [
+                "跟踪从 PC-Sales 出发的路径：数据包在 Router-Osaka 处被阻止，Router-Osaka 和 Switch-Osaka 之间的链路完全没有活动。",
+                "Router-Osaka 的路由表中没有到达 10.0.5.0 网络的条目，所以它丢弃了回程流量；而且 Router-Osaka 和 Switch-Osaka 之间的网线似乎已断开连接，切断了路径。",
+                "在 Router-Osaka 上添加一条静态路由，目标网络为 10.0.5.0/255.255.255.0，下一跳为 10.0.25.1，端口号为 0；并在 Router-Osaka 和 Switch-Osaka 之间连接一条网线。"
+            ],
+            "explanation": "要到达远程服务器，需要既有物理路径，又有沿途每个路由器上的路由条目。缺少网线会完全切断链接，而缺少路由条目会导致路由器丢弃返回流量，即使链接存在也无法成功。两者都必须修复，连接才能成功。"
+        },
+        "zh-TW": {
+            "title": "大阪內網無法訪問",
+            "story": "大阪辦公室的員工報告說，東京的 PC-Sales 無法打開託管在 Intranet-01 上的內網頁面。該問題自今天上午以來一直存在，沒有人能解釋原因。",
+            "objective": "恢復從 PC-Sales 到 Intranet-01 的 HTTP GET 請求，使其能夠收到回應。",
+            "hints": [
+                "跟踪從 PC-Sales 出發的路徑：封包在 Router-Osaka 處被阻止，Router-Osaka 和 Switch-Osaka 之間的連結完全沒有活動。",
+                "Router-Osaka 的路由表中沒有到達 10.0.5.0 網路的項目，所以它丟棄了回程流量；而且 Router-Osaka 和 Switch-Osaka 之間的網線似乎已斷開連接，切斷了路徑。",
+                "在 Router-Osaka 上新增一條靜態路由，目的網路為 10.0.5.0/255.255.255.0，下一跳為 10.0.25.1，連接埠號為 0；並在 Router-Osaka 和 Switch-Osaka 之間連接一條網線。"
+            ],
+            "explanation": "要到達遠端伺服器，需要既有實體路徑，又有沿途每個路由器上的路由項目。缺少網線會完全切斷連結，而缺少路由項目會導致路由器丟棄返回流量，即使連結存在也無法成功。兩者都必須修復，連接才能成功。"
+        },
+        "ko": {
+            "title": "오사카 인트라넷 연결 불가",
+            "story": "오사카 사무실 직원들이 도쿄의 PC-Sales가 Intranet-01에 호스팅된 인트라넷 페이지를 열 수 없다고 보고했습니다. 이 문제는 오늘 아침부터 계속되고 있으며 원인을 알 수 없습니다.",
+            "objective": "PC-Sales에서 Intranet-01로의 HTTP GET 요청을 복구하여 응답을 받을 수 있도록 합니다.",
+            "hints": [
+                "PC-Sales에서 출발하는 경로를 추적하면 Router-Osaka를 넘어가지 못하며, Router-Osaka와 Switch-Osaka 사이의 링크에는 활동이 전혀 없습니다.",
+                "Router-Osaka의 라우팅 테이블에 10.0.5.0 네트워크에 도달하기 위한 항목이 없어서 반환 트래픽을 버립니다. 또한 Router-Osaka와 Switch-Osaka 사이의 케이블이 연결되지 않아 경로가 끊겨 있습니다.",
+                "Router-Osaka에서 목적지 네트워크 10.0.5.0/255.255.255.0, 다음 홉 10.0.25.1, 포트 번호 0으로 정적 라우트를 추가하고, Router-Osaka와 Switch-Osaka 사이에 케이블을 연결합니다."
+            ],
+            "explanation": "원격 서버에 도달하려면 물리적 경로와 경로의 모든 Router에 라우팅 항목이 있어야 합니다. 케이블이 없으면 링크가 완전히 끊어지고, 라우트가 없으면 링크가 있어도 Router가 반환 트래픽을 버립니다. 연결을 성공하려면 둘 다 수정해야 합니다."
+        },
+        "es": {
+            "title": "Intranet de Osaka Inaccesible",
+            "story": "El personal de la oficina de Osaka reporta que PC-Sales en Tokio no puede abrir la página de intranet alojada en Intranet-01. El problema persiste desde esta mañana y nadie puede explicar la razón.",
+            "objective": "Restaurar una solicitud HTTP GET de PC-Sales a Intranet-01 para que reciba una respuesta.",
+            "hints": [
+                "Rastrear la ruta desde PC-Sales: nunca pasa de Router-Osaka y el enlace entre Router-Osaka y Switch-Osaka no muestra ninguna actividad.",
+                "Router-Osaka no tiene entrada para alcanzar la red 10.0.5.0, por lo que descarta el tráfico de respuesta; además, el cable entre Router-Osaka y Switch-Osaka parece desconectado, cortando la ruta.",
+                "En Router-Osaka agregue una ruta estática a 10.0.5.0/255.255.255.0 con siguiente salto 10.0.25.1 en número de puerto 0, y conecte un cable entre Router-Osaka y Switch-Osaka."
+            ],
+            "explanation": "Alcanzar un servidor remoto requiere tanto una ruta física como una entrada de enrutamiento en cada Router del camino. Un cable faltante rompe el enlace completamente, mientras que una ruta faltante hace que un Router descarte el tráfico de retorno incluso si el enlace existe. Ambos deben repararse para que la conexión funcione."
+        },
+        "pt-BR": {
+            "title": "Intranet de Osaka Inacessível",
+            "story": "Funcionários do escritório de Osaka relatam que o PC-Sales em Tóquio não consegue abrir a página da intranet hospedada em Intranet-01. O problema persiste desde esta manhã e ninguém consegue explicar o motivo.",
+            "objective": "Restaurar uma requisição HTTP GET de PC-Sales para Intranet-01 para que receba uma resposta.",
+            "hints": [
+                "Rastreie o caminho de PC-Sales: o pacote nunca ultrapassa Router-Osaka e o link entre Router-Osaka e Switch-Osaka não mostra nenhuma atividade.",
+                "Router-Osaka não tem entrada para alcançar a rede 10.0.5.0, então descarta o tráfego de retorno; além disso, o cabo entre Router-Osaka e Switch-Osaka parece desconectado, cortando o caminho.",
+                "Em Router-Osaka, adicione uma rota estática para 10.0.5.0/255.255.255.0 com próximo salto 10.0.25.1 na porta 0 e conecte um cabo entre Router-Osaka e Switch-Osaka."
+            ],
+            "explanation": "Alcançar um servidor remoto requer tanto um caminho físico quanto uma entrada de roteamento em cada Router do percurso. Um cabo faltante quebra o link completamente, enquanto uma rota faltante faz um Router descartar o tráfego de retorno mesmo que o link exista. Ambos devem ser corrigidos para que a conexão funcione."
+        },
+        "de": {
+            "title": "Osaka-Intranet nicht erreichbar",
+            "story": "Mitarbeiter des Osaka-Büros berichten, dass PC-Sales in Tokio die auf Intranet-01 gehostete Intranet-Seite nicht öffnen kann. Das Problem besteht seit heute Morgen und niemand kann erklären, warum.",
+            "objective": "Stellen Sie einen HTTP GET von PC-Sales zu Intranet-01 wieder her, so dass es eine Antwort erhält.",
+            "hints": [
+                "Verfolgung des Pfads von PC-Sales: Er geht nie über Router-Osaka hinaus, und die Verbindung zwischen Router-Osaka und Switch-Osaka zeigt überhaupt keine Aktivität.",
+                "Router-Osaka hat keinen Eintrag zum Erreichen des Netzwerks 10.0.5.0, daher verwirft es die Antworttrafik; das Kabel zwischen Router-Osaka und Switch-Osaka scheint auch unterbrochen zu sein und unterbricht den Pfad.",
+                "Fügen Sie auf Router-Osaka eine statische Route zum Zielnetzwerk 10.0.5.0/255.255.255.0 mit Nächster Hop 10.0.25.1 an Portnummer 0 hinzu, und verbinden Sie ein Kabel zwischen Router-Osaka und Switch-Osaka."
+            ],
+            "explanation": "Um einen Remote-Server zu erreichen, benötigt man sowohl einen physischen Pfad als auch einen Routing-Eintrag in jedem Router auf dem Weg. Ein fehlendes Kabel unterbricht die Verbindung völlig, während ein fehlender Routing-Eintrag einen Router veranlasst, Antworttrafik zu verwerfen, auch wenn die Verbindung existiert. Beide müssen behoben werden, damit die Verbindung funktioniert."
+        },
+        "fr": {
+            "title": "Intranet Osaka inaccessible",
+            "story": "Le personnel du bureau d'Osaka rapporte que PC-Sales à Tokyo ne peut pas ouvrir la page intranet hébergée sur Intranet-01. Le problème persiste depuis ce matin et personne ne peut expliquer pourquoi.",
+            "objective": "Rétablissez une requête HTTP GET de PC-Sales vers Intranet-01 pour qu'elle reçoive une réponse.",
+            "hints": [
+                "Tracez le chemin depuis PC-Sales : il n'arrive jamais à dépasser Router-Osaka, et la liaison entre Router-Osaka et Switch-Osaka ne montre aucune activité du tout.",
+                "Router-Osaka n'a pas d'entrée pour atteindre le réseau 10.0.5.0, il rejette donc le trafic de réponse ; le câble entre Router-Osaka et Switch-Osaka semble également déconnecté, coupant le chemin.",
+                "Sur Router-Osaka ajoutez une route statique vers le réseau de destination 10.0.5.0/255.255.255.0 via le saut suivant 10.0.25.1 sur le numéro de port 0, et connectez un câble entre Router-Osaka et Switch-Osaka."
+            ],
+            "explanation": "Pour atteindre un serveur distant, il faut à la fois un chemin physique et une entrée de routage sur chaque routeur le long du trajet. Un câble manquant casse la liaison entièrement, tandis qu'une route manquante permet à un routeur de rejeter le trafic de retour même si la liaison existe. Les deux doivent être corrigés pour que la connexion réussisse."
+        },
+        "hi": {
+            "title": "Osaka इंट्रानेट अनुपलब्ध",
+            "story": "Osaka कार्यालय के कर्मचारियों ने बताया कि टोक्यो में PC-Sales Intranet-01 पर होस्ट किए गए इंट्रानेट पृष्ठ को खोल नहीं सकता। समस्या आज सुबह से बनी हुई है और कोई भी यह नहीं समझा सकता कि ऐसा क्यों हुआ।",
+            "objective": "PC-Sales से Intranet-01 तक एक HTTP GET पुनः स्थापित करें ताकि इसे प्रतिक्रिया मिले।",
+            "hints": [
+                "PC-Sales से पथ का पता लगाएं: यह कभी Router-Osaka से आगे नहीं जाता है, और Router-Osaka और Switch-Osaka के बीच की लिंक बिल्कुल भी कोई गतिविधि नहीं दिखाती है।",
+                "Router-Osaka के पास 10.0.5.0 नेटवर्क तक पहुँचने के लिए कोई प्रविष्टि नहीं है, इसलिए यह प्रतिक्रिया ट्रैफ़िक को त्याग देता है; साथ ही Router-Osaka और Switch-Osaka के बीच की केबल डिस्कनेक्ट दिख रही है, जो पथ को काट रही है।",
+                "Router-Osaka पर गंतव्य नेटवर्क 10.0.5.0/255.255.255.0 के लिए अगला हॉप 10.0.25.1 के साथ पोर्ट नंबर 0 पर एक स्थैतिक ट्रेटिंग टेबल प्रविष्टि जोड़ें, और Router-Osaka और Switch-Osaka के बीच एक केबल जोड़ें।"
+            ],
+            "explanation": "दूरस्थ सर्वर तक पहुँचने के लिए एक भौतिक पथ और मार्ग के साथ प्रत्येक राउटर पर एक रूटिंग प्रविष्टि दोनों की आवश्यकता होती है। एक लापता केबल लिंक को पूरी तरह तोड़ देती है, जबकि एक लापता ट्रेटिंग टेबल प्रविष्टि राउटर को लिंक के होने के बावजूद भी प्रतिक्रिया ट्रैफ़िक को त्यागने के लिए बाध्य कर सकती है। कनेक्शन सफल होने के लिए दोनों को ठीक किया जाना चाहिए।"
+        },
+        "id": {
+            "title": "Intranet Osaka Tidak Dapat Dijangkau",
+            "story": "Staf di kantor Osaka melaporkan bahwa PC-Sales di Tokyo tidak dapat membuka halaman intranet yang dihosting di Intranet-01. Masalah ini telah berlangsung sejak pagi hari ini dan tidak ada yang bisa menjelaskan mengapa.",
+            "objective": "Pulihkan HTTP GET dari PC-Sales ke Intranet-01 sehingga menerima respons.",
+            "hints": [
+                "Lacak jalur dari PC-Sales: tidak pernah melewati Router-Osaka, dan tautan antara Router-Osaka dan Switch-Osaka tidak menunjukkan aktivitas sama sekali.",
+                "Router-Osaka tidak memiliki entri untuk menjangkau jaringan 10.0.5.0, sehingga membuang lalu lintas balasan; kabel antara Router-Osaka dan Switch-Osaka juga tampak terputus, memutus jalur.",
+                "Pada Router-Osaka tambahkan rute statis ke jaringan tujuan 10.0.5.0/255.255.255.0 melalui hop berikutnya 10.0.25.1 pada nomor port 0, dan sambungkan kabel antara Router-Osaka dan Switch-Osaka."
+            ],
+            "explanation": "Menjangkau server jarak jauh memerlukan jalur fisik dan entri rute di setiap router sepanjang jalan. Kabel yang hilang memutus tautan sepenuhnya, sementara rute yang hilang memungkinkan router membuang lalu lintas balasan bahkan jika tautan ada. Keduanya harus diperbaiki agar koneksi berhasil."
+        },
+        "ru": {
+            "title": "Интранет Осаки недоступен",
+            "story": "Сотрудники офиса Осаки сообщают, что PC-Sales в Токио не может открыть страницу интранета, размещенную на Intranet-01. Проблема сохраняется с этого утра, и никто не может объяснить, почему это происходит.",
+            "objective": "Восстановите HTTP GET от PC-Sales к Intranet-01 так, чтобы он получил ответ.",
+            "hints": [
+                "Проследите путь от PC-Sales: он никогда не проходит дальше Router-Osaka, и связь между Router-Osaka и Switch-Osaka вообще не показывает активности.",
+                "Router-Osaka не имеет записи для достижения сети 10.0.5.0, поэтому отбрасывает ответный трафик; кроме того, кабель между Router-Osaka и Switch-Osaka выглядит отключенным, блокируя путь.",
+                "На Router-Osaka добавьте статический маршрут к целевой сети 10.0.5.0/255.255.255.0 через следующий узел 10.0.25.1 на номер порта 0 и подключите кабель между Router-Osaka и Switch-Osaka."
+            ],
+            "explanation": "Для достижения удаленного сервера требуется как физический путь, так и запись маршрутизации на каждом маршрутизаторе на пути. Отсутствующий кабель полностью разрывает связь, тогда как отсутствующий маршрут позволяет маршрутизатору отбрасывать ответный трафик даже если связь существует. Оба должны быть исправлены, чтобы соединение работало."
+        },
+        "it": {
+            "title": "Intranet Osaka Non Raggiungibile",
+            "story": "Lo staff dell'ufficio di Osaka segnala che PC-Sales a Tokyo non riesce ad aprire la pagina intranet ospitata su Intranet-01. Il problema persiste da questa mattina e nessuno sa spiegare il motivo.",
+            "objective": "Ripristinare una richiesta HTTP GET da PC-Sales a Intranet-01 in modo che riceva una risposta.",
+            "hints": [
+                "Traccia il percorso da PC-Sales: non supera mai Router-Osaka e il collegamento tra Router-Osaka e Switch-Osaka non mostra alcuna attività.",
+                "Router-Osaka non ha alcuna voce per raggiungere la rete 10.0.5.0, quindi scarta il traffico di risposta; inoltre il cavo tra Router-Osaka e Switch-Osaka appare scollegato, interrompendo il percorso.",
+                "Su Router-Osaka aggiungi una rotta statica verso 10.0.5.0/255.255.255.0 con Gateway predefinito 10.0.25.1 sulla porta 0 e collega un cavo tra Router-Osaka e Switch-Osaka."
+            ],
+            "explanation": "Per raggiungere un server remoto sono necessari sia un percorso fisico che una voce di routing su ogni Router lungo il cammino. Un cavo mancante interrompe completamente il collegamento, mentre una rotta mancante permette a un Router di scartare il traffico di ritorno anche se il collegamento esiste. Entrambi devono essere corretti affinché la connessione abbia successo."
+        },
+        "tr": {
+            "title": "Osaka İntraneti Ulaşılamıyor",
+            "story": "Osaka ofisindeki personel, Tokyo'daki PC-Sales'in Intranet-01'de barındırılan intranet sayfasını açamadığını bildiriyor. Sorun bu sabahtan beri devam ediyor ve kimse nedenini açıklayamıyor.",
+            "objective": "PC-Sales'ten Intranet-01'e bir HTTP GET isteğini geri yükleyin ve yanıt almasını sağlayın.",
+            "hints": [
+                "PC-Sales'ten yolu izleyin: hiçbir zaman Router-Osaka'yı geçmez ve Router-Osaka ile Switch-Osaka arasındaki bağlantı hiçbir etkinlik göstermez.",
+                "Router-Osaka'nın 10.0.5.0 ağına ulaşmak için hiçbir girişi yoktur, bu nedenle yanıt trafiğini atar; ayrıca Router-Osaka ile Switch-Osaka arasındaki kablo bağlantısı kesilmiş gibi görünmektedir ve yolu kesintiye uğratmaktadır.",
+                "Router-Osaka'ya 10.0.25.1 Sonraki sıçrama ile 10.0.5.0/255.255.255.0 için statik bir Yönlendirme Tablosu girişi ekleyin port 0 üzerinde ve Router-Osaka ile Switch-Osaka arasına bir kablo bağlayın."
+            ],
+            "explanation": "Uzak bir sunucuya ulaşmak için yol boyunca her Router üzerinde hem fiziksel bir yol hem de bir yönlendirme girişi gerekir. Eksik kablo bağlantıyı tamamen keser, oysa eksik rota bir Router'ın bağlantı varsa bile dönüş trafiğini atmasına izin verir. Bağlantının başarılı olması için her ikisi de düzeltilmelidir."
+        },
+        "th": {
+            "title": "ไม่สามารถเข้าถึงอินทราเน็ต Osaka",
+            "story": "พนักงานที่สำนักงาน Osaka รายงานว่า PC-Sales ในโตเกียวไม่สามารถเปิดหน้าอินทราเน็ตที่โฮสต์บน Intranet-01 ได้ ปัญหานี้ยังคงเกิดขึ้นต่อมาตั้งแต่เช้านี้และไม่มีใครสามารถอธิบายสาเหตุได้",
+            "objective": "ฟื้นฟู HTTP GET จาก PC-Sales ไป Intranet-01 เพื่อให้ได้รับการตอบสนอง",
+            "hints": [
+                "ติดตามเส้นทางจาก PC-Sales: ไม่เคยผ่าน Router-Osaka มาก่อน และการเชื่อมต่อระหว่าง Router-Osaka และ Switch-Osaka ไม่มีกิจกรรมใดๆ เลย",
+                "Router-Osaka ไม่มีรายการสำหรับการเข้าถึงเครือข่าย 10.0.5.0 ดังนั้นจึงทิ้งการรับส่งข้อมูลสำหรับการตอบสนอง นอกจากนี้สายเคเบิลระหว่าง Router-Osaka และ Switch-Osaka ดูเหมือนว่าไม่เชื่อมต่อ ตัดเส้นทางออก",
+                "เพิ่มเส้นทางคงที่ไปยัง 10.0.5.0/255.255.255.0 ที่มี ฮ็อปถัดไป 10.0.25.1 บน Router-Osaka ที่พอร์ต 0 และเชื่อมต่อสายเคเบิลระหว่าง Router-Osaka และ Switch-Osaka"
+            ],
+            "explanation": "การเข้าถึงเซิร์ฟเวอร์ที่ห่างไกลต้องใช้ทั้งเส้นทางกายภาพและรายการตารางเส้นทางบน Router แต่ละเครื่องตามเส้นทาง สายเคเบิลที่หายไปจะตัดการเชื่อมต่อออกไปโดยสิ้นเชิน ในขณะที่เส้นทางที่หายไปทำให้ Router ทิ้งการรับส่งข้อมูลสำหรับการตอบสนองแม้ว่าจะมีการเชื่อมต่ออยู่ต้องแก้ไขทั้งคู่เพื่อให้การเชื่อมต่อสำเร็จ"
+        },
+        "vi": {
+            "title": "Không thể truy cập Intranet Osaka",
+            "story": "Nhân viên tại văn phòng Osaka báo cáo rằng PC-Sales ở Tokyo không thể mở trang intranet được lưu trữ trên Intranet-01. Sự cố này đã kéo dài từ sáng nay và không ai có thể giải thích lý do tại sao.",
+            "objective": "Phục hồi HTTP GET từ PC-Sales đến Intranet-01 để nó nhận được phản hồi.",
+            "hints": [
+                "Theo dõi đường dẫn từ PC-Sales: nó không bao giờ vượt qua Router-Osaka, và kết nối giữa Router-Osaka và Switch-Osaka không hiển thị hoạt động nào cả.",
+                "Router-Osaka không có mục nhập nào để truy cập mạng 10.0.5.0, vì vậy nó loại bỏ lưu lượng phản hồi; ngoài ra cáp giữa Router-Osaka và Switch-Osaka dường như bị ngắt kết nối, cắt đứt đường dẫn.",
+                "Trên Router-Osaka thêm tuyến tĩnh đến 10.0.5.0/255.255.255.0 với Hop tiếp theo 10.0.25.1 trên cổng 0 và kết nối cáp giữa Router-Osaka và Switch-Osaka."
+            ],
+            "explanation": "Để truy cập máy chủ từ xa cần có cả đường dẫn vật lý và mục nhập Bảng định tuyến trên mỗi Router dọc theo đường dẫn. Cáp bị thiếu sẽ ngắt kết nối hoàn toàn, trong khi tuyến bị thiếu cho phép Router loại bỏ lưu lượng phản hồi ngay cả khi kết nối tồn tại. Phải sửa cả hai để kết nối thành công."
+        },
+        "af": {
+            "title": "Osaka Intranet Onbereikbaar",
+            "story": "Personeel by die Osaka-kantoor rapporteer dat PC-Sales in Tokyo nie die intranetsblad wat op Intranet-01 gehuisves is, kan oopmaak nie. Die probleem duur al sedert vanôre voort en niemand kan verduidelik hoekom.",
+            "objective": "Herstel 'n HTTP GET van PC-Sales na Intranet-01 sodat dit 'n antwoord ontvang.",
+            "hints": [
+                "Volg die pad van PC-Sales: dit kom nooit verby Router-Osaka nie, en die skakel tussen Router-Osaka en Switch-Osaka toon helemaal geen aktiwiteit nie.",
+                "Router-Osaka het geen inskrywing om die 10.0.5.0-netwerk te bereik nie, dus gooi dit die antwoordverkeer weg; ook lyk die kabel tussen Router-Osaka en Switch-Osaka ontkoppel, wat die pad afbreek.",
+                "Op Router-Osaka voeg 'n statiese roete na 10.0.5.0/255.255.255.0 met Volgende hop 10.0.25.1 op poortnommer 0 by, en koppel 'n kabel tussen Router-Osaka en Switch-Osaka."
+            ],
+            "explanation": "Om 'n afgeleë bediener te bereik is beide 'n fisiese pad en 'n roeteringsInskrywing op elke Router onderlangs die weg nodig. 'n Ontbrekende kabel verbreek die skakel heeltemal, terwyl 'n ontbrekende roete 'n Router toelaat om antwoordverkeer weg te gooi selfs al bestaan die skakel. Beide moet reggemaak word sodat die verbinding kan slaag."
+        },
+        "am": {
+            "title": "Osaka Intranet በሚደርስበት ችግር",
+            "story": "በኦሳካ ሥራ ቦታ ሠራተኞች PC-Sales በቶክዮ ወደ Intranet-01 ላይ የተገናኘ intranet ገጽ መክፈት የማይችሉ ሪፖርት ዘርዝራለች። ይህ ጉዳይ ከዛሬ ጀምሮ ቆይቷል ማንም ለምን እንደሆነ ሊገልጽ አልቻለም።",
+            "objective": "HTTP GET ወደ Intranet-01 ወደ PC-Sales ወደ Intranet-01 እንዲቀበል ምላሽ ወደ Intranet-01 ወደ Intranet-01።",
+            "hints": [
+                "PC-Sales ወደ Router-Osaka ወይም በRouter-Osaka እና Switch-Osaka መካከል ያለ ዝግጅት በቅጥር ንቅሉ አይህ ምቹ:",
+                "Router-Osaka ቢ 10.0.5.0 አውታረ መረብ ለማድረስ ምዝገባ የለሱ፣ ስለዚህ ምላሽ ትራፊክ ይጣላል; እና በRouter-Osaka እና Switch-Osaka መካከል ያለ ኬብል ተወስኖ የተቆረጠ ይመስላል።",
+                "Router-Osaka ላይ ወደ 10.0.5.0/255.255.255.0 ሚሉ ስታቲክ ፍ ትらግ ማከል፣ port 0 ወለድ 10.0.25.1 ወደ ቀጣይ ሆፕ ማከል፣ እና በRouter-Osaka እና Switch-Osaka መካከል ኬብል ያገናኙ።"
+            ],
+            "explanation": "ርቅ ሰርቨር ለማደርስ ሁለቱም አካላዊ መንገድ እና በእያንዳንዱ Router ላይ የማዘዋወሪያ ምዝገባ ያስፈልጋል። ጠፍታ ኬብል ሙሉ ሊንኮ ይቋርጣል, ጠፍታ ሪኪአላግ ሞ Router ምላሹ ትራፊክ ቢለያ ደግሞ ቀስቅሱ አልይቻል።"
+        },
+        "ar": {
+            "title": "شبكة Osaka الداخلية غير قابلة للوصول",
+            "story": "يبلغ الموظفون في مكتب أوساكا أن PC-Sales في طوكيو لا يستطيع فتح صفحة الإنترانت المستضافة على Intranet-01. استمرت المشكلة منذ صباح اليوم ولا أحد يستطيع تفسير السبب.",
+            "objective": "استعادة HTTP GET من PC-Sales إلى Intranet-01 بحيث تتلقى استجابة.",
+            "hints": [
+                "تتبع المسار من PC-Sales: لا يتجاوز أبداً Router-Osaka، والرابط بين Router-Osaka و Switch-Osaka لا يظهر أي نشاط على الإطلاق.",
+                "Router-Osaka ليس لديه إدخال للوصول إلى شبكة 10.0.5.0، لذا يتجاهل حركة الردّ؛ كما أن الكابل بين Router-Osaka و Switch-Osaka يبدو مقطوعاً، مما يقطع المسار.",
+                "على Router-Osaka أضف مسار ثابت إلى 10.0.5.0/255.255.255.0 عبر 10.0.25.1 على المنفذ 0، وقم بتوصيل كابل بين Router-Osaka و Switch-Osaka."
+            ],
+            "explanation": "الوصول إلى خادم بعيد يتطلب كلاً من مسار فيزيائي وإدخال توجيه على كل جهاز توجيه على طول الطريق. الكابل المفقود يقطع الرابط بالكامل، بينما مسار التوجيه المفقود يسمح لجهاز التوجيه بتجاهل حركة الردّ حتى لو كان الرابط موجوداً. يجب إصلاح كليهما لنجاح الاتصال."
+        },
+        "az": {
+            "title": "Osaka İntranet Əlçatmaz",
+            "story": "Osaka ofisindəki işçilər bildir edirlər ki, Tokiodakı PC-Sales Intranet-01 üzərində yerləşdirilən intranet səhifəsini aça bilmir. Problem bu sabahdan beri davam edir və heç kim səbəbini izah edə bilmir.",
+            "objective": "PC-Sales dan Intranet-01 ə HTTP GET bərpa et ki, cavab alınsın.",
+            "hints": [
+                "PC-Sales dan yola çıxın: o, heç vaxt Router-Osaka keçmirlər, Router-Osaka ilə Switch-Osaka arasındakı əlaqə heç bir aktivlik göstərmir.",
+                "Router-Osaka-da 10.0.5.0 şəbəkəsinə çatmaq üçün heç bir girişi yoxdur, buna görə cavab trafikini atır; eləcə də Router-Osaka ilə Switch-Osaka arasındakı kabel kəsilmiş kimi görünür, yolu kəsir.",
+                "Router-Osaka üzərində 10.0.5.0/255.255.255.0 ə statik marşrut əlavə et, növbəti keçid 10.0.25.1, port 0 də, və Router-Osaka ilə Switch-Osaka arasında kabel qoş."
+            ],
+            "explanation": "Uzaq serverin əlçatılması həm fiziki yol, həm də yol boyunca hər bir Router üzərində marşrutlaşdırma girişi tələb edir. Kabel çatışmazlığı əlaqəni tamamilə kəsir, marşrutlaşdırma girişinin çatışmazlığı isə Router ə cavab trafikini atmasına imkan verir, hətta əlaqə varsa da. Əlaqənin uğurlu olması üçün hər ikisini düzəltmək lazımdır."
+        },
+        "be": {
+            "title": "Інтранет Osaka недасяжны",
+            "story": "Супрацоўнікі офіса ў Осака паведамляюць, што PC-Sales у Токіё не можа адкрыць старонку інтранета, размешчаную на Intranet-01. Праблема існуе з раніцы, і ніхто не можа растлумачыць прычыну.",
+            "objective": "Восстановіце HTTP GET з PC-Sales да Intranet-01, каб ён атрымаў адказ.",
+            "hints": [
+                "Пратрасіруйце шлях з PC-Sales: ён ніколі не пераходзіць далей Router-Osaka, а злучэнне паміж Router-Osaka і Switch-Osaka не паказывае ніякай дзейнасці.",
+                "Router-Osaka не мае запісу для дасягнення сеткі 10.0.5.0, таму ён адкідае тра­фік адказаў; таксама кабель паміж Router-Osaka і Switch-Osaka выглядае адключеным, прарываючы шлях.",
+                "На Router-Osaka дадайце статычны маршрут да 10.0.5.0/255.255.255.0 з наступным пераходам 10.0.25.1 на порце 0, і падключыце кабель паміж Router-Osaka і Switch-Osaka."
+            ],
+            "explanation": "Дасягнуць аддаленага сервера патрабуе як фізічнага шляху, так і запісу маршрутызацыі на кожным маршрутызаторы па шляху. Адсутны кабель цалкам разрывае злучэнне, а адсутны маршрут дазваляе маршрутызатару адкінуць тра­фік адказаў, нават калі злучэнне існуе. Абедзве праблемы павінны быць вырашаны для ўспешнага злучэння."
+        },
+        "bg": {
+            "title": "Интранет на Osaka е недостъпен",
+            "story": "Служителите в офиса в Osaka докладват, че PC-Sales в Токио не може да отвори страницата на интранета, хоствана на Intranet-01. Проблемът е бил налице от сутринта и никой не може да обясни причината.",
+            "objective": "Възстановете HTTP GET от PC-Sales до Intranet-01 така, че да получи отговор.",
+            "hints": [
+                "Проследете пътя от PC-Sales: той никога не преминава Router-Osaka, а връзката между Router-Osaka и Switch-Osaka не показва никаква активност.",
+                "Router-Osaka няма запис за достигане на мрежата 10.0.5.0, затова отхвърля трафика на отговорите; также кабелът между Router-Osaka и Switch-Osaka изглежда разхлабен, което прерива пътя.",
+                "На Router-Osaka добавете статичен маршрут до 10.0.5.0/255.255.255.0 със следващ преход 10.0.25.1 на порт 0, и свържете кабел между Router-Osaka и Switch-Osaka."
+            ],
+            "explanation": "За достигане на отдалечен сервър е необходим както физически път, така и запис за маршрутизация на всеки маршрутизатор по пътя. Липсващ кабел напълно разрива връзката, а липсващ маршрут позволява на маршрутизатора да отхвърля трафика на отговорите дори ако връзката съществува. И двете трябва да бъдат коригирани за успешна връзка."
+        },
+        "bn": {
+            "title": "Osaka Intranet অপ্রাপ্য",
+            "story": "Osaka অফিসের কর্মীরা জানিয়েছেন যে টোকিওর PC-Sales, Intranet-01 এ হোস্ট করা ইন্ট্রানেট পৃষ্ঠা খুলতে পারছে না। সমস্যাটি সকাল থেকে চলছে এবং কেউ এর কারণ ব্যাখ্যা করতে পারছে না।",
+            "objective": "PC-Sales থেকে Intranet-01 এ একটি HTTP GET পুনরুদ্ধার করুন যাতে এটি একটি প্রতিক্রিয়া পায়।",
+            "hints": [
+                "PC-Sales থেকে পথ ট্রেস করুন: এটি Router-Osaka এর বাইরে কখনও যায় না, এবং Router-Osaka এবং Switch-Osaka এর মধ্যে লিংক সম্পূর্ণ নিষ্ক্রিয় দেখাচ্ছে।",
+                "Router-Osaka এর 10.0.5.0 নেটওয়ার্ক অ্যাক্সেসের জন্য কোনও এন্ট্রি নেই, তাই এটি রিপ্লাই ট্রাফিক ফেলে দেয়; এছাড়াও Router-Osaka এবং Switch-Osaka এর মধ্যে ক্যাবেল সংযোগ বিচ্ছিন্ন দেখাচ্ছে, যা পথ কেটে দিচ্ছে।",
+                "Router-Osaka এ 10.0.5.0/255.255.255.0 এ একটি স্ট্যাটিক রুট যোগ করুন ネক্সট হপ 10.0.25.1, পোর্ট 0 এর মাধ্যমে, এবং Router-Osaka এবং Switch-Osaka এর মধ্যে একটি ক্যাবেল সংযোগ করুন।"
+            ],
+            "explanation": "একটি রিমোট সার্ভারে পৌঁছানোর জন্য একটি ফিজিক্যাল পথ এবং পথের প্রতিটি রাউটারে একটি রাউটিং এন্ট্রি উভয়ই প্রয়োজন। একটি হারানো ক্যাবেল লিংককে সম্পূর্ণভাবে ভেঙে দেয়, যখন একটি হারানো রুট একটি রাউটারকে রিটার্ন ট্রাফিক ফেলে দিতে দেয় এমনকি লিংক বিদ্যমান থাকলেও। সংযোগ সফল হওয়ার জন্য উভয়ই ঠিক করতে হবে।"
+        },
+        "ca": {
+            "title": "Intranet d'Osaka inaccessible",
+            "story": "El personal de l'oficina d'Osaka informa que PC-Sales a Tòquio no pot obrir la pàgina d'intranet allotjada a Intranet-01. El problema persists des d'aquest matí i ningú pot explicar per què.",
+            "objective": "Restaura una sol·licitud HTTP GET de PC-Sales a Intranet-01 perquè rebi una resposta.",
+            "hints": [
+                "Traça el camí des de PC-Sales: mai no passa de Router-Osaka, i l'enllaç entre Router-Osaka i Switch-Osaka no mostra activitat en absolut.",
+                "Router-Osaka no té cap entrada per arribar a la xarxa 10.0.5.0, per la qual cosa descarta el tràfic de resposta; a més, el cable entre Router-Osaka i Switch-Osaka sembla desconnectat, tallant el camí.",
+                "A Router-Osaka afegeix una ruta estàtica a 10.0.5.0/255.255.255.0 via 10.0.25.1 al port 0, i connecta un cable entre Router-Osaka i Switch-Osaka."
+            ],
+            "explanation": "Per arribar a un servidor remot es necessita tant un camí físic com una entrada d'encaminament a cada router al llarg del camí. Un cable perdut trenca l'enllaç completament, mentre que una ruta perduda permet a un router descartar el tràfic de retorn fins i tot si l'enllaç existeix. Tots dos han de ser corregits perquè la connexió tingui èxit."
+        },
+        "cs": {
+            "title": "Osaka Intranet není dostupná",
+            "story": "Zaměstnanci tokijské kanceláře Osaka hlásí, že PC-Sales v Tokiu nemůže otevřít intranetovou stránku hostovanou na Intranet-01. Problém přetrvává od rána a nikdo nemůže vysvětlit, proč.",
+            "objective": "Obnovte HTTP GET z PC-Sales na Intranet-01, aby obdržel odpověď.",
+            "hints": [
+                "Trasujte cestu z PC-Sales: nikdy neprochází dále než Router-Osaka a propojení mezi Router-Osaka a Switch-Osaka nejeví žádnou aktivitu.",
+                "Router-Osaka nemá záznam pro dosažení sítě 10.0.5.0, takže zahazuje návratový provoz; navíc se zdá, že je kabel mezi Router-Osaka a Switch-Osaka odpojen a přerušuje cestu.",
+                "Na Router-Osaka přidejte statickou trasu na 10.0.5.0/255.255.255.0 přes 10.0.25.1 na portu 0 a připojte kabel mezi Router-Osaka a Switch-Osaka."
+            ],
+            "explanation": "Aby bylo možné dosáhnout vzdáleného serveru, je potřeba jak fyzická cesta, tak položka směrování na každém routeru podél cesty. Chybějící kabel zcela přerušuje spojení, zatímco chybějící trasa umožní routeru zahazovat návratový provoz, i když spojení existuje. Obojí musí být opraveno, aby bylo připojení úspěšné."
+        },
+        "da": {
+            "title": "Osaka Intranet kan ikke nås",
+            "story": "Personalet på Osaka-kontoret rapporterer, at PC-Sales i Tokyo ikke kan åbne intranetside hosted på Intranet-01. Problemet er uafklaret siden i morges, og ingen kan forklare hvorfor.",
+            "objective": "Gendan en HTTP GET fra PC-Sales til Intranet-01, så den modtager et svar.",
+            "hints": [
+                "Spor stien fra PC-Sales: den kommer aldrig forbi Router-Osaka, og forbindelsen mellem Router-Osaka og Switch-Osaka viser slet ingen aktivitet.",
+                "Router-Osaka har ingen post for at nå netværket 10.0.5.0, så det kasserer returtrafikken; desuden ser kablet mellem Router-Osaka og Switch-Osaka ud til at være afbrudt, hvilket skærer stien af.",
+                "Tilføj en statisk rute til 10.0.5.0/255.255.255.0 via 10.0.25.1 på port 0 på Router-Osaka, og forbind et kabel mellem Router-Osaka og Switch-Osaka."
+            ],
+            "explanation": "For at nå en ekstern server skal både en fysisk sti og en routingpost på hver router langs vejen være til stede. Et manglende kabel bryder forbindelsen helt, mens en manglende rute lader en router kassere returtrafikken, selv hvis forbindelsen findes. Begge dele skal rettes for at forbindelsen lykkes."
+        },
+        "el": {
+            "title": "Το Osaka Intranet δεν είναι προσβάσιμο",
+            "story": "Το προσωπικό του γραφείου Osaka αναφέρει ότι το PC-Sales στο Τόκιο δεν μπορεί να ανοίξει τη σελίδα intranet που φιλοξενείται στο Intranet-01. Το πρόβλημα διαρκεί από το πρωί και κανείς δεν μπορεί να εξηγήσει γιατί.",
+            "objective": "Επαναφέρετε ένα HTTP GET από το PC-Sales στο Intranet-01 ώστε να λάβει απάντηση.",
+            "hints": [
+                "Ακολουθήστε τη διαδρομή από το PC-Sales: δεν περνά ποτέ πέρα από το Router-Osaka και η σύνδεση μεταξύ Router-Osaka και Switch-Osaka δεν παρουσιάζει καμία δραστηριότητα.",
+                "Το Router-Osaka δεν έχει καμία καταχώρηση για τη φθορά του δικτύου 10.0.5.0, οπότε απορρίπτει την κίνηση επιστροφής· επίσης το καλώδιο μεταξύ Router-Osaka και Switch-Osaka φαίνεται να είναι αποσυνδεδεμένο, κόβοντας τη διαδρομή.",
+                "Προσθέστε μια στατική διαδρομή στο 10.0.5.0/255.255.255.0 μέσω 10.0.25.1 στη θύρα 0 στο Router-Osaka και συνδέστε ένα καλώδιο μεταξύ Router-Osaka και Switch-Osaka."
+            ],
+            "explanation": "Για να φθάσετε σε έναν απομακρυσμένο Server, χρειάζεστε τόσο μια φυσική διαδρομή όσο και μια καταχώρηση δρομολόγησης σε κάθε Router κατά μήκος του δρόμου. Ένα χαμένο καλώδιο σπάει τη σύνδεση ολοκληρωτικά, ενώ μια χαμένη διαδρομή επιτρέπει σε έναν Router να απορρίπτει κίνηση επιστροφής ακόμη και αν υπάρχει η σύνδεση. Και τα δύο πρέπει να διορθωθούν για να πετύχει η σύνδεση."
+        },
+        "et": {
+            "title": "Osaka intranet pole saavutatav",
+            "story": "Osakas asuva kontori töötajad teatavad, et Tokyos asuv PC-Sales ei saa avada Intranet-01-le paigutatud intranetilejust. Probleem on kestnud juba hommikust saadik ja keegi ei oska selle põhjust seletada.",
+            "objective": "Taastage HTTP GET päringu saatmine seadmest PC-Sales seadmesse Intranet-01, et see saaks vastuse.",
+            "hints": [
+                "Jälgige rada seadmest PC-Sales: see ei jõua kunagi Router-Osaka kaugemale ning ühendus Router-Osaka ja Switch-Osaka vahel näitab üldse tegevust.",
+                "Router-Osaka-l puudub kirje võrgu 10.0.5.0 jõudmiseks, seega ta kõrvaldab vastuse liikluse; samuti näib kaabel Router-Osaka ja Switch-Osaka vahel lahti olevat, mis katkestab raja.",
+                "Lisage Router-Osaka-le staatiline marsruut võrgule 10.0.5.0/255.255.255.0, järgmine hüpe 10.0.25.1, pordinumber 0, ja ühendage kaabel Router-Osaka ja Switch-Osaka vahele."
+            ],
+            "explanation": "Kaugjuurdepääs serverile nõuab nii füüsilist rada kui ka marsruutimistabeli kirjet igal raja teisaldajal. Puuduv kaabel katkestab ühenduse täielikult, samas kui puuduv marsruutimiskirje laseb marsruudijal vastusliikluse ära visata isegi siis, kui ühendus on olemas. Ühenduse õnnestumiseks tuleb mõlemad parandada."
+        },
+        "eu": {
+            "title": "Osaka intranetak ez da atzigarria",
+            "story": "Osakako bulegoan dauden langileak dio PC-Sales Tokioan ez dela intranetaren orrialdea ireki dezakeela Intranet-01-ean. Arazo hau goizean hasi zenetik iraun du eta inork ez du arrazoi baten gai azaltzeko.",
+            "objective": "Ezarri HTTP GET bidalpenaren bidea PC-Sales-etik Intranet-01-era, erantzun baten jasotzeko.",
+            "hints": [
+                "Seguitu hobaria PC-Sales-etik: ez da inoiz Router-Osaka-ren aurrera iristen eta Router-Osaka eta Switch-Osaka bitartean gabeko ñabardura sorta ez dago.",
+                "Router-Osaka-k ez du sarrera 10.0.5.0 sarera heltzeko, beraz haren erantzun trafikoa ezabatzen du; eta kaablea Router-Osaka eta Switch-Osaka artean deskonektatuta dagoela itxura du, hobaria mozten du.",
+                "Router-Osaka-n gehitu 10.0.5.0/255.255.255.0 helmuga-sarera bideratze estatikoa, hurrengo jauzia 10.0.25.1, ataka-zenbakia 0, eta konektatu kaablea Router-Osaka eta Switch-Osaka bitartean."
+            ],
+            "explanation": "Urrutiko zerbitzarietara iristen da bai bidezko bidea nahiz bideratze sarrera behar. Txoko itzuli-trafikoa uzten dabilkoa sarrera faltzak uzten baitu trafikoa deskartzea benetarik deskonektateak edo ez. Konexioa arrakastaz oihala konektazioa, biak zuzenpena behar dira."
+        },
+        "fa": {
+            "title": "اینترانت اسکا قابل دسترسی نیست",
+            "story": "کارکنان دفتر اسکا گزارش می‌دهند که PC-Sales در توکیو نمی‌تواند صفحه اینترانت میزبانی شده روی Intranet-01 را باز کند. این مسئله از صبح امروز ادامه داشته و هیچ‌کس نمی‌تواند دلیل آن را توضیح دهد.",
+            "objective": "یک درخواست HTTP GET از PC-Sales به Intranet-01 بازیابی کنید تا پاسخ دریافت کند.",
+            "hints": [
+                "مسیر را از PC-Sales ردیابی کنید: هرگز فراتر از Router-Osaka پیش نمی‌رود و بین Router-Osaka و Switch-Osaka هیچ فعالیتی دیده نمی‌شود.",
+                "Router-Osaka ورودی برای دسترسی به شبکه 10.0.5.0 ندارد و بنابراین ترافیک پاسخ را حذف می‌کند؛ همچنین کابل بین Router-Osaka و Switch-Osaka جدا شده به نظر می‌رسد و مسیر را قطع می‌کند.",
+                "روی Router-Osaka یک مسیر ایستا برای 10.0.5.0/255.255.255.0 با هاپ بعدی 10.0.25.1 در شماره پورت 0 اضافه کنید و کابلی بین Router-Osaka و Switch-Osaka وصل کنید."
+            ],
+            "explanation": "دسترسی به یک سرور دور نیاز به هم مسیر فیزیکی و هم ورودی مسیریابی روی هر مسیریاب در طول مسیر دارد. کابل گم شده پیوند را کاملاً قطع می‌کند، در حالی که مسیر گم شده باعث می‌شود مسیریاب ترافیک بازگشت را حذف کند حتی اگر پیوند وجود داشته باشد. برای موفقیت اتصال، هر دو باید برطرف شود."
+        },
+        "fi": {
+            "title": "Osakan intranet ei ole tavoitettavissa",
+            "story": "Osakan toimistolla työskentelevät henkilöt ilmoittavat, että Tokiossa oleva PC-Sales ei voi avata Intranet-01-palvelimella isännöityä intranetin sivua. Ongelma on jatkunut tämän aamun jälkeen, eikä kukaan pysty selittämään sen syytä.",
+            "objective": "Palauta HTTP GET -pyyntö PC-Sales-laitteesta Intranet-01-laitteeseen niin, että se saa vastauksen.",
+            "hints": [
+                "Jäljitä reitti PC-Sales-laitteesta: se ei koskaan pääse Router-Osaka-laitteen yli ja linkki Router-Osaka ja Switch-Osaka välillä ei osoita mitään toimintaa.",
+                "Router-Osaka-laitteella ei ole merkintää verkon 10.0.5.0 saavuttamiseksi, joten se hylkää vastausliikenteen; myös kaapeli Router-Osaka ja Switch-Osaka välillä näyttää irrallaan olevalta, mikä katkaiser reitin.",
+                "Lisää Router-Osaka-laitteelle staattinen reitti verkkoon 10.0.5.0/255.255.255.0 seuraavalla hypyllä 10.0.25.1, porttinumero 0, ja liitä kaapeli Router-Osaka ja Switch-Osaka välille."
+            ],
+            "explanation": "Etäpalvelimeen pääsy vaatii sekä fyysistä reittiä että reititystaulun merkintää jokaisella reitillä olevalla reitittimellä. Puuttuva kaapeli katkaisee yhteyden kokonaan, kun taas puuttuva reitityksen merkintä antaa reitittimelle mahdollisuuden hylätä palautusliikenteen vaikka yhteys olisikin olemassa. Yhteyden onnistumiseksi molemmat on korjattava."
+        },
+        "fil": {
+            "title": "Osaka Intranet Hindi Maaabot",
+            "story": "Ang mga empleyado sa Osaka office ay nag-ulat na ang PC-Sales sa Tokyo ay hindi makakabuksan ang intranet page na naka-host sa Intranet-01. Ang isyung ito ay patuloy mula ngayong umaga at walang makakapag-explain kung bakit.",
+            "objective": "Ibalik ang HTTP GET mula PC-Sales tungo sa Intranet-01 upang makatanggap ito ng tugon.",
+            "hints": [
+                "Subaybayan ang landas mula PC-Sales: hindi kailanman umabot lampas sa Router-Osaka, at ang koneksyon sa pagitan ng Router-Osaka at Switch-Osaka ay walang aktibidad.",
+                "Ang Router-Osaka ay walang entry para maabot ang 10.0.5.0 network, kaya itinatapon nito ang reply traffic; pati na rin ang cable sa pagitan ng Router-Osaka at Switch-Osaka ay mukhang hindi konektado, na pumupugnay sa daan.",
+                "Sa Router-Osaka magdagdag ng static route sa 10.0.5.0/255.255.255.0 via 10.0.25.1 sa port 0, at ikonekta ang cable sa pagitan ng Router-Osaka at Switch-Osaka."
+            ],
+            "explanation": "Ang pag-abot sa isang remote server ay nangangailangan ng parehong pisikal na daan at routing entry sa bawat router sa kahabang daan. Ang isang nawawalang cable ay lubos na pumupugnay ang link, habang ang isang nawawalang route ay nagpapahintulot sa isang router na itapon ang return traffic kahit na ang link ay umiiral. Ang parehong dapat ayusin upang matagumpay ang koneksyon."
+        },
+        "gl": {
+            "title": "Intranet de Osaka inaccesible",
+            "story": "O persoal da oficina de Osaka informa de que PC-Sales en Tokio non pode abrir a páxina intranet alojada en Intranet-01. O problema persiste desde esta mañá e ninguén sabe explicar por qué.",
+            "objective": "Restaurar un HTTP GET desde PC-Sales a Intranet-01 para que reciba unha resposta.",
+            "hints": [
+                "Traza o camiño desde PC-Sales: nunca pasa de Router-Osaka, e a ligazón entre Router-Osaka e Switch-Osaka non mostra actividade ningún.",
+                "Router-Osaka non ten entrada para alcanzar a rede 10.0.5.0, polo que descartan o tráfico de resposta; ademais, o cable entre Router-Osaka e Switch-Osaka parece desconectado, cortando o camiño.",
+                "En Router-Osaka engade unha ruta estática a 10.0.5.0/255.255.255.0 a través de 10.0.25.1 no número de porto 0, e conecta un cable entre Router-Osaka e Switch-Osaka."
+            ],
+            "explanation": "Alcanzar un servidor remoto require tanto un camiño físico como unha entrada de enrutamento en cada Router polo que pasa. Un cable ausente rompe a ligazón completamente, mentres que unha ruta faltante deixa a un Router descartar o tráfico de retorno aínda que a ligazón exista. Ambas deben repararse para que a conexión teña éxito."
+        },
+        "gu": {
+            "title": "Osaka Intranet પૌંચી નથી",
+            "story": "Osaka office ના કર્મચારીઓ અહેવાલ આપે છે કે Tokyo માં PC-Sales, Intranet-01 પર હોસ્ટ કરેલ ઈન્ટ્રાનેટ પૃષ્ઠ ખોલી શકતું નથી. આ સમસ્યા આજ સવારથી ચાલી રહી છે અને કોઈ પણ કારણ સમજાવી શકતું નથી.",
+            "objective": "PC-Sales થી Intranet-01 સુધી HTTP GET પુનः સ્થાપિત કરો જેથી તે પ્રતિક્રિયા મેળવે.",
+            "hints": [
+                "PC-Sales થી આ માર્ગ શોધો: તે Router-Osaka ને પસાર કરતું નથી, અને Router-Osaka અને Switch-Osaka વચ્ચેની લિંક કોઈ પણ પ્રવૃત્તિ બતાવતી નથી.",
+                "Router-Osaka પાસે 10.0.5.0 નેટવર્ક સુધી પહોંચવાનો કોઈ પણ પ્રવેશ નથી, તેથી તે જવાબ ટ્રાફિક ત્યજી દે છે; તેમજ Router-Osaka અને Switch-Osaka વચ્ચેનો કેબલ વિચ્છેદિત લાગે છે, માર્ગ કાપી રહ્યો છે.",
+                "Router-Osaka પર 10.0.5.0/255.255.255.0 માટે સ્થિર માર્ગ ઉમેરો નેક્સ્ટ હોપ 10.0.25.1 પર પોર્ટ નંબર 0, અને Router-Osaka અને Switch-Osaka વચ્ચે કેબલ જોડો."
+            ],
+            "explanation": "દૂરવર્તી સર્વર સુધી પહોંચવા માટે શારીરિક માર્ગ અને પ્રતિ રાઉટર રાઉટિંગ ટેબલમાં પ્રવેશ બંને જોઈએ છે. હराયેલ કેબલ લિંક સંપૂર્ણ રીતે તોડે છે, જ્યારે હારાયેલ રાઉટ રાઉટર ને જવાબ ટ્રાફિક ત્યજી દેવા દે છે ભલે લિંક અસ્તિત્વમાં હોય. સংযોજન સફળ થાય તે માટે બંને ઠીક કરવા આવશ્યક છે."
+        },
+        "he": {
+            "title": "Intranet של Osaka בלתי נגיש",
+            "story": "צוות במשרד Osaka מדווח כי PC-Sales בטוקיו לא יכול לפתוח את דף האינטראנט המתארח ב-Intranet-01. הבעיה נמשכת מאז הבוקר ואף אחד לא יכול להסביר למה.",
+            "objective": "שחזר HTTP GET מ-PC-Sales ל-Intranet-01 כדי שהוא יקבל תגובה.",
+            "hints": [
+                "עקוב אחר הנתיב מ-PC-Sales: הוא לעולם לא חולף על Router-Osaka, והקישור בין Router-Osaka ו-Switch-Osaka לא מציג פעילות כלל.",
+                "Router-Osaka אין ערך עבור הגעה לרשת 10.0.5.0, ולכן הוא משליך תעבורת תשובה; בנוסף, הכבל בין Router-Osaka ו-Switch-Osaka נראה מנותק, מה שחתך את הנתיב.",
+                "ב-Router-Osaka, הוסף מסלול סטטי ל-10.0.5.0/255.255.255.0 דרך הקפיצה הבאה 10.0.25.1 על מספר יציאה 0, וחבר כבל בין Router-Osaka ו-Switch-Osaka."
+            ],
+            "explanation": "הגעה לשרת מרוחק דורשת גם נתיב פיזי וגם ערך ניתוב בכל Router בדרך. כבל חסר שובר את הקישור לחלוטין, בעוד שמסלול חסר מאפשר לנתב להשליך תעבורת הפוך גם אם הקישור קיים. יש לתקן את שניהם כדי שההתחברות תצליח."
+        },
+        "hr": {
+            "title": "Intranet u Osaki nedostižan",
+            "story": "Osobljem iz ured u Osaki javljaju da PC-Sales u Tokiju ne može otvoriti stranicu intraneta smještenu na Intranet-01. Problem se javlja od jutra i nitko ne može objasniti zašto.",
+            "objective": "Obnovite HTTP GET sa PC-Sales na Intranet-01 kako bi primio odgovor.",
+            "hints": [
+                "Pratite put od PC-Sales: nikada ne prođe dalje Router-Osaka, i veza između Router-Osaka i Switch-Osaka uopće ne pokazuje aktivnost.",
+                "Router-Osaka nema unosa za dosezanje mreže 10.0.5.0, pa odbacuje povratni promet; osim toga, kabel između Router-Osaka i Switch-Osaka izgleda odspojen, odsjeknuvši put.",
+                "Na Router-Osaka dodajte statičku rutu na 10.0.5.0/255.255.255.0 preko sljedećeg skoka 10.0.25.1 na broju porta 0, i spojite kabel između Router-Osaka i Switch-Osaka."
+            ],
+            "explanation": "Dosezanje udaljenog poslužitelja zahtijeva i fizički put i unos usmjeravanja na svakom Router duž puta. Odsutan kabel potpuno prekida vezu, dok odsutan rutu omogućava Router-u da odbaci povratni promet čak i ako veza postoji. Oba se moraju popraviti kako bi veza bila uspješna."
+        },
+        "hu": {
+            "title": "Osaka Intranet недостижимо",
+            "story": "Az Osaka irodában dolgozók azt jelzik, hogy a tokiói PC-Sales nem tudja megnyitni az Intranet-01-en tárolt intranethálózat oldalt. A probléma reggel óta fennáll, és senki sem tudja megmagyarázni, miért történt ez.",
+            "objective": "Állítsa vissza a HTTP GET kérést a PC-Sales-ről az Intranet-01-re, hogy választ kapjon.",
+            "hints": [
+                "Kövessük nyomon az útvonalat a PC-Sales-ről: soha nem jut túl a Router-Osaka-n, és a Router-Osaka és a Switch-Osaka közötti kapcsolat egyáltalán nem mutat tevékenységet.",
+                "A Router-Osaka-nak nincs bejegyzése a 10.0.5.0 hálózat eléréséhez, ezért eldobja a visszatérő forgalmat; ráadásul a Router-Osaka és a Switch-Osaka közötti kábel szétcsatoltnak tűnik, ami letöri az útvonalat.",
+                "A Router-Osaka-n adjon hozzá egy statikus útvonalat a 10.0.5.0/255.255.255.0-hez a 10.0.25.1 következő ugrás által az 0 portszámon, és csatlakoztasson egy kábelt a Router-Osaka és a Switch-Osaka között."
+            ],
+            "explanation": "A távoli szerver elérése mind fizikai útvonalat, mind útválasztási bejegyzést igényel az út mentén minden Router-en. A hiányzó kábel teljesen szakítja a kapcsolatot, míg a hiányzó útvonal lehetővé teszi a Router-nek, hogy eldobja a visszatérő forgalmat akkor is, ha a kapcsolat létezik. Mindkettőt javítani kell ahhoz, hogy a csatlakozás sikeres legyen."
+        },
+        "is": {
+            "title": "Osaka Intranet-ið er ekki ná hægt",
+            "story": "Starfsmenn við Osaka skrifstofu tilkynna að PC-Sales frá Tókýó geti ekki opnað intranet síðu sem hýst er á Intranet-01. Vandamálið hefur varað síðan þetta morgun og enginn getur skýrt þad.",
+            "objective": "Endurkoma HTTP GET beiðni frá PC-Sales til Intranet-01 svo hún fái svar.",
+            "hints": [
+                "Rekjaðu slóðina frá PC-Sales: hún komst aldrei fram hjá Router-Osaka og tengingin milli Router-Osaka og Switch-Osaka sýnir ekkert umsvif.",
+                "Router-Osaka er engin innskráning til að ná 10.0.5.0 netinu, svo það fleygir út svartrafikkinni; líka virðist gagnasnúrinn milli Router-Osaka og Switch-Osaka ótengdur, og það slítur slóðina.",
+                "Bættu við kyrrstæðri leið á Router-Osaka til 10.0.5.0/255.255.255.0 í gegnum 10.0.25.1 á portnúmeri 0, og tengdu gagnasnúr milli Router-Osaka og Switch-Osaka."
+            ],
+            "explanation": "Til að ná til fjarlægrar Server þarf bæði efnislega slóð og sendingu-innskráningu á öllum leiðum á meðan ferð stendur. Týnt gagnasnúr slítur tengi algerlega, en týnd sending gerir leiðara kleift að fleygja út svartrafikki jafnvel þótt tengi sé til. Báðar verða að leiðrétta til þess að tenging gangi upp."
+        },
+        "ka": {
+            "title": "Osaka Intranet მიუწვდომელია",
+            "story": "Osaka ოფისის თანამშრომლებმა გაიგეს, რომ PC-Sales (ტოკიოდან) ვერ ხსნის intranet გვერდს, რომელიც განთავსებულია Intranet-01-ზე. პრობლემა დაწყებული აქვს დღეს დილიდან და ვერავინ ხსნის რატომ.",
+            "objective": "აღდგინეთ HTTP GET მოთხოვნა PC-Sales-დან Intranet-01-ზე ისე, რომ ის დილხმოდ მივიღოთ.",
+            "hints": [
+                "აკვლევდით ბილიკს PC-Sales-დან: ის რეფსა გადაოდ Router-Osaka-ზე და კავშირი Router-Osaka-სა და Switch-Osaka-ს შორის საერთოდ აქტივობას აკ.",
+                "Router-Osaka-ს გახსნილი რეკორდი არ აქვს 10.0.5.0 ქსელთან ზებოლოსთან მისაღწევად, ამიტომ ის თავიანთ ტრაფიკს დებს მოხსნილი; აგრეთვე გაზაფხულის კაბელი Router-Osaka-სა და Switch-Osaka-ს შორის რომ უკავშირდება, გზა წყვეტს.",
+                "დაამატეთ სტატიკური მარშრუტი Router-Osaka-ზე 10.0.5.0/255.255.255.0 მდე ნაკვეთ 10.0.25.1-ის საშუალებით ძაფი 0-ზე, და დაკავშირეთ კაბელი Router-Osaka-სა და Switch-Osaka-ს შორის."
+            ],
+            "explanation": "დაშორებული Server-ის მიღწევისთვის საჭიროა ფიზიკური გზა და მარშრუტიზაციის ჩანაწერი ყველა მოწყობილობაზე გზის გასწვრივ. დაკარგული კაბელი სრულად გამოწყვეტს კავშირს, ხოლო დაკარგული მარშრუტი საშუალებას აძლევს მოწყობილობას მომხმარებელი ტრაფიკი უარყოს მაშინაც კი, თუ კავშირი არსებობს. წარმატებისთვის ორივე უნდა შეკეთდეს."
+        },
+        "kk": {
+            "title": "Osaka Intranet қол жетпейді",
+            "story": "Osaka офисінің қызметкерлері PC-Sales (Токиодан) Intranet-01-де орналастырылған интранет бетін ашай алмайтынын есепке салынады. Мәселе бүгін таңнан бері сақталып келеді және ешкім оны түсіндіре алмайды.",
+            "objective": "PC-Sales-тан Intranet-01-ге дейін HTTP GET сұрауын қайта құру, осылайша ол жауап алсын.",
+            "hints": [
+                "PC-Sales-тан路径 ізі арқылы өтіңіз: ол Router-Osaka-дан өтіп кете алмайды және Router-Osaka мен Switch-Osaka арасындағы байланыс мүлде белсенді емес.",
+                "Router-Osaka-да 10.0.5.0 желісіне қол жеткізу үшін жазба жоқ, сондықтан ол қайту трафигін тастап салады; сондай-ақ Router-Osaka мен Switch-Osaka арасындағы кабель ажыратылған сияқты, бұл жолды үзіп тастайды.",
+                "Router-Osaka-да статикалық маршрут 10.0.5.0/255.255.255.0 үшін 10.0.25.1 арқылы порт 0-де қосыңыз және Router-Osaka мен Switch-Osaka арасына кабель қосыңыз."
+            ],
+            "explanation": "Қашықтағы Server-ге қол жету үшін физикалық жол да, жол бойындағы әр маршрутизатордың маршруттау жазбасы да қажет. Жоғалған кабель байланысты толығымен үзіп салады, ал жоғалған маршрут маршрутизаторға байланыс болса да қайту трафигін тастап сала салуға мүмкіндік береді. Қосылым сәтті болу үшін екеуін де түзету қажет."
+        },
+        "km": {
+            "title": "Osaka Intranet មិនអាចឈានដល់",
+            "story": "បុគ្គលិកនៃការិយាល័យ Osaka របាយការណ៍ថា PC-Sales ពីលោក Tokyo មិនអាចបើកទំព័រ intranet ដែលបង្កើតលើ Intranet-01 ទេ។ បញ្ហាបានកើតឡើងម៉ាង​ល្ងាច ដំបូង ហើយគ្មាននរណាអាចពន្យល់ថាហេតុអ្វីទេ។",
+            "objective": "ស្ដារលម HTTP GET ពី PC-Sales ទៅ Intranet-01 ដើម្បីឱ្យវាទទួលបានការឆ្លើយ។",
+            "hints": [
+                "តាមឡើងផ្លូវពី PC-Sales៖ វាមិនដែលឆ្លងកាត់ Router-Osaka ឡើយ ហើយចំណងភ្ជាប់រវាង Router-Osaka និង Switch-Osaka មិនបង្ហាញសកម្មភាពទាំងអស់ឡើយ។",
+                "Router-Osaka មិនមាន entry សម្រាប់ការទៅដល់បណ្ដាញ 10.0.5.0 ដូច្នេះវាបោះចោលចរាចរណ៍ឆ្លើយតប; ក៏ដូចជាខ្សែកាប់រវាង Router-Osaka និង Switch-Osaka ហាក់ដូចជាកាត់断 ដែលកាត់ផ្ដាច់ផ្លូវ។",
+                "នៅលើ Router-Osaka បន្ថែមផ្លូវ statique ទៅ 10.0.5.0/255.255.255.0 ឆ្លងកាត់ 10.0.25.1 នៅលេខច្រក 0 ហើយភ្ជាប់ខ្សែកាប់រវាង Router-Osaka និង Switch-Osaka។"
+            ],
+            "explanation": "ដើម្បីឈានដល់ Server ឆ្ងាយ ត្រូវការទាំងផ្លូវរូបវន្ត និង entry នាំផ្លូវលើ router នីមួយៗតាមបណ្តាញ។ ខ្សែកាប់ដែលបាត់បង់ផ្ដាច់ជ្ជ ពេញលេញ ខណៈពេលដែល ផ្លូវដែលបាត់បង់អនុញ្ញាតឱ្យ router បោះចោលចរាចរណ៍ឆ្លើយតប ទោះបីជាមានលីងក៍ដែរ។ ទាំងពីរត្រូវតែកែលម្អ ដើម្បីឱ្យការតភ្ជាប់ទទួលបានជោគជ័យ។"
+        },
+        "ky": {
+            "title": "Osaka Intranet жетпи",
+            "story": "Osaka офисындагы кызматкерлер Токиодогу PC-Sales компьютери Intranet-01 сервери аркылуу интранет барагын ачалай албай жатканын билдирүүчүлөр. Көйгөй буттаңдан баштап сакталып жатат жана эч ким мунун себебин түшүндүрө албайт.",
+            "objective": "PC-Sales компьютеринен Intranet-01 серверине HTTP GET жөндөмүн калыбына келтирип, жооп алуу керек.",
+            "hints": [
+                "PC-Sales компьютеринен маршрутту туңалоо: ал эч качан Router-Osaka өтпөй калат, жана Router-Osaka менен Switch-Osaka ортосундагы байланыш эч кандай активтүүлүк көрсөтпөйт.",
+                "Router-Osaka сервери 10.0.5.0 тармакка жетишүүнүн жазылышы жок, ошондуктан жооп трафигин четтетет; ошондой эле Router-Osaka менен Switch-Osaka ортосундагы кабель өзүлүп кеткен сыяктуу көрүнөт.",
+                "Router-Osaka серверине 10.0.5.0/255.255.255.0 тармакка статиялык маршрут кошуу (Кийинки түйүн 10.0.25.1, Порт номери 0 аркылуу), жана Router-Osaka менен Switch-Osaka ортосундагы кабелди туташтыруу."
+            ],
+            "explanation": "Алыстан сервергe жетүүнүн үчүн физикалык жол жана маршруттун ар бир Router боюнча жазылышы керек. Кабельдин жоктугу байланышты толугу менен үзүп беришет, ал эми маршруттун жоктугу Router өнүмүн чечесе да, байланыш каналы болсо да, жооп трафигин четтөтүүгө мүмкүндүк берет. Туташтырылыштын ийгиликки болушу үчүн экөөнү тең оңдоо керек."
+        },
+        "lo": {
+            "title": "Osaka Intranet ບໍ່ສາມາດເຂົ້າເຖິງໄດ້",
+            "story": "ພະນັກງານຢູ່ສາຍງານ Osaka ລາຍງານວ່າ PC-Sales ຈາກ Tokyo ບໍ່ສາມາດເປີດຫນ້າ intranet ທີ່ຈັດໂຮດຢູ່ Intranet-01 ໄດ້. ບັນຫາດັ່ງກ່າວໄດ້ດໍາເນີນມາຕັ້ງແຕ່ເຊົ້າວານີ້ ແລະບໍ່ມີໃຜສາມາດອະທິບາຍເຫດຜົນໄດ້.",
+            "objective": "ກູ້ຄືນ HTTP GET ຈາກ PC-Sales ໄປ Intranet-01 ເພື່ອໃຫ້ມັນໄດ້ຮັບການຕອບສະຫນອງ.",
+            "hints": [
+                "ติดຕາມເສັ້ນທາງຈາກ PC-Sales: ມັນບໍ່ເຄີຍເກີນ Router-Osaka, ແລະ link ລະຫວ່າງ Router-Osaka ແລະ Switch-Osaka ບໍ່ມີກິດຈະກໍາໃດໆ.",
+                "Router-Osaka ບໍ່ມີບັນທຶກໃດໆສໍາລັບການຫາກ 10.0.5.0 tarmak, ດັ່ງນັ້ນມັນຈຶ່ງຍົກເລີກ traffic ຕອບສະຫນອງ; ແລະ cable ລະຫວ່າງ Router-Osaka ແລະ Switch-Osaka ປາກົດວ່າຕັດອອກ.",
+                "ເພີ່ມ static route ໃຫ້ 10.0.5.0/255.255.255.0 ໂດຍ 10.0.25.1 ໃນ ໝາຍເລກພອດ 0 ເທິງ Router-Osaka, ແລະເຊື່ອມ cable ລະຫວ່າງ Router-Osaka ແລະ Switch-Osaka."
+            ],
+            "explanation": "ເພື່ອເຂົ້າເຖິງ server ໄກ ຕ້ອງມີທຳທາງກາຍະພາບ ແລະ routing entry ເທິງທຸກ ໆ Router ທາງເສັ້ນ. ສາຍເສຍຫາຍ ເສຍລາຍ link ທັງໝົດ, ໃນຂະນະທີ່ route ທີ່ຂາດ ໃຫ້ router ຍົກເລີກ return traffic ແມ່ນ ຖ້າ link ມີ. ຕ້ອງແກ້ໄຂທັງສອງຢ່າງເພື່ອທີ່ການເຊື່ອມຕໍ່ຈະສໍາເລັດ."
+        },
+        "lt": {
+            "title": "Osaka Intranet nepasiekiama",
+            "story": "Osaka biuro personalas praneša, kad PC-Sales iš Tokijo negali atidaryti intraneto puslapio, kuris hostinamas Intranet-01. Ši problema tęsiasi nuo šios ryto ir niekas negali paaiškinti, kodėl taip yra.",
+            "objective": "Atkurti HTTP GET iš PC-Sales į Intranet-01, kad ji gautų atsakymą.",
+            "hints": [
+                "Sekite kelią iš PC-Sales: jis niekada nepereina per Router-Osaka, ir ryšys tarp Router-Osaka ir Switch-Osaka nerodo jokios veiklos.",
+                "Router-Osaka neturi jokio įrašo 10.0.5.0 tinklui pasiekti, todėl jis atmeta atsakymo srautą; taip pat kabelis tarp Router-Osaka ir Switch-Osaka atrodo atjungtas, nutraukdamas kelią.",
+                "Router-Osaka pridėkite statinę maršrutą į 10.0.5.0/255.255.255.0 per 10.0.25.1, prievado numeris 0, ir prijunkite kabelį tarp Router-Osaka ir Switch-Osaka."
+            ],
+            "explanation": "Norint pasiekti nuotolinį serverį, reikalinga tiek fizinė kelio, tiek maršrutavimo įrašas kiekviename kelyje esančiame routeryje. Trūkstamas kabelis visiškai nutraukia ryšį, o trūkstamas maršrutas leidžia routeriui atmesti atsakymo srautą net jei ryšys yra. Abu turi būti pataisyti norint, kad ryšys būtų sėkmingas."
+        },
+        "lv": {
+            "title": "Osaka Intranet nav pieejama",
+            "story": "Osaka biroja darbinieki ziņo, ka PC-Sales no Tokijas nevar atvērt intraneta lapu, kura mitināta Intranet-01. Šī problēma pastāv kopš šī rīta, un neviens nevar izskaidrot, kāpēc.",
+            "objective": "Atjaunot HTTP GET no PC-Sales uz Intranet-01, lai tas saņemtu atbildi.",
+            "hints": [
+                "Izsekojiet ceļu no PC-Sales: tas nekad nepāriet cauri Router-Osaka, un savienojums starp Router-Osaka un Switch-Osaka nerāda nekādu aktivitāti.",
+                "Router-Osaka nav nevienas ieraksta 10.0.5.0 tīkla sasniedzanai, tāpēc tas atmeta atbildes trafiku; arī kabelis starp Router-Osaka un Switch-Osaka izskatās atvienots, pārraujaot ceļu.",
+                "Router-Osaka pievienojiet statiskos maršrutus uz 10.0.5.0/255.255.255.0 ar Nākamais lēciens 10.0.25.1, Porta numurs 0, un savienojiet kabeli starp Router-Osaka un Switch-Osaka."
+            ],
+            "explanation": "Lai sasniegutu attālo serveri, nepieciešams gan fiziskais ceļš, gan maršrutēšanas ieraksts katrā routerī uz ceļa. Trūkstošs kabelis pilnībā pārrauj savienojumu, bet trūkstošs maršruts ļauj routerim atmest atgriešanās trafiku pat tad, ja savienojums pastāv. Abi ir jāuzskar, lai savienojums būtu sekmīgs."
+        },
+        "mk": {
+            "title": "Осака Интранет недостижно",
+            "story": "Вработеници во канцеларијата во Осака пријават дека PC-Sales во Токио не може да го отвори интранет страната хостирана на Intranet-01. Проблемот постои од утро и никој не може да објасни зошто.",
+            "objective": "Обновете HTTP GET од PC-Sales до Intranet-01 така што ќе добие одговор.",
+            "hints": [
+                "Проследете ја патеката од PC-Sales: никогаш не поминува Router-Osaka, а врската помеѓу Router-Osaka и Switch-Osaka не покажува активност.",
+                "Router-Osaka нема запис за достигнување на мрежата 10.0.5.0, па го отфрла одговор трафикот; исто така, кабелот помеѓу Router-Osaka и Switch-Osaka изгледа исклучен, прекинувајќи ја патеката.",
+                "На Router-Osaka додајте статична рута до 10.0.5.0/255.255.255.0 преку 10.0.25.1 на број на порта 0, и поврзете кабел помеѓу Router-Osaka и Switch-Osaka."
+            ],
+            "explanation": "За да достигнете далечински сервер, потребни се и физичка патека и рутирачки запис на секој router по патеката. Отсутниот кабел целосно ја прекинува врската, додека отсутниот запис овозможува router да го отфрли повратниот трафик дури и ако врската постои. И двете мора да се поправат за успешна врска."
+        },
+        "ml": {
+            "title": "ഓസാക ഇന്‍ട്രാനെറ്റ് എത്തിച്ചേരാനാകാത്തത്",
+            "story": "ഓസാക ഓഫീസിലെ ജീവനക്കാർ റിപോർട്ട് ചെയ്യുന്നത് ടോക്കിയോയിലെ PC-Sales Intranet-01 ൽ ഹോസ്റ്റ് ചെയ്തിരിക്കുന്ന ഇന്‍ട്രാനെറ്റ് പേജ് തുറക്കാൻ കഴിയാത്തതാണ്. പ്രശ്നം ഈ പ്രഭാതത്തിൽ നിന്ന് നിലനിൽക്കുന്നുണ്ട്, കാരണം ആരും വിശദീകരിക്കാൻ കഴിയുന്നില്ല.",
+            "objective": "PC-Sales ൽ നിന്ന് Intranet-01 ലേക്കുള്ള HTTP GET പുനഃസ്ഥാപിച്ച് അത് പ്രതികരണം സ്വീകരിക്കുന്നത് ഉറപ്പാക്കുക.",
+            "hints": [
+                "PC-Sales ൽ നിന്നുള്ള പാത പിന്തുടരുക: അത് Router-Osaka കടന്ന് പോകുന്നില്ല, കൂടാതെ Router-Osaka നും Switch-Osaka നും ഇടയിലുള്ള ലിങ്ക് ഒരു കാര്യവും കാണിക്കുന്നില്ല.",
+                "Router-Osaka ന് 10.0.5.0 നെറ്റ്‌വർക്കിലേക്ക് എത്തിച്ചേരാനുള്ള എന്ട്രി ില്ല, അതിനാൽ അത് മടങ്ങാനുള്ള ട്രാഫിക് നിരസിക്കുന്നു; കൂടാതെ, Router-Osaka നും Switch-Osaka നും ഇടയിലുള്ള കേബിൾ വിച്ഛേദിതമായി കാണപ്പെടുന്നു, ഇത് പാത തടയുന്നു.",
+                "Router-Osaka ൽ 10.0.5.0/255.255.255.0 സൾനെറ്റിലേക്കുള്ള സ്റ്റാറ്റിക് റൂട്ട് ജോഡി നെക്സ്റ്റ് ഹോപ്പ് 10.0.25.1, പോർട്ട് നമ്പർ 0 എന്നാണ് ചേർക്കുക, കൂടാതെ Router-Osaka നും Switch-Osaka നും ഇടയിൽ കേബിൾ ബന്ധിപ്പിക്കുക."
+            ],
+            "explanation": "ദൂരെയുള്ള സെർവറിലെത്തിച്ചേരാൻ ഭൌതിക പാതയും പാതയ്ക്കൊപ്പമുള്ള ഓരോ router നിലയിലും ഒരു റൂട്ടിംഗ് എന്ട്രിയും ആവശ്യമാണ്. കാണാതെ പോയ കേബിൾ ബന്ധം പൂർണ്ണമായി വിച്ഛേദിക്കുന്നു, എന്നാൽ കാണാതെ പോയ റൂട്ട് ഒരു router എഴുത്തെയ്യ്ഞ്ജോ പാത നിലനിൽക്കുന്നുണ്ടെങ്കിലും മടങ്ങാനുള്ള ട്രാഫിക് നിരസിക്കാൻ അനുവദിക്കുന്നു. സംയോജനം വിജയമാകാൻ രണ്ടും തിരുത്തണം."
+        },
+        "mn": {
+            "title": "Осака интранет хүрэх боломжгүй",
+            "story": "Осака офисын ажилтнууд токиогийн PC-Sales Intranet-01 дээр байрлалтай интранет хуудсыг нээх чадваргүй байгаа гэж мэдээлж байна. Асуудал өнөө өглөөнөөс үргэлжилж байгаа бөгөөд хэн нь ч тайлбарлаж чадахгүй байна.",
+            "objective": "PC-Sales аас Intranet-01 хүртэл HTTP GET сэргээж, хариу авахыг баталгаажуулна уу.",
+            "hints": [
+                "PC-Sales аас замыг хөтөлөх: энэ нь хэзээ ч Router-Osaka ийг даваад урсахгүй, мөн Router-Osaka ба Switch-Osaka хоорондох холбоо огт идэвхтэй байхгүй байна.",
+                "Router-Osaka 10.0.5.0 сүлжээнд хүрэх оруулга байхгүй бөгөөд буцах урсгалыг хаясан, мөн Router-Osaka ба Switch-Osaka хоорондох кабель салсан мэт харагдаж байгаа нь замыг тасалдуулж байна.",
+                "Router-Osaka дээр хүлээн авагч сүлжээ 10.0.5.0/255.255.255.0 сүлжээний статик маршрут нэмнэ ү, дараачийн үсрэлт 10.0.25.1, портын дугаар 0, мөн Router-Osaka ба Switch-Osaka хоорондох кабель холбоно."
+            ],
+            "explanation": "Алсын сервер хүрэхийн тулд физик зам болон замын дагуу байрлалтай сүлжээдэх бүрэн оруулга шаардлагатай. Дутуу кабель холбоог бүрмөсөн таслан даватгаж, дутуу маршрут холбоо байгаа ч гэсэн сүлжээдэх буцах урсгалыг хаясан. Холболт амжилттай болохын тулд аль алиныг нь засах шаардлагатай."
+        },
+        "mr": {
+            "title": "ओसाका इंट्रानेट अपहुंचायोग्य",
+            "story": "ओसाका कार्यालयातील कर्मचाऱ्यांनी अहवाल दिलेले आहे की टोक्यो मधील PC-Sales Intranet-01 वर होस्ट केलेले इंट्रानेट पृष्ठ उघडू शकत नाही. हा समस्या आज सकाळपासून सुरू आहे आणि कोणीही याचे कारण सांगू शकत नाहीत.",
+            "objective": "PC-Sales कडून Intranet-01 पर्यंत HTTP GET पुनः स्थापित करा जेणेकरून तो प्रतिसाद प्राप्त करेल.",
+            "hints": [
+                "PC-Sales कडून मार्ग शोधा: तो Router-Osaka ला कधीही ओलांडत नाही आणि Router-Osaka आणि Switch-Osaka यामधील लिंक कोणतीही क्रिया दाखवत नाही.",
+                "Router-Osaka ला 10.0.5.0 नेटवर्कपर्यंत पोहोचण्यासाठी कोणतीही एंट्री नाही, त्यामुळे ते परत येणारे ट्रॅफिक सोडून देते; तसेच Router-Osaka आणि Switch-Osaka यामधील केबल डिस्कनेक्ट दिसते, मार्ग तोडते.",
+                "Router-Osaka वर 10.0.5.0/255.255.255.0 साठी स्टॅटिक राउट जोडा - नेक्स्ट हॉप 10.0.25.1, पोर्ट क्रमांक 0 सह, आणि Router-Osaka आणि Switch-Osaka यामधील केबल जोडा."
+            ],
+            "explanation": "दूरस्थ सर्व्हरवर पोहोचण्यासाठी शारीरिक मार्ग आणि मार्गावरील प्रत्येक सूलीवरचा राउटिंग एंट्री दोन्ही आवश्यक आहेत. हरवलेली केबल दुवा पूर्णपणे तोडते, तर हरवलेला राउट एका सूलीचे परत येणारे ट्रॅफिक फेकून देते जरी दुवा अस्तित्वात असेल. संयोजन यशस्वी होण्यासाठी दोन्ही निश्चित करणे आवश्यक आहे."
+        },
+        "ms": {
+            "title": "Intranet Osaka Tidak Dapat Dicapai",
+            "story": "Staf di pejabat Osaka melaporkan bahwa PC-Sales di Tokyo tidak dapat membuka halaman intranet yang dihosting di Intranet-01. Masalah ini telah berlangsung sejak pagi ini dan tidak ada yang dapat menjelaskan alasannya.",
+            "objective": "Pulihkan HTTP GET dari PC-Sales ke Intranet-01 agar menerima respons.",
+            "hints": [
+                "Lacak jalur dari PC-Sales: ia tidak pernah melewati Router-Osaka, dan tautan antara Router-Osaka dan Switch-Osaka tidak menunjukkan aktivitas sama sekali.",
+                "Router-Osaka tidak memiliki entri untuk menjangkau jaringan 10.0.5.0, jadi ia membuang lalu lintas balasan; juga kabel antara Router-Osaka dan Switch-Osaka terlihat terputus, memutuskan jalur.",
+                "Pada Router-Osaka tambahkan rute statis ke 10.0.5.0/255.255.255.0 melalui lompatan seterusnya 10.0.25.1 pada nombor port 0, dan sambungkan kabel antara Router-Osaka dan Switch-Osaka."
+            ],
+            "explanation": "Menjangkau server jarak jauh memerlukan jalur fisik dan entri penghalaan pada setiap Router di sepanjang jalan. Kabel yang hilang memutus tautan sepenuhnya, sementara rute yang hilang memungkinkan Router membuang lalu lintas kembali meskipun tautan ada. Keduanya harus diperbaiki untuk koneksi berhasil."
+        },
+        "my": {
+            "title": "Osaka Intranet မရောက်သော်သည်",
+            "story": "Tokyo ရှိ PC-Sales သည် Intranet-01 တွင်ရှိသည့် Intranet စာမျက်နှာကိုဖွင့်၍မရသည်ဟု Osaka ရုံးခွဲ၏ कর্မچারীများကြီးပြင်းစွာအစီရင်ခံနေကြသည်။ ဤအခက်အခဲသည်ယနေ့မနက်ပိုင်းမှစ၍ရှိနေပြီးအဘယ်ကြောင့်ဖြစ်သည်ကိုမည်သည့်အရပ်မှ်မသိသည်။",
+            "objective": "PC-Sales မှ Intranet-01 သို့ HTTP GET ကိုအသစ်လုပ်ဆောင်ပြီးတုံ့ပြန်တုံ့ဆိုချက်ရရှိစေရန်။",
+            "hints": [
+                "PC-Sales မှလမ်းကြောင်းကိုခြေရာခံပါ - Router-Osaka အဝေးမဆန့်သည့်အနိမ့်တွင်အခါခန့်မေးမှသည်၊ Router-Osaka နှင့် Switch-Osaka အကြားဆက်သွယ်ချက်သည်လုံးဝလှုပ်ရှားမှုမည်သည့်ကမ်းျမ်းမျ။",
+                "Router-Osaka သည် 10.0.5.0 ကွန်ရက်သို့ရောက်ရှိရန်ထည့်သွင်းမှုမည်သည့်ကမ်းျမ်းမျ။ ထို့ကြောင့်တုံ့ပြန်တုံ့ဆိုချက်အပိုင်းခွဲများကိုဖယ်ရှားပစ်သည်။ တစ်ပါးတစ်ဖက်အနေဖြင့် Router-Osaka နှင့် Switch-Osaka အကြားကေဘယ်သည်အဆုံးသတ်ခံနေသည်ဖြစ်သောကြောင့်လမ်းကြောင်းကိုအဆုံးသတ်ခံနေသည်။",
+                "Router-Osaka တွင်ရှေ့သို့သွားရမည့်ကွန်ရက် 10.0.5.0/255.255.255.0 အတွက်အစီရင်ခံ NeхtHop 10.0.25.1 နှင့် Port 0 အတွက်အစီရင်ခံပြည့်ဖြည့်မှုထည့်သွင်းသည်။ ထို့ပြီးနောက်သည် Router-Osaka နှင့် Switch-Osaka အကြားကေဘယ်ကိုချိတ်ဆက်သည်။"
+            ],
+            "explanation": "ဆီးလက်ခံသူ Server သို့ရောက်ရှိရန်အတွက်ရုပ်ပိုင်းဆိုင်ရာလမ်းကြောင်းနှင့်လမ်းကြောင်းအလယ်ရှိ Router တစ်ခုစီအပေါ်ရှိအစီရင်ခံမှုအနည်းဆုံးတစ်ခုပြည့်ဖြည့်မှုမှီခိုနေသည်။ ကေဘယ်အဆုံးသတ်သည်ချိတ်ဆက်မှုကိုအားလုံးအဆုံးသတ်ခံစေနိုင်သည်။ အစီရင်ခံမှုအနည်းဆုံးတစ်ခုဆုံးရှုံးခြင်းသည်ချိတ်ဆက်မှုရှိသည့်တစ်ဖက်အနေဖြင့်ရုပ်ပိုင်းဆိုင်ရာချိတ်ဆက်မှုဆုံးရှုံးခြင်းခွင့်ပြုစေနိုင်သည်။ ချိတ်ဆက်မှုအောင်မြင်စေရန်နှင့်ပြည့်ဖြည့်မှုနှင့်အစီရင်ခံမှုအနည်းဆုံးတစ်ခုပြည့်ဖြည့်မှုကိုဆန္ဒတူအစီရင်ခံမှုအနည်းဆုံးတစ်ခုပြည့်ဖြည့်မှုပြည့်ဖြည့်မှုကိုဆန္ဒတူ။"
+        },
+        "ne": {
+            "title": "Osaka Intranet अप्रतिक्रिया",
+            "story": "Tokyo मा रहेको PC-Sales ले Intranet-01 मा होस्ट गरिएको intranet पृष्ठ खोल्न सक्दैन भनी Osaka कार्यालयका कर्मचारीहरुले रिपोर्ट गरेका छन्। यो समस्या आज बिहान देखि जारी छ र कसैले पनि यो किन भएको हो भनी बुझाउन सक्दैनन्।",
+            "objective": "PC-Sales बाट Intranet-01 मा HTTP GET लाई पुनर्स्थापना गर्नुहोस् ताकि यसले प्रतिक्रिया पायो।",
+            "hints": [
+                "PC-Sales बाट पथ ट्रेस गर्नुहोस्: यो Router-Osaka को परे कहिले पनि जाँदैन र Router-Osaka र Switch-Osaka को बीच लिङ्कले कुनै पनि गतिविधि देखाउँदैन।",
+                "Router-Osaka मा 10.0.5.0 नेटवर्क तक पुग्ने कुनै प्रविष्टि छैन, त्यसैले यसले रिप्लाई ट्राफिक त्याग गर्छ; साथै Router-Osaka र Switch-Osaka को बीचको केबल अलग-अलग देखिन्छ, जसले पथ काट्छ।",
+                "Router-Osaka मा गन्तव्य नेटवर्क 10.0.5.0/255.255.255.0 को लागि नेक्स्ट हप 10.0.25.1 र पोर्ट नम्बर 0 सहित एक स्थिर ルート जोड्नुहोस्, र Router-Osaka र Switch-Osaka को बीच एक केबल जोड्नुहोस्।"
+            ],
+            "explanation": "दूरदराजको सर्भरमा पुग्न भौतिक पथ र मार्गको प्रत्येक राउटरमा राउटिङ प्रविष्टि दुवै आवश्यक छ। अनुपलब्ध केबलले लिङ्कलाई पूर्णतः तोडिदिन्छ, जबकि अनुपलब्ध ルट एक राउटरलाई फिर्ती ट्राफिक त्याग गर्न दिन्छ भले पनि लिङ्क अस्तित्वमा छ। जडान सफल होसुन भनी दुवैलाई ठीक गरिनु पर्छ।"
+        },
+        "nl": {
+            "title": "Osaka Intranet bereikbaar",
+            "story": "Medewerkers op het Osaka-kantoor rapporteren dat PC-Sales in Tokyo de intranetpagina die op Intranet-01 wordt gehost niet kan openen. Dit probleem bestaat al sinds vanochtend en niemand kan uitleggen waarom.",
+            "objective": "Herstel een HTTP GET van PC-Sales naar Intranet-01 zodat het een antwoord ontvangt.",
+            "hints": [
+                "Trace het pad van PC-Sales: het komt niet voorbij Router-Osaka en de verbinding tussen Router-Osaka en Switch-Osaka toont helemaal geen activiteit.",
+                "Router-Osaka heeft geen vermelding voor het bereiken van het netwerk 10.0.5.0, dus het verwijdert het antwoordverkeer; bovendien lijkt de kabel tussen Router-Osaka en Switch-Osaka verbroken, wat het pad onderbreekt.",
+                "Voeg op Router-Osaka een statische route toe naar Doelnetwerk 10.0.5.0/255.255.255.0 via 10.0.25.1 op Poortnummer 0, en verbind een kabel tussen Router-Osaka en Switch-Osaka."
+            ],
+            "explanation": "Om een remote server te bereiken zijn zowel een fysiek pad als een routeringsvermelding op elke router onderweg nodig. Een ontbrekende kabel verbreekt de verbinding volledig, terwijl een ontbrekende route een router in staat stelt retourverkeer te verwijderen zelfs als de verbinding bestaat. Beide moeten worden opgelost voor een succesvolle verbinding."
+        },
+        "no": {
+            "title": "Osaka Intranet nåes ikke",
+            "story": "Personalet på Osaka-kontoret melder at PC-Sales i Tokyo ikke kan åpne intranetsiden som ligger på Intranet-01. Problemet har vedvart siden i morges og ingen kan forklare hvorfor.",
+            "objective": "Gjenopprett en HTTP GET fra PC-Sales til Intranet-01 slik at den mottar et svar.",
+            "hints": [
+                "Spor stien fra PC-Sales: den kommer aldri forbi Router-Osaka, og koblingen mellom Router-Osaka og Switch-Osaka viser ingen aktivitet i det hele tatt.",
+                "Router-Osaka har ingen oppføring for å nå nettverket 10.0.5.0, så det forkaster returtrafikken; også kabelen mellom Router-Osaka og Switch-Osaka ser ut til å være koblet fra, noe som kutter stien.",
+                "Legg til en statisk rute på Router-Osaka til Målnettverk 10.0.5.0/255.255.255.0 via 10.0.25.1 på Portnummer 0, og koble til en kabel mellom Router-Osaka og Switch-Osaka."
+            ],
+            "explanation": "For å nå en ekstern server trengs både en fysisk sti og en ruteoppsett på hver router underveis. En manglende kabel bryter koblingen helt, mens en manglende rute lar en router forkaste returtrafikk selv om koblingen finnes. Begge må repareres for at tilkoblingen skal lykkes."
+        },
+        "or": {
+            "title": "Osaka Intranet ପହଂଚିବା ନୁହେଁ",
+            "story": "Osaka ଅଫିସର କର୍ମଚାରୀମାନେ ରିପୋର୍ଟ କରୁଛନ୍ତି ଯେ Tokyo ରେ ରହିଥିବା PC-Sales Intranet-01 ରେ ହୋଷ୍ଟ କରାଯାଇଥିବା ଇନ୍ଟ୍ରାନେଟ ପୃଷ୍ଠା ଖୋଲିପାରିବ ନାହିଁ। ଏହି ସମସ୍ୟା ଆଜ ସକାଳ ଠାରୁ ଜାରି ରହିଛି ଏବଂ କେହି ଏହା କାହିଁକି ଘଟିଛି ତାହା ବୁଝାଇପାରିବ ନାହିଁ।",
+            "objective": "PC-Sales ରୁ Intranet-01 କୁ HTTP GET ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ଯାହାଫଳରେ ଏହା ଏକ ପ୍ରତିକ୍ରିୟା ପ୍ରାପ୍ତ କରେ।",
+            "hints": [
+                "PC-Sales ରୁ ପଥ ଟ୍ରେସ କରନ୍ତୁ: ଏହା Router-Osaka କୁ ଅତିକ୍ରମ କରିବ ନାହିଁ, ଏବଂ Router-Osaka ଏବଂ Switch-Osaka ମଧ୍ୟରେ ଥିବା ଲିଙ୍କ କୌଣସି ବିକ୍ରିୟା ଦେଖାଏ ନାହିଁ।",
+                "Router-Osaka ରେ 10.0.5.0 ନେଟୱର୍କ ପ୍ରାପ୍ତ କରିବାର ଆଦ୍ନ୍ତ ନୁହେଁ, ତେଣୁ ଏହା ରିପ୍ଲାଇ ଟ୍ରାଫିକ୍ ପ୍ରତ୍ୟାଖ୍ୟାନ କରେ; ଏବଂ Router-Osaka ଏବଂ Switch-Osaka ମଧ୍ୟରେ ଥିବା କେବଲ୍ ବିଚ୍ଛିନ୍ନ ଦେଖାଯାଉଛି, ଯାହା ପଥକୁ ବାଧା ଦେଇଛି।",
+                "Router-Osaka ରେ ଗନ୍ତବ୍ୟ ନେଟୱର୍କ 10.0.5.0/255.255.255.0 ର ଏକ ସ୍ଥିର ରାଉଟ୍ ଯୋଗ କରନ୍ତୁ ନେକ୍ସଟ ହପ୍ 10.0.25.1 ଏବଂ ପୋର୍ଟ ନମ୍ବର 0 ମାଧ୍ୟମରେ, ଏବଂ Router-Osaka ଏବଂ Switch-Osaka ମଧ୍ୟରେ ଏକ କେବଲ୍ ସଂଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ ରିମୋଟ ସର୍ଭରକୁ ପହଂଚିବା ପାଇଁ ଭୌତିକ ପଥ ଏବଂ ମାର୍ଗରେ ଥିବା ପ୍ରତ୍ୟେକ ରାଉଟରେ ଏକ ରାଉଟିଂ ଏଣ୍ଟ୍ରି ଉଭୟ ଆବଶ୍ୟକ। ଏକ ହାରିଯାଇଥିବା କେବଲ୍ ଲିଙ୍କକୁ ସମ୍ପୂର୍ଣ୍ଣରୂପେ ବାଧାଗ୍ରସ୍ତ କରେ, ଯେତେବେଳେ ଏକ ହାରିଯାଇଥିବା ରାଉଟ୍ ଏକ ରାଉଟରକୁ ରିଟର୍ନ ଟ୍ରାଫିକ୍ ପ୍ରତ୍ୟାଖ୍ୟାନ କରିବାକୁ ଦେଏ ଯଦିଓ ଲିଙ୍କ ବିଦ୍ୟମାନ ରହେ। ସଂଯୋଗ ସଫଳ ହୋଇବା ପାଇଁ ଉଭୟକୁ ଠିକ୍ କରିବା ଆବଶ୍ୟକ।"
+        },
+        "pa": {
+            "title": "Osaka Intranet ਬੰਦ ਹੋਈ ਹੈ",
+            "story": "Osaka ਦਫ਼ਤਰ ਦੇ ਸਟਾਫ ਨੇ ਰਿਪੋਰਟ ਕਿਆ ਹੈ ਕਿ Tokyo ਵਿੱਚ PC-Sales Intranet-01 ਉੱਤੇ ਮੇਜ਼ਬਾਨੀ ਕਰਨ ਵਾਲੇ ਇਨਟਰਨੈਟ ਪੰਨੇ ਨੂੰ ਖੋਲ੍ਹ ਨਹੀਂ ਸਕਦੇ। ਇਹ ਮਸਲਾ ਅੱਜ ਸਵੇਰ ਤੋਂ ਬਣਿਆ ਹੈ ਅਤੇ ਕੋਈ ਵੀ ਇਸ ਦਾ ਕਾਰਣ ਨਹੀਂ ਦੱਸ ਸਕਦਾ।",
+            "objective": "PC-Sales ਤੋਂ Intranet-01 ਤੱਕ HTTP GET ਮੁੜ ਸਥਾਪਿਤ ਕਰੋ ਤਾਂ ਜੋ ਉਸ ਨੂੰ ਜਵਾਬ ਮਿਲੇ।",
+            "hints": [
+                "PC-Sales ਤੋਂ ਰਸਤਾ ਖੋਜੋ: ਇਹ Router-Osaka ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦਾ, ਅਤੇ Router-Osaka ਅਤੇ Switch-Osaka ਦੇ ਵਿਚਾਲੇ ਲਿੰਕ ਸੁੱਖ ਮੌਨ ਹੈ।",
+                "Router-Osaka ਕੋਲ 10.0.5.0 ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਕੋਈ ਪ੍ਰਵਿਸ਼ਟੀ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਇਹ ਜਵਾਬ ਟ੍ਰੈਫ਼ਿਕ ਖਤਮ ਕਰ ਦਿੰਦਾ ਹੈ; ਨਾਲ ਹੀ Router-Osaka ਅਤੇ Switch-Osaka ਦੇ ਵਿਚਾਲੇ ਕੇਬਲ ਖਿੰਡਾ ਪ੍ਰਤੀਤ ਹੁੰਦੀ ਹੈ, ਜੋ ਰਸਤਾ ਕੱਟ ਦਿੰਦੀ ਹੈ।",
+                "Router-Osaka ਤੇ 10.0.5.0/255.255.255.0 ਲਈ ਸਥਿਰ ਮਾਰਗ ਜੋੜੋ ਜਿਸ ਦਾ ਨੈਕਸਟ ਹੌਪ 10.0.25.1 ਪੋਰਟ ਨੰਬਰ 0 ਤੇ ਹੋ, ਅਤੇ Router-Osaka ਅਤੇ Switch-Osaka ਦੇ ਵਿਚਾਲੇ ਕੇਬਲ ਲਗਾਓ।"
+            ],
+            "explanation": "ਦੂਰ ਦੇ ਸਰਵਰ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਭੌਤਿਕ ਮਾਰਗ ਅਤੇ ਰਸਤੇ ਦੇ ਹਰੇਕ ਰਾऊਟਰ ਤੇ ਰਾऊਟਿੰਗ ਪ੍ਰਵਿਸ਼ਟੀ ਦੋਨੋਂ ਦੀ ਜ਼ਰੂਰਤ ਹੈ। ਗੁੰਮੀ ਹੋਈ ਕੇਬਲ ਲਿੰਕ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਖਿੰਡ ਦਿੰਦੀ ਹੈ, ਜਦਕਿ ਗੁੰਮੀ ਹੋਈ ਪ੍ਰਵਿਸ਼ਟੀ ਰਾऊਟਰ ਨੂੰ ਜਵਾਬ ਟ੍ਰੈਫ਼ਿਕ ਖਤਮ ਕਰ ਦਿੰਦੀ ਹੈ ਭਾਵੇਂ ਲਿੰਕ ਮੌਜੂਦ ਹੈ। ਕਨੈਕਸ਼ਨ ਕਮਿਆਬ ਹੋਣ ਲਈ ਦੋਨੋਂ ਠੀਕ ਕਰਨੇ ਪੜੋ।"
+        },
+        "pl": {
+            "title": "Intranet Osaka niedostępny",
+            "story": "Personel biura w Osace zgłasza, że PC-Sales w Tokio nie może otworzyć strony intranetowej hostowanej na Intranet-01. Problem utrzymuje się od tego ranka i nikt nie potrafi wyjaśnić przyczyny.",
+            "objective": "Przywróć HTTP GET z PC-Sales na Intranet-01, aby otrzymał odpowiedź.",
+            "hints": [
+                "Prześledzenie ścieżki z PC-Sales: nigdy nie przechodzi przez Router-Osaka, a łącze między Router-Osaka i Switch-Osaka wcale nie wykazuje aktywności.",
+                "Router-Osaka nie ma wpisu do sieci 10.0.5.0, więc odrzuca ruch zwrotny; również kabel między Router-Osaka i Switch-Osaka wydaje się być odłączony, przerywa ścieżkę.",
+                "Na Router-Osaka dodaj trasę statyczną do 10.0.5.0/255.255.255.0 przez 10.0.25.1 na porcie 0 i połącz kabel między Router-Osaka i Switch-Osaka."
+            ],
+            "explanation": "Aby dotrzeć do serwera zdalnego, wymagana jest zarówno fizyczna ścieżka, jak i wpis routingu na każdym routerze na trasie. Brakujący kabel całkowicie przerywa łącze, podczas gdy brakujący wpis pozwala routerowi odrzucić ruch zwrotny, nawet jeśli łącze istnieje. Aby połączenie się powiodło, obie kwestie muszą zostać naprawione."
+        },
+        "pt-PT": {
+            "title": "Intranet Osaka inacessível",
+            "story": "O pessoal do escritório de Osaka relata que o PC-Sales em Tóquio não consegue abrir a página de intranet alojada em Intranet-01. O problema persiste desde esta manhã e ninguém consegue explicar o motivo.",
+            "objective": "Restaure um GET HTTP de PC-Sales para Intranet-01 para que receba uma resposta.",
+            "hints": [
+                "Rastreie o caminho a partir de PC-Sales: nunca vai além de Router-Osaka e a ligação entre Router-Osaka e Switch-Osaka não mostra qualquer atividade.",
+                "Router-Osaka não tem uma entrada para alcançar a rede 10.0.5.0, pelo que descarta o tráfego de resposta; além disso, o cabo entre Router-Osaka e Switch-Osaka parece estar desligado, cortando o caminho.",
+                "Em Router-Osaka adicione uma rota estática para 10.0.5.0/255.255.255.0 via 10.0.25.1 na porta 0 e conecte um cabo entre Router-Osaka e Switch-Osaka."
+            ],
+            "explanation": "Alcançar um servidor remoto requer tanto um caminho físico como uma entrada de encaminhamento em cada router ao longo do percurso. Um cabo em falta interrompe completamente a ligação, enquanto uma entrada em falta permite que um router descarte o tráfego de retorno mesmo que a ligação exista. Ambos devem ser corrigidos para que a ligação tenha sucesso."
+        },
+        "rm": {
+            "title": "Intranet Osaka n'è betg accessibel",
+            "story": "Il persunal da l'uffizi d'Osaka rapporta che PC-Sales a Tokio na po betg avrir la pagina d'intranet sün Intranet-01. Il problem persista daspö stgamatg e nagina persuna po spiegiar la raschun.",
+            "objective": "Restaura ina dumonda HTTP GET da PC-Sales ad Intranet-01 pervi ch'ella retschaiva ina risposta.",
+            "hints": [
+                "Tracescha la via da PC-Sales: ella na va mai pli là da Router-Osaka, e la connexiun entre Router-Osaka e Switch-Osaka na mussa nagina activitad.",
+                "Router-Osaka n'ha nagina entrada per retschaiver la rait 10.0.5.0, pervi che descarta il traffic da risposta; era il cable entre Router-Osaka e Switch-Osaka para ne descunected, che curta la via.",
+                "Sün Router-Osaka agiünscha ina rota statica a 10.0.5.0/255.255.255.0 cun il next hop 10.0.25.1 sün port 0, e connectescha in cable entre Router-Osaka e Switch-Osaka."
+            ],
+            "explanation": "Per retschaiver in server distant duvra ina via fizicala e ina entrada da routing sin mintgamai ün router sin la via. In cable che mancha stoppa la connexiun cumplettamain, mentre che ina entrada che mancha permetta a ün router da discartar il traffic da resposta nemminas sch'ella exist. Ambas las duas chosas ston vegnir fixadas pervi che la connexiun funcziuna."
+        },
+        "ro": {
+            "title": "Intranet Osaka inaccesibil",
+            "story": "Personalul biroului din Osaka raportează că PC-Sales din Tokio nu poate deschide pagina intranet găzduită pe Intranet-01. Problema persistă din dimineața aceasta și nimeni nu poate explica motivul.",
+            "objective": "Restaurează o solicitare HTTP GET de la PC-Sales la Intranet-01 pentru a primi un răspuns.",
+            "hints": [
+                "Urmărind calea de la PC-Sales: nu trece niciodată dincolo de Router-Osaka, iar legătura dintre Router-Osaka și Switch-Osaka nu arată nicio activitate.",
+                "Router-Osaka nu are o intrare pentru a ajunge la rețeaua 10.0.5.0, deci elimină traficul de răspuns; și cablul dintre Router-Osaka și Switch-Osaka pare deconectat, tăind calea.",
+                "Pe Router-Osaka adaugă o rută statică la 10.0.5.0/255.255.255.0 via 10.0.25.1 pe portul 0 și conectează un cablu între Router-Osaka și Switch-Osaka."
+            ],
+            "explanation": "Accesarea unui server la distanță necesită atât o cale fizică cât și o intrare de rutare pe fiecare ruter de-a lungul drumului. Un cablu lipsă întrerupe complet legătura, în timp ce o intrare lipsă permite unui ruter să elimine traficul de răspuns chiar dacă legătura există. Ambele trebuie corectate pentru ca conexiunea să reușească."
+        },
+        "sk": {
+            "title": "Intranet Osaka je nedosažiteľný",
+            "story": "Zamestnanci z kancelárie Osaka nahlasujú, že PC-Sales v Tokiu nemôže otvoriť intranetovú stránku hostovanú na Intranet-01. Problém pretrváva od rána a nikto nevie vysvetliť, prečo.",
+            "objective": "Obnovte HTTP GET z PC-Sales na Intranet-01 tak, aby dostala odpoveď.",
+            "hints": [
+                "Sledovanie cesty z PC-Sales: nikdy neprejde ďalej ako Router-Osaka a medzi Router-Osaka a Switch-Osaka nie je žiadna aktivita.",
+                "Router-Osaka nemá záznam pre dosah siete 10.0.5.0, takže zahadzuje návratný prenos; tiež sa zdá, že kábel medzi Router-Osaka a Switch-Osaka je odpojený, čím prerušuje cestu.",
+                "Na Router-Osaka pridajte statickú Smerovacia tabuľka na 10.0.5.0/255.255.255.0 cez 10.0.25.1 na portu 0 a pripojte kábel medzi Router-Osaka a Switch-Osaka."
+            ],
+            "explanation": "Aby sme sa dostali k vzdialeným Server, potrebujeme fyzickú cestu a rýchlostný Smerovacia tabuľka na každom Router pozdĺž cesty. Chýbajúci kábel úplne prerušuje spojenie, kým chýbajúca Smerovacia tabuľka nechá Router zahodiť návratný prenos, aj keď spojenie existuje. Aby bolo spojenie úspešné, musia byť opravené obe položky."
+        },
+        "sl": {
+            "title": "Intranet Osaka je nedostopen",
+            "story": "Zaposleni iz urada Osaka poročajo, da PC-Sales v Tokiu ne more odpreti intranetne strani, ki se nahaja na Intranet-01. Težava traja že od jutra, nihče ne more pojasniti, zakaj.",
+            "objective": "Obnovite HTTP GET iz PC-Sales na Intranet-01, da bo prejela odgovor.",
+            "hints": [
+                "Sledite pot iz PC-Sales: nikoli ne preskoči prek Router-Osaka in med Router-Osaka ter Switch-Osaka sploh ni aktivnosti.",
+                "Router-Osaka nima vnosa za doseganje omrežja 10.0.5.0, zato zavrne povratni promet; tudi kabel med Router-Osaka in Switch-Osaka je videti nepovezan, kar prekine pot.",
+                "Na Router-Osaka dodajte statično usmerjevalno tabelo na 10.0.5.0/255.255.255.0 preko 10.0.25.1 na vratih 0 in povežite kabel med Router-Osaka in Switch-Osaka."
+            ],
+            "explanation": "Dostop do oddaljenega Strežnika zahteva tako fizično pot kot tudi vnos Usmerjevalne tabele na vsakem Router vzdolž poti. Manjkajoči kabel popolnoma prekine povezavo, medtem ko manjkajoča Usmerjevalna tabela omogoči Router, da zavrne povratni promet, tudi če povezava obstaja. Za uspešno povezavo morata biti oba popravljena."
+        },
+        "sq": {
+            "title": "Intranet Osaka është i paarritshëm",
+            "story": "Personeli nga zyrja e Osaka raporton se PC-Sales në Tokio nuk mund të hapë faqen intranet të hostuar në Intranet-01. Çështja ka qëndruar sejse këtë mëngjes dhe askush nuk mund të shpjegojë pse.",
+            "objective": "Rivendosni HTTP GET nga PC-Sales në Intranet-01 në mënyrë që të marrë një përgjigje.",
+            "hints": [
+                "Gjurmoni rrugën nga PC-Sales: nuk kalon kurrë përtej Router-Osaka dhe midis Router-Osaka dhe Switch-Osaka nuk ka fare aktiviteti.",
+                "Router-Osaka nuk ka shënim për të arritur rrjetin 10.0.5.0, pra heq poshtë trafikun e kthimit; gjithashtu kablli midis Router-Osaka dhe Switch-Osaka duket se është i shkëputur, duke e prerë rrugën.",
+                "Në Router-Osaka shtoni një Tabela e rrugëzimit statike në 10.0.5.0/255.255.255.0 përmes 10.0.25.1 në portin 0 dhe lidhni një kabel midis Router-Osaka dhe Switch-Osaka."
+            ],
+            "explanation": "Arritja e një Serveri të largët kërkon si një rrugë fizike ashtu edhe një shënim në Tabela e rrugëzimit në secilin Router përgjatë rrugës. Një kabel që mungon e thyeje lidhjen tërësisht, ndërsa një Tabela e rrugëzimit që mungon lejon një Router të hedhë poshtë trafikun e kthimit edhe nëse lidhja ekziston. Të dyja duhet të rregullohen për të arritur suksesin e lidhjes."
+        },
+        "sr": {
+            "title": "Intranet Osaka је недостижан",
+            "story": "Особље из Осака канцеларије извештава да PC-Sales у Токију не може отворити интранет страницу смештену на Intranet-01. Проблем траје од јутра и нико не може да објасни зашто.",
+            "objective": "Восстановите HTTP GET из PC-Sales на Intranet-01 како би добила одговор.",
+            "hints": [
+                "Пратите путању из PC-Sales: никада не прелази Router-Osaka и између Router-Osaka и Switch-Osaka нема никакве активности.",
+                "Router-Osaka нема уноса за достизање мреже 10.0.5.0, па одбацује повратни саобраћај; такође кабл између Router-Osaka и Switch-Osaka изгледа прекинут, што прекида путању.",
+                "На Router-Osaka додајте статичку Табела рутирања на 10.0.5.0/255.255.255.0 преко 10.0.25.1 на врати 0 и повежите кабл између Router-Osaka и Switch-Osaka."
+            ],
+            "explanation": "Достизање удаљеног Сервера захтева и физичку путању и унос у Табела рутирања на сваком Router дуж пута. Одсутан кабл потпуно прекида везу, док одсутна Табела рутирања омогућава Router да одбаци повратни саобраћај чак и ако веза постоји. Обе мора бити исправљене да би веза била успешна."
+        },
+        "sv": {
+            "title": "Osaka Intranät kan inte nås",
+            "story": "Personal på Osaka-kontoret rapporterar att PC-Sales i Tokyo inte kan öppna intranätsidan som finns på Intranet-01. Problemet har pågått sedan denna morgon och ingen kan förklara varför.",
+            "objective": "Återställ en HTTP GET från PC-Sales till Intranet-01 så att den får ett svar.",
+            "hints": [
+                "Spåra sökvägen från PC-Sales: den kommer aldrig förbi Router-Osaka, och länken mellan Router-Osaka och Switch-Osaka visar ingen aktivitet alls.",
+                "Router-Osaka saknar en post för att nå nätet 10.0.5.0, så det förkastar svarstrafiken; dessutom verkar kabeln mellan Router-Osaka och Switch-Osaka vara frånkopplad, vilket skär av vägen.",
+                "Lägg till en statisk rutt på Router-Osaka till 10.0.5.0/255.255.255.0 via nästa hopp 10.0.25.1 på portnummer 0, och anslut en kabel mellan Router-Osaka och Switch-Osaka."
+            ],
+            "explanation": "För att nå en fjärrserver krävs både en fysisk väg och en routingpost på varje router längs vägen. En saknad kabel bryter länken helt, medan en saknad rutt gör att en router kan förkasta returntrafik även om länken finns. Båda måste åtgärdas för att anslutningen ska fungera."
+        },
+        "sw": {
+            "title": "Osaka Intranet Hainaweza Kufikia",
+            "story": "Wafanyikazi katika ofisi ya Osaka wanaripoti kwamba PC-Sales huko Tokyo haiwezi kufungua ukurasa wa intraneti unaohifadhiwa kwenye Intranet-01. Tatizo hilo limedumu tangu asubuhi na hakuna mtu anayeweza kueleza kwa nini.",
+            "objective": "Rejesha HTTP GET kutoka PC-Sales kwa Intranet-01 ili iwezekanatoka kupata jibu.",
+            "hints": [
+                "Fuatilia njia kutoka PC-Sales: haijapita Router-Osaka, na kiunganishi kati ya Router-Osaka na Switch-Osaka hakuna shughuli kabisa.",
+                "Router-Osaka haina ingizo la kufikia mtandao 10.0.5.0, kwa hivyo inatupa trafiki ya jibu; pia kabel kati ya Router-Osaka na Switch-Osaka inaonekana kukatwa, ikakatakatia njia.",
+                "Kwenye Router-Osaka ongeza njia tuli kwenda 10.0.5.0/255.255.255.0 kupitia hop inayofuata 10.0.25.1 kwenye nambari ya port 0, na unganisha kabel kati ya Router-Osaka na Switch-Osaka."
+            ],
+            "explanation": "Kufikia seva ya mbali inahitaji njia ya kimwili na ingizo la uelekezaji kwenye kila router kando ya njia. Kabel inayokosa inakatika kiunganishi kabisa, wakati njia inayokosa inaruhusu kichungi kutupa trafiki ya jibu hata kama kiunganishi kipo. Zote mbili lazima kutengenezwa ili unganisho liendelee."
+        },
+        "ta": {
+            "title": "ஒசாகா இன்ட்रानेட் அடைய முடியவில்லை",
+            "story": "ஒசாகா அலுவலகத்தில் உள்ள ஊழியர்கள் PC-Sales டோக்கியோவிலிருந்து Intranet-01 இல் இருக்கும் இன்ட்ரანெட் பக்கத்தைத் திறக்க முடியவில்லை என்று தெரிவிக்கின்றனர். இந்தப் பிரச்சனை இன்று காலை முதல் நீடித்து வருகிறது மற்றும் யாரும் ஏன் என்று விளக்க முடியவில்லை.",
+            "objective": "PC-Sales இலிருந்து Intranet-01 க்கு HTTP GET மீட்டெடுத்து பதிலை பெறுங்கள்.",
+            "hints": [
+                "PC-Sales இலிருந்து பாதையைக் கண்டறியுங்கள்: இது Router-Osaka ஐ கடக்கவே முடியவில்லை, மேலும் Router-Osaka மற்றும் Switch-Osaka இடையே உள்ள இணைப்பு எந்த செயல்பாடும் இல்லை.",
+                "Router-Osaka இல் 10.0.5.0 நெட்வொர்க்கைக் கண்டறிய உள்ளீடு இல்லை, எனவே பதிலுரைத் தரவுவற்றை நிராகரிக்கிறது; மேலும் Router-Osaka மற்றும் Switch-Osaka இடையிலான கேபிள் துண்டிக்கப்பட்டுள்ளது, பாதையை நிறுத்துகிறது.",
+                "Router-Osaka இல் 10.0.5.0/255.255.255.0 க்கு அடுத்த ஹாப் 10.0.25.1 , போர்ட் 0 மூலம் நிலையான ரூட்டைச் சேர்க்கவும், மற்றும் Router-Osaka மற்றும் Switch-Osaka இடையே கேபிளைச் சংযோகிக்கவும்."
+            ],
+            "explanation": "தொலைதூர சர்வரைக் கண்டறிய உடல் பாதை மற்றும் பாதை வழியில் உள்ள ஒவ்வொரு ரூட்டரிலும் ரூட்டிங் உள்ளீடு தேவை. விடுபட்ட கேபிள் முழு இணைப்பைத் துண்டிக்கிறது, ஆனால் விடுபட்ட ரூட் இணைப்பு இருந்தாலும் ரூட்டர் பதிலுரைத் தரவுவற்றை நிராகரிக்க அனுமதிக்கிறது. தொடர்பு வெற்றிகரமாக இருக்க இரண்டும் சரி செய்ய வேண்டும்."
+        },
+        "uk": {
+            "title": "Osaka Intranet недосяжна",
+            "story": "Персонал офісу в Осаці повідомляє, що PC-Sales у Токіо не може відкрити сторінку інтранету, розміщену на Intranet-01. Проблема зберігається з цього ранку, і ніхто не може пояснити, чому.",
+            "objective": "Відновіть HTTP GET від PC-Sales до Intranet-01, щоб вона отримала відповідь.",
+            "hints": [
+                "Прослідкуйте шлях від PC-Sales: він ніколи не проходить Router-Osaka, а канал між Router-Osaka і Switch-Osaka взагалі не показує активності.",
+                "Router-Osaka не має запису для доступу до мережі 10.0.5.0, тому вона відкидає трафік відповіді; крім того, кабель між Router-Osaka і Switch-Osaka, схоже, відключений, що перекриває шлях.",
+                "На Router-Osaka додайте статичний маршрут до 10.0.5.0/255.255.255.0 через наступний перехід 10.0.25.1 на номер порту 0, і підключіть кабель між Router-Osaka і Switch-Osaka."
+            ],
+            "explanation": "Для досягнення віддаленого сервера потрібні як фізичний шлях, так і запис маршрутизації на кожному маршрутизаторі вздовж маршруту. Відсутній кабель повністю розриває канал, тоді як відсутній маршрут дозволяє маршрутизатору відкидати трафік відповіді, навіть якщо канал існує. Обидва необхідно виправити, щоб з'єднання було успішним."
+        },
+        "ur": {
+            "title": "اوساکا انٹرانیٹ تک رسائی نہیں",
+            "story": "اوساکا آفس میں موجود عملہ رپورٹ کرتے ہیں کہ ٹوکیو میں PC-Sales انٹرانیٹ کے صفحے کو کھول نہیں سکتے جو Intranet-01 پر ہے۔ یہ مسئلہ صبح سے برقرار ہے اور کوئی بھی اس کی وجہ کی تشریح نہیں کر سکتا۔",
+            "objective": "PC-Sales سے Intranet-01 تک HTTP GET کو بحال کریں تاکہ اسے جواب موصول ہو۔",
+            "hints": [
+                "PC-Sales سے راستے کی تتبع کریں: یہ کبھی Router-Osaka سے آگے نہیں جاتا، اور Router-Osaka اور Switch-Osaka کے درمیان کی کڑی میں کوئی سرگرمی نہیں دیکھی جاتی۔",
+                "Router-Osaka کے پاس 10.0.5.0 نیٹ ورک تک پہنچنے کے لیے کوئی اندراج نہیں ہے، اس لیے یہ جواب کی ٹریفک کو ختم کر دیتا ہے؛ اور Router-Osaka اور Switch-Osaka کے درمیان کیبل بھی منقطع لگتی ہے، جو راستے کو کاٹ دیتی ہے۔",
+                "Router-Osaka پر روٹنگ ٹیبل میں 10.0.5.0/255.255.255.0 کے لیے منزل نیٹ ورک شامل کریں نیکسٹ ہاپ 10.0.25.1 کے ذریعے پورٹ نمبر 0 پر، اور Router-Osaka اور Switch-Osaka کے درمیان کیبل کو جوڑ دیں۔"
+            ],
+            "explanation": "کسی دور رہ سرور تک پہنچنے کے لیے جسمانی راستہ اور راستے میں ہر Router پر روٹنگ ٹیبل میں اندراج دونوں ضروری ہیں۔ گمشدہ کیبل مکمل طور پر کڑی کو توڑ دیتی ہے، جبکہ گمشدہ روٹنگ ٹیبل اندراج Router کو جواب کی ٹریفک کو ختم کرنے دیتا ہے چاہے کڑی موجود ہو۔ کنکشن کے کامیاب ہونے کے لیے دونوں کو درست کرنا لازمی ہے۔"
+        },
+        "zu": {
+            "title": "Inethiwekhi ye-Osaka ayisiwa ngazi",
+            "story": "Abashazi beofisi ye-Osaka baxoxa ukuthi PC-Sales eTokyo ayikwazi ukuvula ikhasi le-intranet elihoshelwe ku-Intranet-01. Lenkinga ibomvu kusukela ngakuseni futhi akukho umuntu ongathumela ekutheni kuthini.",
+            "objective": "Buyisela i-HTTP GET esuka ku-PC-Sales okugcina ku-Intranet-01 ukuze ithole impendulo.",
+            "hints": [
+                "Landela umzila osuka ku-PC-Sales: ayikaze idlule ku-Router-Osaka, kanti isixhumi esiphakathi kwe-Router-Osaka ne-Switch-Osaka akukho usebenzisano nobulungile.",
+                "I-Router-Osaka ayinabo bhajethi bokufika kulethiwekhi ye-10.0.5.0, ngakho-ke iyathutha imithwalo yamajikelezi; futhi ikhebula eliphakathi kwe-Router-Osaka ne-Switch-Osaka kubonakala ikuxoxwe, okucela umzila.",
+                "Ku-Router-Osaka engeza umzila omikhulu ku-10.0.5.0/255.255.255.0 nge-i-next hop 10.0.25.1 endaweni yephothi 0, bese uxhumanisa ikhebula eliphakathi kwe-Router-Osaka ne-Switch-Osaka."
+            ],
+            "explanation": "Ukufinyelela kusevu sakusele kusefundeni kudinga indlela engubile kanye nekhethiwe romizila emele ayithobekile kumakhwalithi onke endleleni. Ikhebula elingekho liphule usixhumi umhlangothini, ngalendlela ikhethiwe elingekho livumela i-Router ukuthutha imithwalo yempendulo noma isixhumi sikhona. Koroba kufanele kulungiswe ukuze ukuxhumana kube nempumelelo."
+        },
+        "hy": {
+            "title": "Օսակայի Ինտրանետ անհասանելի",
+            "story": "Օսակայի գրասենյակի անձնակցերը հաղորդում են, որ PC-Sales-ը Տոկիոյից չի կարողանում բացել Intranet-01-ում հյուսվածքային էջը: Խնդիրը շարունակվում է այս առավոտից և никто չի կարող բացատրել, թե ինչու:",
+            "objective": "Վերականգնել HTTP GET-ը PC-Sales-ից դեպի Intranet-01, որպեսզի ստանա պատասխան:",
+            "hints": [
+                "Հետևեք ճանապարհին PC-Sales-ից՝ այն երբեք չի անցնում Router-Osaka-ի միջով, և Router-Osaka-ի և Switch-Osaka-ի միջև կապը ոչ մի գործունեություն չի ցույց տալիս:",
+                "Router-Osaka-ն չունի 10.0.5.0 ցանցին հասնելու համար մուտք, ուստի այն դեն է նետում պատասխանի տրաֆիկը; նաև Router-Osaka-ի և Switch-Osaka-ի միջև մալուխը անջատված է, ինչը կտրում է ճանապարհը:",
+                "Router-Osaka-ում ավելացրեք ստատիկ երթուղե 10.0.5.0/255.255.255.0 դեպի 10.0.25.1 պորտ 0-ի վրա, և միացրեք մալուխ Router-Osaka-ի և Switch-Osaka-ի միջև:"
+            ],
+            "explanation": "Հեռավոր սերվերին հասնելու համար անհրաժեշտ է ինչ-ինչ ֆիզիկական ճանապարհ և յուրաքանչյուր երթուղավորիչի վրա երթուղավորման մուտք: Բացակայող մալուխը ամբողջությամբ կտրում է միացումը, մինչդեռ բացակայող երթուղե թույլ է տալիս երթուղավորիչին դեն նետել վերադարձ տրաֆիկը նույնիսկ եթե կապ գոյություն ունի: Երկուսն էլ պետք է շտկել, որպեսզի միացումը հաջողվի:"
+        },
+        "kn": {
+            "title": "ओसाका इंट्रानेट अप्राप्य",
+            "story": "ओसाका कार्यालय के कर्मचारी रिपोर्ट करते हैं कि PC-Sales टोक्यो से Intranet-01 पर होस्ट किए गए इंट्रानेट पृष्ठ को खोल नहीं सकता। समस्या इस सुबह से बनी हुई है और कोई समझा नहीं सकता कि ऐसा क्यों है।",
+            "objective": "PC-Sales से Intranet-01 तक HTTP GET को पुनः स्थापित करें ताकि इसे प्रतिक्रिया प्राप्त हो।",
+            "hints": [
+                "PC-Sales से पथ का पता लगाएं: यह कभी Router-Osaka को पार नहीं करता है, और Router-Osaka और Switch-Osaka के बीच की कड़ी कोई गतिविधि नहीं दिखाती है।",
+                "Router-Osaka के पास 10.0.5.0 नेटवर्क तक पहुंचने के लिए कोई प्रविष्टि नहीं है, इसलिए यह रिप्लाई ट्रैफिक को छोड़ देता है; साथ ही Router-Osaka और Switch-Osaka के बीच केबल डिस्कनेक्ट दिखाई देती है, जो पथ को काटती है।",
+                "Router-Osaka पर 10.0.5.0/255.255.255.0 के लिए पोर्ट 0 पर 10.0.25.1 के माध्यम से एक स्थिर मार्ग जोड़ें, और Router-Osaka और Switch-Osaka के बीच एक केबल कनेक्ट करें।"
+            ],
+            "explanation": "दूरस्थ सर्वर तक पहुंचने के लिए एक भौतिक पथ और मार्ग के साथ सभी राउटरों पर एक रूटिंग प्रविष्टि की आवश्यकता होती है। एक लापता केबल लिंक को पूरी तरह तोड़ देता है, जबकि एक लापता मार्ग एक राउटर को रिटर्न ट्रैफिक को छोड़ने देता है भले ही लिंक मौजूद हो। कनेक्शन सफल होने के लिए दोनों को ठीक करना चाहिए।"
+        },
+        "te": {
+            "title": "Osaka Intranet అందుబాటులో లేనిది",
+            "story": "Osaka కార్యాలయంలోని कर्मচारीలు నివేదించారు że PC-Sales Tokyo నుండి Intranet-01 పై హోస్ట్ చేయబడిన ఇంట్రానెట్ పేజీని తెరవలేనని. సమస్య ఈ ఉదయం నుండి కొనసాగుతోంది మరియు ఎవరూ దీనికి కారణం వివరించలేరు.",
+            "objective": "PC-Sales నుండి Intranet-01 కు HTTP GET ను పునరుద్ధరించండి, తద్వారా ఇది ప్రతిస్పందన పొందుతుంది.",
+            "hints": [
+                "PC-Sales నుండి మార్గాన్ని ట్రేస్ చేయండి: ఇది Router-Osaka ను దాటిపోలేదు, మరియు Router-Osaka మరియు Switch-Osaka ల మధ్య లింక్ ఎటువంటి కార్యকలాపాన్ని చూపదు.",
+                "Router-Osaka కు 10.0.5.0 నెట్‌వర్క్‌కు చేరుకోవడానికి నమోదు లేదు, కాబట్టి ఇది ప్రత్యుత్తర ట్రాఫిక్‌ను విస్మరిస్తుంది; అలాగే Router-Osaka మరియు Switch-Osaka ల మధ్య కేబల్ డిస్‌కనెక్ట్ చేయబడినట్లు కనిపిస్తుంది, ఇది మార్గాన్ని కటిపిస్తుంది.",
+                "Router-Osaka పై 10.0.5.0/255.255.255.0 కు 10.0.25.1 ద్వారా పోర్ట్ 0 పై స్టాటిక్ రూట్ జోడించండి, మరియు Router-Osaka మరియు Switch-Osaka ల మధ్య కేబల్ కనెక్ట్ చేయండి."
+            ],
+            "explanation": "రిమోట్ సర్వర్‌కు చేరుకోవడానికి భౌతిక మార్గ మరియు మార్గ వెంట ప్రతి రూటర్‌పై రూటింగ్ ఎంట్రీ అవసరం. లేని కేబల్ లింక్‌ను పూర్తిగా విచ్ఛేదం చేస్తుంది, లేని రూట్ రూటర్‌ను తిరిగి రాను ట్రాఫిక్‌ను విస్మరించటానికి అనుమతిస్తుంది, లింక్ ఉన్నప్పటికీ. కనెక్션 సફలమయ్యేందుకు రెండూ పరిష్కరించాలి."
+        }
+    }
+}
