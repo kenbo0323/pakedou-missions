@@ -1,0 +1,1213 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-04",
+    "number": 106,
+    "difficulty": 2,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "dmz_web",
+    "faultIds": [
+        "acl_deny"
+    ],
+    "concepts": [
+        "firewall",
+        "acl"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Finance",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.10.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.10.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Main",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.10.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "ipAddress": "10.0.12.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-firewall1": {
+                "id": "dev-firewall1",
+                "type": "FIREWALL",
+                "name": "Firewall-Edge",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-firewall1-p0",
+                        "index": 0,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p1",
+                        "index": 1,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p2",
+                        "index": 2,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-firewall1-p3",
+                        "index": 3,
+                        "deviceId": "dev-firewall1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [
+                        {
+                            "action": "DENY",
+                            "srcIp": "*",
+                            "dstIp": "10.0.12.1",
+                            "protocol": "HTTP"
+                        },
+                        {
+                            "action": "PERMIT",
+                            "srcIp": "*",
+                            "dstIp": "10.0.12.1",
+                            "dstPort": 80
+                        },
+                        {
+                            "action": "DENY",
+                            "srcIp": "*",
+                            "dstIp": "10.0.12.1"
+                        }
+                    ],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-waf1": {
+                "id": "dev-waf1",
+                "type": "WAF",
+                "name": "WAF-Web",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-waf1-p0",
+                        "index": 0,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p1",
+                        "index": 1,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p2",
+                        "index": 2,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-waf1-p3",
+                        "index": 3,
+                        "deviceId": "dev-waf1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Web-Server",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.12.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.12.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-firewall1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-firewall1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-firewall1-p1",
+                "targetPortId": "dev-waf1-p0",
+                "sourceDeviceId": "dev-firewall1",
+                "targetDeviceId": "dev-waf1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-waf1-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-waf1",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        },
+        {
+            "id": "c2",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/api/users?id=1' OR '1'='1",
+                "body": ""
+            },
+            "expect": "blocked"
+        },
+        {
+            "id": "c3",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "icmp",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "blocked"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1",
+            "dev-waf1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Blocked at the Edge",
+            "story": "Finance staff report that PC-Finance can no longer open the company web portal on Web-Server. The page simply never loads, and the trouble started this morning.",
+            "objective": "Restore normal web access: an HTTP request from PC-Finance to Web-Server must succeed.",
+            "hints": [
+                "The request from PC-Finance never gets past Firewall-Edge on its way to Web-Server.",
+                "Firewall-Edge carries an ACL rule that denies HTTP traffic addressed to Web-Server before any permit rule can apply.",
+                "On Firewall-Edge, delete the ACL rule that denies HTTP from any source to 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs are read top to bottom and the first match wins. A deny rule placed above the permit rule for HTTP shadowed it completely, blocking all web traffic to the server even though a permit rule existed further down. Removing the blocking rule lets normal HTTP through while the WAF still catches malicious requests."
+        },
+        "ja": {
+            "title": "エッジで遮断された通信",
+            "story": "経理部門から、PC-FinanceがWeb-Server上の社内ウェブポータルを開けなくなったと報告がありました。ページが全く表示されず、今朝からこの問題が発生しています。",
+            "objective": "通常のウェブアクセスを復旧させる:PC-FinanceからWeb-ServerへのHTTPリクエストが成功するようにします。",
+            "hints": [
+                "PC-Financeからのリクエストは、Web-Serverに向かう途中でFirewall-Edgeを通過できていません。",
+                "Firewall-Edgeには、許可ルールが適用されるより前に、Web-Server宛てのHTTP通信を拒否するACLルールが設定されています。",
+                "Firewall-Edgeで、送信元を問わず10.0.12.1宛てのHTTPを拒否するACLルールを削除してください。"
+            ],
+            "explanation": "ファイアウォールのACLは上から順に評価され、最初に一致したルールが適用されます。HTTPを許可するルールより上に拒否ルールが置かれていたため、その下に許可ルールがあっても完全に無効化され、サーバーへのウェブ通信がすべて遮断されていました。この拒否ルールを削除することで、通常のHTTP通信は通過できるようになり、WAFは引き続き悪意のあるリクエストを検知します。"
+        },
+        "zh-CN": {
+            "title": "边界处被阻止",
+            "story": "财务人员报告说 PC-Finance 无法再打开公司 Web-Server 上的网络门户。页面无法加载，问题从今天早上开始。",
+            "objective": "恢复正常网页访问：PC-Finance 向 Web-Server 发送的 HTTP 请求必须成功。",
+            "hints": [
+                "PC-Finance 的请求在前往 Web-Server 的途中从未越过 Firewall-Edge。",
+                "Firewall-Edge 上的 ACL 规则在任何允许规则生效之前拒绝发往 Web-Server 的 HTTP 流量。",
+                "在 Firewall-Edge 上，删除拒绝来自任何源的 HTTP 流量到 10.0.12.1 的 ACL 规则。"
+            ],
+            "explanation": "Firewall ACL 从上到下逐行读取，第一条匹配规则优先。如果将拒绝规则放在允许规则之前，会完全遮挡该允许规则，即使下方存在允许规则，也会阻止所有到服务器的网络流量。删除这条阻止规则后，正常的 HTTP 流量可以通过，而 WAF 仍可捕获恶意请求。"
+        },
+        "zh-TW": {
+            "title": "邊界處被阻止",
+            "story": "財務人員報告 PC-Finance 無法再開啟公司 Web-Server 上的網路入口。頁面根本無法載入，問題從今天早上開始。",
+            "objective": "恢復正常網頁存取：PC-Finance 向 Web-Server 傳送的 HTTP 要求必須成功。",
+            "hints": [
+                "PC-Finance 的要求在前往 Web-Server 的途中從未通過 Firewall-Edge。",
+                "Firewall-Edge 上的 ACL 規則在任何允許規則適用之前拒絕發往 Web-Server 的 HTTP 流量。",
+                "在 Firewall-Edge 上，刪除拒絕來自任何來源之 HTTP 流量到 10.0.12.1 的 ACL 規則。"
+            ],
+            "explanation": "Firewall ACL 由上至下逐行讀取，第一筆符合規則優先。若將拒絕規則放在允許規則之前，會完全遮蔽該允許規則，即使下方存在允許規則，也會阻止所有到伺服器的網路流量。刪除這條阻止規則後，正常的 HTTP 流量可以通過，而 WAF 仍可捕捉惡意要求。"
+        },
+        "ko": {
+            "title": "엣지에서 차단됨",
+            "story": "재무팀 직원들이 PC-Finance에서 Web-Server의 회사 웹 포탈을 더 이상 열 수 없다고 보고했습니다. 페이지가 로드되지 않으며, 문제는 오늘 아침부터 시작되었습니다.",
+            "objective": "일반 웹 접근 복구: PC-Finance에서 Web-Server로 전송된 HTTP 요청이 성공해야 합니다.",
+            "hints": [
+                "PC-Finance의 요청이 Web-Server로 가는 길에 Firewall-Edge를 통과하지 못합니다.",
+                "Firewall-Edge의 ACL 규칙이 허용 규칙이 적용되기 전에 Web-Server로 향하는 HTTP 트래픽을 거부합니다.",
+                "Firewall-Edge에서 모든 출처에서 10.0.12.1로의 HTTP를 거부하는 ACL 규칙을 삭제합니다."
+            ],
+            "explanation": "Firewall ACL은 위에서 아래로 읽으며 첫 번째 일치 항목이 우선됩니다. 거부 규칙을 허용 규칙 위에 배치하면 그 허용 규칙이 완전히 가려져 더 아래에 허용 규칙이 있더라도 서버로의 모든 웹 트래픽이 차단됩니다. 차단 규칙을 제거하면 일반 HTTP는 통과하지만 WAF는 여전히 악의적 요청을 차단합니다."
+        },
+        "es": {
+            "title": "Bloqueado en el borde",
+            "story": "El personal de Finanzas reporta que PC-Finance ya no puede abrir el portal web de la empresa en Web-Server. La página simplemente no carga y el problema comenzó esta mañana.",
+            "objective": "Restaurar acceso web normal: una solicitud HTTP desde PC-Finance a Web-Server debe tener éxito.",
+            "hints": [
+                "La solicitud desde PC-Finance nunca pasa por Firewall-Edge en su camino hacia Web-Server.",
+                "Firewall-Edge tiene una regla ACL que rechaza el tráfico HTTP dirigido a Web-Server antes de que se aplique cualquier regla de permiso.",
+                "En Firewall-Edge, elimine la regla ACL que rechaza HTTP desde cualquier origen a 10.0.12.1."
+            ],
+            "explanation": "Las ACL del Firewall se leen de arriba a abajo y la primera coincidencia gana. Una regla de denegación colocada encima de la regla de permiso para HTTP la sombreó completamente, bloqueando todo el tráfico web al servidor aunque existiera una regla de permiso más abajo. Eliminar la regla de bloqueo permite que HTTP normal pase mientras que el WAF aún captura solicitudes maliciosas."
+        },
+        "pt-BR": {
+            "title": "Bloqueado na borda",
+            "story": "A equipe de Finanças relata que PC-Finance não consegue mais abrir o portal web da empresa em Web-Server. A página simplesmente não carrega e o problema começou esta manhã.",
+            "objective": "Restaurar acesso web normal: uma requisição HTTP de PC-Finance para Web-Server deve ter sucesso.",
+            "hints": [
+                "A requisição de PC-Finance nunca passa por Firewall-Edge a caminho de Web-Server.",
+                "Firewall-Edge tem uma regra ACL que nega tráfego HTTP destinado a Web-Server antes de qualquer regra de permissão se aplicar.",
+                "Em Firewall-Edge, delete a regra ACL que nega HTTP de qualquer origem para 10.0.12.1."
+            ],
+            "explanation": "ACLs do Firewall são lidas de cima para baixo e a primeira correspondência vence. Uma regra de negação colocada acima da regra de permissão para HTTP a sombreou completamente, bloqueando todo o tráfego web para o servidor mesmo que uma regra de permissão existisse mais abaixo. Remover a regra de bloqueio permite que HTTP normal passe enquanto o WAF ainda captura requisições maliciosas."
+        },
+        "de": {
+            "title": "An der Edge blockiert",
+            "story": "Mitarbeiter aus Finance berichten, dass PC-Finance das Unternehmens-Webportal auf Web-Server nicht mehr öffnen können. Die Seite lädt einfach nicht, und das Problem ist heute Morgen aufgetreten.",
+            "objective": "Stellen Sie den normalen Webzugriff wieder her: Eine HTTP-Anfrage von PC-Finance zu Web-Server muss erfolgreich sein.",
+            "hints": [
+                "Die Anfrage von PC-Finance kommt nicht über Firewall-Edge hinaus auf ihrem Weg zu Web-Server.",
+                "Firewall-Edge hat eine ACL-Regel, die HTTP-Traffic zu Web-Server blockiert, bevor eine Permit-Regel greifen kann.",
+                "Löschen Sie auf Firewall-Edge die ACL-Regel, die HTTP von jeder Quelle zu 10.0.12.1 blockiert."
+            ],
+            "explanation": "Firewall-ACLs werden von oben nach unten gelesen und die erste Übereinstimmung gewinnt. Eine Deny-Regel oberhalb der Permit-Regel für HTTP hat diese komplett überschattet und blockiert den gesamten Webtraffic zum Server, obwohl weiter unten eine Permit-Regel vorhanden ist. Das Entfernen der blockierenden Regel lässt normales HTTP durch, während die WAF weiterhin schädliche Anfragen abfängt."
+        },
+        "fr": {
+            "title": "Bloqué à l'Edge",
+            "story": "L'équipe Finance signale que PC-Finance ne peut plus accéder au portail web de l'entreprise sur Web-Server. La page ne charge simplement pas, et le problème a commencé ce matin.",
+            "objective": "Rétablissez l'accès web normal : une requête HTTP de PC-Finance vers Web-Server doit réussir.",
+            "hints": [
+                "La requête de PC-Finance ne dépasse jamais Firewall-Edge en route vers Web-Server.",
+                "Firewall-Edge contient une règle ACL qui refuse le trafic HTTP adressé à Web-Server avant qu'une règle Permit puisse s'appliquer.",
+                "Sur Firewall-Edge, supprimez la Règle ACL qui refuse HTTP de n'importe quelle source vers 10.0.12.1."
+            ],
+            "explanation": "Les ACL Firewall sont lues de haut en bas et le premier critère qui correspond gagne. Une règle Deny placée au-dessus de la règle Permit pour HTTP l'a complètement masquée, bloquant tout le trafic web vers le serveur même s'il existait une règle Permit plus bas. Supprimer la règle de blocage permet au HTTP normal de passer tandis que le WAF intercepte toujours les requêtes malveillantes."
+        },
+        "hi": {
+            "title": "Edge पर अवरुद्ध",
+            "story": "Finance कर्मचारी रिपोर्ट करते हैं कि PC-Finance अब Web-Server पर कंपनी वेब पोर्टल नहीं खोल सकता। पृष्ठ बस लोड नहीं होता है, और समस्या आज सुबह शुरू हुई।",
+            "objective": "सामान्य वेब एक्सेस बहाल करें: PC-Finance से Web-Server तक एक HTTP अनुरोध सफल होना चाहिए।",
+            "hints": [
+                "PC-Finance से अनुरोध Web-Server की ओर जाते समय Firewall-Edge को पार नहीं कर सकता।",
+                "Firewall-Edge में एक ACL नियम है जो Web-Server को संबोधित HTTP ट्रैफ़िक को किसी भी Permit नियम के लागू होने से पहले अस्वीकार करता है।",
+                "Firewall-Edge पर, उस ACL नियम को हटाएं जो किसी भी स्रोत से 10.0.12.1 तक HTTP को अस्वीकार करता है।"
+            ],
+            "explanation": "Firewall ACL को ऊपर से नीचे तक पढ़ा जाता है और पहला मेल जीत जाता है। HTTP के लिए Permit नियम के ऊपर रखा गया एक Deny नियम इसे पूरी तरह छाया करता है, सभी वेब ट्रैफ़िक को सर्वर पर अवरुद्ध करता है भले ही नीचे एक Permit नियम मौजूद हो। अवरुद्ध नियम को हटाना सामान्य HTTP को पास करने देता है जबकि WAF अभी भी दुर्भावनापूर्ण अनुरोधों को पकड़ता है।"
+        },
+        "id": {
+            "title": "Diblokir di Edge",
+            "story": "Staf Finance melaporkan bahwa PC-Finance tidak lagi dapat membuka portal web perusahaan di Web-Server. Halaman tidak memuat, dan masalah ini dimulai pagi ini.",
+            "objective": "Pulihkan akses web normal: permintaan HTTP dari PC-Finance ke Web-Server harus berhasil.",
+            "hints": [
+                "Permintaan dari PC-Finance tidak pernah melewati Firewall-Edge dalam perjalanannya ke Web-Server.",
+                "Firewall-Edge memiliki aturan ACL yang menolak lalu lintas HTTP yang ditujukan ke Web-Server sebelum aturan Permit dapat diterapkan.",
+                "Di Firewall-Edge, hapus Aturan ACL yang menolak HTTP dari sumber apa pun ke 10.0.12.1."
+            ],
+            "explanation": "ACL Firewall dibaca dari atas ke bawah dan kecocokan pertama menang. Aturan Deny yang ditempatkan di atas aturan Permit untuk HTTP telah membuatnya sepenuhnya tersembunyi, memblokir semua lalu lintas web ke server meskipun aturan Permit ada lebih jauh ke bawah. Menghapus aturan pemblokiran memungkinkan HTTP normal melewati sementara WAF masih menangkap permintaan berbahaya."
+        },
+        "ru": {
+            "title": "Заблокировано на Edge",
+            "story": "Сотрудники финансового отдела сообщают, что PC-Finance больше не может открыть корпоративный веб-портал на Web-Server. Страница просто не загружается, и проблема началась сегодня утром.",
+            "objective": "Восстановите обычный веб-доступ: HTTP-запрос от PC-Finance к Web-Server должен быть успешным.",
+            "hints": [
+                "Запрос от PC-Finance не проходит дальше Firewall-Edge на пути к Web-Server.",
+                "На Firewall-Edge есть правило ACL, которое блокирует HTTP-трафик, адресованный Web-Server, до того, как может применяться правило разрешения.",
+                "На Firewall-Edge удалите правило ACL, которое блокирует HTTP из любого источника на 10.0.12.1."
+            ],
+            "explanation": "Правила ACL Firewall читаются сверху вниз, и победит первое совпадение. Правило блокировки, размещённое над правилом разрешения для HTTP, полностью его затемнило, блокируя весь веб-трафик к серверу, даже несмотря на наличие правила разрешения ниже. Удаление блокирующего правила позволяет обычному HTTP проходить, в то время как WAF по-прежнему перехватывает вредоносные запросы."
+        },
+        "it": {
+            "title": "Bloccato al bordo",
+            "story": "Lo staff finanziario segnala che PC-Finance non riesce più ad aprire il portale web aziendale su Web-Server. La pagina semplicemente non si carica e il problema è iniziato questa mattina.",
+            "objective": "Ripristinare l'accesso web normale: una richiesta HTTP da PC-Finance a Web-Server deve avere successo.",
+            "hints": [
+                "La richiesta da PC-Finance non supera mai Firewall-Edge sulla strada verso Web-Server.",
+                "Firewall-Edge ha una regola ACL che nega il traffico HTTP indirizzato a Web-Server prima di qualsiasi regola di autorizzazione.",
+                "Su Firewall-Edge, elimina la regola ACL che nega HTTP da qualsiasi origine a 10.0.12.1."
+            ],
+            "explanation": "Le ACL del Firewall vengono lette dall'alto verso il basso e il primo match vince. Una regola di negazione posizionata sopra la regola di autorizzazione per HTTP l'ha oscurata completamente, bloccando tutto il traffico web verso il server anche se una regola di autorizzazione esisteva più in basso. Rimuovendo la regola bloccante si permette all'HTTP normale di passare mentre il WAF continua a catturare le richieste dannose."
+        },
+        "tr": {
+            "title": "Kenarında Engellendi",
+            "story": "Finans personeli, PC-Finance'in şirket web portalını Web-Server'da artık açamadığını bildiriyor. Sayfa basitçe yüklenmiyor ve sorun bu sabah başladı.",
+            "objective": "Normal web erişimini geri yükle: PC-Finance'ten Web-Server'a bir HTTP isteği başarılı olmalıdır.",
+            "hints": [
+                "PC-Finance'ten gelen istek Web-Server yolunda Firewall-Edge'i asla aşamaz.",
+                "Firewall-Edge, herhangi bir izin kuralı uygulanmadan önce Web-Server'a yönelik HTTP trafiğini reddeden bir ACL kuralı taşır.",
+                "Firewall-Edge üzerinde, 10.0.12.1'e herhangi bir kaynaktan HTTP'yi reddeden ACL kuralını silin."
+            ],
+            "explanation": "Firewall ACL'leri yukarıdan aşağıya doğru okunur ve ilk eşleşme kazanır. HTTP için izin kuralının üzerine yerleştirilen bir reddetme kuralı onu tamamen gölgeleyerek, daha aşağıda bir izin kuralı olsa bile tüm web trafiğini sunucuya engelledi. Bloklamayı yapan kuralı kaldırmak, normal HTTP'nin geçmesine izin verirken WAF yine de kötü niyetli istekleri yakalar."
+        },
+        "th": {
+            "title": "ติดขัดที่ขอบ",
+            "story": "พนักงานฝ่ายการเงินรายงานว่า PC-Finance ไม่สามารถเปิดพอร์ทัลเว็บของบริษัทบน Web-Server ได้อีกต่อไป หน้าเพียงแค่ไม่โหลดเลย และปัญหาเริ่มต้นในเช้านี้",
+            "objective": "คืนการเข้าถึงเว็บปกติ: ​​คำขอ HTTP จาก PC-Finance ไป Web-Server ต้องสำเร็จ",
+            "hints": [
+                "คำขอจาก PC-Finance ไม่เคยผ่าน Firewall-Edge ไปยัง Web-Server",
+                "Firewall-Edge มีกฎ ACL ที่ปฏิเสธการรับส่งข้อมูล HTTP ไปยัง Web-Server ก่อนใช้กฎอนุญาตใด ๆ",
+                "บน Firewall-Edge ให้ลบกฎ ACL ที่ปฏิเสธ HTTP จากแหล่งใดก็ตามไปยัง 10.0.12.1"
+            ],
+            "explanation": "กฎ ACL ของ Firewall ถูกอ่านจากบนลงล่าง และการจับคู่ครั้งแรกชนะ กฎปฏิเสธที่วางไว้เหนือกฎอนุญาตสำหรับ HTTP ทำให้มันมืดบอง บล็อกการรับส่งข้อมูลเว็บทั้งหมดไปยังเซิร์ฟเวอร์ แม้ว่ากฎอนุญาตจะมีอยู่ต่ำกว่าก็ตาม การลบกฎที่บล็อกช่วยให้ HTTP ปกติผ่านได้ในขณะที่ WAF ยังคงจับการขอที่เป็นอันตราย"
+        },
+        "vi": {
+            "title": "Bị chặn ở cạnh",
+            "story": "Nhân viên tài chính báo cáo rằng PC-Finance không thể mở cổng thông tin web công ty trên Web-Server nữa. Trang đơn giản không tải được và sự cố bắt đầu từ sáng nay.",
+            "objective": "Phục hồi quyền truy cập web bình thường: một yêu cầu HTTP từ PC-Finance đến Web-Server phải thành công.",
+            "hints": [
+                "Yêu cầu từ PC-Finance không bao giờ vượt quá Firewall-Edge trên đường đến Web-Server.",
+                "Firewall-Edge mang một quy tắc ACL từ chối lưu lượng HTTP được gửi đến Web-Server trước khi bất kỳ quy tắc cho phép nào có thể áp dụng.",
+                "Trên Firewall-Edge, hãy xóa quy tắc ACL từ chối HTTP từ bất kỳ nguồn nào đến 10.0.12.1."
+            ],
+            "explanation": "ACL của Firewall được đọc từ trên xuống dưới và trận đấu đầu tiên sẽ chiến thắng. Quy tắc từ chối được đặt phía trên quy tắc cho phép HTTP đã che phủ nó hoàn toàn, chặn tất cả lưu lượng web đến máy chủ mặc dù quy tắc cho phép tồn tại ở phía dưới. Loại bỏ quy tắc chặn cho phép HTTP bình thường đi qua trong khi WAF vẫn bắt các yêu cầu độc hại."
+        },
+        "af": {
+            "title": "Geblokkeerd aan die rand",
+            "story": "Finansiële personeel rapporteer dat PC-Finance nie meer die maatskappywebportaal op Web-Server kan oopmaak nie. Die blad laai eenvoudig nie, en die probleem het vanogend begin.",
+            "objective": "Herstel normale webtoegangGETTER: 'n HTTP-versoek van PC-Finance na Web-Server moet slaag.",
+            "hints": [
+                "Die versoek van PC-Finance kom nooit verby Firewall-Edge op pad na Web-Server nie.",
+                "Firewall-Edge dra 'n ACL-reël wat HTTP-verkeer na Web-Server weier voordat enige toelatingreël kan toepas.",
+                "Op Firewall-Edge, skrap die ACL-reël wat HTTP van enige bron na 10.0.12.1 weier."
+            ],
+            "explanation": "Firewall-ACL's word van bo tot onder gelees en die eerste ooreenkoms wen. 'n Weigeringsreël wat bo die toelatingreël vir HTTP geplaas is, het dit heeltemal oorskadue, wat alle webverkeer na die bediener blokkeerdelfdem al was daar 'n toelatingreël verder onder. Deur die blokkeerderereël te verwyder, kan normale HTTP deurkom terwyl die WAF steeds kwaadwillige versoeke vang."
+        },
+        "am": {
+            "title": "በጫፍ የታገደ",
+            "story": "የፋይናንስ ሠራተኞች PC-Finance Web-Server ላይ ያለውን የኩባንያ ድር ጣቢያ ለመክፈት ከሚችሉት በኋላ ምንም ይልቅ ምንም አይደለም። ገጽ በቀላሉ ተጭኖ አይደለም, እና ችግሩ ዛሬ ጠዋት ጀምር ጀርግሞ ነበር.",
+            "objective": "የተለመደ ድር መጠቀሚያን ወደ ሚስት: PC-Finance ወደ Web-Server ከሚላክ HTTP ጥያቄ ስኬታማ መሆን አለበት.",
+            "hints": [
+                "ከPC-Finance ወደሚላክ ጥያቄ Web-Server ሲሄድ Firewall-Edge ወደ ውጭ አይወጣም.",
+                "Firewall-Edge ACL ደንብ አለበት HTTP ትራፊክ Web-Server ተረድ ከገና permit ደንብ በፊት መከላከሎ የሚከላክለው.",
+                "Firewall-Edge ላይ፣ ማንኛውም ምንጭ ወደ 10.0.12.1 ስቅያ HTTP ከሚከላክለው ACL ደንብ ሰርዝ።"
+            ],
+            "explanation": "Firewall ACLs ከላይ ወደ ታች የሚነበብ ሲሆን የመጀመሪያው ተዛማጅ ያሸንፋል። ከ permit ደንብ ላይ ከታች የተቀመጠ deny ደንብ ሙሉ በሙሉ ሸርቧል፣ ሁሉንም ድር ትራፊክ ወደ አገልግሎቱ ታግዳል ምንም እንኳን permit ደንብ የበለጠ ተሸርቦ መኖር እንኳ። የታገደውን ደንብ ማስወገድ ተለመደ HTTP ያስቀምጠዋል ወደ ውስጥ WAF አሁንም ወድ ትራፊክ ያስሳርናል።"
+        },
+        "ar": {
+            "title": "محجوب عند الحافة",
+            "story": "يبلغ موظفو المالية أن PC-Finance لا يمكنه فتح بوابة الويب الخاصة بالشركة على Web-Server. الصفحة ببساطة لم يتم تحميلها، وبدأت المشكلة صباح اليوم.",
+            "objective": "استعادة وصول الويب العادي: يجب أن ينجح طلب HTTP من PC-Finance إلى Web-Server.",
+            "hints": [
+                "الطلب من PC-Finance لا يتجاوز Firewall-Edge في طريقه إلى Web-Server.",
+                "يحتوي Firewall-Edge على قاعدة ACL تحظر حركة HTTP الموجهة إلى Web-Server قبل أي قاعدة allow.",
+                "على Firewall-Edge، احذف قاعدة ACL التي تحظر HTTP من أي مصدر إلى 10.0.12.1."
+            ],
+            "explanation": "يتم قراءة قوائم التحكم في الوصول بواسطة Firewall من الأعلى إلى الأسفل والأول يفوز. أدت قاعدة deny الموضوعة فوق قاعدة allow لـ HTTP إلى إلقاء الظل عليها تماماً، مما أدى إلى حظر جميع حركة ويب إلى الخادم حتى وإن كانت هناك قاعدة allow موجودة في الأسفل. يسمح إزالة القاعدة المحظورة بمرور HTTP العادي بينما تستمر WAF في اكتشاف الطلبات الضارة."
+        },
+        "az": {
+            "title": "Kənarında Bloklanmış",
+            "story": "Maliyyə işçiləri PC-Finance əlyetərlilik artıq Şirkət veb portal Web-Server üzərində aça bilmir. Səhifə sadəcə yüklənmir, və problem bu səhər başlamışdır.",
+            "objective": "Normal veb girişini bərpa etmək: PC-Finance ilə Web-Server arasında HTTP sorğusu uğurlu olmalıdır.",
+            "hints": [
+                "PC-Finance sorğu Web-Server istiqamətində Firewall-Edge keçməyin əvvəl heç vaxt ötməyin.",
+                "Firewall-Edge ACL qaydası HTTP trafikini Web-Server ünvanında bloklaması var hər hansı permit qaydası tətbiq edin əvvəl.",
+                "Firewall-Edge üzərində, hər hansı mənbə 10.0.12.1 HTTP bloklaması ACL qaydası silin."
+            ],
+            "explanation": "Firewall ACLs yuxarıdan aşağıya oxunur və birinci matç qazanır. Permit qaydası üstünə yerləştirilmiş deny qaydası onu tamamilə gölgələndi, Web-Server tərəfindən bütün veb trafiki bloklayır hətta permission qayda daha aşağıda mövcud olsa da. Bloklanmış qaydanın silinməsi normal HTTP keçməsinə imkan verir WAF hələ də zərərli sorğuları tutur."
+        },
+        "be": {
+            "title": "Заблакавана на краю",
+            "story": "Работнікі фінансаў паведамляюць, што PC-Finance больш не можа адкрыць карпаратыўны вэб-партал на Web-Server. Старонка просто не загружаецца, і праблема пачалася сёння ранкам.",
+            "objective": "Аднавіць обычны доступ да сеціва: HTTP-запыт ад PC-Finance да Web-Server павінен быць успешным.",
+            "hints": [
+                "Запыт ад PC-Finance ніколі не пройдзе мімо Firewall-Edge у дзеях да Web-Server.",
+                "Firewall-Edge мае ACL правіло, якое забараняе HTTP-трафік, адрасаваны да Web-Server перад любым правілом дазволу.",
+                "На Firewall-Edge выдаліце ACL правіло, якое забараняе HTTP з любога крыніцы да 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs чытаюцца зверху ўніз і першы супадок побяждае. Правіло адмовы, размешчанае вышэй правіла дазволу для HTTP, цалкам яго затьміла, блакіруючы ўвесь вэб-трафік да сервера, нават калі правіло дазволу існуе далей. Выданне блакіруючага правіла дазваляе нармальнаму HTTP праходзіць, у той час як WAF-п аршуе замяшаныя запыты."
+        },
+        "bg": {
+            "title": "Блокирано на крайния край",
+            "story": "Служители на финанси съобщават, че PC-Finance вече не може да отвори корпоративния уеб портал на Web-Server. Страницата просто се не зарежда, и проблемът е започнал тази сутрин.",
+            "objective": "Възстановяване на нормалния достъп до уеб: HTTP заявката от PC-Finance до Web-Server трябва да бъде успешна.",
+            "hints": [
+                "Заявката от PC-Finance никога не преминава Firewall-Edge на пътя към Web-Server.",
+                "Firewall-Edge има ACL правило, което отказва HTTP трафик, насочен към Web-Server преди всяко разрешително правило.",
+                "На Firewall-Edge изтрийте ACL правилото, което отказва HTTP от всеки източник до 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs се четат отгоре надолу и първото съвпадение печели. Правило за отказ, поставено над разрешителното правило за HTTP, го затулп напълно, блокирайки целия уеб трафик към сървъра, дори ако разрешително правило съществува по-долу. Премахването на блокиращото правило позволява нормален HTTP да преминава, докато WAF все още прихваща злонамерени заявки."
+        },
+        "bn": {
+            "title": "এজে ব্লকড",
+            "story": "ফাইন্যান্স স্টাফ জানিয়েছেন যে PC-Finance আর কোম্পানির ওয়েব পোর্টাল Web-Server এ খুলতে পারছে না। পৃষ্ঠাটি কখনোই লোড হয় না এবং সমস্যাটি আজ সকাল থেকে শুরু হয়েছে।",
+            "objective": "সাধারণ ওয়েব অ্যাক্সেস পুনরুদ্ধার করুন: PC-Finance থেকে Web-Server এ HTTP অনুরোধ সফল হওয়া আবশ্যক।",
+            "hints": [
+                "PC-Finance থেকে আসা অনুরোধ Firewall-Edge পার হয়ে Web-Server এ যেতে পারে না।",
+                "Firewall-Edge এ এমন একটি ACL নিয়ম আছে যা HTTP ট্রাফিক Web-Server এর জন্য অনুমতি নিয়মের আগে প্রত্যাখ্যান করে।",
+                "Firewall-Edge এ, সেই ACL নিয়ম মুছে দিন যা 10.0.12.1 এ যেকোনো উৎস থেকে HTTP প্রত্যাখ্যান করে।"
+            ],
+            "explanation": "Firewall ACL উপর থেকে নিচ দিকে পড়া হয় এবং প্রথম মিল জয়ী হয়। পারমিট নিয়মের উপরে রাখা একটি প্রত্যাখ্যান নিয়ম সেটিকে সম্পূর্ণভাবে ছায়ায় রেখেছে, যা সমস্ত ওয়েব ট্রাফিক সার্ভারে ব্লক করেছে যদিও আরও নিচে একটি পারমিট নিয়ম ছিল। ব্লকিং নিয়ম সরিয়ে দিলে সাধারণ HTTP এর মাধ্যমে যোগাযোগ সম্ভব হয় যখন WAF এখনও ক্ষতিকারক অনুরোধ ধরতে পারে।"
+        },
+        "ca": {
+            "title": "Bloquejat a la vora",
+            "story": "El personal de Finances informa que PC-Finance ja no pot obrir el portal web de l'empresa a Web-Server. La pàgina simplement mai no carrega, i el problema va començar aquest matí.",
+            "objective": "Restaurar l'accés web normal: una sol·licitud HTTP de PC-Finance a Web-Server ha de tenir èxit.",
+            "hints": [
+                "La sol·licitud de PC-Finance no passa mai més allà de Firewall-Edge camí a Web-Server.",
+                "Firewall-Edge porta una regla ACL que denega tràfic HTTP adreçat a Web-Server abans que cap regla de permissió es pugui aplicar.",
+                "A Firewall-Edge, elimina la regla ACL que denega HTTP de qualsevol origen a 10.0.12.1."
+            ],
+            "explanation": "Els ACL de Firewall es llegeixen de dalt a baix i la primera coincidència guanya. Una regla de denegació col·locada sobre la regla de permissió per a HTTP la va opacar completament, bloquejant tot el tràfic web al servidor tot i que existia una regla de permissió més avall. Eliminar la regla de bloqueig permet que HTTP normal passi mentre el WAF encara atrapa sol·licituds malicioses."
+        },
+        "cs": {
+            "title": "Zablokováno na hranici",
+            "story": "Zaměstnanci oddělení Finance hlášejí, že PC-Finance již nemůže otevřít firemní webový portál na Web-Server. Stránka se jednoduše nenačítá a problém začal dnes ráno.",
+            "objective": "Obnovit normální přístup na web: HTTP požadavek z PC-Finance do Web-Server musí uspět.",
+            "hints": [
+                "Požadavek z PC-Finance se nikdy nedostane přes Firewall-Edge na cestě k Web-Server.",
+                "Firewall-Edge má Pravidlo ACL, které zamítá HTTP provoz určený Web-Server dříve, než se může použít jakékoli povolující Pravidlo.",
+                "Na Firewall-Edge odstraňte Pravidlo ACL, které zamítá HTTP z jakéhokoli zdroje na 10.0.12.1."
+            ],
+            "explanation": "Pravidla ACL Firewall se čtou zespodu nahoru a první shoda vyhrává. Pravidlo zamítnutí umístěné nad Pravidlem povolení pro HTTP je úplně zatemnilo, blokuje veškerý webový provoz na server, i když níže existovalo Pravidlo povolení. Odstranění Pravidla blokování umožní normální HTTP, zatímco WAF stále zachytí škodlivé požadavky."
+        },
+        "da": {
+            "title": "Blokeret ved kanten",
+            "story": "Finanspersonalet rapporterer, at PC-Finance ikke længere kan åbne virksomhedens webportal på Web-Server. Siden indlæses ganske enkelt ikke, og problemet startede i dag morges.",
+            "objective": "Gendan normal webtilgang: en HTTP-anmodning fra PC-Finance til Web-Server skal lykkes.",
+            "hints": [
+                "Anmodningen fra PC-Finance kommer aldrig forbi Firewall-Edge på vej til Web-Server.",
+                "Firewall-Edge har en ACL-regel, der nægter HTTP-trafik rettet til Web-Server før nogen tilladelsesregel kan anvendes.",
+                "På Firewall-Edge skal du slette ACL-reglen, der nægter HTTP fra enhver kilde til 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL-regler læses fra top til bund, og det første match vinder. En nægtelsesregel placeret over tilladelsesreglen for HTTP skyggelagde den fuldstændigt og blokerede al webtrafik til serveren, selvom en tilladelsesregel eksisterede længere ned. Fjernelse af blokeringsreglen lader normal HTTP passere, mens WAF stadig fanger ondsindet anmodninger."
+        },
+        "el": {
+            "title": "Αποκλεισμένο στην άκρη",
+            "story": "Το προσωπικό Χρηματοοικονομικών αναφέρει ότι το PC-Finance δεν μπορεί πλέον να ανοίξει την εταιρική διαδικτυακή πύλη στο Web-Server. Η σελίδα απλώς δεν φορτώνεται ποτέ και το πρόβλημα ξεκίνησε αυτό το πρωί.",
+            "objective": "Επαναφορά κανονικής πρόσβασης στο διαδίκτυο: ένα αίτημα HTTP από το PC-Finance προς το Web-Server πρέπει να ολοκληρωθεί επιτυχώς.",
+            "hints": [
+                "Το αίτημα από το PC-Finance δεν περνά ποτέ παράBeyond το Firewall-Edge στη διαδρομή προς το Web-Server.",
+                "Το Firewall-Edge έχει έναν Κανόνα ACL που αρνείται την κίνηση HTTP που απευθύνεται στο Web-Server πριν να μπορέσει να εφαρμοστεί κάποιος κανόνας επιτρέπονται.",
+                "Στο Firewall-Edge, διαγράψτε τον Κανόνα ACL που αρνείται HTTP από οποιαδήποτε πηγή στο 10.0.12.1."
+            ],
+            "explanation": "Οι Κανόνες ACL του Firewall διαβάζονται από πάνω προς τα κάτω και το πρώτο match κερδίζει. Ένας κανόνας άρνησης τοποθετημένος πάνω από τον κανόνα επιτρέπονται για HTTP το σκίασε εντελώς, αποκλείοντας όλη την κίνηση ιστού στο διακομιστή παρόλo που υπήρχε ένας κανόνας επιτρέπονται περαιτέρω κάτω. Η αφαίρεση του κανόνα αποκλεισμού επιτρέπει κανονικό HTTP να περάσει ενώ το WAF εξακολουθεί να αποτρέπει κακόβουλα αιτήματα."
+        },
+        "et": {
+            "title": "Serveri juures blokeeritud",
+            "story": "Finance'i personal teatab, et PC-Finance ei saa enam avada ettevõtte veebiportaali Web-Server'is. Leht lihtsalt ei laadi ja probleem algas täna hommikul.",
+            "objective": "Normaalse veebipääsu taastamine: HTTP-päring PC-Finance'ist Web-Server'ile peab õnnestuma.",
+            "hints": [
+                "Päring PC-Finance'ist ei jõua kunagi Firewall-Edge'i kaudu Web-Server'ile.",
+                "Firewall-Edge'il on ACL-reegel, mis keelustab HTTP-liikluse Web-Server'ile enne kui mingit lubavat reeglit saab kohaldada.",
+                "Firewall-Edge'il kustutage ACL-reegel, mis keelustab HTTP-i mis tahes allikast aadressile 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL-id loetakse ülevalt alla ja esimene vaste võidab. Deny-reegel, mis on paigutatud permit-reegli kohale, varjas selle täielikult, blokeerides kogu veebiliikluse serverile, kuigi lubav reegel oli allpool olemas. Blokeeriva reegli eemaldamine võimaldab normaalsele HTTP-le läbi minna, samas kui WAF püüab jätkuvalt pahatahtlikke taotlusi."
+        },
+        "eu": {
+            "title": "Ertzean blokeatuta",
+            "story": "Finantza-personalak dio PC-Finance-k ezin duela irekitzen enpresan Web-Server-ean duen web-portala. Orria ez da inoiz kargatzen eta arazoa goizean hasi zen.",
+            "objective": "Arrunta den web-sarbidea berreskuratu: PC-Finance-tik Web-Server-era dagoen HTTP eskaria arrakastatsua izan behar du.",
+            "hints": [
+                "PC-Finance-tik datorren eskaera inoiz ez da Firewall-Edge-etik Web-Server-era iristen.",
+                "Firewall-Edge-en ACL arau bat dago Web-Server-ean datorren HTTP trafikoa debekatzen, ahalbidetzaile bat nola den baino lehen.",
+                "Firewall-Edge-en, ezabatu 10.0.12.1 helbidera noren jatorritik etorritako HTTP debekatzen duen ACL araua."
+            ],
+            "explanation": "Firewall ACLak goitik behera irakurtzen dira eta lehen bat garaitzen da. Ahalbidetzaile arauaren gainean jarritako debeku-arau bat guztiz itxiaren du, zerbitzarira web-trafikoa guztiz blokeatzen du, ahalbidetzaile araua beherago ez dauden arren. Blokeatzen duen araua kentzeak HTTP arrunta baimena ematen du, WAFak kaltegarri eskariak atrapatzean jarraitzen duen bitartean."
+        },
+        "fa": {
+            "title": "در لبه بلوک شده",
+            "story": "کارکنان دپارتمان مالی گزارش می‌دهند که PC-Finance دیگر نمی‌تواند پورتال وب شرکت را در Web-Server باز کند. صفحه هرگز بارگیری نمی‌شود و مشکل امروز صبح شروع شد.",
+            "objective": "بازگرداندن دسترسی وب عادی: درخواست HTTP از PC-Finance به Web-Server باید موفق باشد.",
+            "hints": [
+                "درخواست از PC-Finance هرگز از طریق Firewall-Edge به Web-Server نمی‌رسد.",
+                "Firewall-Edge دارای قانون ACL است که ترافیک HTTP به Web-Server را قبل از اعمال هر قانون اجازه‌دهنده‌ای رد می‌کند.",
+                "در Firewall-Edge، قانون ACL که HTTP از هر منبع به 10.0.12.1 را رد می‌کند را حذف کنید."
+            ],
+            "explanation": "ACL‌های Firewall از بالا به پایین خوانده می‌شوند و اولین تطابق برنده است. یک قانون رد که بالای قانون اجازه‌دهنده قرار گرفته است، آن را کاملاً پنهان کرد و تمام ترافیک وب به سرور را بلوک کرد، اگرچه قانون اجازه‌دهنده‌ای پایین‌تر وجود داشت. حذف قانون بلوک‌کننده اجازه می‌دهد HTTP عادی از طریق برود، در حالی که WAF به طور مداوم درخواست‌های مخرب را رهگیری می‌کند."
+        },
+        "fi": {
+            "title": "Reunalla estetty",
+            "story": "Rahoitushenkilöstö ilmoittaa, että PC-Finance ei voi enää avata yrityksen web-portaalia Web-Server'issa. Sivu ei lataa koskaan, ja ongelma alkoi tänä aamuna.",
+            "objective": "Palauta normaali web-käyttöoikeus: HTTP-pyyntö PC-Finance'sta Web-Server'ille on oltava onnistunut.",
+            "hints": [
+                "Pyyntö PC-Finance'sta ei koskaan pääse Firewall-Edge'in kautta Web-Server'ille.",
+                "Firewall-Edge'issa on ACL-sääntö, joka kieltää HTTP-liikenteen Web-Server'ille ennen kuin mikään salliva sääntö voidaan soveltaa.",
+                "Firewall-Edge'issa poista ACL-sääntö, joka kieltää HTTP-liikenteen mistä tahansa lähteestä osoitteeseen 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL-säännöt luetaan ylhäältä alas ja ensimmäinen osuma voittaa. Sallivan säännön yläpuolelle sijoitettu kieltävä sääntö peittoikin sen täysin, estäen kaikki web-liikenteen palvelimelle, vaikka alla olisi ollut salliva sääntö. Estävän säännön poistaminen sallii normaalin HTTP-liikenteen läpi, kun taas WAF jatkaa haitallisten pyyntöjen havaitsemista."
+        },
+        "fil": {
+            "title": "Nabigo sa Gilid",
+            "story": "Ang mga staff ng Finance ay nag-ulat na ang PC-Finance ay hindi na makakabuksan ng web portal ng kumpanya sa Web-Server. Ang pahina ay hindi kailanman nag-load, at ang problema ay nagsimula ngayong umaga.",
+            "objective": "Ibalik ang normal na web access: ang HTTP request mula sa PC-Finance tungo sa Web-Server ay dapat na matagumpay.",
+            "hints": [
+                "Ang request mula sa PC-Finance ay hindi kailanman umabot sa Web-Server sa pamamagitan ng Firewall-Edge.",
+                "Ang Firewall-Edge ay may ACL rule na sumasagot sa HTTP traffic na nakadisenyo para sa Web-Server bago ang anumang permit rule ay maaaring mailapat.",
+                "Sa Firewall-Edge, tanggalin ang ACL rule na sumasagot sa HTTP mula sa anumang source tungo sa 10.0.12.1."
+            ],
+            "explanation": "Ang Firewall ACL ay binabasa mula sa itaas tungo sa ilalim at ang unang match ay nananalo. Ang deny rule na inilagay sa itaas ng permit rule ay lubos na inilaro ito, na tumutigil sa lahat ng web traffic sa server kahit may permit rule pa sa ibaba. Ang pag-alis ng blocking rule ay nagpapahintulot sa normal na HTTP na dumaan, habang ang WAF ay patuloy na humahabol sa mga makabuluhang requests."
+        },
+        "gl": {
+            "title": "Bloqueado na Borda",
+            "story": "O persoal de Finanzas informa que PC-Finance xa non pode abrir o portal web da empresa en Web-Server. A páxina simplemente non carga, e o problema comezou esta mañá.",
+            "objective": "Restaurar o acceso web normal: unha solicitude HTTP desde PC-Finance a Web-Server debe ter éxito.",
+            "hints": [
+                "A solicitude desde PC-Finance nunca pasa alén de Firewall-Edge no seu camiño a Web-Server.",
+                "Firewall-Edge leva unha regra ACL que nega o tráfico HTTP destinado a Web-Server antes de que calquera regra de permiso poda aplicarse.",
+                "En Firewall-Edge, elimina a regra ACL que nega HTTP desde calquera orixe a 10.0.12.1."
+            ],
+            "explanation": "As ACL do Firewall lense de arriba a abaixo e a primeira coincidencia gana. Unha regra de denegación colocada enriba da regra de permiso para HTTP ensombrezoua completamente, bloqueando todo o tráfico web ao servidor aínda que unha regra de permiso existía máis abaixo. Eliminar a regra que bloquea deixa pasar HTTP normal mentres WAF segue capturando solicitudes maliciosas."
+        },
+        "gu": {
+            "title": "ધાર પર અવરોધિત",
+            "story": "ફાયનાન્સ સ્ટાફ જણાવે છે કે PC-Finance હવે Web-Server પર કંપનીના વેબ પોર્ટલને ખોલી શકતું નથી. પૃષ્ઠ સાધારણતઃ કોઈ પણ રીતે લોડ થતું નથી, અને મુશ્કેલી આ સવારે શરૂ થઈ.",
+            "objective": "સામાન્ય વેબ એક્સેસ પુનઃસ્થાપિત કરો: PC-Finance થી Web-Server પર HTTP વિનંતી સફળ હોવી જોઈએ.",
+            "hints": [
+                "PC-Finance થી વિનંતી Web-Server માટે તેના રસ્તામાં Firewall-Edge ને પસાર કરતી નથી.",
+                "Firewall-Edge ACL નિયમ ધરાવે છે જે કોઈપણ પરવાનગીનો નિયમ લાગુ થઈ શકે તે પહેલાં Web-Server ને સંબોધવામાં આવેલ HTTP ટ્રાફિકને નકારી કાઢે છે.",
+                "Firewall-Edge પર, ACL નિયમ કાઢી નાખો જે કોઈપણ સ્ત્રોત થી 10.0.12.1 ને HTTP નકારી કાઢે છે."
+            ],
+            "explanation": "ફાયરવોલ ACL ટોચ નીચે વાંચવામાં આવે છે અને પ્રથમ મેળ જીતી જાય છે. HTTP માટેના પરવાનગીનો નિયમ ઉપર રાખેલો નકારનો નિયમ તેને સંપૂર્ણપણે છાયાધર્મ કરે છે, તમામ વેબ ટ્રાફિકને સર્વર તરફ અવરોધિત કરે છે ભલે પરવાનગીનો નિયમ વધુ નીચે હોય. અવરોધવાનો નિયમ દૂર કરવાથી સામાન્ય HTTP પસાર થાય છે જ્યારે WAF હજી પણ દૂષિત વિનંતીઓને પકડે છે."
+        },
+        "he": {
+            "title": "חסום בקצה",
+            "story": "צוות הכספים מדווח שPC-Finance כבר לא יכול לפתוח את פורטל האינטרנט של החברה בWeb-Server. הדף פשוט לא נטען, והבעיה התחילה הבוקר.",
+            "objective": "שחזר גישה רגילה לאינטרנט: בקשת HTTP מPC-Finance לWeb-Server חייבת להצליח.",
+            "hints": [
+                "הבקשה מPC-Finance לא עוברת את Firewall-Edge בדרכה לWeb-Server.",
+                "Firewall-Edge נושא כלל ACL שחוסם תעבורת HTTP שמופנית לWeb-Server לפני שכל כלל אישור יכול להתחיל.",
+                "בFirewall-Edge, מחק את כלל ACL החוסם HTTP מכל מקור ל-10.0.12.1."
+            ],
+            "explanation": "כללי ACL של חומקי אש נקראים מלמעלה למטה והתאמה ראשונה מנצחת. כלל שלילה שהוצב מעל כלל ההיתר של HTTP הצללו לחלוטין, חסם את כל תעבורת האינטרנט לשרת גם אם כלל היתר קיים למטה. הסרת כלל הסגירה מאפשרת HTTP רגיל לעבור בעודוה WAF עדיין תופס בקשות זדוניות."
+        },
+        "hr": {
+            "title": "Blokiran na rubu",
+            "story": "Osoblje finansija izvještava da PC-Finance više ne može otvoriti korporativni web portal na Web-Server. Stranica se jednostavno ne učitava, a problem je počeo ovog jutra.",
+            "objective": "Vratiti normalan pristup webu: HTTP zahtjev od PC-Finance do Web-Server mora biti uspješan.",
+            "hints": [
+                "Zahtjev od PC-Finance nikada ne prođe Firewall-Edge na putu prema Web-Server.",
+                "Firewall-Edge nosi ACL pravilo koje odbija HTTP promet namjenjen Web-Server prije nego što bilo koje dozvoljavanje pravilo može biti primijenjeno.",
+                "Na Firewall-Edge, obriši ACL pravilo koje odbija HTTP iz bilo kojeg izvora na 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL se čitaju od vrha prema dnu i prvi pronađeni uzorak pobjeđuje. Pravilo odbijanja postavljeno iznad pravila dozvole za HTTP je u potpunosti zasjenjilo, blokira sve web promet prema serveru čak i ako dozvoljavanje pravilo postoji dalje dolje. Uklanjanjem pravila koje blokira omogućava se normalan HTTP dok WAF i dalje hvata zlonamjerne zahtjeve."
+        },
+        "hu": {
+            "title": "Leblokkolva a szélén",
+            "story": "A pénzügyi csapat jelenti, hogy a PC-Finance már nem tud megnyitni a vállalati webportált a Web-Server szerveren. Az oldal egyszerűen nem töltődik be, és a probléma ma reggel kezdődött.",
+            "objective": "Állítsa vissza a normális webes hozzáférést: a PC-Finance-ből a Web-Server-hez intézett HTTP-kérésnek sikeresnek kell lennie.",
+            "hints": [
+                "A PC-Finance-ból érkező kérés soha nem jut túl a Firewall-Edge-n a Web-Server felé vezető úton.",
+                "A Firewall-Edge olyan ACL szabályt tartalmaz, amely letiltja a Web-Server felé irányított HTTP-forgalmat, mielőtt bármely engedélyezési szabály alkalmazható lenne.",
+                "A Firewall-Edge-n törölje azt az ACL-szabályt, amely a 10.0.12.1-hez irányított bármely forrásból érkező HTTP-t letiltja."
+            ],
+            "explanation": "A tűzfal ACL-jeit felülről lefelé olvassák, és az első találat nyer. A HTTP engedélyezési szabály fölé helyezett megtagadási szabály teljesen árnyékolt, blokkolva az összes webforgalmat a szerverre, még akkor is, ha az engedélyezési szabály létezik lejjebb. A blokkírozó szabály eltávolításával a normál HTTP áthaladhat, miközben a WAF még mindig rosszindulatú kéréseket fog."
+        },
+        "hy": {
+            "title": "Եզրում արգելափակված",
+            "story": "Ֆինանսական անձնակազմը հաղորդում է, որ PC-Finance այլևս չի կարող բացել ընկերության վեբ պորտալը Web-Server-ում: Էջը պարզապես չի բեռնվում, և խնդիրը սկսվել է այսօր առավոտյան:",
+            "objective": "Վերականգնել նորմալ վեբ մուտք. HTTP հարցումը PC-Finance-ից Web-Server-ին պետք է հաջողվի:",
+            "hints": [
+                "PC-Finance-ից հարցումը երբեք չի անցնում Firewall-Edge-ի միջով Web-Server-ի ճանապարհին:",
+                "Firewall-Edge-ում կա ACL կանոն, որը մերժում է HTTP տրաֆիկը Web-Server-ին հասցեագրված, մինչ որ որևէ թույլատրել կանոն դա անել կարողանա:",
+                "Firewall-Edge-ում ջնջեք ACL կանոնը, որը մերժում է HTTP-ն ցանկացած աղբյուրից 10.0.12.1-ին:"
+            ],
+            "explanation": "Firewall ACL-ները կարդացվում են վերից ներքև և առաջին համընկումը հաղթում: Թույլատրել կանոնից վերև տեղադրված մերժել կանոնը ամբողջությամբ ստվերում է այն՝ արգելափակելով վեբ տրաֆիկի ամբողջությունը սերվերին, թեև թույլատրել կանոն գոյություն ունի ստորև: Արգելափակման կանոնը հեռացնելը թույլ է տալիս նորմալ HTTP-ն անցնել, մինչ WAF-ն ամբողջից բայթ վնասակար հարցումներ:"
+        },
+        "is": {
+            "title": "Lokað við brúnina",
+            "story": "Fjármálafólk tilkynnir að PC-Finance geti ekki lengur opnað vefstofu fyrirtækisins á Web-Server. Síðan hleðst einfaldlega ekki og vandinn hófst í þessum morgni.",
+            "objective": "Endurheimta venjulegan vefsaðgang: HTTP-beiðni frá PC-Finance til Web-Server verður að takast.",
+            "hints": [
+                "Beiðnin frá PC-Finance fer aldrei fram hjá Firewall-Edge á leiðinni til Web-Server.",
+                "Firewall-Edge ber ACL-reglu sem neitar HTTP-umferð sem beinist að Web-Server áður en neinum leyfireglu getur verið beitt.",
+                "Á Firewall-Edge skal eyða ACL-reglunni sem neitar HTTP frá einhverri uppruna til 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL-reglur eru lesnar ofan til og fyrsti samsvörun vinnur. Neitunarregla sem sett er fyrir ofan leyfisregluna fyrir HTTP dregur hana algjörlega í skugga og lokar öllu vefsumferði til þjónsins þó leyfisregla sé til um það neðar. Að fjarlægja þá stöðvunarreglu leyfir venjulegu HTTP en WAF tekur enn við illgjörnum beiðnum."
+        },
+        "ka": {
+            "title": "კიდეზე დაბლოკილი",
+            "story": "ფინანსური თანამშრომლები ხელმძღვანელობენ, რომ PC-Finance აღარ ვერ ხსნის კომპანიის ვებ პორტალს Web-Server-ზე. გვერდი უბრალოდ არ იტვირთება, და პრობლემა დღეს დილით დაიწყო.",
+            "objective": "ნორმალური ვებ-წვდომის აღდგენა: HTTP მოთხოვნა PC-Finance-ից Web-Server-მდე უნდა იყოს წარმატებული.",
+            "hints": [
+                "PC-Finance-ის მოთხოვნა არასოდეს გადის Firewall-Edge-ს შორის Web-Server-ის გზაზე.",
+                "Firewall-Edge-ს აქვს ACL წესი, რომელიც უარყოფს HTTP ტრაფიკს, რომელიც მიმართულია Web-Server-მდე, სანამ რომელიმე ნებართვის წესი შეიძლება გამოყენებული იყოს.",
+                "Firewall-Edge-ზე, წაშალეთ ACL წესი, რომელიც უარყოფს HTTP-ს ნებისმიერი წყაროდან 10.0.12.1-მდე."
+            ],
+            "explanation": "Firewall ACL-ები იკითხება ზემოდან ქვემოდან და პირველი მატჩი გამარჯვებულია. უარყოფის წესი, რომელიც ნებართვის წესის ზემოთ განთავსებულია HTTP-სთვის, სრულად ჩრდილავს მას, რაც ბლოკავს ზოგადი ვებ ტრაფიკს სერვერამდე, თუნდაც ნებართვის წესი არსებობდეს ქვემოთ. ბლოკირების წესის ამოშორება აშლის ნორმალურ HTTP-ს, ხოლო WAF კვლავ ჯავშნის ბოროტი მოთხოვნებს."
+        },
+        "kk": {
+            "title": "Шетінде бұғатталған",
+            "story": "Қаржы қызметкерлері PC-Finance Web-Server-дегі компанияның веб-портальын ашу мүмкін болмай қалдығын хабарлайды. Бет жай ғана жүктелмейді және қиындық бүгін таңертең басталды.",
+            "objective": "Қалыпты веб-қатынасын қалпына келтіру: PC-Finance-тан Web-Server-ге HTTP сұрағы сәтті болуы керек.",
+            "hints": [
+                "PC-Finance-тағы сұрау Firewall-Edge-тен Web-Server-ге барар жолында ешқашан өтпейді.",
+                "Firewall-Edge-те Web-Server-ге адресделген HTTP трафигін рад ететін ACL ережесі болып табылады, кез келген рұқсат ережесі қолданылғанға дейін.",
+                "Firewall-Edge-те 10.0.12.1-ге кез келген көзінен HTTP-ты рад ететін ACL ережесін өшіріңіз."
+            ],
+            "explanation": "Firewall ACL-дері жоғарыдан төменге ұшырақы оқылады және алғашқы сәйкестіку жеңіс алады. HTTP үшін рұқсат ережесінің үстіне орналастырылған рад ету ережесі оны толықтай көлеңке түсіреді, серверге барлық веб трафигін бұғаттайды, тіпті төменде рұқсат ережесі болса да. Бұғаттау ережесін ағымдау қалыпты HTTP-ні өтуге мүмкіндік береді, ал WAF әл күндіктіктік сұрауларды ұстап тұрады."
+        },
+        "km": {
+            "title": "ត្រូវបានរារាំងនៅលើគែម",
+            "story": "បុគ្គលិកផ្នែកហិរញ្ញវត្ថុរាយការណ៍ថា PC-Finance មិនអាចបើកប្រព័ន្ធផ្សាយព័ត៌មាននៃក្រុមហ៊ុនលើ Web-Server បានទៀតទេ។ ទំព័រគ្រាន់តែមិនផ្ទុកលើ ហើយបញ្ហាបានចាប់ផ្តើមនៅម្ងៃថ្ងៃនេះ។",
+            "objective": "ស្តារការទទួលបានឡើងវិញ៖ HTTP ស្នើសុំពី PC-Finance ទៅ Web-Server ត្រូវតែជោគជ័យ។",
+            "hints": [
+                "ស្នើសុំពី PC-Finance មិនដែលឆ្លងកាត់ Firewall-Edge ឡើយលើផ្លូវទៅ Web-Server។",
+                "Firewall-Edge មាន ACL ច្បាប់ដែលបដិសេធចរាចរណ៍ HTTP ដែលដឹកនាំទៅកាន់ Web-Server មុនពេលដែលច្បាប់អនុញ្ញាតណាមួយអាចអនុវត្តបាន។",
+                "នៅលើ Firewall-Edge សូមលុប ACL ច្បាប់ដែលបដិសេធ HTTP ពីប្រភពណាមួយទៅ 10.0.12.1។"
+            ],
+            "explanation": "Firewall ACL ត្រូវបានអានពីលើទៅក្រោម ហើយលេចឡើងដំបូងឈានក្តៅ។ ច្បាប់បដិសេធដែលដាក់នៅលើច្បាប់អនុញ្ញាតសម្រាប់ HTTP បានលេចឡើងវិញវាដោយពេញលេញ ដែលរារាំងចរាចរណ៍គេហទំព័រទាំងអស់ទៅកាន់ម៉ាស៊ីនក្រោយ ទោះបីជាច្បាប់អនុញ្ញាតមាននៅខាងក្រោមក៏ដោយ។ ការលុបច្បាប់ការរារាំងអនុញ្ញាតឱ្យ HTTP ធម្មតាឆ្លងកាត់ ខណៈ WAF នៅតែចាប់យកសំណើលោកច្រាស។"
+        },
+        "kn": {
+            "title": "ಅಂಚಿನಲ್ಲಿ ನಿರ್ಬಂಧಿಸಲಾಗಿದೆ",
+            "story": "ಫೈನಾನ್ಸ್ ಸಿಬ್ಬಂದಿ PC-Finance ಈಗ ಸಹ Web-Server ನಲ್ಲಿ ಕಂಪನಿ ವೆಬ್ ಪೋರ್ಟಲ್ ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ ಎಂದು ವರದಿ ಮಾಡುತ್ತಿದೆ. ಪುಟವು ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ, ಮತ್ತು ಸಮಸ್ಯೆ ಈ ಬೆಳಿಗ್ಗೆ ಪ್ರಾರಂಭವಾಯಿತು.",
+            "objective": "ಸಾಮಾನ್ಯ ವೆಬ್ ಪ್ರವೇಶವನ್ನು ಪುನಃಸ್ಥಾಪಿಸಿ: PC-Finance ನಿಂದ Web-Server ಗೆ HTTP ವಿನಂತಿ ಯಶಸ್ವಿಯಾಗಿರಬೇಕು.",
+            "hints": [
+                "PC-Finance ನಿಂದ ವಿನಂತಿ Firewall-Edge ಅನ್ನು Web-Server ಗೆ ಹೋಗುವ ಹಾದಿಯಲ್ಲಿ ಎಂದೂ ಮೀರುತ್ತಿಲ್ಲ.",
+                "Firewall-Edge ಹೊಂದಿದೆ ACL ನಿಯಮ ಅದು Web-Server ಗೆ ಸಂಬೋಧಿಸಿದ HTTP ಟ್ರಾಫಿಕ್ ನಿರಾಕರಿಸುತ್ತದೆ ಯಾವುದೇ ಅನುಮತಿ ನಿಯಮ ಅನ್ವಯವಾಗುವ ಮೊದಲು.",
+                "Firewall-Edge ನಲ್ಲಿ, ಯಾವುದೇ ಮೂಲ ನಿಂದ 10.0.12.1 ಗೆ HTTP ನಿರಾಕರಿಸುವ ACL ನಿಯಮ ಅಳಿಸಿ."
+            ],
+            "explanation": "Firewall ACL ನಿಯಮಗಳನ್ನು ಮೇಲಿನಿಂದ ಕೆಳಕ್ಕೆ ಓದಲಾಗುತ್ತದೆ ಮತ್ತು ಮೊದಲ ಹೊಂದಿಕೆ ಗೆಲ್ಲುತ್ತದೆ. ಅನುಮತಿ ನಿಯಮದ ಮೇಲೆ ಇರಿಸಿದ ನಿರಾಕರಿಸುವ ನಿಯಮ ಅದರ ಮೇಲೆ ಛಾಯೆ ಬೀಸುತ್ತದೆ, ಹೆಚ್ಚಿನ ಅನುಮತಿ ನಿಯಮ ಥಿಯರೆ ಇದ್ದರೂ ಸರ್ವರ್ ಗೆ ಎಲ್ಲಾ ವೆಬ್ ಟ್ರಾಫಿಕ್ ನಿರ್ಬಂಧಿಸುತ್ತದೆ. ನಿರ್ಬಂಧಿಸುವ ನಿಯಮ ತೆಗೆದುಹಾಕುವುದರಿಂದ ಸಾಮಾನ್ಯ HTTP ಮೂಲಕ ಹೋಗುತ್ತದೆ ಮತ್ತು WAF ಪ್ರವಾಹಿತ ವಿನಂತಿ ಹಿಡಿದುಕೊಳ್ಳುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "Четидин узун толтурулду",
+            "story": "Финансы иштемелери PC-Finance компаниянын веб-порталын Web-Server ачуу мүмкүн болбостугун билдирет. Барак жөн гана жүктөлтүүлбөйт, жана маселе бүгүн таңдаса баштады.",
+            "objective": "Кадимки веб-кирүүнү калыбына келтирүү: PC-Finance ден Web-Server га HTTP сураныч ийгиликтүү болушу керек.",
+            "hints": [
+                "PC-Finance ден сураныч Firewall-Edge ти Web-Server га барган жолунда эч качан өтпөйт.",
+                "Firewall-Edge Firewall-Edge берилген ACL эрежелери бар сөзөлөй HTTP трафикти Web-Server га жөнөлтөдү жана ар кандай уруксат эрежесинен мурун колдонулат.",
+                "Firewall-Edge боюнча, каалаган булак ар жерде 10.0.12.1 кылбай турган ACL эрежесин өчүрүңүз."
+            ],
+            "explanation": "Firewall ACL эрежелери жогорудан ылдыга карай окулат жана биринчи дал түшүүчү жеңет. Уруксат эрежесинин үстүнө коюлган четөөч эреже аны толугу менен көлөкөлөдү, веб-трафикти сервергекөптөгөн уруксат эрежеси болсо да, толугу менен тосуп койду. Четөөч эрежесин алып салса, кадимки HTTP өтүнүч өтүп жана WAF орой суранычтарды кармап турат."
+        },
+        "lt": {
+            "title": "Suedžiota ties šienadieniu",
+            "story": "Finansų personalas praneša, kad PC-Finance nebegali atidaryti kompanijos žiniatinklio portalo Web-Server. Puslapis tiesiog neikrauna, o šis defektas pradėjo veikti šią rytą.",
+            "objective": "Atkurti įprastą žiniatinklio prieigą: HTTP prašymas iš PC-Finance į Web-Server turi būti sėkmingas.",
+            "hints": [
+                "Prašymas iš PC-Finance niekada nepraėina pro Firewall-Edge kelyje į Web-Server.",
+                "Firewall-Edge turi ACL taisyklę, kuri atmeta HTTP srautą į Web-Server prieš taikant bet kurią leidimo taisyklę.",
+                "Firewall-Edge mašinoje panaikinkite ACL taisyklę, kuri atmeta HTTP iš bet kurio šaltinio į 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL taisyklės skaitomos iš viršaus į apačią, o pirmasis atitikimas laimėja. Atmetiančioji taisyklė, padėta virš leidimo taisyklės, ją visai užtemdė, blokavusi visą žiniatinklio srautą į serverį, nors žemiau buvo dar viena leidžiančioji taisyklė. Pašalinus užblokavusią taisyklę, įprastas HTTP praėjimas leidžiamas, o WAF vis dar gali suimti kenksmingus prašymus."
+        },
+        "lv": {
+            "title": "Bloķēts malā",
+            "story": "Finanšu darbinieki paziņo, ka PC-Finance vairāk nevar atvērt uzņēmuma tīmekļa portālu Web-Server. Lapa vienkārši neizvērtējas, un problēma sākās šorīt.",
+            "objective": "Atjaunot parasto tīmekļa piekļuvi: HTTP pieprasījums no PC-Finance uz Web-Server ir jāveiksmīgi izpilda.",
+            "hints": [
+                "Pieprasījums no PC-Finance nekad nepāriet pāri Firewall-Edge uz Web-Server.",
+                "Firewall-Edge ir ACL noteikums, kas nepieņem HTTP datgrafu uz Web-Server pirms jebkura atļaujas noteikuma var piemērot.",
+                "Firewall-Edge mašīnā izdzēsiet ACL noteikumu, kas nepieņem HTTP no jebkura avota uz 10.0.12.1."
+            ],
+            "explanation": "Firewall ACL noteikumi tiek lasīti no augšas uz leju, un pirmais atbilstošais noteikums uzvar. Nolieguma noteikums, kas novietots virs atļaujas noteikuma, to pilnīgi aizsēja, bloķējot visu tīmekļa datgrafu uz serveri, lai arī tālāk bija atļaujas noteikums. Nolieguma noteikuma noņemšana ļauj parastajam HTTP pāri iet, kamēr WAF joprojām var aizturēt kaitīgus pieprasījumus."
+        },
+        "mk": {
+            "title": "Блокиран на работ",
+            "story": "Персоналот од финансии пријави дека PC-Finance повеќе не може да отворе го веб-порталот на компанијата на Web-Server. Страницата едноставно не се вчитува, а проблемот почна денес утро.",
+            "objective": "Вратете го нормалниот веб-пристап: HTTP барање од PC-Finance до Web-Server мора да успее.",
+            "hints": [
+                "Барањето од PC-Finance никогаш не поминува покрај Firewall-Edge на патот до Web-Server.",
+                "Firewall-Edge содржи ACL правило кое го забранува HTTP трафикот наменет за Web-Server пред било кое дозволи правило да може да се примени.",
+                "На Firewall-Edge, избришите го ACL правилото кое го забранува HTTP од било кој извор до 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs се читаат од врв до дно и првиот сооднос победува. Правило за забрана поставено над правилото за дозвола за HTTP го затемни целосно, блокирајќи го целиот веб-трафик до серверот иако постои правило за дозвола подолу. Отстранувањето на правилото за блокирање дозволува нормален HTTP додека WAF сè уште ги пфати злонамерните барања."
+        },
+        "ml": {
+            "title": "എഡ്ജിൽ തടയപ്പെട്ടിരിക്കുന്നു",
+            "story": "ഫിനാൻസ് ജീവനക്കാർ പ്രതിരേധിക്കുന്നു, PC-Finance അങ്ങനെ കോമ്പനിയുടെ വെബ്-പോർട്ടൽ Web-Server ൽ തുറക്കാൻ കഴിയുന്നില്ല. പേജ് വെറുതെ ലോഡ് ചെയ്യുന്നില്ല, കൂടാതെ ബുദ്ധിമുട്ട് ഇന്ന് രാവിലെ തുടങ്ങി.",
+            "objective": "സാധാരണ വെബ് ആക്സസ് പുനഃസ്ഥാപിക്കുക: PC-Finance ൽ നിന്നുള്ള HTTP അഭ്യർത്ഥന Web-Server ലേക്ക് വിജയിക്കണം.",
+            "hints": [
+                "PC-Finance ൽ നിന്നുള്ള അഭ്യർത്ഥന Web-Server ലേക്കുള്ള പാതയിൽ Firewall-Edge കടന്നുപോകുന്നില്ല.",
+                "Firewall-Edge കാരിയേ ACL നിയമം ഉണ്ടായിരിക്കുന്നു, അത് Web-Server നേക്കാൾ അയച്ച HTTP ട്രാഫിക് നിരസിക്കുന്നു, എന്നാൽ കൂടെ അനുവദിക്കുന്ന നിയമത്തിനു മുമ്പാണ്.",
+                "Firewall-Edge ൽ, 10.0.12.1 ന് ഏകീകൃതമായി എന്തെങ്കിലും സ്രോതസ്സായ HTTP നിരസിക്കുന്ന ACL നിയമം മായ്ക്കുക."
+            ],
+            "explanation": "Firewall ACLs മുകളിൽ നിന്ന് താഴേക്ക് വായിച്ചിട്ടും, ആദ്യ പൊരുത്തം വിജയിച്ചിട്ടും. HTTP സ്വീകാര്യത നിയമത്തിനു മുകളിൽ സ്ഥാപിച്ച നിരസിക്കുന്ന നിയമം അത് പൂർണ്ണമായി തമസ്കരിച്ചു, Web-Server ലേക്കുള്ള എല്ലാ വെബ്-ട്രാഫിക് തടഞ്ഞ, അതിനുപിന്നെ സ്വീകാര്യത നിയമം പോലും മുണ്ടെങ്കിലും. നിരസിക്കുന്ന നിയമം നീക്കംചെയ്താൽ സാധാരണ HTTP കടന്നുപോകുന്നതായി അനുവദിക്കുന്നു, എന്നാൽ WAF സാധാരണത്തിൽ വൈരസ് ബാധയുള്ള അഭ്യർത്ഥനകൾ പിടിച്ചെടുക്കുന്നു."
+        },
+        "mn": {
+            "title": "Ирмэг дээр блокирогдсон",
+            "story": "Финансын ажилтнууд PC-Finance-аас компанийн Web-Server дээр веб-портал нээх боломжгүй болсон гэж мэдээлэв. Хуудас ачаалдаггүй бөгөөд асуудал өнөө өглөө эхэлсэн байна.",
+            "objective": "Вэб-ашигласа сэргээх: PC-Finance-ээс Web-Server руу явах HTTP хүсэлт амжилттай байх ёстой.",
+            "hints": [
+                "PC-Finance-ээс явах хүсэлт Web-Server руу явах үед Firewall-Edge-ийг дараад огт идэвхижээгүй.",
+                "Firewall-Edge-д Web-Server руу зэтгэсэн HTTP трафик хэлдэг зөвшөөрөх дүрмээс өмнө нь үгүйлэх дүрмүүд байдаг.",
+                "Firewall-Edge-д 10.0.12.1 руу дурын эх сурвалжаас ирэх HTTP-г үгүйлэх ACL дүрмийг устгаж ав."
+            ],
+            "explanation": "Firewall ACL дүрмүүд дээрээс доош уншигдаж, эхнийх нь тохирвол тэр ашиглагдана. Зөвшөөрөх дүрмээсээ өмнө байрлуулсан үгүйлэх дүрэм нь үүнийг бүрэн сүүдэлж, Web-Server руу явах бүх вэб-трафикийг заагдаж өгсөн ч гэсэн доогуур зөвшөөрөх дүрэм байхад. Заагдсан дүрмийг нь арилгавал WAF сэтгэлийн эсрэг хүсэлтүүдийг сэргээлж өгсөн ч гэсэн ердийн HTTP түүлэлийг дүүргэнэ."
+        },
+        "mr": {
+            "title": "काठावर अवरुद्ध",
+            "story": "आर्थिक कर्मचारी अहवाल देतात की PC-Finance आता Web-Server वर कंपनीचे वेब-पोर्टल उघडू शकत नाही. पृष्ठ सोपेच लोड होत नाही आणि समस्या आज सकाळी सुरू झाली.",
+            "objective": "सामान्य वेब प्रवेश पुनर्संचयित करा: PC-Finance वरून Web-Server पर्यंत HTTP विनंती यशस्वी व्हावी.",
+            "hints": [
+                "PC-Finance वरून विनंती Web-Server पर्यंतच्या मार्गावर Firewall-Edge मागे कधीच जात नाही.",
+                "Firewall-Edge मध्ये ACL नियम आहे जो Web-Server ला संबोधित HTTP ट्रॅफिक नकार देतो कोणत्याही परवानगी नियमापूर्वी.",
+                "Firewall-Edge वर, 10.0.12.1 पर्यंत कोणत्याही स्रोतापासून HTTP नकार देणारा ACL नियम हटवा."
+            ],
+            "explanation": "Firewall ACL नियम वर ते खाली वाचले जातात आणि पहिला जुळणारा जिंकतो. परवानगी नियमाच्या वरचे नकार नियम पूर्णपणे ते सावलीत केले, Web-Server ला सर्व वेब-ट्रॅफिक अवरुद्ध केल्याने परवानगी नियम खाली अस्तित्वात असूनही. अवरुद्ध नियम काढून टाकल्याने सामान्य HTTP होण्याची परवानगी देऊ शकते, तर WAF सदैव दुर्भावनापूर्ण विनंत्या पकडतो."
+        },
+        "ms": {
+            "title": "Disekat di Pinggir",
+            "story": "Kakitangan kewangan melaporkan bahawa PC-Finance tidak lagi dapat membuka portal web syarikat pada Web-Server. Halaman tidak dimuatkan begitu saja, dan masalah bermula pagi ini.",
+            "objective": "Pulihkan akses web biasa: permintaan HTTP dari PC-Finance ke Web-Server mesti berjaya.",
+            "hints": [
+                "Permintaan dari PC-Finance tidak pernah melepasi Firewall-Edge dalam perjalanannya ke Web-Server.",
+                "Firewall-Edge membawa peraturan ACL yang menolak lalu lintas HTTP yang ditujukan ke Web-Server sebelum mana-mana peraturan izin boleh digunakan.",
+                "Pada Firewall-Edge, padamkan peraturan ACL yang menolak HTTP dari mana-mana sumber ke 10.0.12.1."
+            ],
+            "explanation": "ACL Firewall dibaca dari atas ke bawah dan kecocokan pertama menang. Peraturan penolakan yang ditempatkan di atas peraturan izin untuk HTTP menyebabkan keseluruhan bayangan, menghalang semua lalu lintas web ke pelayan meskipun peraturan izin wujud lebih jauh. Memadam peraturan pemblokiran membenarkan HTTP biasa melalui sementara WAF masih menangkap permintaan berniat jahat."
+        },
+        "my": {
+            "title": "Edge မှာ ပိတ်ထားတယ်",
+            "story": "Finance အဖွဲ့သည် PC-Finance မှ Web-Server ရှိ ကုမ္ပဏီ web portal ကို ဖွင့်၍ မရတော့ကြောင်း အစီရင်ခံခဲ့သည်။ စာမျက်နှာ မည်သည့်အခါမျှ ရောက်လည်း မရ။ ပြဿနာမှာ ဆန်းဒေ သည်နဲ့ စတင်ခဲ့သည်။",
+            "objective": "ပုံမှန် web ဝင်ရောက်မှု ပြန်လည်ရယူရန်: PC-Finance မှ Web-Server သို့ HTTP တောင်းဆိုမှု အောင်မြင်ရမည်။",
+            "hints": [
+                "PC-Finance မှ တောင်းဆိုမှု Firewall-Edge မှ Web-Server သို့ သွားမည့်လမ်းစဉ်တွင် နေ့ရက်အဟောင်းသည်။",
+                "Firewall-Edge ပေါ်တွင် ACL စည်းမျဉ်းများ ရှိသည်။ အခွင့်ပြု စည်းမျဉ်း မသုံးသည့်ကြောင့် Web-Server သို့ HTTP လုံခြုံရေးတည်ဆဲ ငြင်းပယ်သည်။",
+                "Firewall-Edge ပေါ်တွင် 10.0.12.1 သို့ ကမ္ဘာတစ်ဝှမ်းမှ HTTP ငြင်းပယ်သည့် ACL စည်းမျဉ်း ဖျက်သည်။"
+            ],
+            "explanation": "Firewall ACL များသည် အပေါ်မှ အောက်သို့ ဖတ်သည်။ ပထမ ကိုက်ညီသည့်အရာ အနိုင်ရ။ အခွင့်ပြု စည်းမျဉ်း အပေါ်တွင် ငြင်းပယ်သည့် စည်းမျဉ်း ထည့်သည်ဆိုင်သည့် အခွင့်ပြု စည်းမျဉ်း ကို လုံးလုံးတည်တည်ရုံချထားခွင့်ပြု။ ဖြည့်စွက်သည့် server မှ web လုံခြုံရေးတည်ဆဲ မသည့်အခါလည်း ငြင်းပယ်သည့် စည်းမျဉ်း ဖျက်ပြီး ပုံမှန် HTTP ကို ခွင့်ပြုပါ။"
+        },
+        "ne": {
+            "title": "Edge मा अवरुद्ध",
+            "story": "Finance कर्मचारीहरूले PC-Finance बाट Web-Server मा कम्पनी वेब पोर्टल खोल्न सक्न नरहेको रिपोर्ट गरेका छन्। पृष्ठ कहिले पनि लोड हुँदैन र समस्या आज बिहान सुरु भएको छ।",
+            "objective": "सामान्य वेब पहुँच पुनः स्थापित गर्नुहोस्: PC-Finance बाट Web-Server मा HTTP अनुरोध सफल हुनुपर्छ।",
+            "hints": [
+                "PC-Finance को अनुरोध Web-Server तर्फ जाँदा Firewall-Edge मा रोकिन्छ।",
+                "Firewall-Edge मा ACL नियमहरू छन् जो अनुमति दिने नियम लागू हुनुअघि HTTP ट्राफिक Web-Server मा पठाएको अस्वीकार गर्दछ।",
+                "Firewall-Edge मा कहिले पनि स्रोत बाट Web-Server 10.0.12.1 मा HTTP अस्वीकार गर्ने ACL नियम हटाउनुहोस्।"
+            ],
+            "explanation": "Firewall ACL हरु माथि देखि तल पढिन्छ र पहिलो मेल जित्छ। अनुमति दिने नियम भन्दा माथि राखिएको अस्वीकार नियमले यसलाई पूर्ण रूपमा छायामा राख्यो, सर्भरमा सबै वेब ट्राफिक अवरुद्ध गरे पनि अनुमति नियम तलमा अवस्थित छ। अवरुद्ध नियम हटाउँदा सामान्य HTTP माध्यमबाट गुजरन्छ जबकि WAF अझै पनि खतरनाक अनुरोधहरु पक्रन सक्छ।"
+        },
+        "nl": {
+            "title": "Geblokkeerd aan de Edge",
+            "story": "Personeelsleden van Finance melden dat PC-Finance niet meer het bedrijfweebportaal op Web-Server kan openen. De pagina laadt eenvoudigweg niet en het probleem is vanmorgen begonnen.",
+            "objective": "Normale webtoegang herstellen: een HTTP-verzoek van PC-Finance naar Web-Server moet slagen.",
+            "hints": [
+                "Het verzoek van PC-Finance komt niet voorbij Firewall-Edge op weg naar Web-Server.",
+                "Firewall-Edge bevat een ACL-regel die HTTP-verkeer naar Web-Server weigert voordat een toestemmingsregel kan worden toegepast.",
+                "Verwijder op Firewall-Edge de ACL-regel die HTTP van elke bron naar 10.0.12.1 weigert."
+            ],
+            "explanation": "Firewall ACL's worden van boven naar beneden gelezen en de eerste overeenkomst wint. Een weigerregel boven de toestemmingsregel voor HTTP schuwde deze volledig, waardoor al het webverkeer naar de server werd geblokkeerd, ook al was er een toestemmingsregel verder omlaag. Het verwijderen van de blokkerregel laat normaal HTTP door terwijl de WAF nog steeds kwaadaardige verzoeken onderschept."
+        },
+        "no": {
+            "title": "Blokkert ved kanten",
+            "story": "Ansatte i Finance rapporterer at PC-Finance ikke lenger kan åpne selskapets webportal på Web-Server. Siden laster ganske enkelt ikke, og problemet startet i morges.",
+            "objective": "Gjenopprett normal nettilgang: en HTTP-forespørsel fra PC-Finance til Web-Server må lykkes.",
+            "hints": [
+                "Forespørselen fra PC-Finance kommer aldri forbi Firewall-Edge på vei til Web-Server.",
+                "Firewall-Edge har en ACL-regel som avviser HTTP-trafikk adressert til Web-Server før noen tillattelsesregel kan brukes.",
+                "På Firewall-Edge sletter du ACL-regelen som avviser HTTP fra hvilken som helst kilde til 10.0.12.1."
+            ],
+            "explanation": "Brannmur-ACL-er leses fra topp til bunn og det første samsvar vinner. En avslagsregel plassert over tillattelsesregelen for HTTP skygget den fullstendig, og blokkerte all netttrafikk til serveren selv om en tillattelsesregel fantes lenger ned. Hvis du fjerner blokkeringsregelen, kan normal HTTP passere mens WAF fremdeles fanger ondsinnet forespørsler."
+        },
+        "or": {
+            "title": "Edge ରେ ବନ୍ଦ",
+            "story": "Finance କର୍ମଚାରୀମାନେ ରିପୋର୍ଟ କରିଛନ୍ତି ଯେ PC-Finance ଆଗରୁ Web-Server ରେ ଥିବା କମ୍ପାନୀ ୱେବ ପୋର୍ଟାଲ ଖୋଲିପାରିନାହାଁନ୍ତି। ପୃଷ୍ଠଟି କେବେ ଲୋଡ ହୁଏ ନାହିଁ ଏବଂ ଆଜ ସକାଳ ଠାରୁ ଅସୁବିଧା ଆରମ୍ଭ ହୋଇଛି।",
+            "objective": "ସାଧାରଣ ୱେବ ପ୍ରବେଶ ପୁନରୁଦ୍ଧାର କରନ୍ତୁ: PC-Finance ରୁ Web-Server କୁ HTTP ଅନୁରୋଧ ସଫଳ ହୋଇଥିବ ଆବଶ୍ୟକ।",
+            "hints": [
+                "PC-Finance ର ଅନୁରୋଧ Web-Server ତେଜ଼ ଯାଇବା ବେଳେ Firewall-Edge ରେ ରୁକିଯାଏ।",
+                "Firewall-Edge ରେ ACL ନିୟମ ରହିଛି ଯାହା Web-Server କୁ ଦିଆଯାଇଥିବା HTTP ଟ୍ରାଫିକକୁ ଅନୁମତି ନିୟମ ପ୍ରୟୋଗ ହେବାପୂର୍ବେ ଅସ୍ବୀକାର କରେ।",
+                "Firewall-Edge ରେ ଯେକୌଣସି ଉତ୍ସ ରୁ 10.0.12.1 କୁ HTTP ଅସ୍ବୀକାର କରୁଥିବା ACL ନିୟମକୁ ଲୋପ କରନ୍ତୁ।"
+            ],
+            "explanation": "Firewall ACL ନିୟମଗୁଡିକ ଉପର ରୁ ତଳ ଆଡକୁ ପଢାଯାଏ ଏବଂ ପ୍ରଥମ ମେଳ ଜିତିଯାଏ। ଅନୁମତି ନିୟମ ଉପରେ ରଖାଯାଇଥିବା ଅସ୍ବୀକାର ନିୟମ ଏହାକୁ ସମ୍ପୂର୍ଣ୍ଣରୂପେ ଛାୟାଯୁକ୍ତ କରିଦେଏ, ସର୍ଭରକୁ ସମସ୍ତ ୱେବ ଟ୍ରାଫିକ ବ୍ଲକ କରେ ଯଦିଓ ଏକ ଅନୁମତି ନିୟମ ତଳେ ମିଳିଥାଏ। ବ୍ଲକିଂ ନିୟମକୁ ଲୋପ କଲେ ସାଧାରଣ HTTP ମାଡୁଯାଏ ଯେତେବେଳେ WAF ଅଦୁଷ୍ଟ ଅନୁରୋଧଗୁଡିକୁ ଧରିଯାଏ।"
+        },
+        "pa": {
+            "title": "ਕਿਨਾਰੇ 'ਤੇ ਪ੍ਰਤਿਬੰਧਿਤ",
+            "story": "ਵਿੱਤ ਦੀ ਟੀਮ ਨੇ ਰਿਪੋਰਟ ਕੀਤਾ ਹੈ ਕਿ PC-Finance ਕੰਪਨੀ ਦੇ ਵੈੱਬ ਪੋਰਟਲ ਨੂੰ Web-Server 'ਤੇ ਖੋਲ ਨਹੀਂ ਸਕਦਾ। ਪੰਨਾ ਲੋਡ ਹੀ ਨਹੀਂ ਹੁੰਦਾ, ਅਤੇ ਸਮੱਸਿਆ ਅਜ ਸਵੇਰੇ ਸ਼ੁਰੂ ਹੋਈ ਹੈ।",
+            "objective": "ਆਮ ਵੈੱਬ ਐਕਸੈਸ ਬਹਾਲ ਕਰੋ: PC-Finance ਤੋਂ Web-Server ਤੱਕ HTTP ਬੇਨਤੀ ਸਫਲ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
+            "hints": [
+                "PC-Finance ਤੋਂ ਬੇਨਤੀ Firewall-Edge 'ਤੋਂ ਕਦੇ ਪਾਰ ਨਹੀਂ ਹੁੰਦੀ Web-Server ਤੱਕ ਜਾਣ ਵੇਲੇ।",
+                "Firewall-Edge 'ਤੇ ਇੱਕ ACL ਨਿਯਮ ਹੈ ਜੋ Web-Server ਨੂੰ HTTP ਟ੍ਰੈਫਿਕ ਦੀ ਪਛਾਣ ਕਰਦਾ ਹੈ ਅਤੇ ਕਿਸੇ ਵੀ ਪਰਮਿਟ ਨਿਯਮ ਤੋਂ ਪਹਿਲਾਂ ਇਸ ਨੂੰ ਰੱਦ ਕਰ ਦਿੰਦਾ ਹੈ।",
+                "Firewall-Edge 'ਤੇ, ACL ਨਿਯਮ ਨੂੰ ਹਟਾਓ ਜੋ 10.0.12.1 ਨੂੰ ਕਿਸੇ ਵੀ ਸਰੋਤ ਤੋਂ HTTP ਨੂੰ ਰੱਦ ਕਰਦਾ ਹੈ।"
+            ],
+            "explanation": "Firewall ACL ਨਿਯਮਾਂ ਨੂੰ ਉੱਪਰ ਤੋਂ ਹੇਠ ਤੱਕ ਪੜ੍ਹਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਪਹਿਲਾ ਮਿਲਣ ਵਾਲਾ ਲਾਗੂ ਹੁੰਦਾ ਹੈ। ਪਰਮਿਟ ਨਿਯਮ ਤੋਂ ਉੱਪਰ ਰੱਖਿਆ ਗਿਆ ਰਦਾਦ ਨਿਯਮ ਇਸ ਨੂੰ ਪੂਰੀ ਤਰ੍ਹਾਂ ਛਾਂਵ ਵਿੱਚ ਰੱਖਦਾ ਹੈ, ਭਾਵੇ ਹੇਠ ਇੱਕ ਪਰਮਿਟ ਨਿਯਮ ਮੌਜੂਦ ਹੋਵੇ, ਸਰਵਰ ਦੀ ਸਾਰੀ ਵੈੱਬ ਟ੍ਰੈਫਿਕ ਨੂੰ ਬਲੌਕ ਕਰ ਦਿੰਦਾ ਹੈ। ਰੁਕਾਵਟ ਵਾਲੇ ਨਿਯਮ ਨੂੰ ਹਟਾਉਣ ਨਾਲ ਆਮ HTTP ਲੰਘ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਕਿ WAF ਅਜੇ ਵੀ ਖਤਰਨਾਕ ਬੇਨਤੀਆਂ ਨੂੰ ਫੜਦਾ ਹੈ।"
+        },
+        "pl": {
+            "title": "Zablokowane na krawędzi",
+            "story": "Pracownicy finansów zgłaszają, że PC-Finance nie może już otworzyć portalu internetowego firmy na Web-Server. Strona się po prostu nie ładuje, a problem pojawił się dziś rano.",
+            "objective": "Przywróć normalny dostęp do sieci: żądanie HTTP z PC-Finance do Web-Server musi się powieść.",
+            "hints": [
+                "Żądanie z PC-Finance nigdy nie przechodzi przez Firewall-Edge w drodze do Web-Server.",
+                "Firewall-Edge zawiera regułę ACL, która odmawia ruchu HTTP kierowanego do Web-Server przed zastosowaniem jakiejkolwiek reguły zezwolenia.",
+                "Na Firewall-Edge usuń regułę ACL, która odmawia HTTP z dowolnego źródła do 10.0.12.1."
+            ],
+            "explanation": "Reguły ACL Firewall są czytane od góry do dołu, a pierwsza zgodna reguła wygrywa. Reguła odmowy umieszczona powyżej reguły zezwolenia dla HTTP zacieniła ją całkowicie, blokując cały ruch internetowy do serwera, nawet jeśli reguła zezwolenia istniała poniżej. Usunięcie reguły blokującej pozwala zwykłemu HTTP przejść, podczas gdy WAF nadal łapie złośliwe żądania."
+        },
+        "pt-PT": {
+            "title": "Bloqueado na Borda",
+            "story": "A equipa financeira relata que PC-Finance não consegue mais abrir o portal web da empresa em Web-Server. A página simplesmente nunca carrega, e o problema começou esta manhã.",
+            "objective": "Restaure o acesso web normal: um pedido HTTP de PC-Finance para Web-Server deve ter sucesso.",
+            "hints": [
+                "O pedido de PC-Finance nunca passa por Firewall-Edge a caminho de Web-Server.",
+                "Firewall-Edge contém uma regra ACL que nega o tráfego HTTP endereçado a Web-Server antes que qualquer regra de permissão possa ser aplicada.",
+                "Em Firewall-Edge, elimine a regra ACL que nega HTTP de qualquer origem para 10.0.12.1."
+            ],
+            "explanation": "As regras ACL da Firewall são lidas de cima para baixo e a primeira correspondência vence. Uma regra de negação colocada acima da regra de permissão para HTTP obscureceu-a completamente, bloqueando todo o tráfego web para o servidor, mesmo que uma regra de permissão existisse abaixo. Remover a regra de bloqueio permite que HTTP normal passe enquanto o WAF ainda detecta pedidos maliciosos."
+        },
+        "rm": {
+            "title": "Blucà sin crappa",
+            "story": "Ils collaborateurs da la finanzas rapporteschan che PC-Finance na po pli avrir il portal web da l'interpresa sin Web-Server. La pagina na cargja simplamain betg, e las difficultads han cumenzà oz emperdà.",
+            "objective": "Restituir l'access normal al web: ina dumonda HTTP da PC-Finance sin Web-Server ston succeder.",
+            "hints": [
+                "La dumonda da PC-Finance na passa mai davos Firewall-Edge en l'via sin Web-Server.",
+                "Firewall-Edge cuntegna ina regla ACL che rifiusa il traffic HTTP adirizzà sin Web-Server avant che ina regla da permissiun sa possa applicar.",
+                "Sin Firewall-Edge, stizzar la regla ACL che rifiusa HTTP da tschella funtana sin 10.0.12.1."
+            ],
+            "explanation": "Ils reglas ACL dal firewall vegnan lexidas da sura vers tura e la primiera koinscidenza vensi. Ina regla da rifiusa collocada sura da la regla da permissiun per HTTP l'ha sa completamain ombriva, blucond tut il traffic web sin il server, enavant che ina regla da permissiun existass pli buta. Tschiar la regla da bluca permetta a HTTP normal da passir, entant che il WAF scrutescha anc pia las dumondas pitschen."
+        },
+        "ro": {
+            "title": "Blocat la margine",
+            "story": "Personalul financiar raportează că PC-Finance nu mai poate deschide portalul web al companiei pe Web-Server. Pagina pur și simplu nu se încarcă și problema a început astazi dimineață.",
+            "objective": "Restabiliți accesul web normal: o cerere HTTP de la PC-Finance la Web-Server trebuie să reușească.",
+            "hints": [
+                "Cererea de la PC-Finance nu trece niciodată pe Firewall-Edge în drumul spre Web-Server.",
+                "Firewall-Edge conține o regulă ACL care refuză traficul HTTP adresat la Web-Server înainte ca orice regulă de permisiune să poată fi aplicată.",
+                "Pe Firewall-Edge, ștergeți regula ACL care refuză HTTP de la orice sursă la 10.0.12.1."
+            ],
+            "explanation": "Regulile ACL ale Firewall se citesc de sus în jos și prima potrivire câștigă. O regulă de refuz plasată deasupra regulii de permisiune pentru HTTP a umbrit-o complet, blocând tot traficul web către server, chiar dacă o regulă de permisiune exista mai jos. Ștergerea regulii de blocare permite traficul HTTP normal să treacă, în timp ce WAF-ul capturează în continuare cererile rău-intenționate."
+        },
+        "si": {
+            "title": "Edge පිතුරු බාධක",
+            "story": "Finance කර්මාන්තශාලා සේවකයින් වාර්තා කරයි PC-Finance එක්තරා සමයින් Web-Server එ සඳහා සමාගමේ web portal විවෘත කිරීමට බැරි බවයි. පිටුවම සරලවම පූරණය නොවන අතර, ගැටලුව අද උදෑසන ඇරඹුණි.",
+            "objective": "සාමාන්ය web ප්‍රවේශ ප්‍රතිස්ථාපනය කරන්න: PC-Finance සිට Web-Server වෙත HTTP ඉල්ලීම සාර්ථක විය යුතුයි.",
+            "hints": [
+                "PC-Finance වෙතින් ඉල්ලීම Web-Server ට යාමේ දී Firewall-Edge ඉවතින කිසිම තැනකට ගොස් නැත.",
+                "Firewall-Edge හි ACL නීතිය ඇත එම නීතිය Web-Server ට addressing කරනු ලබන HTTP ගමනාගතිය ප්‍රතික්ෂේප කරයි එය කිසිම permit නීතිය ඉටු විය යි ගිණුම් ගනු ලබන ට පෙර.",
+                "Firewall-Edge එක්තරා සඳහා ACL නීතිය මකා දමන්න එම නීතිය ඕනෑම මූලයක සිට 10.0.12.1 ට HTTP ප්‍රතික්ෂේප කරයි."
+            ],
+            "explanation": "Firewall ACLs ඉහළට පහළට කියවනු ලබන අතර පළමු ගැලපිම ජයග්‍රාහී වෙයි. permit නීතිය ඉහළ නිකුතු කරනු ලබන deny නීතිය পෞරස්ත්ය කිරීම සරල ලෙසින්ම සිතු තිබුණි, සරල ගිණුම් කර යෙදීම නීතිය පිටුවම සිටින තිබුණද සේවාදායකයාට සිටි web ගමනාගතිය සම්පූර්ණ ලෙසින් බාධා කිරීම සිටින තිබුණි. බාධා කරනු ලබන නීතිය ඉවත් කරනු ලබන විට, සාමාන්ය HTTP WAF එක්තරා සිට නරක ඉල්ලීම් අල්ලා ගැනීමේ අතරතුර හරහා ගිහින් ඇත."
+        },
+        "sk": {
+            "title": "Blokované na okraji",
+            "story": "Personál financií hlási, že PC-Finance už nemôže otvoriť webový portál spoločnosti na Web-Server. Stránka sa jednoducho nenačítava a problém sa začal dnes ráno.",
+            "objective": "Obnovte normálny webový prístup: HTTP požiadavka z PC-Finance na Web-Server musí byť úspešná.",
+            "hints": [
+                "Požiadavka z PC-Finance sa nikdy neposúva ďalej ako Firewall-Edge na ceste k Web-Server.",
+                "Firewall-Edge má ACL pravidlo, ktoré odmietne HTTP premávku adresovanú Web-Server skôr, ako je možné použiť akékoľvek pravidlo na povolenie.",
+                "Na Firewall-Edge odstráňte ACL pravidlo, ktoré odmietne HTTP z akéhokoľvek zdroja na 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs sa čítajú zdola nahor a prvá zhoda vít. Pravidlo deny umiestnené nad pravidlom permit pre HTTP ho úplne zatienilo, čím zablokuje všetku webovú prevádzku na server aj napriek existencii pravidla permit nižšie dole. Odstránenie blokujúceho pravidla umožní normálny HTTP cez zatiaľ čo WAF stále zachytáva škodlivé požiadavky."
+        },
+        "sl": {
+            "title": "Blokirano na robu",
+            "story": "Zaposleni v financah poročajo, da PC-Finance ne more več odpreti spletnega portala podjetja na Web-Server. Stran se preprosto ne naloži, težava pa se je začela danes zjutraj.",
+            "objective": "Obnovite normalen dostop do spleta: zahtevek HTTP iz PC-Finance na Web-Server mora biti uspešen.",
+            "hints": [
+                "Zahtevek iz PC-Finance nikoli ne gre dalje od Firewall-Edge na poti do Web-Server.",
+                "Firewall-Edge ima pravilo ACL, ki zavrne HTTP promet naslovljeno Web-Server, preden lahko pride do vsakega dovolilnega pravila.",
+                "Na Firewall-Edge izbrišite pravilo ACL, ki zavrne HTTP iz kateregakoli vira na 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs se berejo od zgoraj navzdol in prva ujemanja zmaga. Pravilo zavrni postavljeno nad dovolilnim pravilom za HTTP ga je popolnoma zasencilo, kar je blokiralo ves spletni promet do strežnika, čeprav je obstajalo dovolilno pravilo dalje spodaj. Odstranitev blokirajočega pravila omogoči normalen HTTP skozi medtem ko WAF še vedno ujame zlonamerne zahtevke."
+        },
+        "sq": {
+            "title": "E bllokuar në skaj",
+            "story": "Personeli i financave raporton se PC-Finance nuk mund të hapi më portalin web të kompanisë në Web-Server. Faqja thjesht nuk ngarkohet, dhe problemi filloi këtë mëngjes.",
+            "objective": "Rivendosni qasjen normale në web: një kërkesë HTTP nga PC-Finance në Web-Server duhet të ketë sukses.",
+            "hints": [
+                "Kërkesa nga PC-Finance nuk arrin kurrë përtej Firewall-Edge në rrugën drejt Web-Server.",
+                "Firewall-Edge ka një rregull ACL që refuzon trafikun HTTP të adresuar Web-Server para se të zbatohet ndonjë rregull leje.",
+                "Në Firewall-Edge, fshini rregullin ACL që refuzon HTTP nga ndonjë burim në 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs lexohen nga lart poshtë dhe përputhja e parë fiton. Një rregull mohuese i vendosur mbi rregullin e lejimit për HTTP e ka mbushur plotësisht, duke bllokuar të gjithë trafikun e rrjetit në server edhe pse një rregull leje ekziston më poshtë. Heqja e rregullit bllokues lejon HTTP normal përmes ndërsa WAF ende kap kërkesa të keqintencionuara."
+        },
+        "sr": {
+            "title": "Блокирано на ивици",
+            "story": "Особље финансија извештава да PC-Finance више не може да отвори веб портал компаније на Web-Server. Страница се једноставно не учитава, а проблем је почео данас ујутру.",
+            "objective": "Обновите нормалан веб приступ: HTTP захтев из PC-Finance на Web-Server мора бити успешан.",
+            "hints": [
+                "Захтев из PC-Finance никада не прође поред Firewall-Edge на путу ка Web-Server.",
+                "Firewall-Edge садржи ACL правило која одбија HTTP саобраћај адресиран Web-Server пре него што се може применити било које дозволујуће правило.",
+                "На Firewall-Edge, обришите ACL правило које одбија HTTP из било ког извора на 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs се читају од врха ка дну и прва подударност побеђује. Правило одбијања постављено изнад правила дозволе за HTTP је у потпуности затамнило, блокирајући сав веб саобраћај ка серверу иако је правило дозволе постојало даље испод. Уклањање правила блокирања омогућава нормалан HTTP док WAF и даље хвата малициозне захтеве."
+        },
+        "sv": {
+            "title": "Blockerad vid kanten",
+            "story": "Finanspersonalen rapporterar att PC-Finance inte längre kan öppna företagets webbportal på Web-Server. Sidan läses aldrig in, och problemet började denna morgon.",
+            "objective": "Återställ normal webåtkomst: en HTTP-förfrågan från PC-Finance till Web-Server måste lyckas.",
+            "hints": [
+                "Förfrågan från PC-Finance kommer aldrig förbi Firewall-Edge på vägen till Web-Server.",
+                "Firewall-Edge har en ACL-regel som nekar HTTP-trafik adresserad till Web-Server innan någon tillåtelseregel kan tillämpas.",
+                "Radera på Firewall-Edge den ACL-regel som nekar HTTP från valfri källa till 10.0.12.1."
+            ],
+            "explanation": "ACL-regler i brandväggar läses uppifrån och ned, och den första matchningen vinner. En nekadregel placerad ovanför tillåtelseregeln för HTTP skuggade den helt, vilket blockerade all webbtrafik till servern även om en tillåtelseregel fanns längre ned. Om du tar bort blockeringsregeln kan normalt HTTP passera genom medan WAF fortfarande fångar skadlig trafik."
+        },
+        "sw": {
+            "title": "Kimezwa kwa nchi ya pembeni",
+            "story": "Wafanyakazi wa fedha wanaripoti kuwa PC-Finance haiwezi tena kufungua portal ya wavuti ya kampuni kwenye Web-Server. Ukurasa haujapelikani kabisa, na matatizo yalianza asubuhi hii.",
+            "objective": "Kurudisha ifikaaji wa wavuti ya kawaida: ombi la HTTP kutoka PC-Finance hadi Web-Server lazima liwe na mafanikio.",
+            "hints": [
+                "Ombi kutoka PC-Finance halipati Firewall-Edge njiani kwenda Web-Server.",
+                "Firewall-Edge ina sheria ya ACL inayokataa trafiki ya HTTP iliyoelekezwa kwa Web-Server kabla sheria yoyote ya kibali iweze kutumiwa.",
+                "Kwenye Firewall-Edge, futa sheria ya ACL inayokataa HTTP kutoka kwa chanzo chochote hadi 10.0.12.1."
+            ],
+            "explanation": "Kanuni za ACL katika firewall zinasomwa kutoka juu hadi chini, na kigezo cha kwanza kinashinda. Sheria ya kukataa iliyowekwa juu ya sheria ya kibali kwa HTTP ilisindika kabisa, ikizuia trafiki yote ya wavuti kwenye seva hata kama sheria ya kibali ilikuwepo zaidi chini. Kuondoa sheria ya kuzuia kunaaruhusu HTTP ya kawaida kupita wakati WAF bado inakuza maombi ya hasara."
+        },
+        "ta": {
+            "title": "விளிம்பில் தடுக்கப்பட்டது",
+            "story": "நிதிப் பணியாளர்கள் PC-Finance ஆனது Web-Server இல் உள்ள நிறுவனத்தின் வலைப்பலகையைத் திறக்க முடியாது என்று தெரிவிக்கின்றனர். பக்கம் ஒருபோதும் ஏற்றப்படுவதில்லை, மேலும் சிக்கல் இந்த காலையில் தொடங்கியது.",
+            "objective": "வழக்கமான வலை அணுகலை மீட்டெடுக்கவும்: PC-Finance இலிருந்து Web-Server க்கு HTTP கோரிக்கை வெற்றிகரமாக இருக்க வேண்டும்.",
+            "hints": [
+                "PC-Finance இலிருந்து வரும் கோரிக்கை Web-Server க்கு செல்லும் வழியில் Firewall-Edge ஐ கடந்து செல்லாது.",
+                "Firewall-Edge ஆனது Web-Server க்கு அனுப்பப்பட்ட HTTP ட்ராஃபிக்கைத் தடுக்கும் ACL விதியைக் கொண்டுள்ளது, முன்பே எந்த அனுமதி விதியையும் பயன்படுத்த முடியாது.",
+                "Firewall-Edge இல், 10.0.12.1 க்கு எந்த மூலத்திலிருந்தும் HTTP ஐ மறுக்கும் ACL விதியை நீக்கவும்."
+            ],
+            "explanation": "ACL விதிகள் மேலிருந்து கீழாக வாசிக்கப்படுகின்றன, முதல் பொருத்தம் வெற்றி பெறுகிறது. HTTP க்கான அனுமதி விதிக்கு மேலே வைக்கப்பட்ட மறுப்பு விதி அதை முழுமையாக நிழலாக்கியது, நீளமான கீழே ஒரு அனுமதி விதி இருந்தாலும் சர்வரக்கு அனைத்து வலை ட்ராஃபிக்கையும் தடுத்தது. தடுப்பு விதியை நீக்குவது இயல்பான HTTP ஐ அனுமதிக்கிறது, WAF இன்னும் தீங்கு விளைவிக்கும் கோரிக்கைகளைப் பிடிக்கிறது."
+        },
+        "te": {
+            "title": "అంచుకు నిరోధించబడింది",
+            "story": "ఆర్థిక సిబ్బంది PC-Finance ఇకపై Web-Server లో కంపెనీ వెబ్ పోర్టల్‌ను తెరవలేనని నివేదిస్తున్నారు. పేజీ ఎప్పుడూ లోడ్ కాలేదు, మరియు ఇవాళ ఉదయం సమస్య ప్రారంభమైంది.",
+            "objective": "సాధారణ వెబ్ ప్రాప్తిని పునరుద్ధరించండి: PC-Finance నుండి Web-Server కు HTTP అభ్యర్థన విజయవంతంగా ఉండాలి.",
+            "hints": [
+                "PC-Finance నుండి అభ్యర్థన Web-Server కు వెళ్లే మార్గంలో Firewall-Edge ను దాటకుండా ఎప్పుడూ ఉండదు.",
+                "Firewall-Edge Web-Server కు సంబోధించిన HTTP ట్రాఫిక్‌ను నిరస్తుకుంటుంది ACL నియమం ఏదైనా అనుమతి నియమం వర్తించే ముందు.",
+                "Firewall-Edge పై, 10.0.12.1 కు ఏదైనా మూలం నుండి HTTP ను నిరస్తుకుంటుంది ACL నియమాన్ని తొలగించండి."
+            ],
+            "explanation": "ACL నియమాలు పై నుండి క్రింది వరకు చదవబడతాయి మరియు మొదటి సరిపోలిక విజయవంతమవుతుంది. HTTP కు అనుమతి నియమానికి పైన ఉంచిన నిరస్తుకుంటుంది నియమం దానిని పూర్తిగా ఛాయలు చేసింది, సర్వర్‌కు అన్ని వెబ్ ట్రాఫిక్‌ను నిరోధించింది, అయినప్పటికీ సరిపోలిక నియమం మరింత క్రింద ఉంది. నిరోధక నియమాన్ని తీసివేయడం సాధారణ HTTP ను అనుమతిస్తుంది, WAF ఇప్పటికీ హానికరమైన అభ్యర్థనలను పట్టుకుంటుంది."
+        },
+        "uk": {
+            "title": "Заблоковано на краю",
+            "story": "Персонал фінансового відділу повідомляє, що PC-Finance більше не може відкрити корпоративний вебпортал на Web-Server. Сторінка просто не завантажується, і проблема почалася цього ранку.",
+            "objective": "Відновіть звичайний веб-доступ: HTTP-запит від PC-Finance до Web-Server має бути успішним.",
+            "hints": [
+                "Запит від PC-Finance ніколи не проходить повз Firewall-Edge на шляху до Web-Server.",
+                "Firewall-Edge має правило ACL, яке блокує HTTP-трафік, адресований Web-Server, перед тим, як будь-яке дозвільне правило може застосуватися.",
+                "На Firewall-Edge видаліть правило ACL, яке блокує HTTP з будь-якого джерела на 10.0.12.1."
+            ],
+            "explanation": "Правила ACL читаються зверху вниз, і першого збігу виграє. Правило блокування, розташоване вище дозвільного правила для HTTP, його повністю затінило, блокуючи весь веб-трафік до сервера, навіть якщо дозвільне правило існувало нижче. Видалення правила блокування дозволяє звичайному HTTP проходити, тоді як WAF все ще перехоплює шкідливі запити."
+        },
+        "ur": {
+            "title": "ایج پر مسدود",
+            "story": "فنانس اسٹاف نے رپورٹ کیا کہ PC-Finance اب کمپنی کے ویب پورٹل کو Web-Server پر کھول نہیں سکتا۔ صفحہ بالکل لوڈ نہیں ہوتا، اور یہ مسئلہ آج صبح شروع ہوا۔",
+            "objective": "معمول کی ویب رسائی بحال کریں: PC-Finance سے Web-Server تک HTTP درخواست کامیاب ہونی چاہیے۔",
+            "hints": [
+                "PC-Finance سے درخواست Firewall-Edge کو پار کرتے ہوئے Web-Server تک نہیں پہنچتی۔",
+                "Firewall-Edge میں ایک ACL اصول موجود ہے جو Web-Server کو بھیجی گئی HTTP ٹریفک کو کسی بھی اجازت والے اصول سے پہلے منع کرتا ہے۔",
+                "Firewall-Edge پر، ACL اصول کو حذف کریں جو 10.0.12.1 تک کسی بھی ذریعے سے HTTP کو منع کرتا ہے۔"
+            ],
+            "explanation": "Firewall ACL اصول اوپر سے نیچے تک پڑھے جاتے ہیں اور پہلا مماثل اصول جیتتا ہے۔ اجازت والے اصول سے اوپر رکھا گیا ایک منع اصول اسے مکمل طور پر سایہ ڈالتا ہے، یہاں تک کہ اگر نیچے اجازت والا اصول موجود تھا تب بھی تمام ویب ٹریفک کو سرور تک منع کرتا ہے۔ مسدود اصول کو ہٹانے سے معمول کی HTTP گزر سکتی ہے جبکہ WAF ابھی بھی نقصان دہ درخواستوں کو پکڑتا ہے۔"
+        },
+        "zu": {
+            "title": "Valiwe e-Edge",
+            "story": "Abasebenzi be-Finance bane-ulwazi ukuthi PC-Finance ayakwazi ukuvula i-web portal yenkampani ku-Web-Server. Ipheji ayilayodi, futhi ingxaki yaqala ngenjaya.",
+            "objective": "Buyisela ukungenelela kwewebhu okujwayelekile: isicelo se-HTTP esisuka ku-PC-Finance ukuya ku-Web-Server kufanele liphumelele.",
+            "hints": [
+                "Isicelo esisuka ku-PC-Finance asikonzimi i-Firewall-Edge endleleni yokuya ku-Web-Server.",
+                "I-Firewall-Edge inesethi ye-ACL imithetho emala uthrafeiki we-HTTP othunyelwe ku-Web-Server ngaphandle kokukhona imithetho evumela.",
+                "Ku-Firewall-Edge, susa imithetho ye-ACL emala i-HTTP evela kunoma isiphi isiqalo si-10.0.12.1."
+            ],
+            "explanation": "I-Firewall ACL imithetho ifundwa ivela laphezu iya phansi futhi ukunguqulana kokuqala kuyini. Imithetho emala ebekhona ngaphezu kwemithetho evumela itshada yona ngokuphelele, ivala othrafeiki wonke wewebhu ku-seva nakuba imithetho evumela ibisemshini ukuhambisana nayo. Ukususa umthetho ovaliwayo kuvumela i-HTTP ejwayelekile ukuhambisa ngenkathi i-WAF isafaka imibuzo engaphansi."
+        },
+        "lo": {
+            "title": "ບລັອກຢູ່ຂອບ",
+            "story": "ພະນັກງານຝ່າຍການເງິນລາຍງານວ່າ PC-Finance ບໍ່ສາມາດເປີດປະตູ web portal ຂອງບໍລິษັດໄດ້ອີກຕໍ່ໄປ ໃນ Web-Server ໜ້າທີ່ບໍ່ໂຫຼດ ແລະ ບັນຫາເກີດຂື້ນໃນເຊົ້າມື້ນີ້.",
+            "objective": "ກູ້ຄືນການເຂົ້າເຖິງ web ປົກະຕິ: ຄຳຂໍ HTTP ຈາກ PC-Finance ໄປ Web-Server ຕ້ອງສຳເລັດ.",
+            "hints": [
+                "ຄຳຂໍຈາກ PC-Finance ບໍ່ເຄີຍຜ່ານ Firewall-Edge ໄປຫາ Web-Server.",
+                "Firewall-Edge ມີກົດ ACL ທີ່ປະຕິເສດ HTTP traffic ທີ່ມາຫາ Web-Server ກ່ອນກົດອະນຸຍາດໃດໜຶ່ງທີ່ສາມາດໃຊ້ໄດ້.",
+                "ໃນ Firewall-Edge, ລົບກົດ ACL ທີ່ປະຕິເສດ HTTP ຈາກແຫລ່ງໃດໜຶ່ງໄປ 10.0.12.1."
+            ],
+            "explanation": "Firewall ACLs ແມ່ນອ່ານຈາກເທິງລົງລຸ່ມ ແລະ ກົດທຳອິດທີ່ກົງກັນຊະນະກົດ. ກົດປະຕິເສດທີ່ວາງໄວ້ຂ້າງເທິງກົດອະນຸຍາດ HTTP ໄດ້ເຊື່ອມໂຍງໃກ້ຊິດ ເຊິ່ງບລັອກ web traffic ທັງໝົດໄປຫາ server ເຖິງວ່າມີກົດອະນຸຍາດ HTTP ຢູ່ຂ້າງລຸ່ມ. ການລົບກົດທີ່ບລັອກໃຫ້ HTTP ປົກະຕິຜ່ານໄປໄດ້ ໃນຂະນະທີ່ WAF ຍັງຈັບ malicious requests ໄດ້."
+        }
+    }
+}
