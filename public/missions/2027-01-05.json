@@ -1,0 +1,1226 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-05",
+    "number": 107,
+    "difficulty": 2,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "lb_farm",
+    "faultIds": [
+        "lb_no_backend"
+    ],
+    "concepts": [
+        "load-balancer",
+        "physical-link"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.29.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.29.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.29.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "ipAddress": "10.0.23.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-lb1": {
+                "id": "dev-lb1",
+                "type": "LOAD_BALANCER",
+                "name": "LB-Web",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-lb1-p0",
+                        "index": 0,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.23.10",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p1",
+                        "index": 1,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p2",
+                        "index": 2,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p3",
+                        "index": 3,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p4",
+                        "index": 4,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p5",
+                        "index": 5,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p6",
+                        "index": 6,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-lb1-p7",
+                        "index": 7,
+                        "deviceId": "dev-lb1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "App-01",
+                "x": 80.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.23.1",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.23.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server2": {
+                "id": "dev-server2",
+                "type": "SERVER",
+                "name": "App-02",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server2-p0",
+                        "index": 0,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "ipAddress": "10.0.23.2",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p1",
+                        "index": 1,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p2",
+                        "index": 2,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server2-p3",
+                        "index": 3,
+                        "deviceId": "dev-server2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.23.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-server3": {
+                "id": "dev-server3",
+                "type": "SERVER",
+                "name": "App-03",
+                "x": 320.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-server3-p0",
+                        "index": 0,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.23.3",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p1",
+                        "index": 1,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p2",
+                        "index": 2,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server3-p3",
+                        "index": 3,
+                        "deviceId": "dev-server3",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.23.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-lb1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-lb1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-lb1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-router1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 3
+    },
+    "text": {
+        "en": {
+            "title": "No Backends Behind the Balancer",
+            "story": "The receptionist says the company web app has stopped responding entirely on PC-Reception since this morning, no page loads at all.",
+            "objective": "Restore an HTTP GET from PC-Reception to LB-Web so it gets a response.",
+            "hints": [
+                "The request reaches LB-Web but goes no further there.",
+                "LB-Web has no backend servers available to hand the request to.",
+                "Connect cables between LB-Web and each of App-01, App-02, and App-03."
+            ],
+            "explanation": "A load balancer can only forward traffic to backend servers it is actually linked to. With no cables to App-01, App-02, or App-03, LB-Web had nowhere to send requests, so every GET was dropped. Wiring all three servers to the load balancer restores service."
+        },
+        "ja": {
+            "title": "ロードバランサーの先にバックエンドがない",
+            "story": "受付担当者から、今朝から会社のWebアプリがPC-Receptionでまったく応答しなくなった、ページが一切読み込まれないと連絡がありました。",
+            "objective": "PC-ReceptionからLB-WebへのHTTP GETが応答を受け取れるように復旧してください。",
+            "hints": [
+                "リクエストはLB-Webまでは届いていますが、そこから先に進んでいません。",
+                "LB-Webには転送できるバックエンドサーバーがありません。",
+                "LB-WebとApp-01、App-02、App-03のそれぞれの間にケーブルを接続してください。"
+            ],
+            "explanation": "ロードバランサーは、実際にケーブルで接続されているバックエンドサーバーにしかトラフィックを転送できません。App-01、App-02、App-03へのケーブルがなかったため、LB-Webはリクエストの送り先がなく、すべてのGETが破棄されていました。3台のサーバーをロードバランサーに接続することでサービスが復旧します。"
+        },
+        "zh-CN": {
+            "title": "负载均衡器后无后端服务器",
+            "story": "前台说公司的网络应用自今天早上开始完全无法响应，PC-Reception 上无法加载任何页面。",
+            "objective": "恢复从 PC-Reception 到 LB-Web 的 HTTP GET 请求，使其获得响应。",
+            "hints": [
+                "请求到达 LB-Web 但在那里无法继续。",
+                "LB-Web 没有可用的后端服务器来处理请求。",
+                "在 LB-Web 与 App-01、App-02 和 App-03 之间连接网线。"
+            ],
+            "explanation": "负载均衡器只能将流量转发到实际连接到它的后端服务器。由于没有连接到 App-01、App-02 和 App-03 的网线，LB-Web 无处可转发请求，因此每个 GET 请求都被丢弃。将所有三个服务器连接到负载均衡器可恢复服务。"
+        },
+        "zh-TW": {
+            "title": "負載均衡器後無後端伺服器",
+            "story": "前台說公司的網路應用自今天早上開始完全無法響應，PC-Reception 上無法載入任何頁面。",
+            "objective": "恢復從 PC-Reception 到 LB-Web 的 HTTP GET 請求，使其獲得回應。",
+            "hints": [
+                "請求到達 LB-Web 但在那裡無法繼續。",
+                "LB-Web 沒有可用的後端伺服器來處理請求。",
+                "在 LB-Web 與 App-01、App-02 和 App-03 之間連接網線。"
+            ],
+            "explanation": "負載均衡器只能將流量轉發到實際連接到它的後端伺服器。由於沒有連接到 App-01、App-02 和 App-03 的網線，LB-Web 無處可轉發請求，因此每個 GET 請求都被丟棄。將所有三個伺服器連接到負載均衡器可恢復服務。"
+        },
+        "ko": {
+            "title": "로드 밸런서 뒤에 백엔드가 없음",
+            "story": "프론트 데스크 직원이 오늘 아침부터 회사 웹 앱이 완전히 응답하지 않는다고 말합니다. PC-Reception에서 어떤 페이지도 로드되지 않습니다.",
+            "objective": "PC-Reception에서 LB-Web으로의 HTTP GET을 복구하여 응답을 받도록 합니다.",
+            "hints": [
+                "요청이 LB-Web에 도달하지만 그곳에서 더 이상 진행되지 않습니다.",
+                "LB-Web에는 요청을 처리할 수 있는 백엔드 Server가 없습니다.",
+                "LB-Web과 App-01, App-02, App-03 각각 사이에 케이블을 연결합니다."
+            ],
+            "explanation": "Load Balancer는 실제로 연결된 백엔드 Server에만 트래픽을 전달할 수 있습니다. App-01, App-02, App-03으로 가는 케이블이 없으면 LB-Web은 요청을 보낼 곳이 없어서 모든 GET이 버려집니다. 세 Server를 모두 Load Balancer에 연결하면 서비스가 복구됩니다."
+        },
+        "es": {
+            "title": "Sin backends tras el balanceador",
+            "story": "La recepcionista dice que la aplicación web de la empresa ha dejado de responder completamente desde esta mañana en PC-Reception, ninguna página se carga en absoluto.",
+            "objective": "Restaurar una solicitud HTTP GET de PC-Reception a LB-Web para que obtenga una respuesta.",
+            "hints": [
+                "La solicitud llega a LB-Web pero no avanza más allá.",
+                "LB-Web no tiene Servers backend disponibles a los que entregar la solicitud.",
+                "Conecta cables entre LB-Web y cada uno de App-01, App-02 y App-03."
+            ],
+            "explanation": "Un Load Balancer solo puede reenviar tráfico a Servers backend que estén realmente conectados a él. Sin cables a App-01, App-02 o App-03, LB-Web no tenía adónde enviar las solicitudes, por lo que cada GET fue descartado. Conectar los tres Servers al Load Balancer restaura el servicio."
+        },
+        "pt-BR": {
+            "title": "Sem backends atrás do balanceador",
+            "story": "A recepcionista diz que a aplicação web da empresa parou de responder completamente desde esta manhã em PC-Reception, nenhuma página carrega de forma alguma.",
+            "objective": "Restaurar uma solicitação HTTP GET de PC-Reception para LB-Web para que ela obtenha uma resposta.",
+            "hints": [
+                "A solicitação chega ao LB-Web mas não avança além disso.",
+                "LB-Web não tem Servers backend disponíveis para encaminhar a solicitação.",
+                "Conecte cabos entre LB-Web e cada um de App-01, App-02 e App-03."
+            ],
+            "explanation": "Um Load Balancer só pode encaminhar tráfego para Servers backend que estão realmente conectados a ele. Sem cabos para App-01, App-02 ou App-03, LB-Web não tinha para onde enviar as solicitações, então cada GET foi descartado. Conectar os três Servers ao Load Balancer restaura o serviço."
+        },
+        "de": {
+            "title": "Keine Backends hinter dem Balancer",
+            "story": "Die Empfangsdame sagt, dass die Firmenwebanwendung seit heute Morgen auf PC-Reception überhaupt nicht mehr antwortet, kein Seitenladevorgang funktioniert.",
+            "objective": "Stellen Sie eine HTTP GET-Anfrage von PC-Reception zu LB-Web wieder her, damit sie eine Antwort erhält.",
+            "hints": [
+                "Die Anfrage erreicht LB-Web, geht dort aber nicht weiter.",
+                "LB-Web hat keine Backend-Server verfügbar, an die es die Anfrage weitergeben kann.",
+                "Verbinden Sie Kabel zwischen LB-Web und jedem von App-01, App-02 und App-03."
+            ],
+            "explanation": "Ein Load Balancer kann Datenverkehr nur zu Backend-Servern weiterleiten, mit denen er tatsächlich verbunden ist. Ohne Kabel zu App-01, App-02 oder App-03 hatte LB-Web keinen Ort, an den es Anfragen senden konnte, daher wurde jede GET-Anfrage verworfen. Die Verkabelung aller drei Server mit dem Load Balancer stellt den Service wieder her."
+        },
+        "fr": {
+            "title": "Aucun serveur derrière l'équilibreur",
+            "story": "La réceptionniste dit que l'application web de l'entreprise a cessé de répondre complètement sur PC-Reception depuis ce matin, aucune page ne se charge.",
+            "objective": "Rétablir une requête HTTP GET de PC-Reception vers LB-Web pour qu'elle reçoive une réponse.",
+            "hints": [
+                "La requête atteint LB-Web mais ne va pas plus loin.",
+                "LB-Web n'a pas de serveurs backend disponibles pour transférer la requête.",
+                "Connectez des câbles entre LB-Web et chacun de App-01, App-02 et App-03."
+            ],
+            "explanation": "Un équilibreur de charge ne peut transférer le trafic que vers les serveurs backend auxquels il est réellement connecté. Sans câbles vers App-01, App-02 ou App-03, LB-Web n'avait aucun endroit pour envoyer les requêtes, donc chaque GET était rejeté. Le câblage des trois serveurs à l'équilibreur de charge rétablit le service."
+        },
+        "hi": {
+            "title": "बैलेंसर के पीछे कोई बैकेंड नहीं",
+            "story": "रिसेप्शनिस्ट कहती है कि कंपनी की वेब ऐप आज सुबह से PC-Reception पर पूरी तरह प्रतिक्रिया नहीं दे रही है, कोई भी पेज लोड नहीं हो रहा है।",
+            "objective": "PC-Reception से LB-Web तक HTTP GET को पुनः स्थापित करें ताकि इसे प्रतिक्रिया मिले।",
+            "hints": [
+                "अनुरोध LB-Web तक पहुंचता है लेकिन वहां आगे नहीं जाता है।",
+                "LB-Web के पास अनुरोध को आगे भेजने के लिए कोई बैकेंड Server उपलब्ध नहीं है।",
+                "LB-Web और App-01, App-02 और App-03 के बीच केबल कनेक्ट करें।"
+            ],
+            "explanation": "एक Load Balancer केवल उन बैकेंड Servers को ट्रैफिक भेज सकता है जिनसे यह वास्तव में जुड़ा होता है। App-01, App-02 या App-03 के लिए केबल के बिना, LB-Web के पास अनुरोध भेजने के लिए कोई जगह नहीं थी, इसलिए हर GET ड्रॉप कर दिया गया। तीनों Servers को Load Balancer से जोड़ने से सेवा बहाल हो जाती है।"
+        },
+        "id": {
+            "title": "Tidak Ada Backend di Belakang Balancer",
+            "story": "Resepsionis mengatakan aplikasi web perusahaan telah berhenti merespons sepenuhnya di PC-Reception sejak pagi ini, tidak ada halaman yang dimuat.",
+            "objective": "Pulihkan HTTP GET dari PC-Reception ke LB-Web sehingga mendapatkan respons.",
+            "hints": [
+                "Permintaan mencapai LB-Web tetapi tidak berlanjut lebih jauh di sana.",
+                "LB-Web tidak memiliki Server backend yang tersedia untuk meneruskan permintaan.",
+                "Hubungkan kabel antara LB-Web dan masing-masing App-01, App-02, dan App-03."
+            ],
+            "explanation": "Load Balancer hanya dapat meneruskan lalu lintas ke Server backend yang benar-benar terhubung dengannya. Tanpa kabel ke App-01, App-02, atau App-03, LB-Web tidak memiliki tempat untuk mengirim permintaan, jadi setiap GET dijatuhkan. Menghubungkan ketiga Server ke Load Balancer mengembalikan layanan."
+        },
+        "ru": {
+            "title": "Нет бэкендов за балансировщиком",
+            "story": "Администратор ресепшена говорит, что веб-приложение компании полностью перестало отвечать на PC-Reception с этого утра, страницы совсем не загружаются.",
+            "objective": "Восстановите HTTP GET от PC-Reception к LB-Web, чтобы получить ответ.",
+            "hints": [
+                "Запрос достигает LB-Web, но дальше не идёт.",
+                "LB-Web не имеет доступных backend Servers для передачи запроса.",
+                "Подключите кабели между LB-Web и каждым из App-01, App-02 и App-03."
+            ],
+            "explanation": "Load Balancer может передавать трафик только на backend Servers, к которым он действительно подключен. Без кабелей к App-01, App-02 или App-03 у LB-Web не было места для отправки запросов, поэтому каждый GET был отброшен. Подключение всех трёх Servers к Load Balancer восстанавливает сервис."
+        },
+        "it": {
+            "title": "Nessun backend dietro il bilanciatore",
+            "story": "La receptionist dice che l'app web aziendale ha smesso di rispondere completamente su PC-Reception da questa mattina, nessuna pagina si carica.",
+            "objective": "Ripristina una richiesta HTTP GET da PC-Reception a LB-Web in modo che riceva una risposta.",
+            "hints": [
+                "La richiesta arriva a LB-Web ma non va oltre.",
+                "LB-Web non ha server backend disponibili a cui inoltrare la richiesta.",
+                "Collega i cavi tra LB-Web e ciascuno di App-01, App-02 e App-03."
+            ],
+            "explanation": "Un Load Balancer può solo inoltrare il traffico ai server backend a cui è effettivamente collegato. Senza cavi verso App-01, App-02 o App-03, LB-Web non aveva dove inviare le richieste, quindi ogni GET veniva eliminato. Collegare tutti e tre i server al Load Balancer ripristina il servizio."
+        },
+        "tr": {
+            "title": "Yük Dengeleyicinin Arkasında Backend Yok",
+            "story": "Resepsiyonist, şirket web uygulamasının bu sabahtan beri PC-Reception'da tamamen yanıt vermeyi durdurduğunu söylüyor, hiçbir sayfa yüklenmiyor.",
+            "objective": "PC-Reception'dan LB-Web'e HTTP GET isteğini geri yükle, böylece yanıt almasını sağla.",
+            "hints": [
+                "İstek LB-Web'e ulaşır ancak oradan ileri gitmez.",
+                "LB-Web'de isteği ileteceği kullanılabilir arka uç sunucusu yok.",
+                "LB-Web ile App-01, App-02 ve App-03'ün her biri arasında kablolar bağla."
+            ],
+            "explanation": "Bir Load Balancer trafiği yalnızca gerçekten bağlı olduğu arka uç sunuculara iletebidir. App-01, App-02 veya App-03'e kablolar olmadan, LB-Web'in istekleri göndereceği hiçbir yeri yoktu, bu nedenle her GET bırakılıyordu. Her üç sunucuyu Load Balancer'a bağlamak hizmet geri yükler."
+        },
+        "th": {
+            "title": "ไม่มี Backend อยู่หลัง Load Balancer",
+            "story": "เจ้าหน้าที่ต้อนรับรายงานว่าเว็บแอปของบริษัทหยุดตอบสนองทั้งหมดบน PC-Reception ตั้งแต่เช้านี้ ไม่มีหน้าใดโหลดเลย",
+            "objective": "กู้คืนคำขอ HTTP GET จาก PC-Reception ไปยัง LB-Web เพื่อให้ได้รับการตอบสนอง",
+            "hints": [
+                "คำขอถึง LB-Web แต่ไม่ไปไกลกว่านั้น",
+                "LB-Web ไม่มีเซิร์ฟเวอร์ backend ที่พร้อมใช้งานเพื่อส่งต่อคำขอไป",
+                "เชื่อมต่อสายเคเบิลระหว่าง LB-Web กับ App-01, App-02 และ App-03 แต่ละตัว"
+            ],
+            "explanation": "Load Balancer สามารถส่งต่อการรับส่งข้อมูลไปยังเซิร์ฟเวอร์ backend ที่เชื่อมต่ออยู่จริงเท่านั้น หากไม่มีสายเคเบิลไปยัง App-01, App-02 หรือ App-03 LB-Web จะไม่มีที่ที่จะส่งคำขอไป ดังนั้นทุก GET จึงถูกวาง การเชื่อมต่อเซิร์ฟเวอร์ทั้งสามตัวกับ Load Balancer จะกู้คืนบริการได้"
+        },
+        "vi": {
+            "title": "Không có Backend Phía Sau Load Balancer",
+            "story": "Nhân viên tiếp tân nói rằng ứng dụng web của công ty đã ngừng phản hồi hoàn toàn trên PC-Reception kể từ sáng nay, không có trang nào tải được.",
+            "objective": "Khôi phục yêu cầu HTTP GET từ PC-Reception tới LB-Web để nó nhận được phản hồi.",
+            "hints": [
+                "Yêu cầu đến LB-Web nhưng không đi tiếp.",
+                "LB-Web không có máy chủ backend có sẵn để chuyển tiếp yêu cầu.",
+                "Kết nối cáp giữa LB-Web và từng App-01, App-02 và App-03."
+            ],
+            "explanation": "Load Balancer chỉ có thể chuyển tiếp lưu lượng truy cập tới các máy chủ backend mà nó thực sự được kết nối. Không có cáp tới App-01, App-02 hoặc App-03, LB-Web không có nơi nào để gửi yêu cầu, vì vậy mọi GET đều bị bỏ. Nối tất cả ba máy chủ tới Load Balancer sẽ khôi phục dịch vụ."
+        },
+        "af": {
+            "title": "Geen Backends Agter die Balancer",
+            "story": "Die resepsioniste sê dat die maatskappy se webtoepasssing sinds vanoggend volledig op PC-Reception opgehouden het om te reageer, geen bladsye laai nie.",
+            "objective": "Herstel 'n HTTP GET-aanvraag van PC-Reception na LB-Web sodat dit 'n reaksie ontvang.",
+            "hints": [
+                "Die aanvraag bereik LB-Web maar gaan nie verder nie.",
+                "LB-Web het geen beskikbare backend-bedieners om die aanvraag aan oor te dra nie.",
+                "Verbind kabels tussen LB-Web en elk van App-01, App-02 en App-03."
+            ],
+            "explanation": "'n Load Balancer kan verkeer slegs na backend-bedieners oordra waarmee dit werklik gekoppel is. Sonder kabels na App-01, App-02 of App-03 het LB-Web geen plek gehad om aanvraie te stuur nie, dus is elke GET laat vaar. Die verbinding van al drie bedieners met die Load Balancer herstel die diens."
+        },
+        "am": {
+            "title": "ሚዛን ዳሪ ምንም ምግብ አይደለም",
+            "story": "የስቴሪሴፕሽን ሰራተኛ ትናንትዋይ ቀን ጀምሮ በPC-Reception ላይ የኩባንያው ዌብ ሲስተም ሙሉ በሙሉ ምላሽ መስጠትን ቆመ ፣ ምንም ገጽ ስ.ም.ዓ.ሳ.",
+            "objective": "HTTP GET ከPC-Reception ወደ LB-Web ያድርሱ ምክንያቱም ምላሽ ያገኛል።",
+            "hints": [
+                "ጥያቄው LB-Web ላይ ደርሷል ግን ከዚያ ተጨማሪ ወደ ወደ አይሄድም።",
+                "LB-Web ጥያቄውን ለመስጠት ምንም የጀርባ ሰርቨር የለበትም።",
+                "LB-Web እና App-01 ፣ App-02 እና App-03 ቀስቅሶች መካከል ገመዶች ያገናኙ።"
+            ],
+            "explanation": "ሚዛን ዳሪ ትራፊክ ወደ ምግብ ሰርቨር ከገናኝ በኋላ ብቻ ወደ ፊት መላክ ይችላል። App-01 ፣ App-02 ወይም App-03 ወደ ምንም ገመድ ሳይኖር ፣ LB-Web 요청ዎን ለመላክ ምንም ቦታ ስ.ም.ዓ.ሳ.። ሦስቱንም ሰርቨር ወደ ሚዛን ዳሪ ማገናኘት አገልግሎት ወደ ተመለሰ።"
+        },
+        "ar": {
+            "title": "لا توجد خوادم خلف موازن الحمل",
+            "story": "قالت موظفة الاستقبال إن تطبيق الويب الخاص بالشركة توقف عن الاستجابة بالكامل على PC-Reception منذ هذا الصباح، ولا توجد أي صفحات تحميل على الإطلاق.",
+            "objective": "استعيد HTTP GET من PC-Reception إلى LB-Web حتى تحصل على استجابة.",
+            "hints": [
+                "الطلب يصل إلى LB-Web لكنه لا يذهب إلى أبعد من ذلك هناك.",
+                "LB-Web لا توجد خوادم backend متاحة لتسليم الطلب إليها.",
+                "قم بتوصيل الكابلات بين LB-Web وكل من App-01 و App-02 و App-03."
+            ],
+            "explanation": "يمكن لموازن الحمل فقط نقل حركة المرور إلى خوادم backend المرتبطة بالفعل. بدون كابلات إلى App-01 أو App-02 أو App-03، لم يكن لدى LB-Web مكان لإرسال الطلبات، لذا تم إسقاط كل GET. يؤدي توصيل الخوادم الثلاثة بموازن الحمل إلى استعادة الخدمة."
+        },
+        "az": {
+            "title": "Balansatorun Arxasında Heç Bir Backend Yoxdur",
+            "story": "Qabul işçisi deyir ki, şirkətin veb tətbiqinin PC-Reception-da bu sabahdan etibarən tamamilə cavab verməyi dayandırıb, heç bir səhifə yüklənmir.",
+            "objective": "PC-Reception-dan LB-Web-ə HTTP GET bərpa edin ki, o, cavab alsin.",
+            "hints": [
+                "Sorğu LB-Web-ə çatır, lakin oradan daha da irəli getmir.",
+                "LB-Web-ində sorğuyu verimli backend serverləri yoxdur.",
+                "LB-Web ilə App-01, App-02 və App-03 arasında kabelləri birləşdirin."
+            ],
+            "explanation": "Yük balansatoru yalnız onunla bağlı olan backend serverlərə trafiki yönləndir ə bilərik. App-01, App-02 və ya App-03-ə kabel olmadan LB-Web-ində sorğuları göndərəcək yerimi olmadı, buna görə hər GET atıldı. Hər üç serveri yük balansatoruna qoşmaq xidməti bərpa edir."
+        },
+        "be": {
+            "title": "Ніякіх бэкэнд-сервераў за балансаўнікам",
+            "story": "Прыёмнасцяўка кажа, што корпаратыўны вэб-прыклад перастаў адказваць на PC-Reception з гэтага раніцы, зусім ніякіх старонак не загружаецца.",
+            "objective": "Аднавіць HTTP GET ад PC-Reception да LB-Web, каб ён атрымаў адказ.",
+            "hints": [
+                "Запыт адбываецца да LB-Web, але далей там не заходзіць.",
+                "LB-Web не мае даступных бэкэнд-сервераў для перадачы запыта.",
+                "Падключыце кабелі паміж LB-Web і кожнаму з App-01, App-02 і App-03."
+            ],
+            "explanation": "Балансаўнік наванту можа перасылаць трафік толькі на тыя бэкэнд-сервераў, да якіх ён закладліва падключаны. Без кабеляў да App-01, App-02 ці App-03, LB-Web не мела куды даслаць запыты, таму кожны GET быў адхрышчаны. Падключэнне ўсіх трох сервераў да балансаўніка наванту адноўлівае сэрвіс."
+        },
+        "bg": {
+            "title": "Няма бэкенд сървъри зад балансатора",
+            "story": "Рецепционистката казва, че корпоративното уеб приложение е спряло да отговаря напълно на PC-Reception от тази сутрин, няма никакви страни, които да се зареждат.",
+            "objective": "Възстановете HTTP GET от PC-Reception до LB-Web, за да получите отговор.",
+            "hints": [
+                "Заявката стига до LB-Web, но не продължава по-нататък там.",
+                "LB-Web няма налични бэкенд сървъри, на които да предаде заявката.",
+                "Свържете кабели между LB-Web и всеки един от App-01, App-02 и App-03."
+            ],
+            "explanation": "Балансаторът на натоварване може да препрати трафик само към бэкенд сървъри, към които е действително свързан. Без кабели до App-01, App-02 или App-03, LB-Web нямаше никъде да изпрати заявките, така че всеки GET беше отхвърлен. Свързването на всички три сървъра към балансатора на натоварване възстановява услугата."
+        },
+        "bn": {
+            "title": "ব্যালান্সারের পিছনে কোনো ব্যাকএন্ড নেই",
+            "story": "রিসেপশনিস্ট বলছেন যে কোম্পানির ওয়েব অ্যাপ সকাল থেকে PC-Reception এ সম্পূর্ণভাবে সাড়া দিচ্ছে না, কোনো পেজ লোড হচ্ছে না।",
+            "objective": "PC-Reception থেকে LB-Web এ একটি HTTP GET পুনরুদ্ধার করুন যাতে এটি একটি প্রতিক্রিয়া পায়।",
+            "hints": [
+                "অনুরোধটি LB-Web এ পৌঁছায় কিন্তু সেখান থেকে আর এগিয়ে যায় না।",
+                "LB-Web এর কাছে অনুরোধটি হাতে নেওয়ার জন্য কোনো ব্যাকএন্ড সার্ভার উপলব্ধ নেই।",
+                "LB-Web এবং App-01, App-02 এবং App-03 এর প্রতিটির মধ্যে ক্যাবেল সংযোগ করুন।"
+            ],
+            "explanation": "একটি Load Balancer শুধুমাত্র সেই ব্যাকএন্ড সার্ভারগুলিতেই ট্রাফিক ফরওয়ার্ড করতে পারে যেগুলি আসলে এটির সাথে সংযুক্ত। App-01, App-02 বা App-03 এর কাছে কোনো ক্যাবেল ছাড়াই, LB-Web এর কাছে অনুরোধ পাঠানোর জায়গা ছিল না, তাই প্রতিটি GET বাদ দেওয়া হয়েছিল। তিনটি সার্ভারই Load Balancer এর সাথে সংযোগ করা সেবা পুনরুদ্ধার করে।"
+        },
+        "ca": {
+            "title": "Cap servidor backend darrere del balancejador",
+            "story": "La recepcionista diu que l'aplicació web de l'empresa ha deixat de respondre completament a PC-Reception des d'aquesta matinada, no es carrega cap pàgina.",
+            "objective": "Restaura una sol·licitud HTTP GET de PC-Reception a LB-Web perquè rebi una resposta.",
+            "hints": [
+                "La sol·licitud arriba a LB-Web però no va més allà.",
+                "LB-Web no té cap servidor backend disponible per passar-li la sol·licitud.",
+                "Connecta cables entre LB-Web i cadascun dels servidors App-01, App-02 i App-03."
+            ],
+            "explanation": "Un balancejador de càrrega només pot reenvia el tràfic als servidors backend que realment té connectats. Sense cables a App-01, App-02 o App-03, LB-Web no tenia cap lloc on enviar les sol·licituds, per tant cada GET es va descartar. Connectar els tres servidors al balancejador de càrrega restaura el servei."
+        },
+        "cs": {
+            "title": "Žádné backendy za vyrovnávačem zatížení",
+            "story": "Recepční říká, že webová aplikace společnosti na PC-Reception přestala zcela reagovat od rána, načítá se vůbec žádná stránka.",
+            "objective": "Obnovte HTTP GET z PC-Reception na LB-Web, aby obdržela odpověď.",
+            "hints": [
+                "Požadavek dosáhne LB-Web, ale tam nepokračuje dále.",
+                "LB-Web nemá k dispozici žádné backend servery, kterým by mohl požadavek předat.",
+                "Připojte kabely mezi LB-Web a každý z App-01, App-02 a App-03."
+            ],
+            "explanation": "Vyrovnávač zatížení může přeposílat provoz pouze na backend servery, které má skutečně připojeny. Bez kabelů k App-01, App-02 nebo App-03 neměl LB-Web kam poslat požadavky, takže každý GET byl zahozen. Připojení všech tří serverů k vyrovnávači zatížení obnoví službu."
+        },
+        "da": {
+            "title": "Ingen backends bag balanceren",
+            "story": "Receptionen siger, at firmaets webapplikation helt er stoppet med at svare på PC-Reception siden i morges – der indlæses slet ingen sider.",
+            "objective": "Gendan en HTTP GET fra PC-Reception til LB-Web, så den får svar.",
+            "hints": [
+                "Forespørgslen når LB-Web, men går ikke videre derfra.",
+                "LB-Web har ingen backend-servere tilgængelige til at håndtere forespørgslen.",
+                "Forbind kabler mellem LB-Web og hver af App-01, App-02 og App-03."
+            ],
+            "explanation": "En load balancer kan kun videresende trafik til backend-servere, som den faktisk er forbundet til. Uden kabler til App-01, App-02 eller App-03 havde LB-Web ingen serversted at sende forespørgsler til, så hver GET blev droppet. At forbinde alle tre servere til load balanceren gendanner tjenesten."
+        },
+        "el": {
+            "title": "Χωρίς backend servers πίσω από το Load Balancer",
+            "story": "Η υπάλληλος της υποδοχής λέει ότι η εφαρμογή web της εταιρείας έχει σταματήσει να ανταποκρίνεται εντελώς στο PC-Reception από το πρωί, καμία σελίδα δεν φορτώνεται.",
+            "objective": "Επαναφέρετε ένα HTTP GET από PC-Reception σε LB-Web ώστε να λάβει απάντηση.",
+            "hints": [
+                "Το αίτημα φτάνει στο LB-Web αλλά δεν προχωρά περαιτέρω.",
+                "Το LB-Web δεν έχει διαθέσιμους backend servers για να προωθήσει το αίτημα.",
+                "Συνδέστε καλώδια μεταξύ LB-Web και καθενός από τα App-01, App-02 και App-03."
+            ],
+            "explanation": "Ένας load balancer μπορεί να προωθεί κίνηση μόνο στους backend servers που είναι πραγματικά συνδεδεμένοι. Χωρίς καλώδια σε App-01, App-02 ή App-03, το LB-Web δεν είχε πουθενά να στείλει αιτήματα, οπότε κάθε GET απορρίφθηκε. Η σύνδεση και των τριών servers στο load balancer επαναφέρει τη λειτουργία."
+        },
+        "et": {
+            "title": "Ei ole tagarakendusi tasakaalustaja taga",
+            "story": "Vastuvõtjatöötaja ütleb, et ettevõtte veebirakendusel on katkenud ühendus täielikult PC-Reception seadmest alates tänast hommikust – ühtegi lehekülge ei laadita.",
+            "objective": "Taastage HTTP GET PC-Reception seadmelt LB-Web seadmele nii, et see saaks vastuse.",
+            "hints": [
+                "Päring jõuab LB-Web seadmesse, kuid ei liigu sealt edasi.",
+                "LB-Web seadmele pole ühegi tagarakendusserveri poolt saadaval, kuhu päringut edasi saata.",
+                "Ühendage kaablid LB-Web seadmest igasse App-01, App-02 ja App-03 seadmesse."
+            ],
+            "explanation": "Tasakaalustaja saab liiklust edasi saata ainult nende tagarakendusserverite poole, millega see on tegelikult ühendatud. Ilma kaabliteta App-01, App-02 ega App-03 seadmesse ei olnud LB-Web seadmel kuhugi päringuid saata, nii et iga GET kustutati. Kõikide kolme serveri ühendamine tasakaalustajaga taastab teenuse."
+        },
+        "eu": {
+            "title": "Atzealdean ez dago zerbitzaririk balantzearen atzean",
+            "story": "Janartzaileak diotsa enpresako web-aplikazioa erabat gelditu egin dela PC-Reception-etik goizean barrena – orririk ez da kargatzen.",
+            "objective": "Lehengo hartu HTTP GET PC-Reception-etik LB-Web-etara nola erantzun bat jaso dezan.",
+            "hints": [
+                "Eskaera LB-Web-era iristen da baina ez da aurrerago joaten bertan.",
+                "LB-Web-ek ez du atzealdean zerbitzaririk erabilgarri eskaera bidaltzeko.",
+                "Konektatu kableak LB-Web-etik App-01, App-02 eta App-03-era."
+            ],
+            "explanation": "Balantzeak trafikoa aurrera bidali ditzake bere atzean lotuta dauden zerbitzarietara soilik. App-01, App-02 eta App-03-etarako kableak gabe, LB-Web-ek ez zuen inon eskaera bidaltzeko, eta GET guztiak baztertu ziren. Hiru zerbitzariak balantzearekin konektatzeak serbitzua berreskuratzen du."
+        },
+        "fa": {
+            "title": "بدون سرورهای پشتیبانی پشت متعادل‌کننده",
+            "story": "منشی می‌گوید که برنامه وب شرکت از دستگاه PC-Reception از صبح امروز کاملاً قطع شده است و هیچ صفحه‌ای بارگذاری نمی‌شود.",
+            "objective": "درخواست HTTP GET از PC-Reception به LB-Web را بازیابی کنید تا پاسخ دریافت کند.",
+            "hints": [
+                "درخواست به LB-Web می‌رسد اما از آنجا جلوتر نمی‌رود.",
+                "LB-Web هیچ سرور پشتیبانی دستیاب ندارد که درخواست را به آن منتقل کند.",
+                "کابل‌ها را بین LB-Web و هر کدام از App-01، App-02 و App-03 متصل کنید."
+            ],
+            "explanation": "متعادل‌کننده بار فقط می‌تواند ترافیک را به سرورهای پشتیبانی‌ای که واقعاً به آن‌ها متصل است، منتقل کند. بدون کابل‌های متصل به App-01، App-02 یا App-03، LB-Web جای‌ای برای ارسال درخواست‌ها نداشت، بنابراین هر GET حذف شد. اتصال هر سه سرور به متعادل‌کننده خدمات را بازیابی می‌کند."
+        },
+        "fi": {
+            "title": "Ei palvelimia kuormantasaajan takana",
+            "story": "Vastaanottovirkailija sanoo, että yrityksen web-sovellus on lakkautunut kokonaan PC-Reception-laitteella tänä aamuna – yhtään sivua ei lataudu.",
+            "objective": "Palauta HTTP GET -pyyntö PC-Reception-laitteelta LB-Web-laitteelle niin, että se saa vastauksen.",
+            "hints": [
+                "Pyyntö saapuu LB-Web-laitteelle mutta ei kulje sieltä pidemmälle.",
+                "LB-Web-laitteella ei ole yhtään taustapalvelinta käytettävissä pyynnön välittämiseksi.",
+                "Yhdistä kaapelit LB-Web-laitteesta jokaiseen App-01-, App-02- ja App-03-laitteeseen."
+            ],
+            "explanation": "Kuormantasaaja voi välittää liikennettä vain palvelimille, joihin se on todella kytketty. Ilman kaapeleita App-01-, App-02- tai App-03-laitteisiin, LB-Web-laitteella ei ollut minne pyyntöjä lähettää, joten jokainen GET hylättiin. Kaikkien kolmen palvelimen yhdistäminen kuormantasaajaan palauttaa palvelun."
+        },
+        "fil": {
+            "title": "Walang Backends Sa Likod ng Balancer",
+            "story": "Ang receptionist ay nagsabi na ang web app ng kumpanya ay ganap na tumitigil sa PC-Reception mula ngayong umaga – walang page na nag-load.",
+            "objective": "Ibalik ang HTTP GET mula PC-Reception papunta sa LB-Web upang makatanggap ng sagot.",
+            "hints": [
+                "Ang request ay umaabot sa LB-Web ngunit hindi umuusad pa sa malayo doon.",
+                "Ang LB-Web ay walang backend servers na available upang ipadala ang request.",
+                "Ikonekta ang mga cable mula LB-Web sa bawat App-01, App-02, at App-03."
+            ],
+            "explanation": "Ang load balancer ay maaari lamang magpadala ng traffic sa backend servers na ito ay tunay na nakakonekta. Nang walang cables sa App-01, App-02, o App-03, ang LB-Web ay walang lugar upang ipadala ang mga request, kaya bawat GET ay nabiguin. Ang pag-wire ng lahat ng tatlong servers sa load balancer ay nagpapahusay ng serbisyo."
+        },
+        "gl": {
+            "title": "Ningún backend detrás do equilibrador",
+            "story": "A recepcionista di que a aplicación web da empresa deixou de responder completamente en PC-Reception desde esta mañá, non se carga ningunha páxina.",
+            "objective": "Restaurar un HTTP GET desde PC-Reception a LB-Web para que reciba unha resposta.",
+            "hints": [
+                "A solicitude chega a LB-Web pero non vai máis alá alí.",
+                "LB-Web non ten servidores backend dispoñibles aos que pasar a solicitude.",
+                "Conecta cables entre LB-Web e cada un de App-01, App-02 e App-03."
+            ],
+            "explanation": "Un equilibrador de carga só pode reenviar tráfico aos servidores backend aos que está realmente ligado. Sen cables a App-01, App-02 ou App-03, LB-Web non tiña onde enviar as solicitudes, polo que todos os GET foron descartados. Cableando os tres servidores ao equilibrador de carga restore o servizo."
+        },
+        "gu": {
+            "title": "બેલેન્સરની પાછળ કોઈ બેકએન્ડ નથી",
+            "story": "રિસેપ્શનિસ્ટ કહે છે કે કંપનીનો વેબ એપ્લિકેશન આજના સવારથી PC-Reception પર સંપૂર્ણપણે પ્રતિક્રિયા આપવાનું બંધ કરી દીધું છે, કોઈ પણ પૃષ્ઠ લોડ થતું નથી.",
+            "objective": "PC-Reception થી LB-Web પર HTTP GET પુનઃસ્થાપિત કરો જેથી તેને પ્રતિક્રિયા મળે.",
+            "hints": [
+                "વિનંતી LB-Web પર પહોંચે છે પરંતુ ત્યાં આગળ જતી નથી.",
+                "LB-Web પાસે વિનંતીને સોંપવા માટે કોઈ બેકએન્ડ સર્વર ઉપલબ્ધ નથી.",
+                "LB-Web અને App-01, App-02 અને App-03 પ્રત્યેક વચ્ચે કેબલ કનેક્ટ કરો."
+            ],
+            "explanation": "લોડ બેલેન્સર માત્ર તે બેકએન્ડ સર્વરને ટ્રાફિક ફોરવર્ડ કરી શકે છે જે તેની સાથે વાસ્તવમાં જોડાયેલ હોય. App-01, App-02 અથવા App-03 માટે કોઈ કેબલ વિના, LB-Web પાસે વિનંતીઓ મોકલવાની જગ્યા નહોતી, તેથી દરેક GET છોડી દીધો હતો. લોડ બેલેન્સર માટે ત્રણેય સર્વરને કેબલ કરવાથી સેવા પુનઃસ્થાપિત થાય છે."
+        },
+        "he": {
+            "title": "אין שרתים פנימיים מאחורי מאזן העומס",
+            "story": "הקבלנית אומרת שהיישום האינטרנטי של החברה הפסיק להגיב לחלוטין ב-PC-Reception מאתמול בבוקר, לא נטען עמוד כלשהו.",
+            "objective": "שחזר HTTP GET מ-PC-Reception ל-LB-Web כדי שיקבל תجובה.",
+            "hints": [
+                "הבקשה מגיעה ל-LB-Web אך לא הולכת הלאה משם.",
+                "ל-LB-Web אין שרתים פנימיים זמינים להעביר אליהם את הבקשה.",
+                "חבר כבלים בין LB-Web לבין כל אחד מ-App-01, App-02 ו-App-03."
+            ],
+            "explanation": "מאזן עומס יכול להעביר תעבורה רק לשרתים פנימיים שהוא באמת מחובר אליהם. ללא כבלים ל-App-01, App-02 או App-03, ל-LB-Web לא היה לאן לשלוח בקשות, ולכן כל GET הושמט. חיבור שלושת השרתים למאזן העומס משחזר את השירות."
+        },
+        "hr": {
+            "title": "Nema pozadinskih poslužitelja iza balansioca",
+            "story": "Recepcionarka kaže da je poslovna web aplikacija prestala odgovarati na PC-Reception od jutros, nitro se stranica ne učitava.",
+            "objective": "Obnoviti HTTP GET od PC-Reception prema LB-Web kako bi dobio odgovor.",
+            "hints": [
+                "Zahtjev stigne do LB-Web ali dalje ne ide.",
+                "LB-Web nema dostupnih pozadinskih poslužitelja kojima bi mogao proslijediti zahtjev.",
+                "Priključite kablove između LB-Web i svakog od App-01, App-02 i App-03."
+            ],
+            "explanation": "Balansir opterećenja može proslijediti promet samo pozadinskim poslužiteljima na koje je stvarno spojen. Bez kablova prema App-01, App-02 ili App-03, LB-Web nije imao gdje slati zahtjeve, pa je svaki GET odbijen. Spajanjem sva tri poslužitelja na balansir opterećenja obnavlja se usluga."
+        },
+        "hu": {
+            "title": "Nincs backend a terheléselosztó mögött",
+            "story": "A recepciós azt mondja, hogy a vállalat webapplikációja mai reggeótól kezdve teljesen nem válaszol a PC-Reception-on, egyetlen oldal sem töltődik be.",
+            "objective": "Állítson vissza egy HTTP GET kérést a PC-Reception-ről az LB-Web-hez, hogy kapjon választ.",
+            "hints": [
+                "A kérés eléri az LB-Web-et, de onnan nem megy tovább.",
+                "Az LB-Web-nek nincs elérhető backend szervere, amelyhez továbbíthatná a kérést.",
+                "Csatlakoztassa a kábelt az LB-Web és az App-01, App-02, App-03 között."
+            ],
+            "explanation": "Az terheléselosztó csak azokra a backend szerverekre tudja átirányítani a forgalmat, amelyekhez valóban kapcsolódik. App-01, App-02 vagy App-03 felé vezető kábel nélkül az LB-Web-nek nincs hova küldeni a kéréseket, ezért minden GET elveszett. A három szerver terheléselosztóhoz való csatlakoztatása helyreállítja a szolgáltatást."
+        },
+        "hy": {
+            "title": "Չեզոք բեքենդներ հավասարակշռիչի հետևում",
+            "story": "Ընկերալի ասում է, որ ընկերության վեբ-հավելվածը ամբողջությամբ դադարել է պատասխանել PC-Reception-ում այս առավոտից, ոչ մի էջ չի բեռնվում:",
+            "objective": "Վերականգնել HTTP GET요청-ը PC-Reception-ից դեպի LB-Web, որպեսզի այն ստանա պատասխան:",
+            "hints": [
+                "Հարցումն անցնում է LB-Web դեպի, սակայն այնտեղ չի շարունակվում:",
+                "LB-Web-ն չունի անվճար բեքենդ սերվերներ, որոնց հարցումը հանձնել:",
+                "Միացրեք մալուխներ LB-Web-ի և App-01, App-02 և App-03-ի միջև:"
+            ],
+            "explanation": "Հավասարակշռիչը կարող է միայն տրաֆիկ փոխանցել այն բեքենդ սերվերներին, որոնց հետ այն փաստորեն կապված է: Չունենալով մալուխներ App-01, App-02 կամ App-03-ի հետ, LB-Web-ն չուներ այնտեղ հարցումներ ուղարկելու տեղ, ուստի յուրաքանչյուր GET-ն ընկավ: Բոլոր երեք սերվերները հավասարակշռիչին կապելիս ծառայությունն վերականգնվում է:"
+        },
+        "is": {
+            "title": "Engin bakendí þjónar á bak við jöfnunarinn",
+            "story": "Móttökumaðurinn segir að vefforrit fyrirtækisins hafi hætt að svara að öllu leyti á PC-Reception frá þessum morgni, engar síður hlaðist.",
+            "objective": "Endurheimta HTTP GET-beiðni frá PC-Reception til LB-Web til að fá svar.",
+            "hints": [
+                "Beiðnin nær til LB-Web en gengur ekki lengra þar.",
+                "LB-Web hefur enga bakenda Server tiltæka til að senda beiðnina til.",
+                "Tengdu kapla milli LB-Web og hverjum App-01, App-02 og App-03."
+            ],
+            "explanation": "Jöfnunarinn getur aðeins framsent umferð til bakenda Server sem hann er í raun tengdur við. Án kapla til App-01, App-02 eða App-03 hafði LB-Web engan stað til að senda beiðnir, svo hver GET-beiðni var felld. Með því að tengja alla þrjá Servers við jöfnunarinn endurkoma þjónusta."
+        },
+        "ka": {
+            "title": "ბალანსირების მეხლეთ უკანა სერვერი არაა",
+            "story": "მიმღები ამბობს, რომ კომპანიის ვებ-აპლიკაცია სრულად გაჩერდა PC-Reception-ზე დილიდან, არცერთი გვერდი არ ჩაიტვირთა.",
+            "objective": "აღადგინოთ HTTP GET-ი PC-Reception-დან LB-Web-ში, რომ პასუხი მიიღოთ.",
+            "hints": [
+                "მოთხოვნა მივიდა LB-Web-ის, მაგრამ უფრო შორს არ გავა იქ.",
+                "LB-Web-ს არ აქვს ხელმისაწვდომი ბეკენდი Server-ები მოთხოვნის გადასაცემად.",
+                "დაამაგრეთ კაბელი LB-Web-ის თითოეულ App-01, App-02 და App-03-სთან."
+            ],
+            "explanation": "Load Balancer-ი შეიძლება მხოლოდ ტრაფიკი გადაამისამ ის ბეკენდი Server-ებზე, რომელთანაც ის რეალურად უკავშირდება. App-01, App-02 ან App-03-ის კაბელების გარეშე LB-Web-ს არ ჰქონდა მოთხოვნების გამოსაგზავნი ადგილი, ამიტომ ყველა GET გაწყდა. ყველა სამი Server-ის ბალანსირების მეხლეთ დაკავშირება სერვისს აღადგენს."
+        },
+        "kk": {
+            "title": "Балансирдың артында ешқандай Backends жоқ",
+            "story": "Қабылдау қызметшісі айтады құрылым веб-қолданбасы бүтін ғана PC-Reception-да осы таңғы тоқтап қалды, бірде де беттер жүктелмеді.",
+            "objective": "HTTP GET-ті PC-Reception-дан LB-Web-ге қайта құру, сонда ол жауап алсын.",
+            "hints": [
+                "Сұраттау LB-Web қа жетеді бірақ сонда одан әрі өтпеді.",
+                "LB-Web-де сұраттауды беретін қолжетімді ешқандай Servers жоқ.",
+                "LB-Web және әрбір App-01, App-02 және App-03 арасына кабельдерді байланыстырыңыз."
+            ],
+            "explanation": "Балансиры тек сыртқы Servers-ке трафик жібере алады оған шынайы байланысты болғандықтан. App-01, App-02 немесе App-03-ке кабельдердің болмауының салдарынан LB-Web сұраттарды жібере алатын орны болмаған, сондықтан әрбір GET түскен. Балансирға барлық үш Servers-ді қосқанда қызмет қайта орнатылады."
+        },
+        "km": {
+            "title": "មិនមាន Backends នៅខាងក្រោយ Load Balancer",
+            "story": "អ្នកទម្ងាក់នឹក ាថាកម្មវិធីបណ្ដាញនៃក្រុមហ៊ុនបានឈប់ឆ្លើយឡើយ នៅលើ PC-Reception ចាប់តាំងពីகாをティ វាលម្តងទៀត ទំព័រមិនបាននូលខាងលើ។",
+            "objective": "ស្ដារលក្ខណៈ HTTP GET ពី PC-Reception ទៅ LB-Web ដើម្បីឱ្យវាទទួលបានឆ្លើយ។",
+            "hints": [
+                "ការស្នើសុំឈានដល់ LB-Web ប៉ុន្តែមិនចាប់ផ្តើមលើសបន្ថែមទៀត។",
+                "LB-Web មិនមាន Server នៅលើសក្ដា ដែលអាចផ្ដល់ការស្នើសុំ។",
+                "តភ្ជាប់ខ្សែ រវាង LB-Web និង App-01, App-02 និង App-03 នីមួយៗ។"
+            ],
+            "explanation": "Load Balancer អាចផ្ដល់ដឺលទ្រង្វើលតែដល់ Servers ដែលវាច្បាប់ពិតជាបានភ្ជាប់។ ដោយគ្មានខ្សែទៅ App-01, App-02 ឬ App-03 LB-Web មិនមានកន្លែងដើម្បីផ្ញើការស្នើសុំដូច្នេះ GET នីមួយៗបានធ្លាក់ចុះ។ ការភ្ជាប់ Servers ទាំងបីទៅ Load Balancer ធានាបាននូលម្តងទៀត។"
+        },
+        "kn": {
+            "title": "ಬ್ಯಾಲೆನ್ಸರ ಹಿಂದೆ ಯಾವುದೇ ಬ್ಯಾಕೆಂಡ್ ಇಲ್ಲ",
+            "story": "ಸ್ವಾಗತ ಆಫಿಸರ ಹೇಳುತ್ತಾರೆ ಕಂಪನಿಯ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್ ಈ ಬೆಳಿಗ್ಗೆ ಮೊದಲಾಗಿ PC-Reception ನಲ್ಲಿ ಸಂಪೂರ್ಣವಾಗಿ ಪ್ರತಿಕ್ರಿಯಿಸುವುದನ್ನು ನಿಲ್ಲಿಸಿದೆ, ಯಾವುದೇ ಪುಟವೂ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ.",
+            "objective": "PC-Reception ನಿಂದ LB-Web ಗೆ HTTP GET ಅನ್ನು ಪುನರುಸ್ಥಾಪಿಸಿ ಇದರಿಂದ ಅದು ಪ್ರತಿಕ್ರಿಯೆ ಪಡೆಯುತ್ತದೆ.",
+            "hints": [
+                "ವಿನಂತಿ LB-Web ಗೆ ತಲುಪುತ್ತದೆ ಆದರೆ ಅಲ್ಲಿ ಮುಂದೆ ಹೋಗುತ್ತಿಲ್ಲ.",
+                "LB-Web ಕ್ಕೆ ವಿನಂತಿ ಸಲ್ಲಿಸಲು ಯಾವುದೇ ಬ್ಯಾಕೆಂಡ್ ಸರ್ವರ್ ಲಭ್ಯವಿಲ್ಲ.",
+                "LB-Web ಮತ್ತು App-01, App-02 ಮತ್ತು App-03 ಪ್ರತಿಯೊಂದರ ನಡುವೆ ಕೇಬಲ್‌ಗಳನ್ನು ಸಂಪರ್ಕಿಸಿ."
+            ],
+            "explanation": "Load Balancer ಅದು ವಾಸ್ತವವಾಗಿ ಸಂಪರ್ಕಿತವಾದ ಬ್ಯಾಕೆಂಡ್ ಸರ್ವರ್‌ಗಳಿಗೆ ಮಾತ್ರ ಟ್ರಾಫಿಕ್ ಫಾರ್ವರ್ಡ್ ಮಾಡಬಹುದು. App-01, App-02 ಅಥವಾ App-03 ಗೆ ಯಾವುದೇ ಕೇಬಲ್ ಇಲ್ಲದೆ, LB-Web ಕ್ಕೆ ವಿನಂತಿಗಳನ್ನು ಎಲ್ಲಿಗೆ ಧಾವಿಸಬೇಕೆಂದು ಯಾವುದೂ ಇರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಪ್ರತಿಯೊಂದು GET ಅನ್ನು ಬಿಟ್ಟುಹೋಗಿತ್ತು. ಎಲ್ಲಾ ಮೂರು ಸರ್ವರ್‌ಗಳನ್ನು Load Balancer ಗೆ ಸಂಪರ್ಕಿಸುವುದರಿಂದ ಸೇವೆ ಪುನರುಸ್ಥಾಪಿತವಾಗುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "Балансы артында эч кандай Backend жок",
+            "story": "Кабыл алуучу сөзөдөй Компанияны веб-приложениесы бүгүн таң менен PC-Reception боюнча толугу менен жооп бербеген, эч кандай барак жүкөлбөгөн.",
+            "objective": "PC-Reception ден LB-Web ге HTTP GET жалгаштырыңыз жооп алуу үчүн.",
+            "hints": [
+                "Сурамдоо LB-Web ге жетет бирок ал жерде андан ары өтпөйт.",
+                "LB-Web сурамдооны берүүнүн үчүн эч кандай backend серверлери жок.",
+                "LB-Web менен App-01, App-02 жана App-03 нин ар биринин ортосуна кабелдерди туташтырыңыз."
+            ],
+            "explanation": "Load Balancer чыныгы туташтырылган backend серверлеринин гана трафигин алдын ала сала алат. App-01, App-02 же App-03 кабели жок болгон учурда, LB-Web сурамдооларын кайда жөнөтүүнү билбеген, ошондуктан ар бир GET түшүрүлдү. Бардык үч сервердерин Load Balancer ге кабелдөө менен кызматын калыбына келтирет."
+        },
+        "lo": {
+            "title": "ບໍ່ມີ Backends ເບື້ອງຫຼັງ Balancer",
+            "story": "ເພື່ອນຮັບភະнаказा ເວົ້າວ່າແອັບພ້ອມເວັບຂອງບໍລິສັດໄດ້ຫຼຸດຜ່ອນການຕອບສະຫນອງໃນ PC-Reception ນັບແຕ່ເຊົ້າ, ບໍ່ມີຫນ້າໃດໂຫຼດເລີຍ.",
+            "objective": "ស្ដារ HTTP GET ពី PC-Reception ទៅ LB-Web ដើម្បីឱ្យវាទទួលបានការឆ្លើយតប.",
+            "hints": [
+                "ស្នើសុំឈានដល់ LB-Web ប៉ុន្តែមិនទៅលើសពីនោះទេ.",
+                "LB-Web មិនមានម៉ាស៊ីនទម្រង់ទិន្នន័យ backend ដែលអាចប្រើបាននោះទេ.",
+                "ភ្ជាប់ខ្សែកាប់រវាង LB-Web និង App-01, App-02 និង App-03 រៀងរាល់ដង."
+            ],
+            "explanation": "Load Balancer អាចផ្ተាច់ដ្ដាប់ ដោះដូច ទៅកាន់ម៉ាស៊ីនទម្រង់ទិន្នន័យ backend ដែលវាមានការតភ្ជាប់ពិតប្រាកដ។ ដោយគ្មានខ្សែកាប់ទៅ App-01, App-02 ឬ App-03, LB-Web មិនដឹងថាកន្លែងផ្ណាយើងផ្តាច់ដ្ដាប់ទេ, ដូច្នេះ GET មួយយើងបានយក។ ធានាខ្សែកាប់ទៅម៉ាស៊ីនទម្រង់ទិន្នន័យមួយទៅ Load Balancer ធានាបាននូវអស់រដ្ឋ."
+        },
+        "lt": {
+            "title": "Jokių Backend serverių į šaligatvį nuo balansuoklės",
+            "story": "Resepcinė sako, kad bendrovės žiniatinklio programa visai nebeatsako PC-Reception nuo šiandien ryto, jokia puslapis nenusikrauna.",
+            "objective": "Atkurti HTTP GET iš PC-Reception į LB-Web, kad ji gauti atsakymą.",
+            "hints": [
+                "Prašymas pasiekia LB-Web, bet toliau negrįžta.",
+                "LB-Web nėra jokių turto serverių, kuriems prašymas būtų galimas.",
+                "Prijunkite kabelius tarp LB-Web ir kiekvieno App-01, App-02 ir App-03."
+            ],
+            "explanation": "Load Balancer gali tik praleisti eismą į backend serverius, kuriems ji yra tiesiai prijungta. Be kabelių į App-01, App-02 ar App-03, LB-Web neturėjo kur siųsti prašymus, todėl kiekvienas GET buvo atmestas. Sujungus visus tris serverius prie Load Balancer paslauga atnaujinama."
+        },
+        "lv": {
+            "title": "Nav Backend aiz slodzes līdzsvara",
+            "story": "Ekspediente saka, ka uzņēmuma tīmekļa lietotne ir beidzusi pilnīgi reaģēt uz PC-Reception kopš rīta, neviens lapa neizvēlas.",
+            "objective": "Atjaunot HTTP GET no PC-Reception uz LB-Web, lai tas saņemtu atbildi.",
+            "hints": [
+                "Pieprasījums sasniedz LB-Web, bet turpat nevirzās tālāk.",
+                "LB-Web nav neviena pieejama backend servera, kuriem varētu padot pieprasījumu.",
+                "Pievienojiet kabeļus starp LB-Web un katru no App-01, App-02 un App-03."
+            ],
+            "explanation": "Load Balancer var tikai pārsūtīt satiksmi uz backend serveriem, uz kuriem tā ir faktiski pievienota. Bez kabeliem uz App-01, App-02 vai App-03, LB-Web nezināja, kur nosūtīt pieprasījumus, tāpēc katrs GET tika atmests. Savienojot visus trīs serverus ar Load Balancer, pakalpojums tiek atjaunots."
+        },
+        "mk": {
+            "title": "Нема Backend сервери зад балансеркот",
+            "story": "Рецепционерката вели дека веб апликацијата на компанијата престана да одговара целосно на PC-Reception од овово утро, не се вчитува ниту една страна.",
+            "objective": "Обновете HTTP GET од PC-Reception до LB-Web така што ќе добие одговор.",
+            "hints": [
+                "Барањето пристигнува до LB-Web но не одит натаму тамо.",
+                "LB-Web нема достапни backend сервери за да го проследи барањето.",
+                "Поврзете кабли помеѓу LB-Web и секој од App-01, App-02 и App-03."
+            ],
+            "explanation": "Load Balancer може само да го препрати сообраќајот до backend сервери на кои е всушност поврзан. Без кабли до App-01, App-02 или App-03, LB-Web немаше каде да ги проследи барањата, па секој GET беше отфрлен. Поврзување на сите три сервери со load balancer ја обновува услугата."
+        },
+        "ml": {
+            "title": "ബാലൻസരിന് പിന്നിലെ ബാക്കൻഡ് സെർവറുകൾ ഇല്ല",
+            "story": "റിസെപ്ഷനിസ്റ്റ് പറയുന്നതനുസരിച്ച് കമ്പനിയുടെ വെബ് ആപ്പ് ഇന്ന് രാവിലെ മുതൽ PC-Reception-ൽ പൂർണ്ണമായി പ്രതികരിക്കുന്നത് നിർത്തിയിട്ടുണ്ട്, പേജ് ഒന്നും ലോഡ് ചെയ്യുന്നില്ല.",
+            "objective": "PC-Reception-ൽ നിന്ന് LB-Web-ലേക്ക് HTTP GET പുനഃസ്ഥാപിച്ച് ഇത് പ്രതികരണം നേടൂ.",
+            "hints": [
+                "അഭ്യർത്ഥന LB-Web-ലെത്തിയെങ്കിലും അതിനെ അതിലും അകലെ പോകുന്നില്ല.",
+                "LB-Web-ന് അഭ്യർത്ഥന കൈമാറാൻ ലഭ്യമായ ബാക്കൻഡ് സെർവറുകൾ ഇല്ല.",
+                "LB-Web-നും App-01, App-02, App-03 എന്നിവയ്‌ക്കും ഇടയിൽ കേബിൾ ബന്ധിപ്പിക്കുക."
+            ],
+            "explanation": "ലോഡ് ബാലൻസർ യഥാർത്ഥത്തിൽ ബന്ധിതമായ ബാക്കൻഡ് സെർവറുകളിലേക്ക് മാത്രമേ ട്രാഫിക് കൈമാറാൻ കഴിയൂ. App-01, App-02, അല്ലെങ്കിൽ App-03-ലേക്ക് കേബിൾ ഇല്ലാതെ, LB-Web-ന് അഭ്യർത്ഥനകൾ അയയ്‌ക്കാൻ സ്ഥലം ഇല്ല, അതിനാൽ എല്ലാ GET-കളും നിരസിക്കപ്പെട്ടിരുന്നു. സമ്പূർണ്ണ സെർവറിനെ ലോഡ് ബാലൻസരിലേക്ക് കൂടിച്ചേർന്ന് സേവനം പുനഃസ്ഥാപിക്കുന്നു."
+        },
+        "mn": {
+            "title": "Балансерийн ард ямар нь Backend сервер байхгүй",
+            "story": "Даргын сайн дурын ажилтан сайн дурын веб апп өнөөдөр өглөө нээс PC-Reception дээр бүрмөсөн хариу өгөхөө болиулсан гэж хэлэв, нэг ч хуудас ачаалдахгүй байна.",
+            "objective": "PC-Reception-ээс LB-Web лүү HTTP GET сэргээн оруулаад хариу авуулаарай.",
+            "hints": [
+                "Хүсэлт LB-Web-д хүрдэг боловч тэндээс улам төрөлт явдаггүй.",
+                "LB-Web нь хүсэлтийг дамжуулах боломжтой backend сервергүй байна.",
+                "LB-Web болон App-01, App-02, App-03 тус бүр хооронд кабель холбоорой."
+            ],
+            "explanation": "Load Balancer нь зөвхөн уг байдлаар холбогдсон backend сервер руу сообж дамжуулаж болно. App-01, App-02 эсвэл App-03-ын холбоо кабель байхгүй бол LB-Web-д хүсэлт явуулах газр байхгүй байсан тул бүх GET-г унруулсан. Гурван сервер бүгдийг load balancer-с холбосноор үйлчилгээг сэргээн оруулна."
+        },
+        "mr": {
+            "title": "बॅलेंसरच्या मागे कोणती Backend सर्व्हर नाहीत",
+            "story": "रिसेप्शनिस्ट म्हणते की कंपनीचे वेब अ‍ॅप आज सकाळपासून PC-Reception वर पूर्णपणे प्रतिक्रिया देणे बंद केले आहे, कोणताही पृष्ठ लोड होत नाही.",
+            "objective": "PC-Reception पासून LB-Web पर्यंत HTTP GET पुनः स्थापित करा जेणेकरून त्याला प्रतिक्रिया मिळेल.",
+            "hints": [
+                "विनंती LB-Web पर्यंत पोहोचते परंतु तेथे पुढे जात नाही.",
+                "LB-Web कडे विनंती हाताळण्यासाठी कोणती backend सर्व्हर उपलब्ध नाहीत.",
+                "LB-Web आणि App-01, App-02 आणि App-03 यांच्यामधील केबल जोडा."
+            ],
+            "explanation": "लोड बॅलेंसर केवळ त्याच्याशी जोडलेल्या backend सर्व्हरला ट्रॅफिक फॉरवर्ड करू शकतो. App-01, App-02 किंवा App-03 ला केबल न असल्यास, LB-Web कडे विनंत्या पाठवण्यासाठी कोणतेही स्थान नव्हते, त्यामुळे प्रत्येक GET सोडून देण्यात आला. तीनही सर्व्हर लोड बॅलेंसरशी जोडल्याने सेवा पुनः स्थापित होते."
+        },
+        "ms": {
+            "title": "Tiada Pelayan Backend di Belakang Penyeimbang",
+            "story": "Penerima tamu mengatakan aplikasi web perusahaan telah berhenti merespons sepenuhnya di PC-Reception sejak pagi ini, tiada halaman yang dimuat.",
+            "objective": "Pulihkan HTTP GET dari PC-Reception ke LB-Web sehingga mendapat respons.",
+            "hints": [
+                "Permintaan mencapai LB-Web tetapi tidak terus ke sana.",
+                "LB-Web tidak mempunyai pelayan backend yang tersedia untuk meneruskan permintaan.",
+                "Sambungkan kabel antara LB-Web dan setiap App-01, App-02, dan App-03."
+            ],
+            "explanation": "Penyeimbang beban hanya dapat meneruskan lalu lintas ke pelayan backend yang sebenarnya terhubung kepadanya. Tanpa kabel ke App-01, App-02, atau App-03, LB-Web tidak mempunyai tempat untuk menghantar permintaan, jadi setiap GET telah dibuang. Menghubungkan ketiga-tiga pelayan ke penyeimbang beban memulihkan perkhidmatan."
+        },
+        "my": {
+            "title": "ဘ୍ୟାଲାନ୍ସରအောက်မှာ ကွန်ပ်ပျူတာမရှိ",
+            "story": "ကြက်သောင်းခြင်းခန်းမှ ရုံးပုံစံ ကြီးမှူးက ကုမ္ပဏီ web အက်ပ်သည် ကနေ့မနက်ပိုင်းကစ၍ PC-Reception တွင် လုံးဝတုံ့ပြန်မှုမရှိတော့သည်ကို တွေ့ရှိသည်။",
+            "objective": "PC-Reception မှ LB-Web သို့ HTTP GET ကို পুনːursnာ করুন ဆင့သည့်အခါ ၎င်းက တုံ့ပြန်မှုရယူရမည်။",
+            "hints": [
+                "요청သည် LB-Web သို့ ရောက်သော်လည်း ထိုမှ ပိုမိုဆက်လက်သွားမည်မဟုတ်။",
+                "LB-Web တွင် 요청ကို လက်ခံရန်သုံးပွဲ ကွန်ပ်ပျူတာမရှိ။",
+                "LB-Web နှင့် App-01၊ App-02၊ App-03 တစ်ခုချင်းစီ ကြားရှိ ကေဘယ်များကို ချိတ်ဆက်ပါ။"
+            ],
+            "explanation": "Load Balancer သည် ၎င်းသည် အမှန်တကယ် ချိတ်ဆက်ထားသော ကွန်ပ်ပျူတာများသို့သာ ကြန်သယ်ပို့မှုကို ကျေးဇူး ပြုလုပ်နိုင်သည်။ App-01၊ App-02 သို့မဟုတ် App-03 မှ ကေဘယ်မရှိလျှင်၊ LB-Web သည်요청များကို ပို့ရန်နေရာမရှိသည့်အတွက် ရုံးတစ်ခုချင်းစီ GET သည် ချခံခံရပါသည်။ ကွန်ပ်ပျူတာ သုံးခုကို လုံးဝ Load Balancer သို့ ချိတ်ဆက်ခြင်းသည် ပြန်လည်ဝန်ဆောင်မှုပြန်လည်ရယူရမည်။"
+        },
+        "ne": {
+            "title": "ब्यालान्सरको पछाडि कुनै ब्याकएन्ड छैन",
+            "story": "रिसेप्शनिस्टले भने कि कम्पनीको वेब अनुप्रयोग आज बिहान देखि PC-Reception मा पूरै प्रतिक्रिया बन्द भएको छ, कुनै पन पृष्ठ लोड हुन्न।",
+            "objective": "PC-Reception बाट LB-Web को लागि HTTP GET पुनः स्थापन गर्नुहोस् ताकि यसले प्रतिक्रिया पाउन सके।",
+            "hints": [
+                "अनुरोध LB-Web मा पुग्छ तर त्यहाँ अगाडि जान्न सक्दैन।",
+                "LB-Web सँग अनुरोध हस्तान्तरण गर्न कुनै ब्याकएन्ड सर्भर उपलब्ध छैन।",
+                "LB-Web र प्रत्येक App-01, App-02, र App-03 बीच केबल जोड़नुहोस्।"
+            ],
+            "explanation": "लोड ब्यालान्सर केवल त्यस ब्याकएन्ड सर्भरहरुलाई ट्राफिक फर्वार्ड गर्न सक्छ जुन यो वास्तवमा जोडिएको छ। App-01, App-02, वा App-03 को केबल नभएकोले, LB-Web को अनुरोध पठाउन कहीँ छैन, त्यसकारण हरेक GET ड्रप गरिएको थियो। सबै तीन सर्भरलाई लोड ब्यालान्सरमा तार गर्नु ले सेवा पुनः स्थापन गर्छ।"
+        },
+        "nl": {
+            "title": "Geen backends achter de balancer",
+            "story": "De receptionist zegt dat de bedrijfswebapp sinds vanochtend volledig niet meer antwoordt op PC-Reception, geen pagina laadt.",
+            "objective": "Herstel een HTTP GET van PC-Reception naar LB-Web zodat het een antwoord krijgt.",
+            "hints": [
+                "Het verzoek bereikt LB-Web maar gaat daar niet verder.",
+                "LB-Web heeft geen backend-servers beschikbaar om het verzoek naar door te sturen.",
+                "Verbind kabels tussen LB-Web en elk van App-01, App-02 en App-03."
+            ],
+            "explanation": "Een Load Balancer kan verkeer alleen doorsturen naar backend-servers waarmee het daadwerkelijk verbonden is. Zonder kabels naar App-01, App-02 of App-03 had LB-Web nergens requests heen te sturen, dus elke GET werd verwijderd. Het bedraden van alle drie servers naar de balancer herstelt de service."
+        },
+        "no": {
+            "title": "Ingen bakender bak balansoren",
+            "story": "Resepsjonisten sier at selskapets webapp har sluttet å svare helt på PC-Reception siden i morges, ingen sider laster.",
+            "objective": "Gjenopprett en HTTP GET fra PC-Reception til LB-Web slik at den får svar.",
+            "hints": [
+                "Forespørselen når LB-Web men går ikke videre der.",
+                "LB-Web har ingen backend-servere tilgjengelig for å sende forespørselen til.",
+                "Koble kabler mellom LB-Web og hver av App-01, App-02 og App-03."
+            ],
+            "explanation": "En Load Balancer kan bare videresende trafikk til backend-servere den faktisk er koblet til. Uten kabler til App-01, App-02 eller App-03 hadde LB-Web ingen steder å sende forespørsler, så hver GET ble droppet. Ledninger alle tre servere til balansoren gjenoppretter tjenesten."
+        },
+        "or": {
+            "title": "ବ୍ୟାଲାନ୍ସରଆଶ୍ରିତ ନଡୁଆଁକ ବ୍ୟାକଆଁଡ୍‍ନଡୁ",
+            "story": "ରିସେପ୍ସନିଷ୍ଟ କହିଲେ ଯେ କମ୍ପାନିର ୱେବ ଆପ୍ ଆଜ ସକାଳ ଠାରୁ PC-Reception ରେ ସମ୍ପୂର୍ଣ୍ଣଭାବେ ପ୍ରତିକ୍ରିୟା ବନ୍ଦ କରିଦେଇଛି, କୌଣସି ପୃଷ୍ଠା ଲୋଡ ହୋଇ ନାହିଁ।",
+            "objective": "PC-Reception ଠାରୁ LB-Web ରେ HTTP GET ପୁନରୁଦ୍ଧାର କରନ୍ତୁ ଯାହାଫଳରେ ଏହା ପ୍ରତିକ୍ରିୟା ପାଏ।",
+            "hints": [
+                "ଅନୁରୋଧ LB-Web ରେ ପହଁଚେ କିନ୍ତୁ ସେଠାରୁ ଆଗକୁ ଯାଏ ନାହିଁ।",
+                "LB-Web ର ନିକଟରେ ଅନୁରୋଧ ସମର୍ଥନ କରିବାକୁ ବ୍ୟାକଆଁଡ୍‍ନଡୁ ଉପଲବ୍ଧ ନାହିଁ।",
+                "LB-Web ଏବଂ ପ୍ରତ୍ୟେକ App-01, App-02 ଏବଂ App-03 ମଧ୍ୟରେ କେବୁଲ ସଂଯୋଗ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ Load Balancer କେବଳ ସେସବୁ ବ୍ୟାକଆଁଡ୍‍ନଡୁ ମାଧ୍ୟମରେ ଟ୍ରାଫିକ ଫରୱାର୍ଡ କରିପାରେ ଯାହା ଏହା ପ୍ରକୃତରେ ସଂଯୁକ୍ତ। App-01, App-02, ବା App-03 ର କୌଣସି କେବୁଲ ନଥିବାରୁ, LB-Web ଅନୁରୋଧ ପଠାଇବାର କୌଣସି ସ୍ଥାନ ନଥିଲା, ତେଣୁ ପ୍ରତ୍ୟେକ GET ଲୋପ ପାଇଯାଇଥିଲା। ତିନିଟି ସର୍ଭରକୁ Load Balancer ସହ ତାର ସଂଯୋଗ କରିବା ସେବା ପୁନରୁଦ୍ଧାର କରେ।"
+        },
+        "pa": {
+            "title": "ਬੈਲੰਸਰ ਦੇ ਪਿੱਛੇ ਕੋਈ ਬੈਕਐਂਡ ਨਹੀਂ",
+            "story": "ਰਿਸੈਪਸ਼ਨਿਸਟ ਦਾ ਕਹਿਣਾ ਹੈ ਕਿ ਕੰਪਨੀ ਦੀ ਵੈਬ ਐਪ PC-Reception ਤੇ ਅੱਜ ਸਵੇਰ ਤੋਂ ਪੂਰੀ ਤਰ੍ਹਾਂ ਜਵਾਬ ਦੇਣਾ ਬੰਦ ਕਰ ਗਈ ਹੈ, ਕੋਈ ਵੀ ਪੰਨਾ ਲੋਡ ਨਹੀਂ ਹੋ ਰਿਹਾ।",
+            "objective": "PC-Reception ਤੋਂ LB-Web ਨੂੰ HTTP GET ਮੁੜ ਸਥਾਪਤ ਕਰੋ ਤਾਂ ਜੋ ਇਹ ਜਵਾਬ ਪ੍ਰਾਪਤ ਕਰੇ।",
+            "hints": [
+                "ਬੇਨਤੀ LB-Web ਤਕ ਪਹੁੰਚਦੀ ਹੈ ਪਰ ਉੱਥੇ ਹੋਰ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ।",
+                "LB-Web ਕੋਲ ਬੇਨਤੀ ਦੇ ਲਈ ਲੁਭਾਉਣ ਲਈ ਕੋਈ ਬੈਕਐਂਡ ਸਰਵਰ ਉਪਲਬਧ ਨਹੀਂ ਹੈ।",
+                "LB-Web ਅਤੇ ਹਰ App-01, App-02, ਅਤੇ App-03 ਦੇ ਵਿਚਕਾਰ ਕੇਬਲ ਲਗਾਓ।"
+            ],
+            "explanation": "ਲੋਡ ਬੈਲੰਸਰ ਸਿਰਫ ਉਨ੍ਹਾਂ ਬੈਕਐਂਡ ਸਰਵਰਾਂ ਨੂੰ ਟਰੈਫਿਕ ਭੇਜ ਸਕਦਾ ਹੈ ਜੋ ਅਸਲ ਵਿੱਚ ਇਸ ਨਾਲ ਜੁੜੇ ਹੋਏ ਹਨ। App-01, App-02, ਜਾਂ App-03 ਲਈ ਕੋਈ ਕੇਬਲ ਦੇ ਬਿਨਾ, LB-Web ਕੋਲ ਬੇਨਤੀਆਂ ਭੇਜਣ ਲਈ ਕਿਸੇ ਜਗ੍ਹਾ ਦੀ ਘਾਟ ਸੀ, ਇਸ ਲਈ ਹਰ GET ਛੱਡ ਦਿੱਤਾ ਗਿਆ ਸੀ। ਸਾਰੇ ਤਿੰਨ ਸਰਵਰਾਂ ਨੂੰ ਲੋਡ ਬੈਲੰਸਰ ਨਾਲ ਜੋੜਨਾ ਸੇਵਾ ਮੁੜ ਸਥਾਪਿਤ ਕਰਦਾ ਹੈ।"
+        },
+        "pl": {
+            "title": "Brak serwerów wewnętrznych za Load Balancerem",
+            "story": "Recepcjonistka mówi, że aplikacja internetowa firmy całkowicie przestała odpowiadać na PC-Reception od rana – żadna strona się nie ładuje.",
+            "objective": "Przywróć HTTP GET z PC-Reception do LB-Web, aby otrzymać odpowiedź.",
+            "hints": [
+                "Żądanie dochodzi do LB-Web, ale nie idzie dalej.",
+                "LB-Web nie ma dostępnych serwerów wewnętrznych, do których mogłoby przekazać żądanie.",
+                "Połącz kablami LB-Web z każdym z App-01, App-02 i App-03."
+            ],
+            "explanation": "Load balancer może tylko przekazywać ruch do serwerów wewnętrznych, z którymi jest faktycznie połączony. Bez kabli do App-01, App-02 czy App-03, LB-Web nie miał dokąd wysyłać żądania, więc każde GET było odrzucane. Podłączenie wszystkich trzech serwerów do load balancera przywraca usługę."
+        },
+        "pt-PT": {
+            "title": "Sem Servidores Backend atrás do Balanceador",
+            "story": "A rececionista diz que a aplicação web da empresa deixou de responder completamente em PC-Reception desde esta manhã – nenhuma página carrega.",
+            "objective": "Restaure um HTTP GET de PC-Reception para LB-Web para obter uma resposta.",
+            "hints": [
+                "O pedido chega a LB-Web mas não vai mais além.",
+                "LB-Web não tem servidores backend disponíveis para onde encaminhar o pedido.",
+                "Ligue cabos entre LB-Web e cada um de App-01, App-02 e App-03."
+            ],
+            "explanation": "Um balanceador de carga só pode encaminhar tráfego para servidores backend aos quais está realmente conectado. Sem cabos para App-01, App-02 ou App-03, LB-Web não tinha para onde enviar pedidos, logo cada GET era eliminado. Ligar os três servidores ao balanceador de carga restaura o serviço."
+        },
+        "rm": {
+            "title": "Nulla Servers Backend dietro il Balancer",
+            "story": "La receziun di che l'applicaziun web da l'interpresa n'ha betg puspè respundì sin PC-Reception dapi che stà matgan – nuna pagina na carica.",
+            "objective": "Restaurescha ina HTTP GET da PC-Reception a LB-Web, uschia che ella survegn ina respunsa.",
+            "hints": [
+                "La dumonda arrriva a LB-Web, ma n'avonda betg pli là.",
+                "LB-Web n'ha nagin Server backend disponibel per trametter la dumonda.",
+                "Verbindescha cablas tra LB-Web e mintga App-01, App-02 e App-03."
+            ],
+            "explanation": "In Balancer da charge po mo trametter traffic a Servers backend che sun realmain connectads. Senza cablas a App-01, App-02 u App-03, LB-Web n'aveva nulla destinaziun per las dumondas, perquai che mintga GET era scartà. Cun tut trais Servers connectads al Balancer da charge, il servetsch vegn restaurà."
+        },
+        "ro": {
+            "title": "Niciun Server Backend în spatele Load Balancerului",
+            "story": "Recepționista spune că aplicația web a companiei a încetat complet să răspundă pe PC-Reception din această dimineață – nicio pagină nu se încarcă.",
+            "objective": "Restaurează un HTTP GET de la PC-Reception la LB-Web pentru a obține un răspuns.",
+            "hints": [
+                "Cererea ajunge la LB-Web dar nu merge mai departe.",
+                "LB-Web nu are servere backend disponibile cărora să-i trimită cererea.",
+                "Conectează cabluri între LB-Web și fiecare dintre App-01, App-02 și App-03."
+            ],
+            "explanation": "Un load balancer poate doar să transmită traficul către servere backend cu care este de fapt conectat. Fără cabluri către App-01, App-02 sau App-03, LB-Web nu avea nicaieri să trimită cereri, deci fiecare GET era abandonat. Conectarea tuturor trei serverelor la load balancer restabilește serviciul."
+        },
+        "si": {
+            "title": "බැලන්සරට පිටුපස බ্যাকএන්ড නැත",
+            "story": "ග්‍රහණ ඒජන්ට් කියයි ඇයගේ සමාගමේ වෙබ් යෙදුම PC-Reception හි සම්පූර්ණයෙන් ප්‍රතිචාර දැක්වීම නවතී ගිඳේ, කිසිම පිටුවක් ලබාගත හැකි නැත.",
+            "objective": "PC-Reception සිට LB-Web වෙත HTTP GET복ස්ථාපනය කරන්න එවිට ඒ ප්‍රතිචාර ලබා ගනී.",
+            "hints": [
+                "ඉල්ලීම LB-Web ට ළඟා වුවත් එතැන් ඉදිරිට යන්නේ නැත.",
+                "LB-Web සතුව ඉල්ලීම දෙන ලෙස ගිණුම් සේවාදායක නැත.",
+                "LB-Web සහ App-01, App-02, සහ App-03 අතර කේබල් සම්බන්ධ කරන්න."
+            ],
+            "explanation": "පටවන ශෛලිකයෙකු ඉඩුම සිටින පිටුපසින් සේවාදායකයින්ට ගිණුම් කරන්නේ ඒ සිතින් සම්බන්ධ වෙතින් පමණි. App-01, App-02, හෝ App-03 බාධකයින් නොමැති විට, LB-Web සතුව ඉල්ලීම යැවිය යුතු තැනක් නොවුණු නිසා සෑම GET ඉල්ලීමක්ම හැර දැමුණි. සෑම සේවාදායකයින්ම පටවන ශෛලිකයට සම්බන්ධ කිරීම සේවාව ප්‍රතිස්ථාපනය කරයි."
+        },
+        "sk": {
+            "title": "Žiadne servery za vyrovnávačom",
+            "story": "Recepčná pracovníčka hovorí, že podnikové webové aplikácie prestali úplne reagovať na PC-Reception už od rána, žiadna stránka sa nenačítava.",
+            "objective": "Obnovte HTTP GET z PC-Reception na LB-Web, aby ste dostali odpoveď.",
+            "hints": [
+                "Požiadavka dosahuje LB-Web, ale ďalej sa tam nepresúva.",
+                "LB-Web nemá k dispozícii žiadne backend servery, do ktorých by mohol požiadavku presmerovať.",
+                "Pripojte káble medzi LB-Web a každý z App-01, App-02 a App-03."
+            ],
+            "explanation": "Vyrovnávač záťaže môže preposielať prevádzku iba na backend servery, ku ktorým je skutočne pripojený. Bez káblov k App-01, App-02 alebo App-03 nemal LB-Web kam poslať požiadavky, takže každý GET bol zahltený. Zapojenie všetkých troch serverov do vyrovnávača záťaže obnovuje službu."
+        },
+        "sl": {
+            "title": "Brez serverjev za uravnotežilnikom",
+            "story": "Recepcjonarka pravi, da je podjetniška spletna aplikacija na PC-Reception od jutri popolnoma prenehala odgovarjati, nobena stran se ne naloži.",
+            "objective": "Obnovite HTTP GET iz PC-Reception na LB-Web, da dobite odgovor.",
+            "hints": [
+                "Zahtevek doseže LB-Web, vendar se tam ne nadaljuje.",
+                "LB-Web nima razpoložljivih backend strežnikov, na katere bi lahko preusmeri zahtevek.",
+                "Povežite kable med LB-Web in vsakim od App-01, App-02 in App-03."
+            ],
+            "explanation": "Uravnotežilnik obremenitve lahko preusmeri promet le na backend strežnike, s katerimi je res povezan. Brez kablov na App-01, App-02 ali App-03 ni imel LB-Web kam pošlati zahtevke, zato so bili vsi GET zahtevki izgubljeni. Povezava vseh treh strežnikov na uravnotežilnik obremenitve obnovlja storitev."
+        },
+        "sq": {
+            "title": "Nuk ka serverësh pas balancierit",
+            "story": "Recepcionistja thotë se aplikacioni web i kompanisë ka ndalur plotësisht të reagojë në PC-Reception që nga sot në mëngjes, asnjë faqe nuk ngarkohet.",
+            "objective": "Riktheni një HTTP GET nga PC-Reception në LB-Web në mënyrë që të merrni një përgjigje.",
+            "hints": [
+                "Kërkesa arrin në LB-Web, por nuk vazhdon më tutje.",
+                "LB-Web nuk ka serverë backend të disponueshëm për të dërguar kërkesën.",
+                "Lidhni kabllot ndërmjet LB-Web dhe secilit nga App-01, App-02 dhe App-03."
+            ],
+            "explanation": "Një balancier ngarkese mund të regjisë vetëm trafikun drejt serverëve backend me të cilët është në të vërtetë i lidhur. Pa kablloet drejt App-01, App-02 ose App-03, LB-Web nuk kishte ku të dërgonte kërkesat, kështu që çdo GET ishte hequr. Lidhja e të tre serverëve në balancier ngarkese rikthon shërbimin."
+        },
+        "sr": {
+            "title": "Нема сервера иза балансера",
+            "story": "Рецепционерка каже да је пословна веб-апликација потпуно престала да одговара на PC-Reception од јутрос, ниједна страна се не учитава.",
+            "objective": "Поново успоставите HTTP GET са PC-Reception на LB-Web да бисте добили одговор.",
+            "hints": [
+                "Захтев стиже до LB-Web, али се онда не премешта даље.",
+                "LB-Web нема доступних backend сервера на које би могао да преусмери захтев.",
+                "Повежите кабле између LB-Web и сваког од App-01, App-02 и App-03."
+            ],
+            "explanation": "Балансер оптерећења може да преусмери саобраћај само на backend серверe са којима је заиста повезан. Без кабала до App-01, App-02 или App-03, LB-Web није имао куда да пошаље захтеве, тако да је сваки GET био отпушен. Повезивање сва три сервера на балансер оптерећења враћа услугу."
+        },
+        "sv": {
+            "title": "Ingen serverdelar bakom belastningsutjämnaren",
+            "story": "Receptionen säger att företagets webbapp har slutat svara helt på PC-Reception sedan denna morgon – ingen sida läses in alls.",
+            "objective": "Återställ en HTTP GET från PC-Reception till LB-Web så att den får ett svar.",
+            "hints": [
+                "Begäran når LB-Web men går inte vidare därifrån.",
+                "LB-Web har inga backend-servrar tillgängliga för att hantera begäran.",
+                "Anslut kablar mellan LB-Web och var och en av App-01, App-02 och App-03."
+            ],
+            "explanation": "En belastningsutjämnare kan endast vidarebefordra trafik till backend-servrar som den faktiskt är kopplad till. Utan kablar till App-01, App-02 eller App-03 hade LB-Web ingenstans att skicka begäranden, så varje GET släpptes. Om du ansluter alla tre servrarna till belastningsutjämnaren återställs tjänsten."
+        },
+        "sw": {
+            "title": "Hakuna Mitondo Nyuma ya Mizani ya Mzigo",
+            "story": "Mpokeaji asema programu ya wavuti ya kampuni imeacha kujibu kabisa kwenye PC-Reception tangu asubuhi hii – hakuna ukurasa uliokamatika kabisa.",
+            "objective": "Rejezesha HTTP GET kutoka PC-Reception hadi LB-Web ili ipate jibu.",
+            "hints": [
+                "Ombi linakuja LB-Web lakini hailiendi zaidi hapo.",
+                "LB-Web haina seva za backend zinazopatikana kusambaza ombi.",
+                "Unganisha kamba kati ya LB-Web na kila moja ya App-01, App-02, na App-03."
+            ],
+            "explanation": "Mizani ya mzigo inaweza tu kuibua trafiki kwa seva za backend ambazo inahusika nao halisi. Bila kamba kwa App-01, App-02, au App-03, LB-Web haikuwa na mahali pa kutuma maombi, kwa hivyo kila GET ilisambazwa. Kuunganisha seva zote tatu kwa mizani ya mzigo hurejezesha huduma."
+        },
+        "ta": {
+            "title": "சமநிலை நிர்ணயிப்பாளரின் பின்னால் பின்புல சர்வர் இல்லை",
+            "story": "வரவேற்பாளர் கூறுகிறார் கம்பெனியின் வெப் ஆப் PC-Reception இல் இந்த காலை முதல் முழுவதுமாக பதிலளிக்க நின்றுவிட்டது – எந்த பக்கமும் ஏற்றப்படுவதில்லை.",
+            "objective": "PC-Reception இலிருந்து LB-Web க்கு HTTP GET ஐ மீட்டெடுத்து பதிலளிப்பைப் பெறுங்கள்.",
+            "hints": [
+                "கோரிக்கை LB-Web ஐ எட்டுகிறது ஆனால் அங்கே மேலே போவதில்லை.",
+                "LB-Web க்கு கோரிக்கையை கையாள பின்புல சர்வர் கள் கிடைக்கவில்லை.",
+                "LB-Web க்கும் App-01, App-02 மற்றும் App-03 ஒவ்வொன்றுக்கும் கேபிள் இணையுங்கள்."
+            ],
+            "explanation": "சமநிலை நிர்ணயிப்பாளர் பின்புல சர்வர்களுக்கு மட்டுமே ট்রாஃபிக்கை இணையலாம் அது உண்மையில் இணைக்கப்பட்டுள்ளது. App-01, App-02 அல்லது App-03 க்கு கேபிள் இல்லாமல், LB-Web க்கு கோரிக்கைகளை அனுப்ப எந்த இடமும் இல்லை, எனவே ஒவ்வொரு GET ம் வீழ்ந்து விட்டது. மூன்று சர்வர்களையும் சமநிலை நிர்ணயிப்பாளரிடம் இணைப்பது சேவையை மீட்டெடுக்கிறது."
+        },
+        "te": {
+            "title": "భారం సమతుల్య నమూనా వెనుక నిండిన సేవలు లేవు",
+            "story": "ఆఫీస్ సిబ్బంది PC-Reception న ఈ ఉదయం నుండి కంపెనీ వెబ్ ఆప్ పూర్తిగా ప్రతిస్పందించటం ఆపివేసిందని చెప్పారు – ఏ పేజీ కూడా లోడ్ కాదు.",
+            "objective": "PC-Reception నుండి LB-Web కు HTTP GET ను పునరుద్ధరించండి కాబట్టి అది ప్రతిస్పందన పొందుతుంది.",
+            "hints": [
+                "అభ్యర్థన LB-Web కు చేరుకుంటుంది కానీ అక్కడ నుండి ఇంకా ఎక్కువ చెందరు.",
+                "LB-Web కు అభ్యర్థనను నిర్వహించడానికి బ్యాకెండ్ సర్వర్లు అందుబాటులో లేవు.",
+                "LB-Web మరియు App-01, App-02 మరియు App-03 ఆ ప్రతిదాని మధ్య కేబిల్‌లను కనెక్ట్ చేయండి."
+            ],
+            "explanation": "లోడ్ బాలెన్సర్ అది వాస్తవానికి అనుసంధానించిన బ్యాకెండ్ సర్వర్‌లకు మాత్రమే ట్రాఫిక్‌ను ఫార్‌వార్డ్ చేయగలదు. App-01, App-02 లేదా App-03 కు కేబిల్‌లు లేకుండా, LB-Web కు అభ్యర్థనలను పంపడానికి ఎక్కడైనా లేదు, కాబట్టి ప్రతిটి GET విసిరివేయబడింది. మూడు సర్వర్‌లు అన్నీ లోడ్ బాలెన్సర్‌కు వైర్ చేయడం సేవను పునరుద్ధరిస్తుంది."
+        },
+        "uk": {
+            "title": "Немає серверів за балансувальником",
+            "story": "Відповідальна повідомляє, що веб-додаток компанії взагалі перестав відповідати на PC-Reception з цього ранку – жодна сторінка не завантажується.",
+            "objective": "Відновіть HTTP GET від PC-Reception до LB-Web, щоб отримати відповідь.",
+            "hints": [
+                "Запит досягає LB-Web, але далі там не йде.",
+                "LB-Web немає доступних серверів для обробки запиту.",
+                "Підключіть кабелі між LB-Web та кожним з App-01, App-02 та App-03."
+            ],
+            "explanation": "Балансувальник навантаження може лише перенаправляти трафік на серверні сервери, до яких він насправді підключений. Без кабелів до App-01, App-02 або App-03 у LB-Web не було куди відправляти запити, тому кожен GET був відкинутий. Підключення всіх трьох серверів до балансувальника відновлює послугу."
+        },
+        "ur": {
+            "title": "بیلنسر کے پیچھے کوئی بیک اینڈز نہیں",
+            "story": "رسیپشنسٹ کہتی ہے کہ کمپنی کی ویب ایپ PC-Reception پر صبح سے مکمل طور پر جواب دینا بند کر دی ہے، کوئی صفحہ لوڈ نہیں ہو رہا۔",
+            "objective": "PC-Reception سے LB-Web تک HTTP GET کو بحال کریں تاکہ اسے جواب ملے۔",
+            "hints": [
+                "درخواست LB-Web تک پہنچتی ہے لیکن وہاں آگے نہیں جاتی۔",
+                "LB-Web کے پاس درخواست کو منتقل کرنے کے لیے کوئی backend Server دستیاب نہیں ہے۔",
+                "LB-Web اور ہر ایک App-01, App-02, اور App-03 کے درمیان کیبلز کو جوڑیں۔"
+            ],
+            "explanation": "ایک Load Balancer صرف وہی ٹریفک فارورڈ کر سکتا ہے جو درواقع اس سے منسلک ہو۔ App-01, App-02, یا App-03 کے لیے کوئی کیبلز نہ ہونے سے، LB-Web کے پاس درخواستیں بھیجنے کے لیے کہیں نہیں تھا، اس لیے ہر GET ختم کر دی گئی تھی۔ تمام تین Servers کو Load Balancer سے جوڑنے سے سروس بحال ہو جاتی ہے۔"
+        },
+        "zu": {
+            "title": "Ayikho i-Backends Ngemuva kwe-Balancer",
+            "story": "Umcwaningi wesikhungo atsho ukuthi uhlelo lweweb lwenkampani lungakaphenduli kahle kuPC-Reception kusukela ekuseni, akukho ikhasi eliyaluthwala.",
+            "objective": "Kulungisa i-HTTP GET esuka kuPC-Reception ukuye kuLB-Web ukuze ithole impendulo.",
+            "hints": [
+                "Isicelo siyafinyelela kuLB-Web kodwa singaqhubeki khona.",
+                "LB-Web ayinabo backend Servers abonakalayo ukuze ifakele isicelo.",
+                "Xhuma izinkethi phakathi kuLB-Web kanye neLi-App-01, App-02, ne-App-03."
+            ],
+            "explanation": "I-Load Balancer ingalishiyela kuphela uthrafikhi onxulumene nayo. Ngaphandle kwezinkethi kuya kuApp-01, App-02, naka-App-03, uLB-Web wayengenandawo yokuthuma izicelo, ngakho yonke i-GET yayisusiwe. Ukuxhuma iziqu zothunzi kuya kuLoad Balancer kuyabuyisa umsebenzi."
+        }
+    }
+}
