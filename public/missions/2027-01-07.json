@@ -1,0 +1,1316 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-07",
+    "number": 109,
+    "difficulty": 3,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "two_sites",
+    "faultIds": [
+        "missing_route"
+    ],
+    "concepts": [
+        "static-route"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Support",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.3.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.3.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-HQ",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-HQ",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.3.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "10.0.19.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router2": {
+                "id": "dev-router2",
+                "type": "ROUTER",
+                "name": "Router-Branch",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router2-p0",
+                        "index": 0,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.19.2",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p1",
+                        "index": 1,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:01",
+                        "ipAddress": "10.0.10.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p2",
+                        "index": 2,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p3",
+                        "index": 3,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p4",
+                        "index": 4,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p5",
+                        "index": 5,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p6",
+                        "index": 6,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router2-p7",
+                        "index": 7,
+                        "deviceId": "dev-router2",
+                        "macAddress": "02:00:00:00:04:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [
+                        {
+                            "network": "10.0.3.0",
+                            "mask": "255.255.255.0",
+                            "nextHop": "10.0.19.1",
+                            "portIndex": 0
+                        }
+                    ],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch2": {
+                "id": "dev-switch2",
+                "type": "L2_SWITCH",
+                "name": "Switch-Branch",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-switch2-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch2-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch2",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Web-Server",
+                "x": 200.0,
+                "y": 1320.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.10.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-5",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.10.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-router2-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-router2",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-router2-p1",
+                "targetPortId": "dev-switch2-p0",
+                "sourceDeviceId": "dev-router2",
+                "targetDeviceId": "dev-switch2",
+                "latencyMs": 500
+            },
+            "link-5": {
+                "id": "link-5",
+                "sourcePortId": "dev-switch2-p1",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-switch2",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Support Can't Reach the Web Server",
+            "story": "PC-Support has been trying to open the Web-Server page since this morning, but the browser just hangs until it gives up. The helpdesk is asking why the branch-side tool isn't loading for them.",
+            "objective": "Get an HTTP GET from PC-Support to Web-Server to succeed.",
+            "hints": [
+                "The request from PC-Support never gets past Router-HQ on its way toward the branch network.",
+                "Router-HQ has no entry telling it how to reach the 10.0.10.0 network where Web-Server lives, so it drops the packet instead of forwarding it.",
+                "On Router-HQ, add a static route for 10.0.10.0 / 255.255.255.0 via next hop 10.0.19.2 on port 1."
+            ],
+            "explanation": "A router can only forward traffic toward networks it has a route for. Router-HQ knew about its directly connected subnets but had no route to the branch's 10.0.10.0 network, so it silently dropped the packet. Adding a static route via the branch router fixed the path."
+        },
+        "ja": {
+            "title": "サポート担当がWebサーバーに接続できない",
+            "story": "PC-Supportは今朝からWeb-Serverのページを開こうとしていますが、ブラウザが応答せずにタイムアウトしてしまいます。ヘルプデスクは、支店側のツールがなぜ読み込まれないのか問い合わせています。",
+            "objective": "PC-SupportからWeb-ServerへのHTTP GETが成功するようにします。",
+            "hints": [
+                "PC-Supportからのリクエストは、支店ネットワークへ向かう途中でRouter-HQを通過できていません。",
+                "Router-HQには、Web-Serverがある10.0.10.0ネットワークへの到達方法を示す情報がなく、パケットを転送せずに破棄してしまっています。",
+                "Router-HQで、10.0.10.0 / 255.255.255.0 宛てのスタティックルートを、中継先(ネクストホップ) 10.0.19.2、ポート1で追加します。"
+            ],
+            "explanation": "ルーターは、経路情報を持っているネットワーク宛てのトラフィックしか転送できません。Router-HQは自身に直接つながっているサブネットは認識していましたが、支店の10.0.10.0ネットワークへのルートを持っていなかったため、パケットを黙って破棄していました。支店側のルーターを経由するスタティックルートを追加したことで、通信経路が正しく設定されました。"
+        },
+        "zh-CN": {
+            "title": "支持团队无法访问Web服务器",
+            "story": "PC-Support 从今早开始就在尝试打开 Web-Server 页面，但浏览器一直无响应，最后直接放弃连接。帮助台想知道为什么分支端的工具无法为他们加载。",
+            "objective": "让来自 PC-Support 的 HTTP GET 请求成功到达 Web-Server。",
+            "hints": [
+                "来自 PC-Support 的请求在 Router-HQ 处被阻止，无法继续流向分支网络。",
+                "Router-HQ 的路由表中没有到达 Web-Server 所在的 10.0.10.0 网络的条目，因此它丢弃了数据包而不是转发它。",
+                "在 Router-HQ 上，添加一条静态路由：目标网络 10.0.10.0 / 255.255.255.0，下一跳 10.0.19.2，端口号 1。"
+            ],
+            "explanation": "Router 只能转发到其路由表中存在的网络。Router-HQ 知道其直接连接的子网，但没有到达分支的 10.0.10.0 网络的路由，因此它无声地丢弃了数据包。通过分支 Router 添加静态路由解决了这个问题。"
+        },
+        "zh-TW": {
+            "title": "支援團隊無法連接到網頁伺服器",
+            "story": "PC-Support 從今早開始就在嘗試打開 Web-Server 頁面，但瀏覽器一直無反應，最後直接放棄連線。幫助台想知道為什麼分支端的工具無法為他們載入。",
+            "objective": "讓來自 PC-Support 的 HTTP GET 要求成功到達 Web-Server。",
+            "hints": [
+                "來自 PC-Support 的要求在 Router-HQ 處被阻止，無法繼續流向分支網路。",
+                "Router-HQ 的路由表中沒有到達 Web-Server 所在的 10.0.10.0 網路的項目，因此它捨棄了封包而不是轉發它。",
+                "在 Router-HQ 上，新增一條靜態路由：目的網路 10.0.10.0 / 255.255.255.0，下一跳 10.0.19.2，連接埠號 1。"
+            ],
+            "explanation": "Router 只能轉發到其路由表中存在的網路。Router-HQ 知道其直接連接的子網，但沒有到達分支的 10.0.10.0 網路的路由，因此它無聲地捨棄了封包。透過分支 Router 新增靜態路由解決了這個問題。"
+        },
+        "ko": {
+            "title": "지원팀이 Web 서버에 접속할 수 없음",
+            "story": "PC-Support는 오늘 아침부터 Web-Server 페이지를 열려고 시도하고 있지만, 브라우저가 계속 응답하지 않다가 결국 포기합니다. 헬프데스크는 왜 지점 쪽 도구가 로드되지 않는지 알고 싶어 합니다.",
+            "objective": "PC-Support에서 Web-Server로의 HTTP GET 요청이 성공하도록 만듭니다.",
+            "hints": [
+                "PC-Support에서 온 요청이 Router-HQ에서 멈추고 지점 네트워크로 계속 진행하지 못합니다.",
+                "Router-HQ에는 Web-Server가 있는 10.0.10.0 네트워크에 도달하는 방법을 알려주는 항목이 없어서 패킷을 전달하지 않고 버립니다.",
+                "Router-HQ에서 목적지 네트워크 10.0.10.0 / 255.255.255.0에 대한 정적 라우트를 다음 홉 10.0.19.2, 포트 1로 추가합니다."
+            ],
+            "explanation": "라우터는 라우팅 테이블에 있는 네트워크로만 트래픽을 전달할 수 있습니다. Router-HQ는 직접 연결된 서브넷은 알았지만 지점의 10.0.10.0 네트워크로의 라우트가 없어서 패킷을 무시하고 버렸습니다. 지점 라우터를 거쳐 정적 라우트를 추가하면 경로 문제가 해결됩니다."
+        },
+        "es": {
+            "title": "El equipo de soporte no puede acceder al servidor web",
+            "story": "PC-Support ha estado intentando abrir la página de Web-Server desde esta mañana, pero el navegador simplemente se queda sin respuesta hasta que se da por vencido. El equipo de ayuda quiere saber por qué la herramienta de la sucursal no se carga para ellos.",
+            "objective": "Lograr que una solicitud HTTP GET de PC-Support a Web-Server sea exitosa.",
+            "hints": [
+                "La solicitud de PC-Support nunca supera Router-HQ en su camino hacia la red de la sucursal.",
+                "Router-HQ no tiene una entrada que le indique cómo llegar a la red 10.0.10.0 donde reside Web-Server, por lo que descarta el paquete en lugar de reenviarlo.",
+                "En Router-HQ, añade una ruta estática para red destino 10.0.10.0 / 255.255.255.0 con siguiente salto 10.0.19.2 en el puerto 1."
+            ],
+            "explanation": "Un router solo puede reenviar tráfico hacia redes para las que tiene una ruta. Router-HQ conocía sus subredes conectadas directamente pero no tenía ruta a la red 10.0.10.0 de la sucursal, por lo que descartaba silenciosamente el paquete. Añadir una ruta estática a través del router de la sucursal solucionó el problema."
+        },
+        "pt-BR": {
+            "title": "Equipe de suporte não consegue acessar o servidor web",
+            "story": "PC-Support tem tentado abrir a página Web-Server desde esta manhã, mas o navegador fica sem resposta até desistir. O helpdesk quer saber por que a ferramenta do lado da filial não está carregando para eles.",
+            "objective": "Fazer uma requisição HTTP GET de PC-Support para Web-Server ter sucesso.",
+            "hints": [
+                "A requisição de PC-Support nunca passa por Router-HQ a caminho da rede da filial.",
+                "Router-HQ não tem entrada que lhe diga como alcançar a rede 10.0.10.0 onde Web-Server está, então descarta o pacote em vez de encaminhá-lo.",
+                "Em Router-HQ, adicione uma rota estática para rede destino 10.0.10.0 / 255.255.255.0 via próximo salto 10.0.19.2 na porta 1."
+            ],
+            "explanation": "Um router só pode encaminhar tráfego para as redes que tem uma rota. Router-HQ conhecia suas subredes diretamente conectadas mas não tinha rota para a rede 10.0.10.0 da filial, então descartava silenciosamente o pacote. Adicionar uma rota estática via o router da filial resolveu o caminho."
+        },
+        "de": {
+            "title": "Support kann Web-Server nicht erreichen",
+            "story": "PC-Support versucht seit heute Morgen, die Web-Server-Seite zu öffnen, aber der Browser hängt sich einfach auf und gibt schließlich auf. Der Helpdesk fragt, warum das Branch-Tool nicht für sie laden will.",
+            "objective": "Einen HTTP GET von PC-Support zu Web-Server erfolgreich durchführen.",
+            "hints": [
+                "Die Anfrage von PC-Support kommt nie über Router-HQ hinaus auf dem Weg zum Branch-Netzwerk.",
+                "Router-HQ hat keinen Eintrag, der ihm sagt, wie es das Netzwerk 10.0.10.0 erreicht, wo Web-Server sich befindet, daher verwirft es das Paket statt es weiterzuleiten.",
+                "Fügen Sie auf Router-HQ eine statische Route für das Zielnetzwerk 10.0.10.0 / 255.255.255.0 mit Nächster Hop 10.0.19.2 an Portnummer 1 hinzu."
+            ],
+            "explanation": "Ein Router kann Traffic nur zu den Netzwerken weiterleiten, für die er eine Route hat. Router-HQ kannte seine direkt verbundenen Subnetze, hatte aber keine Route zum Branch-Netzwerk 10.0.10.0, daher verwarf es das Paket stillschweigend. Das Hinzufügen einer statischen Route über den Branch-Router hat den Pfad repariert."
+        },
+        "fr": {
+            "title": "Support ne peut pas atteindre Web-Server",
+            "story": "PC-Support essaie d'ouvrir la page Web-Server depuis ce matin, mais le navigateur se bloque simplement jusqu'à ce qu'il abandonne. Le support technique demande pourquoi l'outil de la succursale ne se charge pas pour eux.",
+            "objective": "Faire réussir une requête HTTP GET de PC-Support vers Web-Server.",
+            "hints": [
+                "La requête de PC-Support ne dépasse jamais Router-HQ sur le chemin vers le Réseau de la succursale.",
+                "Router-HQ n'a aucune entrée lui indiquant comment atteindre le Réseau de destination 10.0.10.0 où Web-Server se trouve, il abandonne donc le paquet au lieu de le transmettre.",
+                "Sur Router-HQ, ajoutez une route statique pour le Réseau de destination 10.0.10.0 / 255.255.255.0 via Saut suivant 10.0.19.2 sur le Numéro de port 1."
+            ],
+            "explanation": "Un Router ne peut transmettre le trafic que vers les réseaux pour lesquels il a une route. Router-HQ connaissait ses sous-réseaux directement connectés mais n'avait aucune route vers le Réseau de destination 10.0.10.0 de la succursale, il a donc silencieusement abandonné le paquet. L'ajout d'une route statique via le Router de la succursale a réparé le chemin."
+        },
+        "hi": {
+            "title": "Support Web-Server तक नहीं पहुंच सकता",
+            "story": "PC-Support आज सुबह से Web-Server पेज को खोलने का प्रयास कर रहा है, लेकिन ब्राउज़र बस हैंग हो जाता है और अंत में हार मान जाता है। हेल्पडेस्क पूछ रही है कि शाखा-साइड टूल उनके लिए लोड क्यों नहीं हो रहा है।",
+            "objective": "PC-Support से Web-Server को HTTP GET सफलतापूर्वक प्राप्त करें।",
+            "hints": [
+                "PC-Support का अनुरोध शाखा नेटवर्क की ओर Router-HQ को कभी नहीं पार करता है।",
+                "Router-HQ के पास कोई प्रविष्टि नहीं है जो इसे बताती है कि 10.0.10.0 गंतव्य नेटवर्क तक कैसे पहुंचें जहां Web-Server रहता है, इसलिए यह पैकेट को आगे भेजने के बजाय छोड़ देता है।",
+                "Router-HQ पर, गंतव्य नेटवर्क 10.0.10.0 / 255.255.255.0 के लिए अगला हॉप 10.0.19.2 पर पोर्ट नंबर 1 के साथ एक स्थिर मार्ग जोड़ें।"
+            ],
+            "explanation": "एक Router केवल उन नेटवर्क की ओर ट्रैफिक भेज सकता है जिनके लिए उसके पास एक मार्ग है। Router-HQ अपने सीधे जुड़े सबनेट को जानता था लेकिन शाखा के 10.0.10.0 गंतव्य नेटवर्क का कोई मार्ग नहीं था, इसलिए यह पैकेट को चुप चाप छोड़ देता था। शाखा Router के माध्यम से एक स्थिर मार्ग जोड़ने से पथ ठीक हो गया।"
+        },
+        "id": {
+            "title": "Support Tidak Dapat Menjangkau Web-Server",
+            "story": "PC-Support telah mencoba membuka halaman Web-Server sejak pagi ini, tetapi browser hanya tergantung hingga akhirnya menyerah. Helpdesk bertanya mengapa alat di sisi cabang tidak dimuat untuk mereka.",
+            "objective": "Membuat permintaan HTTP GET dari PC-Support ke Web-Server berhasil.",
+            "hints": [
+                "Permintaan dari PC-Support tidak pernah melewati Router-HQ dalam perjalanan menuju Jaringan cabang.",
+                "Router-HQ tidak memiliki entri yang memberi tahu cara menjangkau Jaringan tujuan 10.0.10.0 tempat Web-Server berada, jadi ia melepas paket alih-alih meneruskannya.",
+                "Di Router-HQ, tambahkan rute statis untuk Jaringan tujuan 10.0.10.0 / 255.255.255.0 melalui Hop berikutnya 10.0.19.2 pada Nomor port 1."
+            ],
+            "explanation": "Router hanya dapat meneruskan lalu lintas ke Jaringan yang memiliki rute. Router-HQ mengetahui Jaringan yang terhubung langsung tetapi tidak memiliki rute ke Jaringan tujuan 10.0.10.0 cabang, jadi ia diam-diam melepas paket. Menambahkan rute statis melalui Router cabang memperbaiki jalurnya."
+        },
+        "ru": {
+            "title": "Поддержка не может достичь Web-Server",
+            "story": "PC-Support пытается открыть страницу Web-Server с этого утра, но браузер просто зависает, пока не сдается. Служба поддержки спрашивает, почему инструмент филиала не загружается для них.",
+            "objective": "Сделать успешным HTTP GET-запрос от PC-Support к Web-Server.",
+            "hints": [
+                "Запрос от PC-Support никогда не проходит мимо Router-HQ на пути к сети филиала.",
+                "Router-HQ не имеет записи, которая сообщает ему, как достичь целевую сеть 10.0.10.0, где находится Web-Server, поэтому он отбрасывает пакет вместо его передачи.",
+                "На Router-HQ добавьте статический маршрут для целевой сети 10.0.10.0 / 255.255.255.0 через следующий узел 10.0.19.2 на номер порта 1."
+            ],
+            "explanation": "Router может передавать трафик только в сети, для которых у него есть маршрут. Router-HQ знал о непосредственно подключенных подсетях, но не имел маршрута к целевой сети 10.0.10.0 филиала, поэтому молча отбросил пакет. Добавление статического маршрута через Router филиала исправило путь."
+        },
+        "it": {
+            "title": "Il supporto non riesce a raggiungere il Web Server",
+            "story": "PC-Support sta cercando di aprire la pagina Web-Server da stamattina, ma il browser si blocca finché non rinuncia. L'helpdesk chiede perché lo strumento di branch non si carica.",
+            "objective": "Fare in modo che una richiesta HTTP GET da PC-Support a Web-Server abbia successo.",
+            "hints": [
+                "La richiesta da PC-Support non passa mai oltre Router-HQ verso la rete di branch.",
+                "Router-HQ non ha una voce nella Tabella di routing che gli dica come raggiungere la Rete di destinazione 10.0.10.0 dove si trova Web-Server, quindi scarta il pacchetto anziché inoltarlo.",
+                "Su Router-HQ, aggiungi una rotta statica per 10.0.10.0 / 255.255.255.0 con Gateway predefinito 10.0.19.2 sulla porta 1."
+            ],
+            "explanation": "Un Router può inoltare il traffico solo verso le reti per le quali dispone di una rotta. Router-HQ conosceva le sue sottoreti direttamente connesse ma non aveva una rotta verso la rete di branch 10.0.10.0, quindi ha eliminato silenziosamente il pacchetto. L'aggiunta di una rotta statica tramite il Router della branch ha risolto il percorso."
+        },
+        "tr": {
+            "title": "Destek Web Sunucusuna Ulaşamıyor",
+            "story": "PC-Support sabahından beri Web-Server sayfasını açmaya çalışıyor, ancak tarayıcı pes edene kadar takılı kalıyor. Yardım masası, şube tarafındaki aracın neden yüklenmediğini soruyor.",
+            "objective": "PC-Support'tan Web-Server'a giden bir HTTP GET isteğinin başarılı olmasını sağlayın.",
+            "hints": [
+                "PC-Support'tan gelen istek asla şube ağına doğru ilerlerken Router-HQ'yu geçemiyor.",
+                "Router-HQ'nun Yönlendirme Tablosu'nda Web-Server'ın bulunduğu 10.0.10.0 Hedef ağına nasıl ulaşacağını söyleyen bir giriş yoktur, bu nedenle paketi iletmek yerine bırakır.",
+                "Router-HQ üzerinde, 10.0.10.0 / 255.255.255.0 için Sonraki sıçrama 10.0.19.2, port 1 üzerinden statik bir rota ekleyin."
+            ],
+            "explanation": "Bir Router yalnızca kendisinde bir yolu olan ağlara doğru trafiği yönlendirebilir. Router-HQ doğrudan bağlı alt ağlarını biliyordu ancak şubenin 10.0.10.0 ağına giden bir yolu yoktu, bu nedenle paketi sessizce bıraktı. Şube router'ı üzerinden statik bir rota eklemek yolu düzeltmiştir."
+        },
+        "th": {
+            "title": "ฝ่ายสนับสนุนไม่สามารถเข้าถึง Web Server",
+            "story": "PC-Support พยายามเปิดหน้า Web-Server ตั้งแต่เช้านี้ แต่เบราว์เซอร์จะค้างอยู่จนกว่าจะหยุด ฝ่ายช่วยเหลือสอบถามว่าเหตุใดเครื่องมือของฝ่ายสาขาจึงไม่โหลด",
+            "objective": "ทำให้คำขอ HTTP GET จาก PC-Support ไปยัง Web-Server สำเร็จได้",
+            "hints": [
+                "คำขอจาก PC-Support ไม่เคยผ่าน Router-HQ ไปยังเครือข่ายสาขา",
+                "Router-HQ ไม่มีรายการในตารางเส้นทางที่บอกวิธีการเข้าถึงเครือข่ายปลายทาง 10.0.10.0 ที่ Web-Server อยู่ ดังนั้นจึงทิ้งแพกเก็ตแทนที่จะส่งต่อ",
+                "บน Router-HQ เพิ่มเส้นทางคงที่สำหรับ 10.0.10.0 / 255.255.255.0 ผ่านฮ็อปถัดไป 10.0.19.2 บนพอร์ต 1"
+            ],
+            "explanation": "Router สามารถส่งต่อการไหลของข้อมูลไปยังเครือข่ายที่มีเส้นทางเท่านั้น Router-HQ รู้จักซับเน็ตที่เชื่อมต่อโดยตรง แต่ไม่มีเส้นทางไปยังเครือข่าย 10.0.10.0 ของสาขา จึงทิ้งแพกเก็ตเงียบ ๆ การเพิ่มเส้นทางคงที่ผ่าน Router ของสาขาได้แก้ไขเส้นทาง"
+        },
+        "vi": {
+            "title": "Bộ phận Hỗ trợ Không Thể Kết Nối Máy Chủ Web",
+            "story": "PC-Support đã cố gắng mở trang Web-Server từ sáng nay, nhưng trình duyệt cứ treo cho đến khi bỏ cuộc. Bộ phận trợ giúp đang hỏi tại sao công cụ của chi nhánh không tải được.",
+            "objective": "Thực hiện yêu cầu HTTP GET từ PC-Support đến Web-Server thành công.",
+            "hints": [
+                "Yêu cầu từ PC-Support không bao giờ vượt qua Router-HQ hướng tới mạng chi nhánh.",
+                "Router-HQ không có mục nào trong Bảng định tuyến cho biết cách tiếp cận mạng đích 10.0.10.0 nơi Web-Server tồn tại, nên nó loại bỏ gói thay vì chuyển tiếp.",
+                "Trên Router-HQ, thêm một tuyến tĩnh cho 10.0.10.0 / 255.255.255.0 qua hop tiếp theo 10.0.19.2 trên cổng 1."
+            ],
+            "explanation": "Một Router chỉ có thể chuyển tiếp lưu lượng đến các mạng mà nó có tuyến đường. Router-HQ biết về các mạng con được kết nối trực tiếp nhưng không có tuyến đến mạng 10.0.10.0 của chi nhánh, nên nó đã im lặng loại bỏ gói. Thêm một tuyến tĩnh qua Router chi nhánh đã khắc phục đường dẫn."
+        },
+        "af": {
+            "title": "Ondersteuning Kan Web-Server Nie Bereik Nie",
+            "story": "PC-Support probeer nou helemaal vanoggend om die Web-Server bladsy oop te maak, maar die blaaier bly hange totdat dit oorgee. Die hulpdesk vra waarom die takkantoortoelestel nie vir hulle laai nie.",
+            "objective": "Maak 'n HTTP GET-versoek van PC-Support na Web-Server suksesvol.",
+            "hints": [
+                "Die versoek van PC-Support kom nooit verby Router-HQ op pad na die takkantoorreswering nie.",
+                "Router-HQ het geen inskrywing in sy Roeteringstabel wat dit vertel hoe om die Bestemmingsnetwerk 10.0.10.0 waar Web-Server woon te bereik nie, dus laat dit die pakket val in plaas daarvan aan te stuur.",
+                "Op Router-HQ, voeg 'n statiese roete vir 10.0.10.0 / 255.255.255.0 by via volgende hop 10.0.19.2 op poort 1."
+            ],
+            "explanation": "'n Router kan verkeer slegs aanstuur na netwerke waarvoor dit 'n roete het. Router-HQ het van sy direk gekoppelde subnette geweet maar het geen roete na die takkantoorsnetwerk 10.0.10.0 gehad nie, dus het dit die pakket stilweg verwerp. Om 'n statiese roete via die takkantoorreuter by te voeg, is die pad reggestel."
+        },
+        "am": {
+            "title": "Support ወደ Web-Server ሊደርስ አልቻለም",
+            "story": "PC-Support ከዛሉ ጀምሮ Web-Server ገጹን ለመክፈት ሞክሯል፣ ነገር ግን ብራውዘር በስተቀር ትተው ድረስ ይጣበቃል። ሂልፕዴስክ ለምን ቅርንጫፉ-ጎን መሳሪያ ለእነሱ ሊጭን ስለማይችል ይጠይቃል።",
+            "objective": "HTTP GET ከ PC-Support ወደ Web-Server ስኬታማ ያድርጉ።",
+            "hints": [
+                "ከ PC-Support የሚመጣው ጠየቅ ወደ ቅርንጫፋ አውታረ መረብ ሲሄድ በ Router-HQ ሊያልፍ አልቻለም።",
+                "Router-HQ Web-Server የሚኖርበት 10.0.10.0 አውታረ መረብ ለማግኘት ምንም ግቤት የለውም፣ ስለዚህ ከመላክ ይልቅ ፓኬቱን ቀንዋል።",
+                "በ Router-HQ ላይ ለ 10.0.10.0 / 255.255.255.0 ቅንጥብ ነጋሪ ሆፕ 10.0.19.2 በ ፖርት 1 ላይ ይታከሉ።"
+            ],
+            "explanation": "ራውተር ትራፊክ ለሚሄድበት አውታረ መረብ ቅንጥብ ሊኖረው ይችላል። Router-HQ በቀጥታ ስለተገናኘ ንዑስ አውታረ ሙግት ለማወቅ ነበር ነገር ግን ወደ ቅርንጫፉ 10.0.10.0 አውታረ መረብ ምንም መንገድ ነበረበት ስለሌለበት ፓኬቱን በ im ደጅ ጣለ። ለ ቅርንጫፋ ራውተር በኩል ለ ቅንጥብ ነጋሪ ሆፕ መጨመር መንገዱን ሞከረ።"
+        },
+        "ar": {
+            "title": "لا يمكن للدعم الوصول إلى خادم الويب",
+            "story": "PC-Support يحاول فتح صفحة Web-Server منذ صباح اليوم، لكن المتصفح يتعطل فقط حتى ييأس. يسأل مركز المساعدة لماذا لا يتم تحميل الأداة من جانب الفرع بالنسبة لهم.",
+            "objective": "اجعل HTTP GET من PC-Support إلى Web-Server ناجحاً.",
+            "hints": [
+                "الطلب من PC-Support لا يتجاوز أبداً Router-HQ في طريقه نحو شبكة الفرع.",
+                "Router-HQ ليس لديه إدخال يخبره كيفية الوصول إلى شبكة 10.0.10.0 حيث يعيش Web-Server، لذا فإنه يسقط الحزمة بدلاً من توجيهها.",
+                "على Router-HQ، أضف مسار ثابت لـ 10.0.10.0 / 255.255.255.0 عبر القفزة التالية 10.0.19.2 على رقم المنفذ 1."
+            ],
+            "explanation": "يمكن لجهاز التوجيه فقط توجيه حركة المرور نحو الشبكات التي لديه مسار لها. كان Router-HQ يعرف عن الشبكات الفرعية المتصلة به مباشرة لكنه لم يكن لديه مسار إلى شبكة الفرع 10.0.10.0، لذا قام بإسقاط الحزمة بصمت. أضافة مسار ثابت عبر جهاز توجيه الفرع أصلحت المسار."
+        },
+        "az": {
+            "title": "Dəstək Web-Server-ə Çata Bilmir",
+            "story": "PC-Support bu sabahdan bəri Web-Server səhifəsini açmağa cəhd etir, lakin brauzer ümidini kəsənə qədər asılı qalır. Yardım masası nə üçün şöbə tərəfdən olan alətinin onlar üçün yüklənməməsini soruşur.",
+            "objective": "PC-Support-dan Web-Server-ə HTTP GET sorğusunun uğurlu olmasını təmin edin.",
+            "hints": [
+                "PC-Support-dan gələn sorğu şöbə şəbəkəsinə gedərkən Router-HQ-yu heç vaxt keçmir.",
+                "Router-HQ-un Web-Server-in yaşadığı 10.0.10.0 şəbəkəsinə necə çatacağını söyləyən heç bir girdişi yoxdur, buna görə də onu yönləndirmək əvəzinə paketi atır.",
+                "Router-HQ-da 10.0.10.0 / 255.255.255.0 üçün statik marşrut əlavə edin, növbəti keçid 10.0.19.2, port nömrəsi 1."
+            ],
+            "explanation": "Bir marşrutlaşdırıcı yalnız ona marşrutu olan şəbəkələrə trafiki yönləndirə bilər. Router-HQ birbaşa bağlı alt şəbəkələr haqqında bilirdi, lakin şöbənin 10.0.10.0 şəbəkəsinə heç bir marşrutu yoxdu, buna görə də paketi səssizcə atdı. Şöbə marşrutlaşdırıcısı vasitəsilə statik marşrut əlavə etmək yolu düzəltdi."
+        },
+        "be": {
+            "title": "Падтрымка не можа достаць да Web-Server",
+            "story": "PC-Support пакуліўся адкрыць старонку Web-Server з самага раніцы, але браўзер просто зависае, пакуль не сдаецца. Служба падтрымкі запытвае, чаму інструмент з боку філіялу не загружаецца для іх.",
+            "objective": "Зрабіце HTTP GET ад PC-Support да Web-Server усёшным.",
+            "hints": [
+                "Запыт ад PC-Support так і не пройдзе мімо Router-HQ у дарозе да сеткі філіялу.",
+                "Router-HQ не мае ўпісу, які раказаў бы яму, як дабрацца да сеткі 10.0.10.0, дзе жыве Web-Server, тому ён адкідае пакет замест таго, каб яго перадаць.",
+                "На Router-HQ дадайце статычны маршрут для 10.0.10.0 / 255.255.255.0 дзякуючы наступнаму переходу 10.0.19.2 на нумар порта 1."
+            ],
+            "explanation": "Маршрутызатар можа перадаць трафік толькі да сетак, для якіх у яго ёсць маршрут. Router-HQ знаў аб непасрэдна падключаных пілснетках, але не мел маршруту да сеткі філіялу 10.0.10.0, таму адцаліў пакет. Дабаўленне статычнага маршруту дзякуючы маршрутызатару філіялу выправіла шлях."
+        },
+        "bg": {
+            "title": "Поддържката не може да стигне до Web-Server",
+            "story": "PC-Support се опитва да отвори страницата на Web-Server от тази сутрин, но браузърът просто зависава, докато се отказа. Помощта пита защо инструментът от страната на клона не се зарежда за тях.",
+            "objective": "Направете HTTP GET от PC-Support до Web-Server успешен.",
+            "hints": [
+                "Заявката от PC-Support никога не преминава Router-HQ по пътя към мрежата на клона.",
+                "Router-HQ няма запис, който да му каже как да достигне мрежата 10.0.10.0, където живее Web-Server, така че той пада пакета вместо да го препредава.",
+                "На Router-HQ добавете статичен маршрут за 10.0.10.0 / 255.255.255.0 чрез следващия преход 10.0.19.2 на номер на порт 1."
+            ],
+            "explanation": "Маршрутизаторът може да пренасочи трафик само към мрежи, за които има маршрут. Router-HQ знаеше за директно свързаните си подмрежи, но нямаше маршрут към клонната мрежа 10.0.10.0, така че мълчаливо отхвърли пакета. Добавянето на статичен маршрут чрез клонния маршрутизатор поправи пътя."
+        },
+        "bn": {
+            "title": "সাপোর্ট Web-Server এ পৌঁছাতে পারছে না",
+            "story": "PC-Support সকাল থেকেই Web-Server পৃষ্ঠা খোলার চেষ্টা করছে, কিন্তু ব্রাউজার শুধু হ্যাং হয়ে যায় এবং শেষে ছেড়ে দেয়। হেল্পডেস্ক জানতে চায় কেন শাখার টুলটি তাদের জন্য লোড হচ্ছে না।",
+            "objective": "PC-Support থেকে Web-Server এ HTTP GET অনুরোধ সফল করুন।",
+            "hints": [
+                "PC-Support এর অনুরোধ শাখা নেটওয়ার্কের দিকে যাওয়ার পথে Router-HQ এর বাইরে যায় না।",
+                "Router-HQ এর কাছে 10.0.10.0 নেটওয়ার্কে পৌঁছানোর জন্য কোনো এন্ট্রি নেই যেখানে Web-Server আছে, তাই এটি প্যাকেট ফরওয়ার্ড করার পরিবর্তে ড্রপ করে।",
+                "Router-HQ তে, 10.0.10.0 / 255.255.255.0 এর জন্য একটি স্ট্যাটিক রুট নেক্সট হপ 10.0.19.2 এর মাধ্যমে পোর্ট 1 এ যোগ করুন।"
+            ],
+            "explanation": "একটি রাউটার শুধুমাত্র এমন নেটওয়ার্কের দিকে ট্রাফিক ফরওয়ার্ড করতে পারে যার জন্য এর কাছে একটি রুট আছে। Router-HQ তার সরাসরি সংযুক্ত সাবনেট সম্পর্কে জানত কিন্তু শাখার 10.0.10.0 নেটওয়ার্কের কোনো রুট ছিল না, তাই এটি প্যাকেটটি নিঃশব্দে ড্রপ করেছিল। শাখা রাউটারের মাধ্যমে একটি স্ট্যাটিক রুট যোগ করা পথটি ঠিক করেছে।"
+        },
+        "ca": {
+            "title": "Suport no pot arribar al servidor web",
+            "story": "PC-Support ha estat intentant obrir la pàgina Web-Server des d'aquest matí, però el navegador només es queda penjat fins que es rend. L'helpdesk pregunta per què l'eina de la branca no es carrega per a ells.",
+            "objective": "Fer que una sol·licitud HTTP GET de PC-Support a Web-Server tingui èxit.",
+            "hints": [
+                "La sol·licitud de PC-Support mai supera Router-HQ en el seu camí cap a la xarxa de la branca.",
+                "Router-HQ no té cap entrada que li diga com arribar a la xarxa 10.0.10.0 on viu Web-Server, així que descarta el paquet en lloc de reenviarlo.",
+                "En Router-HQ, afegir una ruta estàtica per a 10.0.10.0 / 255.255.255.0 via el Salt següent 10.0.19.2 al port 1."
+            ],
+            "explanation": "Un encaminador només pot reenvidar tràfic cap a xarxes per a les quals té una ruta. Router-HQ coneixia les seves subnets directament connectades però no tenia cap ruta a la xarxa 10.0.10.0 de la branca, així que va descartar silenciosament el paquet. Afegir una ruta estàtica via l'encaminador de branca va arreglar el camí."
+        },
+        "cs": {
+            "title": "Podpora nemůže dosáhnout webového serveru",
+            "story": "PC-Support se od rána pokouší otevřít stránku Web-Server, ale prohlížeč se pouze zablokuje, dokud se nevzdá. Helpdesk se ptá, proč se nástroj z pobočky pro ně nenačítá.",
+            "objective": "Zajistit, aby byl HTTP GET požadavek z PC-Support na Web-Server úspěšný.",
+            "hints": [
+                "Požadavek z PC-Support se nikdy nedostane dále než Router-HQ na cestě k síti pobočky.",
+                "Router-HQ nemá žádnou položku, která by mu řekla, jak dosáhnout sítě 10.0.10.0, kde se Web-Server nachází, takže paket evidentně zahodí.",
+                "Na Router-HQ přidejte statickou trasu pro 10.0.10.0 / 255.255.255.0 přes Další skok 10.0.19.2 na portu 1."
+            ],
+            "explanation": "Směrovač může přeposílat provoz pouze do sítí, pro které má trasu. Router-HQ věděl o své přímo připojené podsíti, ale neměl žádnou trasu k síti 10.0.10.0 pobočky, takže paket tiše zahodil. Přidání statické trasy přes směrovač pobočky cestu opravilo."
+        },
+        "da": {
+            "title": "Support kan ikke nå webserveren",
+            "story": "PC-Support har forsøgt at åbne Web-Server-siden siden i morges, men browseren bliver bare hængende, indtil den giver op. Supportafdelingen spørger, hvorfor afdelingsværktøjet ikke indlæses for dem.",
+            "objective": "Få en HTTP GET fra PC-Support til Web-Server til at lykkes.",
+            "hints": [
+                "Anmodningen fra PC-Support kommer aldrig forbi Router-HQ på vej mod afdelingsnetværket.",
+                "Router-HQ har ingen indgang, der fortæller det, hvordan det når 10.0.10.0-netværket, hvor Web-Server ligger, så det dropper pakken i stedet for at videresende den.",
+                "Tilføj på Router-HQ en statisk rute for 10.0.10.0 / 255.255.255.0 via næste hop 10.0.19.2 på port 1."
+            ],
+            "explanation": "En router kan kun videresende trafik mod netværk, der har en rute. Router-HQ kendte til sine direkte forbundne undernet, men havde ingen rute til afdelingens 10.0.10.0-netværk, så den kasserede pakken uden at sige noget. Ved at tilføje en statisk rute via afdelingsrouteren blev stien repareret."
+        },
+        "el": {
+            "title": "Η υποστήριξη δεν μπορεί να φτάσει τον ιστοsérvη",
+            "story": "Το PC-Support προσπαθεί να ανοίξει τη σελίδα Web-Server από το πρωί, αλλά ο περιηγητής απλώς κολλάει μέχρι να παραιτηθεί. Το helpdesk ρωτάει γιατί το εργαλείο του κλάδου δεν φορτώνεται γι' αυτούς.",
+            "objective": "Επιτύχετε ένα HTTP GET από το PC-Support στο Web-Server.",
+            "hints": [
+                "Το αίτημα από το PC-Support δεν περνάει ποτέ πέρα από το Router-HQ στο δρόμο προς το δίκτυο του κλάδου.",
+                "Το Router-HQ δεν έχει καταχώριση που να του λέει πώς να φτάσει το δίκτυο 10.0.10.0 όπου ζει το Web-Server, οπότε απορρίπτει το πακέτο αντί να το προωθήσει.",
+                "Στο Router-HQ, προσθέστε στατική διαδρομή για 10.0.10.0 / 255.255.255.0 μέσω Επόμενο βήμα 10.0.19.2 στη θύρα 1."
+            ],
+            "explanation": "Ένα δρομολόγιο μπορεί να προωθήσει κίνηση μόνο προς δίκτυα για τα οποία έχει διαδρομή. Το Router-HQ γνώριζε τα άμεσα συνδεδεμένα υποδίκτυά του, αλλά δεν είχε διαδρομή προς το δίκτυο 10.0.10.0 του κλάδου, οπότε απέρριψε αθόρυβα το πακέτο. Η προσθήκη μιας στατικής διαδρομής μέσω του δρομολογίου του κλάδου έλυσε το πρόβλημα."
+        },
+        "et": {
+            "title": "Tugi ei saa ühendust Web-Serveriga",
+            "story": "PC-Support on kogu päeva jooksul käinud Web-Server lehte avama, kuid brauser lihtsalt hangub, kuni see loobub. Helpdesk küsib, miks haruvõrgu vahend nende jaoks ei laadi.",
+            "objective": "Saada HTTP GET päring PC-Support-st Web-Server-ile edukalt.",
+            "hints": [
+                "Päring PC-Support-st ei jõua Router-HQ-st kaugemale teele haruvõrgu poole.",
+                "Router-HQ-l puudub kirje, mis näitaks, kuidas 10.0.10.0 võrku saavutada, kus Web-Server asub, seega paketi asemel edastamise asemel kustutab selle.",
+                "Lisage Router-HQ-le staatiline marsrout sihtvõrgu 10.0.10.0 / 255.255.255.0 jaoks järgmise hüppe 10.0.19.2 kaudu pordinumbril 1."
+            ],
+            "explanation": "Ruuter saab liiklust edastada ainult võrkudesse, millele tal on marsruut. Router-HQ teadis otse ühendatud alamvõrkudest, kuid ei omandanud marsruuti haruvõrgu 10.0.10.0 võrku, seega kustutus paketi vaikselt. Marsruudi lisamine haruvõrgu ruuteri kaudu parandas teed."
+        },
+        "eu": {
+            "title": "Laguntza ezin bada Web-Serverri atzitu",
+            "story": "PC-Support egun osoan zehar Web-Server orrialdea irekitzen saiatzen ari da, baina nabigatzailea geldialdian jartzen da, behera itzuliko duen arte. Laguntza-bulegoak galdetu nahi du zergatik ez den ardatz-tresna kargatzailea haien aurrean.",
+            "objective": "HTTP GET eskaera bat PC-Support-etik Web-Server-era arrakastaz bidali.",
+            "hints": [
+                "PC-Support-eko eskaera ez da Router-HQ-z harago iritsi ardatz-sareerako bidean.",
+                "Router-HQ-k ez du sarrera 10.0.10.0 helmuga-sareak Web-Server-a dagoen jauzia bezala atzitzeko, beraz pakete horren ordez botatzaile-bidea ematea ordez bota egiten du.",
+                "Router-HQ-n gehitu bideratze-taula estatikoa 10.0.10.0 / 255.255.255.0 helmuga-sarearentzat hurrengo jauzia 10.0.19.2-ren bidez ataka-zenbakian 1."
+            ],
+            "explanation": "Bideragailu batek trafikoa bideratzen ditu bakarrik sareak dituzten bideratze-taula dituztela. Router-HQ zuzenerako konektatutako azpisareak ezagutzen zituen baina ez zuen bideratze-taularik ardatz-sarearen 10.0.10.0-ren helburuari, beraz pakete bota egin zuen isil-isil. Bideratze-taula gehitzea ardatz-sorburun ardatz-bidean bideak zuzendu zuen."
+        },
+        "fa": {
+            "title": "پشتیبانی نمی‌تواند Web-Server را دسترسی پیدا کند",
+            "story": "PC-Support تمام روز سعی می‌کند صفحه Web-Server را باز کند، اما مرورگر تا زمانی که تسلیم شود معلق می‌ماند. پشتیبانی می‌پرسد چرا ابزار شاخه برای آن‌ها بارگیری نمی‌شود.",
+            "objective": "ارسال درخواست HTTP GET از PC-Support به Web-Server با موفقیت انجام شود.",
+            "hints": [
+                "درخواست از PC-Support هرگز از Router-HQ فراتر نمی‌رود در راه به سمت شبکه شاخه.",
+                "Router-HQ هیچ ورودی برای دسترسی به شبکه مقصد 10.0.10.0 ندارد که Web-Server در آن قرار دارد، بنابراین بسته را به جای ارسال، حذف می‌کند.",
+                "در Router-HQ، یک مسیر ایستا برای شبکه مقصد 10.0.10.0 / 255.255.255.0 از طریق هاپ بعدی 10.0.19.2 در شماره پورت 1 اضافه کنید."
+            ],
+            "explanation": "یک روتر فقط می‌تواند ترافیک را به سمت شبکه‌هایی که برای آن مسیری دارد ارسال کند. Router-HQ درباره زیرشبکه‌های مستقیم متصل می‌دانست اما هیچ مسیری برای شبکه 10.0.10.0 شاخه نداشت، بنابراین بسته را خاموشی حذف کرد. افزودن مسیر ایستا از طریق روتر شاخه مسیر را اصلاح کرد."
+        },
+        "fi": {
+            "title": "Tuki ei voi saavuttaa Web-Serveria",
+            "story": "PC-Support on koko päivän yrittänyt avata Web-Server-sivua, mutta selain vain jumittuu kunnes se antaa periksi. Tukipalvelu haluaa tietää, miksi haarakeräimelle ei ole lastissa heille.",
+            "objective": "Saata HTTP GET -pyyntö PC-Support-lta Web-Server-ille onnistuneesti.",
+            "hints": [
+                "PC-Support-lta tulevan pyynnön lyheneminen ei koskaan etene Router-HQ-n ohi tiellä haarakeräimeen.",
+                "Router-HQ:llä ei ole merkintää, joka neuvoo, miten tavoiteverkko 10.0.10.0 (jossa Web-Server sijaitsee) saavutetaan, joten se poistaa paketin edistämisen sijaan.",
+                "Lisää Router-HQ:lle staattiset reititystaulu kohdeverkkoyn 10.0.10.0 / 255.255.255.0 seuraavan hypyn 10.0.19.2 kautta porttinumeroon 1."
+            ],
+            "explanation": "Reititin voi lähettää liikennettä vain verkoille, joille sillä on reitti. Router-HQ tunsi suoraan liitetyistä aliverkoista, mutta sillä ei ollut reittiä haaraverkon 10.0.10.0-verkkoon, joten se hävitti paketin hiljaa. Staattiset reititystaulu lisääminen haararoittimen kautta korjasi polun."
+        },
+        "fil": {
+            "title": "Tulong ay Hindi maaabot ang Web-Server",
+            "story": "PC-Support ay nagsisikapin buong araw na magbukas ng Web-Server na pahina, ngunit ang browser ay humihinto lang hanggang sa ito ay sumusuko. Ang helpdesk ay nagtanong kung bakit hindi nag-load ang branch-side tool para sa kanila.",
+            "objective": "Magpadala ng HTTP GET mula sa PC-Support sa Web-Server na matagumpay.",
+            "hints": [
+                "Ang kahilingan mula sa PC-Support ay hindi kailanman lampas sa Router-HQ sa daan tungo sa branch network.",
+                "Router-HQ ay walang entry na nagsasabi sa kanya kung paano maabot ang 10.0.10.0 network kung saan naroroon ang Web-Server, kaya itinatapon niya ang packet sa halip na ipadala ito.",
+                "Sa Router-HQ, magdagdag ng static route para sa 10.0.10.0 / 255.255.255.0 sa pamamagitan ng next hop 10.0.19.2 sa port 1."
+            ],
+            "explanation": "Ang isang router ay maaari lamang magpadala ng traffic tungo sa mga network na mayroon itong route para doon. Ang Router-HQ ay nakaalam tungkol sa direktang konektadong subnets ngunit walang route sa branch's 10.0.10.0 network, kaya ito ay tahimik na itinapon ang packet. Ang pagdagdag ng static route sa pamamagitan ng branch router ay naayos ang path."
+        },
+        "gl": {
+            "title": "O Soporte Non Consegue Acadar o Servidor Web",
+            "story": "PC-Support leva toda a mañá intentando abrir a páxina do Web-Server, pero o navegador simplemente se queda pendurado ata que se rinde. O servizo de axuda pregúntase por que a ferramenta do lado da sucursal non se carga para eles.",
+            "objective": "Conseguir que un HTTP GET desde PC-Support ata Web-Server teña éxito.",
+            "hints": [
+                "A solicitude desde PC-Support nunca supera o Router-HQ no seu camiño cara á rede da sucursal.",
+                "Router-HQ non ten ningunha entrada que lle diga como acadar a rede 10.0.10.0 onde vive Web-Server, polo que descarta o paquete en lugar de reenvialo.",
+                "En Router-HQ, engade unha ruta estática para 10.0.10.0 / 255.255.255.0 vía seguinte salto 10.0.19.2 no número de porto 1."
+            ],
+            "explanation": "Un enrutador só pode reenviar tráfico hacia redes para as que ten unha ruta. Router-HQ coñecía as súas subredes directamente conectadas pero non tiña ruta cara á rede 10.0.10.0 da sucursal, así que descartou silenciosamente o paquete. Engadir unha ruta estática a través do enrutador da sucursal arranxou o camiño."
+        },
+        "gu": {
+            "title": "સપોર્ટ વેબ-સર્વર સુધી પહોંચી શકતું નથી",
+            "story": "PC-Support આજની સવારથી Web-Server પૃષ્ઠ ખોલવાનો પ્રયાસ કરી રહ્યું છે, પરંતુ બ્રાઉઝર હંમેશા હ્યાંગ થઈ જાય છે જ્યાં સુધી તે હાર માને છે. હેલ્પડેસ્ક પૂછી રહ્યું છે કે શાખા-બાજુનું સાધન તેમના માટે કેમ લોડ થતું નથી.",
+            "objective": "PC-Support થી Web-Server સુધી HTTP GET સફળ હોવું જોઈએ.",
+            "hints": [
+                "PC-Support તરફથી વિનંતી શાખા નેટવર્ક તરફ તેના માર્ગે Router-HQ ને પણ પસાર કરતી નથી.",
+                "Router-HQ પાસે કોઈ પ્રવેશ નથી જે તેને 10.0.10.0 નેટવર્ક સુધી પહોંચવાનું કહે કે જ્યાં Web-Server રહે છે, તેથી તે પેકેટ આગળ ફરવાને બદલે તેને છોડી દે છે.",
+                "Router-HQ પર, 10.0.10.0 / 255.255.255.0 માટે સ્ટેટિક રુટ નેક્સ્ટ હોપ 10.0.19.2, પોર્ટ નંબર 1 પર ઉમેરો."
+            ],
+            "explanation": "રાઉટર માત્ર તે નેટવર્કો તરફ ટ્રાફિક આગળ કરી શકે છે જેના માટે તેની પાસે માર્ગ છે. Router-HQ તેના સીધા જોડાયેલ સબનેટ્સ વિશે જાણતો હતો પરંતુ શાખાના 10.0.10.0 નેટવર્ક સુધી તેની પાસે કોઈ માર્ગ ન હતો, તેથી તેણે શાંતિથી પેકેટ છોડી દીધો. શાખા રાઉટર દ્વારા સ્ટેટિક રુટ ઉમેરવાથી પાથ ઠીક થયો."
+        },
+        "he": {
+            "title": "התמיכה לא יכולה להגיע לשרת האתר",
+            "story": "PC-Support מנסה כל הבוקר לפתוח את דף Web-Server, אך הדפדפן פשוט תולה עד שהוא מוותר. מסדר העזרה שואל למה הכלי בצד הסניף לא נטען עבורם.",
+            "objective": "HTTP GET מ-PC-Support אל Web-Server צריך להצליח.",
+            "hints": [
+                "הבקשה מ-PC-Support אף פעם לא עוברת את Router-HQ בדרכה לעבר רשת הסניף.",
+                "ל-Router-HQ אין ערך שאומר לו איך להגיע לרשת 10.0.10.0 שבה Web-Server נמצא, ולכן הוא משליך את החבילה במקום להעביר אותה.",
+                "ב-Router-HQ, הוסף מסלול סטטי עבור 10.0.10.0 / 255.255.255.0 דרך הקפיצה הבאה 10.0.19.2 על מספר יציאה 1."
+            ],
+            "explanation": "נתב יכול רק להעביר תעבורה לעבר רשתות שיש לו מסלול אליהן. ל-Router-HQ היו ידיעות על תת-הרשתות המחוברות ישירות שלו, אך לא היה לו מסלול לרשת 10.0.10.0 של הסניף, ולכן הוא השליך את החבילה בשקט. הוספת מסלול סטטי דרך נתב הסניף תיקנה את הנתיב."
+        },
+        "hr": {
+            "title": "Podrška ne može doći do Web-Servera",
+            "story": "PC-Support je cijelo jutro pokušavao otvoriti stranicu Web-Servera, ali preglednik jednostavno visi dok se ne odustane. Helpdesk pita zašto se alat sa strane grane ne učitava za njih.",
+            "objective": "HTTP GET sa PC-Supporta do Web-Servera mora biti uspješan.",
+            "hints": [
+                "Zahtjev sa PC-Supporta nikad ne prođe Router-HQ na putu prema mreži grane.",
+                "Router-HQ nema stavke koja mu kaže kako doći do mreže 10.0.10.0 gdje se nalazi Web-Server, pa isključuje paket umjesto da ga proslijedi.",
+                "Na Router-HQ dodaj statičku rutu za 10.0.10.0 / 255.255.255.0 preko sljedećeg skoka 10.0.19.2 na broju porta 1."
+            ],
+            "explanation": "Usmjernik može samo proslijediti promet prema mrežama za koje ima rutu. Router-HQ je znao za svoje izravno povezane podmreže, ali nije imao rutu do mreže 10.0.10.0 grane, pa je šutljivo odbacio paket. Dodavanje statičke rute kroz usmjernik grane ispravilo je putanju."
+        },
+        "hu": {
+            "title": "A Támogatás nem éri el a Web-Szerver",
+            "story": "PC-Support az egész nap próbálja megnyitni a Web-Server oldalt, de a böngésző egyszerűen lefagy, amíg fel nem adja. Az ügyfélszolgálat azt kérdezi, miért nem töltődik be a fiók oldalán lévő eszköz.",
+            "objective": "A PC-Supporttól a Web-Serverhez küldött HTTP GET kérésnek sikeresnek kell lennie.",
+            "hints": [
+                "A PC-Supporttól érkező kérés sohasem megy túl a Router-HQ-n az ág felé vezető úton.",
+                "Router-HQ nem rendelkezik olyan bejegyzéssel, amely megmondaná neki, hogyan érje el a 10.0.10.0 hálózatot, ahol a Web-Server található, ezért eldobja a csomagot a továbbítás helyett.",
+                "Router-HQ-n adjon hozzá egy statikus útvonalat a 10.0.10.0 / 255.255.255.0-hoz a következő ugrás 10.0.19.2, portszám 1 segítségével."
+            ],
+            "explanation": "Egy útválasztó csak azokra a hálózatokra továbbíthat forgalmat, amelyekhez útvonala van. Router-HQ ismerte közvetlen kapcsolódó alhálózatait, de nem volt útvonala az ág 10.0.10.0 hálózatához, így csendes feldobta a csomagot. Az ág útválasztóján keresztüli statikus útvonal hozzáadása kijavította az útvonalat."
+        },
+        "hy": {
+            "title": "Աջակցությունը չի կարողանում հասնել Web-Server-ին",
+            "story": "PC-Support-ն այս առավոտից փորձում է բացել Web-Server էջը, բայց դիտարկիչը պարզապես կասեցվում է, մինչև դա հեռանում է: Օգտակար սեղանը հարցնում է, թե ինչու ճյուղային կողմի գործիքը նրանց համար բեռնավորվում չէ:",
+            "objective": "Ստացեք HTTP GET-ը PC-Support-ից Web-Server-ին հաջողությամբ:",
+            "hints": [
+                "PC-Support-ից առաջացած հարցումը երբեք չի անցնում Router-HQ-ից այն ժամանակ, երբ այն ուղղվում է դեպի ճյուղային ցանց:",
+                "Router-HQ-ն չունի մուտք, որը ասում է, թե ինչպես հասնել 10.0.10.0 ցանցին, որտեղ Web-Server-ը գտնվում է, ուստի այն կաթիլ է թողնում փաթեթը, և ոչ թե այն հաղորդում:",
+                "Router-HQ-ում ավելացրեք ստատիկ երթուղ 10.0.10.0 / 255.255.255.0 համար՝ հաջորդ հանգույցի միջոցով 10.0.19.2 պորտի համար 1:"
+            ],
+            "explanation": "Երթուղիչը կարող է միայն այն ցանցերի ուղղությամբ տրաֆիկ փոխանցել, որոնց համար այն ունի երթուղ: Router-HQ-ն գիտեր իր ուղղակիորեն միացված ենթացանցերի մասին, բայց ճյուղային 10.0.10.0 ցանցի համար երթուղ չուներ, ուստի այն լռելյայն թողեց փաթեթը: Ստատիկ երթուղ ավելացնելով ճյուղային երթուղիչի միջոցով՝ ուղին շտկվեց:"
+        },
+        "is": {
+            "title": "Stuðningur getur ekki náð til Web-Server",
+            "story": "PC-Support hefur reynt að opna Web-Server síðu frá þessum morgni, en vafri lendir bara á hilt þar til hann gefst upp. Þjónustuverin spyr hvers vegna grvein-hliðar tólið hleðst ekki fyrir þá.",
+            "objective": "Fá HTTP GET frá PC-Support til Web-Server til að ná árangri.",
+            "hints": [
+                "Beiðnin frá PC-Support kemst aldrei fram hjá Router-HQ á leið sinni til greinunetisins.",
+                "Router-HQ hefur ekkert inntak sem segir því hvernig á að ná til 10.0.10.0 netsins þar sem Web-Server byggist, svo það fellir pakkann og sendir hann ekki áfram.",
+                "Á Router-HQ, bættu við kyrrstöðu leið fyrir 10.0.10.0 / 255.255.255.0 um næsta hopp 10.0.19.2 á tenginum 1."
+            ],
+            "explanation": "Leið getur aðeins framsent umferð til neta sem hún hefur leið til. Router-HQ vissi um beint tengd undirnet sín en átti enga leið til greinunets 10.0.10.0, svo það sleppti pakkanum þegjandi. Að bæta kyrrstöðu leið gegnum greinuleiðina lagaði ferilinn."
+        },
+        "ka": {
+            "title": "მხარდამჭერი ვერ მიაღწევს Web-Server-ს",
+            "story": "PC-Support დილიდან ცდილობს Web-Server გვერდის გახსნას, მაგრამ ბრაუზერი უბრალოდ ჩერდება, სანამ მხარს დაკლებს. ჯეტის ბაზა კითხულობს, რატომ არ იტვირთება ფილიალის მხარის ხელსაწყო მათ.",
+            "objective": "მიიღეთ HTTP GET PC-Support-დან Web-Server-ზე წარმატებით.",
+            "hints": [
+                "PC-Support-ის მოთხოვნა ბურთივრო ცდილობს Router-HQ-ზე გაიაროს ფილიალის ქსელის გზაზე.",
+                "Router-HQ-ს არ აქვს შენაღდი, რომელიც აცნობებს მას როგორ მიაღწიოს 10.0.10.0 ქსელში, სადაც Web-Server ცხოვრობს, ასე რომ ის თავს არიდებს პაკეტის ფორვარდირებას.",
+                "Router-HQ-ზე, დაამატეთ სტატიკური მარშრუტი 10.0.10.0 / 255.255.255.0 შემდეგი ჰოპი 10.0.19.2 პორტი 1-ზე."
+            ],
+            "explanation": "მარშრუტიზატორმა შეიძლება მხოლოდ ის ქსელი გადაიტანოს, რომელსაც ის მარშრუტი აქვს. Router-HQ იცნობდა მის პირდაპირ დაკავშირებულ ქვე-ქსელებს, მაგრამ არ ჰქონდა ფილიალის 10.0.10.0 ქსელის მარშრუტი, ამიტომ მან ჩუმად დატოვა პაკეტი. სტატიკური მარშრუტის დამატება ფილიალის მარშრუტიზატორის মাধ্যমে აღმოჩნდა."
+        },
+        "kk": {
+            "title": "Қолдау Web-Server-ге жете алмайды",
+            "story": "PC-Support бүгін таңнан бері Web-Server бетін ашуға тырысуда, бірақ браузер ыңғайсыз түйінге түскенше ғана ыңғайсыз түйінде болады. Техникалық қолдау ішкі құрылымының құралы оларға неге жүктеліп отырмағанын сұраушылықта.",
+            "objective": "PC-Support-тан Web-Server-ге HTTP GET сұрауын табысты істеңіз.",
+            "hints": [
+                "PC-Support-тан келген сұрау Router-HQ өткен барлық сұрауды ішкі желіде өтпеді.",
+                "Router-HQ-да Web-Server орналасқан 10.0.10.0 желісіне қалай жету керектігін айтатын жүйе жоқ, сондықтан ол пакетті жібермеді.",
+                "Router-HQ-да 10.0.10.0 / 255.255.255.0 үшін статикалық маршрут 10.0.19.2 ішкі хоп арқылы 1 портында қосыңыз."
+            ],
+            "explanation": "Маршрутизатор тек оны үшін маршруты бар желілерге трафик жібере алады. Router-HQ өзінің тікелей байланысқан ішкі желілері туралы білді, бірақ ішкі 10.0.10.0 желісіне маршруты болмаған, сондықтан ол пакетті оны жібермей тастады. Ішкі маршрутизатор арқылы статикалық маршрут қосу жолын өзгертті."
+        },
+        "km": {
+            "title": "ការគាំទ្របានឈានដល់ Web-Server មិនបាន",
+            "story": "PC-Support បានព្យាយាមបើកទំព័រ Web-Server ម្តងទៀតម្នាក់ដែលព្រឹក ប៉ុន្តែកម្មវិធីមើលទំព័រគ្រាន់តែស្បថនៅលើ ដូច្នេះវាបង្កើតបញ្ហា។ ក្រុមផ្នែក IT ក្រុមសួរថាហេតុ​ដូច្មេច​ឧបករណ៍​ពីផ្នែក​មិន​ផ្ទុក​ឲ្យ​ពួកគេ។",
+            "objective": "ទទួលបាន HTTP GET ពី PC-Support ទៅ Web-Server ដោយបានជោគជ័យ។",
+            "hints": [
+                "ការស្នើសុំពី PC-Support មិនឆ្លងកាត់ Router-HQ ក្នុងផ្លូវទៅបណ្ដាញផ្នែកទេ។",
+                "Router-HQ គ្មានធាតុណាដែលប្រាប់វាថាធ្វើដូចម្តេចដើម្បីឈានដល់បណ្តាញ 10.0.10.0 ដែល Web-Server ស្ថិតនៅ ដូច្នេះវាបង្ហូរលេខសម្ប័ន ហើយមិនបង្ហូរវាទៀត។",
+                "នៅលើ Router-HQ សូមបន្ថែមផ្លូវឋិតិវន្តសម្រាប់ 10.0.10.0 / 255.255.255.0 តាមរយៈលេខច្រក 10.0.19.2 នៅលើច្រក 1។"
+            ],
+            "explanation": "ឧបករណ៍នាំផ្លូវ អាចបង្ហូរចរាចរ ទៅបណ្តាញដែលវាមានផ្លូវសម្រាប់គេ។ Router-HQ បានដឹងពីបណ្តាញរងដែលភ្ជាប់ដោយផ្ទាល់របស់វា ប៉ុន្តែមិនមានផ្លូវទៅបណ្តាញផ្នែក 10.0.10.0 នោះ ដូច្នេះវាបង្ហូរលេខសម្ប័នដោយស្ងាត់។ ការបន្ថែមផ្លូវឋិតិវន្តតាមរយៈឧបករណ៍នាំផ្លូវផ្នែក បានជួសជុលផ្លូវ។"
+        },
+        "kn": {
+            "title": "ಸಪೋರ್ಟ್ ವೆಬ್ ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕ ಹೊಂದಲು ಸಾಧ್ಯವಿಲ್ಲ",
+            "story": "PC-Support ಇಂದು ಬೆಳಿಗ್ಗೆ ಮೊದಲು Web-Server ಪುಟವನ್ನು ತೆರೆಯಲು ಪ್ರಯತ್ನಿಸುತ್ತಿದೆ, ಆದರೆ ಬ್ರೌಜರ್ ನಿಂತುಹೋಗುವವರೆಗೆ ತೂಗುತ್ತಾಯಿತು. ಸಹಾಯಕ ಇಮೇಲು ಕೇಂದ್ರ ಕಾರಣವಾಗಿದ ತಡೆಗಟ್ಟಿನ ಕೊಳಕುಕೋಶ ಕುದಿಯುವುದು ಏಕೆ ಎಂದು ಕೇಳುತ್ತಿದೆ.",
+            "objective": "PC-Support ನಿಂದ Web-Server ಗೆ HTTP GET ಸಫಲವಾಗಿರಲಿ.",
+            "hints": [
+                "PC-Support ಯಿಂದ ವಿನಂತಿ Router-HQ ಅನ್ನು ಮೀರಿ ಶಾಖೆ ನೆಟ್‌ವರ್ಕ್ ಕಡೆಗೆ ಸಾಗುವುದೇ ಇಲ್ಲ.",
+                "Router-HQ ಕೋಲಿ Web-Server ವಾಸಸ್ಥಾನದ 10.0.10.0 ನೆಟ್‌ವರ್ಕ್ ಅನ್ನು ತಲುಪಲು ಮಾರ್ಗದ ನಮೂದು ಕೊಂಡಿಲ್ಲ, ಇದರಿಂದ ಪ್ರೇಷಿಸುವ ಬದಲಿಗೆ ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಬಿಡುಗಡೆ ಮಾಡುತ್ತಾಯಿತು.",
+                "Router-HQ ನಲ್ಲಿ, ನೆಕ್ಸ್ಟ್ ಹಾಪ್ 10.0.19.2 ಮತ್ತು ಪೋರ್ಟ್ ಸಂಖ್ಯೆ 1 ಮಾಧ್ಯಮದಲ್ಲಿ 10.0.10.0 / 255.255.255.0 ಗಾಗಿ ಸ್ಥಿರ ಮಾರ್ಗ ಸೇರಿಸಿ."
+            ],
+            "explanation": "ರೂಟರ್ ತನ್ನಿಂದ ಮಾರ್ಗದ ಪಕ್ಕೆ ಕೇವಲ ಸಾಗಮಾನವನ್ನು ಮುಂದುಗಾಮಿ ಮಾಡಬಹುದು. Router-HQ ತನ್ನ ನೇರ ಸಂಪರ್ಕ ಪರಿಸರಾದ ನೆಟ್‌ವರ್ಕ್ ಗಳನ್ನು ತಿಳಿದುಕೊಂಡಿತು ಆದರೆ ಶಾಖೆಯ 10.0.10.0 ನೆಟ್‌ವರ್ಕ್ ಗೆ ಮಾರ್ಗದ ನಮೂದು ಕೊಂಡಿರಲಿಲ್ಲ, ಪ್ರತಿಫಲಕವಾಗಿ ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಬಿಡುಗಡೆ ಮಾಡಿತು. ಶಾಖೆಯ ರೂಟರ್ ಮೂಲಕ ಸ್ಥಿರ ಮಾರ್ಗ ಸೇರಿಸುವುದರಿಂದ ಮಾರ್ಗ ನಿರ್ಧಾರಿತವಾಯಿತು."
+        },
+        "ky": {
+            "title": "Колдоо Web-Server бирге байланыш кура албайт",
+            "story": "PC-Support бүгүн таңга баштап Web-Server барагын ачууга аракет кылып жатат, бирок браузер туруп, ондан кийин көчүлүп калат. Колдоо борбору тармак куралы эмне үчүн жүктөлбөй жатканын сурап жатат.",
+            "objective": "PC-Support ден Web-Server ге HTTP GET сурооларын табышы керек.",
+            "hints": [
+                "PC-Support ден келген сурооло Router-HQ аркылуу өтпөй бирок бөлүк тармакка кеткен.",
+                "Router-HQ Web-Server жашаган 10.0.10.0 тармакка жеткен маршрутту эч билбейт, ошондуктан пакетти ыргытып бирөөлөбү алмайт.",
+                "Router-HQ боюнча, 10.0.19.2 кийинки түйүнү жана 1-портусун колдонуп 10.0.10.0 / 255.255.255.0 үчүн статикалык маршруту кошуңуз."
+            ],
+            "explanation": "Маршрутизатор ал маршрутту билген тармакка гана трафикти алдын ала жиберет. Router-HQ өзүнүн түздөн-түз туташкан ички-тармактарын билген болсо да, бөлүктүн 10.0.10.0 тармакына жеткен маршрутту эч билбейт, ошондуктан пакетти четке каттырып берет. Бөлүктүн маршрутизаторунун аркылуу статикалык маршруту кошуу жолду тикелеп берди."
+        },
+        "lo": {
+            "title": "ສະ ໜັບ ສະ ໜູນ ບໍ່ສາມາດເຂົ້າເຖິງ Web-Server ໄດ້",
+            "story": "PC-Support ໄດ້ພະຍາຍາມເປີດໜ້າ Web-Server ຕັ້ງແຕ່ເຊົ້າມື້ນີ້ ແຕ່ຕົວທ່ອງເວັບໃຫຍ່ຕົວໃຫຍ່ຈົນກວ່າມັນຍອມອອກຈາກມື. ຫ້ອງຕິດຕໍ່ຄົນຍາກໍ່ຂໍໃຫ້ຮູ້ວ່າເປັນຫຍັງໂຕມື້ນີ້ແກ້ໄຂເຄື່ອງມືບໍ່ໂຫຼດ.",
+            "objective": "ໃຫ້ HTTP GET ຈາກ PC-Support ຫາ Web-Server ປະສົບຜົນສຳເລັດ.",
+            "hints": [
+                "ຄຳຮ້ອງຂໍຈາກ PC-Support ຜ່ານ Router-HQ ໄດ້ສ່ວນເຕົ້າເຮັກວາງໄປຫາເຄືອຂ່າຍສາຂາ.",
+                "Router-HQ ບໍ່ມີບົດລາຍການໃດທີ່ບອກວ່າວິທີທີ່ຈະໄປເຖິງເຄືອຂ່າຍ 10.0.10.0 ທີ່ Web-Server ຢູ່, ສະນັ້ນມັນຖິ້ມແພັກເກັດໄປແທນການສົ່ງຕໍ່.",
+                "ກະລຸນາ Router-HQ ເພີ່ມເສັ້ນທາງຄົງທີ່ສໍາລັບ 10.0.10.0 / 255.255.255.0 ໂດຍນຳໃຊ້ຫັກໂຄ້ງ 10.0.19.2 ໃນພອດ 1."
+            ],
+            "explanation": "ຕົວກວາດເສັ້ນທາງສາມາດສົ່ງຕໍ່ທາງຫົນທາງໃຫຍ່ຕໍ່ເຄືອຂ່າຍທີ່ຕົນຮູ້ເສັ້ນທາງຫາວັກນອກໃຈຈາກນັ້ນ. Router-HQ ຮູ້ເຖິງເຂົາເຈົ້າເຕົ້າໂຮ່ສຳເລັດຮັບອຸປະກອນປະຈຳວັນເຄືອຂ່າຍທີ່ກໍາລັງເຊື່ອມຕໍ່ ແຕ່ບໍ່ມີເສັ້ນທາງຫາເຄືອຂ່າຍ 10.0.10.0 ຂອງສາຂາ ສະນັ້ນມັນຈຶ່ງຖິ້ມແພັກເກັດໂດຍງຽບ. ການເພີ່ມເສັ້ນທາງຄົງທີ່ຜ່ານຕົວກວາດເສັ້ນທາງຂອງສາຂາໄດ້ແກ້ໄຂເສັ້ນທາງ."
+        },
+        "lt": {
+            "title": "Palaikymas negali pasiekti Web-Server",
+            "story": "PC-Support šiandien nuo ryto bandė atidaryti Web-Server puslapį, tačiau naršyklė tiesiog veszė, kol galiausiai atsisakė. Helpdesk klaupia, kodėl filialinio šono įrankis jiems neįkeliamas.",
+            "objective": "Padaryti, kad HTTP GET iš PC-Support į Web-Server sėkmingai atliktų.",
+            "hints": [
+                "Prašymas iš PC-Support niekada neperšoka Router-HQ, einant link filialinio tinklo.",
+                "Router-HQ neturi įrašo, kaip pasiekti 10.0.10.0 tinklą, kur yra Web-Server, todėl jis meškerėja paketą, o ne jį persiųsti.",
+                "Router-HQ pridėkite statinį maršrutą 10.0.10.0 / 255.255.255.0 per kitą šuolį 10.0.19.2 prievade 1."
+            ],
+            "explanation": "Maršrutizatorius gali tik persiųsti srautą į tinklus, apie kuriuos turi maršrutą. Router-HQ žinojo apie tiesiogiai prijungtus poklasnius, tačiau neturėjo maršruto į filialinio 10.0.10.0 tinklą, todėl tyliai atmetė paketą. Pridėjus statinį maršrutą per filialinio maršrutizatorių, problema buvo išspręsta."
+        },
+        "lv": {
+            "title": "Atbalsts nevar sasniegt Web-Server",
+            "story": "PC-Support šodien no rīta mēģina atvērt Web-Server lapu, taču pārlūks vienkārši pakarjas, līdz tas padod. Palīdzības centrs jautā, kāpēc nozares rīks viņiem nelādējas.",
+            "objective": "Panākt, lai HTTP GET no PC-Support uz Web-Server izpildītos veiksmīgi.",
+            "hints": [
+                "Pieprasījums no PC-Support nekad nenodod Router-HQ ceļā uz nozares tīklu.",
+                "Router-HQ nav ieraksta par to, kā sasniegt 10.0.10.0 tīklu, kur atrodas Web-Server, tāpēc tas atmeta paketi, nevis to pārsūtīja.",
+                "Router-HQ pievienojiet statisko maršrutu 10.0.10.0 / 255.255.255.0 caur nākamo lēcienu 10.0.19.2 prievadā 1."
+            ],
+            "explanation": "Maršrutētājs var tikai pārsūtīt satiksmi uz tīkliem, kuriem ir maršruts. Router-HQ zināja par tieši savienotiem apakštīkliem, taču tam nebija maršruta uz nozares 10.0.10.0 tīklu, tāpēc tas klusi atmeta paketi. Statiskā maršruta pievienošana caur nozares maršrutētāju novērsa problēmu."
+        },
+        "mk": {
+            "title": "Support не може да го достигне Web-Server",
+            "story": "PC-Support се обидува да го отвори Web-Server страницата од утро, но браузерот само висока додека не се откаже. Техничката поддршка прашува зошто алатката на огранката не се учитува за нив.",
+            "objective": "Направи HTTP GET од PC-Support до Web-Server да успее.",
+            "hints": [
+                "Барањето од PC-Support никогаш не го поминува Router-HQ на патот кон мрежата на огранката.",
+                "Router-HQ нема запис што му вели како да достигне мрежата 10.0.10.0 каде што живее Web-Server, така што го откида пакетот наместо да го проследи.",
+                "На Router-HQ, додај статичка рутирачка рутирачка табела за 10.0.10.0 / 255.255.255.0 преку Следен скок 10.0.19.2 на Број на порта 1."
+            ],
+            "explanation": "Рутер може да проследува сообраќај само кон мрежи за кои има рутирачка табела. Router-HQ зна за своите директно поврзани подмрежи, но немаше рутирачка табела до мрежата на огранката 10.0.10.0, така што молчливо го откида пакетот. Додавањето на статичка рутирачка рутирачка табела преку рутерот на огранката го поправи патот."
+        },
+        "ml": {
+            "title": "സപ്പോർട്ട് വെബ്-സെർവർ ൽ എത്തിക്കാൻ കഴിയുന്നില്ല",
+            "story": "PC-Support ഈ പ്രഭാതം മുതൽ Web-Server പേജ് തുറക്കാൻ ശ്രമിച്ചുകൊണ്ടിരിക്കുന്നു, എന്നാൽ ബ്രൗസർ കെടുതിയിലാണ് കാത്തിരിക്കുന്നത്. സാങ്കേതിക സഹായ വിഭാഗം ചോദിക്കുന്നത് ശാഖയിലെ ഉപകരണം അവർക്ക് കാണിക്കാൻ എന്ത് കാരണത്താൽ പ്രവർത്തിക്കില്ലെന്നത് ആണ്.",
+            "objective": "PC-Support ൽ നിന്ന് Web-Server ലേക്കുള്ള HTTP GET വിജയിക്കാൻ ഉദ്ദിഷ്ടമാണ്.",
+            "hints": [
+                "PC-Support ൽ നിന്നുള്ള അഭ്യർത്ഥന ശാഖയിലെ നെറ്റ്‌വർക്കിലേക്കുള്ള പാതയിൽ Router-HQ നെ കടന്നുപോകുന്നില്ല.",
+                "Router-HQ ന്ക് Web-Server സ്ഥിതി ചെയ്യുന്ന 10.0.10.0 നെറ്റ്‌വർക്കിലേക്കാണ് എത്തിച്ചേരാൻ സാധിക്കുമെന്നതു സൂചിപ്പിക്കുന്ന എത്രയും എൻട്രി ഇല്ലാത്തതിനാൽ അത് പാക്കറ്റ് കളയുകയാണ് കൊണ്ടുപോയ് കളയാൻ വേണ്ടതായ സാധാരണ ധര്മ നിര്വ്വ ഹണം പാളിയാണ്.",
+                "Router-HQ ൽ, 10.0.10.0 / 255.255.255.0 നെറ്റ്‌വർക്കിന് നെക്സ്റ്റ് ഹോപ്പ് 10.0.19.2 കേ പോർട്ട് 1 വഴി ഒരു സ്ഥിര റൂട്ടിംഗ് ടേബിൾ ചേർക്കുക."
+            ],
+            "explanation": "ഒരു Router കേവലം അതിന് റൂട്ടിംഗ് ടേബിൾ ഉള്ള നെറ്റ്‌വർക്കിലേക്കുള്ള ട്രാഫിക് കൊണ്ടുപോയ് കളയാൻ കഴിയുന്നത് എത്ര നെറ്റ്‌വർക്ക് കലാപത്തേ നെ കൂടുതൽ നെറ്റ്‌വർക്ക് കലാപത്തേ നെ കുറവാണ് കണ്ടത്. Router-HQ നെ നെറ്റ്‌വർക്ക് കലാപത്തേ നെ കുറവാണ് കണ്ടത്. Router-HQ നെ നെറ്റ്‌വർക്ക് കലാപത്തേ നെ കുറവാണ് കണ്ടത്, ശാഖയിലെ നെറ്റ്‌വർക്കിന് 10.0.10.0 ലേക്ക് റൂട്ടിംഗ് ടേബിൾ ഇല്ലാത്തതിനാൽ സൂക്ഷ്മമായി പാക്കറ്റ് കളഞ്ഞു. ശാഖ Router വഴി സ്ഥിര റൂട്ടിംഗ് ടേബിൾ ചേർക്കുന്നത് പാത മാറ്റി."
+        },
+        "my": {
+            "title": "Support မှ Web Server သို့ ချိတ်ဆက်မရနိုင်",
+            "story": "PC-Support သည် ယနေ့မနက်ပိုင်းမှစ၍ Web-Server စာမျက်နှာကို ဖွင့်ကြည့်ရန် ကြိုးပမ်းနေသော်လည်း ဘရောင်ဆာသည် ခြင်ခြင်တွင်နေ၍ အဆုံးတွင် ထုတ်ပယ်လိုက်သည်။ အကူအညီအဆင့်သည် အကိုင်းအခက်ကျောင်းခြင်းကိုအဘယ်ကြောင့် မစတင်နိုင်သည်ကို စုံစမ်းနေသည်။",
+            "objective": "PC-Support မှ Web-Server သို့ HTTP GET ကုန်သုံးမြောင်း အောင်မြင်စေရန်။",
+            "hints": [
+                "PC-Support မှ 요청သည် အကိုင်းအခက်ကွန်ရက်သို့ လုံခြုံသောလမ်းတွင် Router-HQ အလွန်လျင်မြန်စွာ ဆက်လက်လုပ်မည်။",
+                "Router-HQ သည် Web-Server အနေရှိထားသော 10.0.10.0 ကွန်ရက်သို့ ဆက်သွယ်ရည်ရွယ်သော ကြေးမုံလွှာတည်းခြင်း မရှိသည်။ ထိုကြောင့် packet ကို ဆက်လုံခြင်းအစား စွန်းခွင်လိုက်သည်။",
+                "Router-HQ တွင်၊ 10.0.10.0 / 255.255.255.0 အတွက် static route တစ်ခု ထည့်သွင်းရန်။ ၎င်းသည် Next hop 10.0.19.2 မှတစ်ဆင့် Port 1 တွင်ပြုလုပ်သည်။"
+            ],
+            "explanation": "Router သည် ၎င်းတွင်လမ်းကြောင်း ရှိသောကွန်ရက်များသို့ သာ အသွင်းအဖြတ်လုပ်နိုင်သည်။ Router-HQ သည် ၎င်းတွင်တည်ဆဲက်သုံးသပ်ထားသောအုပ်စုများ အကြောင်း သိနေသော်လည်း အကိုင်းအခက်ကွန်ရက် 10.0.10.0 သို့ မည်သည့်လမ်းကြောင်းမျှ မရှိသည်။ ထိုကြောင့် packet ကို조용히စွန်းခွင်လိုက်သည်။ အကိုင်းအခက် router မှတစ်ဆင့် static route တစ်ခု ထည့်သွင်းခြင်းသည် လမ်းကြောင်းကို ပြင်ဆင်ခြင်းမျိုးဆိုင်ရာ အက္ခရာအုပ်စုကို အဆီအုံချည်တည်ခြင်းမျိုးဖြစ်သည်။"
+        },
+        "ne": {
+            "title": "Support को Web-Server मा पहुँच छैन",
+            "story": "PC-Support ले आज बिहानदेखि Web-Server पृष्ठ खोल्न कोसिस गरिरहेको छ, तर ब्राउजर जमिन जान्छ र अन्तमा हार मान्छ। हेल्पडेस्कले सोधिरहेको छ कि शाखा-पक्षको उपकरण किन लोड हुँदैन।",
+            "objective": "PC-Support बाट Web-Server मा HTTP GET सफल बनाउनुहोस्।",
+            "hints": [
+                "PC-Support बाट अनुरोध शाखा नेटवर्कतर्फ जाँदा Router-HQ भन्दा अगाडि जिँदैन।",
+                "Router-HQ सँग 10.0.10.0 नेटवर्क (जहाँ Web-Server छ) पहुँच गर्ने तरिका भन्ने कुनै प्रविष्टि छैन, त्यसैले यो packet अग्रसर गर्नुको सट्टा फेलिदिन्छ।",
+                "Router-HQ मा, 10.0.10.0 / 255.255.255.0 को लागि नेक्स्ट हप 10.0.19.2, पोर्ट 1 मार्फत static route थप्नुहोस्।"
+            ],
+            "explanation": "Router ले केवल ती नेटवर्कहरूतर्फ ट्राफिक अग्रसर गर्न सक्छ जसको लागि यससँग राउटिङ तालिका प्रविष्टि छ। Router-HQ लाई यसको सीधा जडित सबनेटहरू बारे थाहा थियो तर शाखाको 10.0.10.0 नेटवर्कको लागि कुनै राउटिङ तालिका प्रविष्टि थिएन, त्यसैले यो packet चुप्पीसाथ फेलिदियो। शाखा राउटर मार्फत static route थप्दा पथ ठीक भयो।"
+        },
+        "nl": {
+            "title": "Support kan de Web-Server niet bereiken",
+            "story": "PC-Support probeert sinds vanmorgen de Web-Server-pagina te openen, maar de browser blokkeert en geeft uiteindelijk op. De helpdesk vraagt zich af waarom het hulpmiddel aan de kant van de vestiging niet laadt.",
+            "objective": "Een HTTP GET van PC-Support naar Web-Server succesvol maken.",
+            "hints": [
+                "Het verzoek van PC-Support komt niet voorbij Router-HQ op weg naar het vestigingsnetwerk.",
+                "Router-HQ heeft geen item dat aangeeft hoe het het netwerk 10.0.10.0 (waar Web-Server staat) moet bereiken, dus verwijdert het het pakket in plaats van het door te sturen.",
+                "Voeg op Router-HQ een statische route voor 10.0.10.0 / 255.255.255.0 toe via volgende hop 10.0.19.2 op poortnummer 1."
+            ],
+            "explanation": "Een router kan alleen verkeer doorsturen naar netwerken waarvoor het een route heeft. Router-HQ kende zijn rechtstreeks verbonden subnetten maar had geen route naar het vestigingsnetwerk 10.0.10.0, dus verwijderde het het pakket stilzwijgend. Het toevoegen van een statische route via de vestigingsrouter loste het probleem op."
+        },
+        "no": {
+            "title": "Support kan ikke nå Web-Server",
+            "story": "PC-Support har prøvd å åpne Web-Server-siden siden i morges, men nettleseren henger fast til den gir opp. Helpdesk lurer på hvorfor filialens verktøy ikke lastes inn for dem.",
+            "objective": "Få en HTTP GET fra PC-Support til Web-Server til å lykkes.",
+            "hints": [
+                "Forespørselen fra PC-Support kommer aldri forbi Router-HQ på vei til filialnetværket.",
+                "Router-HQ har ingen ruteoppsett som forteller den hvordan den skal nå 10.0.10.0-nettverket der Web-Server ligger, så den forkaster pakken i stedet for å videreformidle den.",
+                "Legg til en statisk rute for 10.0.10.0 / 255.255.255.0 på Router-HQ via neste hopp 10.0.19.2 på port 1."
+            ],
+            "explanation": "En router kan bare videresende trafikk til nettverk den har en rute for. Router-HQ kjente sine direkte tilkoblede subnett, men hadde ingen rute til filialens 10.0.10.0-nettverk, så den forkastet pakken i stillhet. Å legge til en statisk rute via filialrouteren løste problemet."
+        },
+        "or": {
+            "title": "Support ମାନେ Web-Server କୁ ପହଞ୍ଚାଇ ନାହାନ୍ତି",
+            "story": "PC-Support ଏହି ସକାଳ ଠାରୁ Web-Server ପୃଷ୍ଠଟି ଖୋଲିବାକୁ ଚେଷ୍ଟା କରୁଛନ୍ତି, କିନ୍ତୁ ବ୍ରାଉଜରଟି ଅଟକିଯାଇଥାଏ ଏବଂ ଅଧୀରତା ଦେଇଯାଏ। ସହାୟତା ବିଭାଗ ଜିଜ୍ଞାସା କରୁଛନ୍ତି ଯେ ଶାଖା-ପାର୍ଶ୍ୱ ଉପକରଣ ସେମାନଙ୍କ ପାଇଁ କାହିଁକି ଲୋଡ ହୁଏ ନାହିଁ।",
+            "objective": "PC-Support ରୁ Web-Server କୁ HTTP GET ସଫଳ ହୋଇ ଚାଲୁ ଥିବା ନିଶ୍ଚିତ କର।",
+            "hints": [
+                "PC-Support ଠାରୁ ଆସୁଥିବା ଅନୁରୋଧ ଶାଖା ନେଟୱର୍କ ଦିକକୁ Router-HQ ରୁ ଅଗ୍ରସର ହୁଏ ନାହିଁ।",
+                "Router-HQ ଏ Web-Server ଯେଠାରେ ଅବସ୍ଥିତ 10.0.10.0 ନେଟୱର୍କ ଏ ପହଞ୍ଚାଇବା ଜାଣିବାକୁ ଅନ୍ୟକୌଣସି ପ୍ରବିଷ୍ଟି ନାହିଁ, ତେଣୁ ଏହା ପ୍ୟାକେଟ ଅଗ୍ରସାରଣ କରି ନାହିଁ ଛାଡି ଦେବେ।",
+                "Router-HQ ଏ, 10.0.10.0 / 255.255.255.0 ଲାଗି ନେକ୍ସଟ ହପ୍ 10.0.19.2, ପୋର୍ଟ 1 ମାଧ୍ୟମରେ static route ଯୋଗ କର।"
+            ],
+            "explanation": "ରାଉଟର କେବଳ ଯେଉଁ ନେଟୱର୍କ ନିମନ୍ତେ ଏହାର ରାଉଟିଂ ଟେବୁଲ ନିଶ୍ଚୟ ଅଛି ସେଗୁଡ଼ିକୁ ଟ୍ରାଫିକ୍ ଅଗ୍ରସାରଣ କରିପାରେ। Router-HQ ଏ ଏହାର ସିଧା ସଂଯୁକ୍ତ ସବନେଟ୍ ଗୁଡ଼ିକ ଜାଣୁଥିଲା କିନ୍ତୁ ଶାଖାର 10.0.10.0 ନେଟୱର୍କ ନିମନ୍ତେ କୌଣସି ରାଉଟ୍ ଛିଲା ନାହିଁ, ତେଣୁ ଏହା ଚୁପୁଚାପି ପ୍ୟାକେଟ ଛାଡି ଦେବେ। ଶାଖା ରାଉଟର ମାଧ୍ୟମରେ static route ଯୋଗ କରିବା ଦୁର୍ଘଟଣା ସମାଧାନ କଲା।"
+        },
+        "pl": {
+            "title": "Pomoc nie może dotrzeć do Web-Server",
+            "story": "PC-Support próbuje od rana otworzyć stronę Web-Server, ale przeglądarka zawiesza się, aż ostatecznie się poddaje. Helpdesk pyta, dlaczego narzędzie po stronie oddziału się nie ładuje.",
+            "objective": "Ustandaryzuj żądanie HTTP GET z PC-Support do Web-Server.",
+            "hints": [
+                "Żądanie z PC-Support nigdy nie przechodzi Router-HQ na drodze do sieci oddziału.",
+                "Router-HQ nie ma wpisu mówiącego mu, jak dotrzeć do sieci 10.0.10.0, gdzie znajduje się Web-Server, więc odrzuca pakiet zamiast go przekazywać.",
+                "Na Router-HQ dodaj trasę statyczną dla 10.0.10.0 / 255.255.255.0 poprzez następny skok 10.0.19.2 na porcie 1."
+            ],
+            "explanation": "Router może tylko przesyłać ruch do sieci, dla których ma trasę. Router-HQ znał swoje bezpośrednio połączone podsieci, ale nie miał trasy do sieci 10.0.10.0 oddziału, dlatego bezgłośnie odrzucił pakiet. Dodanie trasy statycznej przez router oddziału naprawiło ścieżkę."
+        },
+        "pt-PT": {
+            "title": "Apoio Não Consegue Alcançar o Web-Server",
+            "story": "PC-Support tem tentado desde a manhã abrir a página Web-Server, mas o navegador fica pendurado até desistir. O helpdesk está a perguntar por que é que a ferramenta no lado da filial não está a carregar.",
+            "objective": "Fazer um HTTP GET de PC-Support para Web-Server ter sucesso.",
+            "hints": [
+                "O pedido de PC-Support nunca avança para além de Router-HQ no caminho para a rede da filial.",
+                "Router-HQ não tem uma entrada que lhe diga como alcançar a rede 10.0.10.0 onde Web-Server está, por isso ele descarta o pacote em vez de o encaminhar.",
+                "Em Router-HQ, adicione uma rota estática para 10.0.10.0 / 255.255.255.0 via próximo salto 10.0.19.2 na porta 1."
+            ],
+            "explanation": "Um router só pode encaminhar tráfego para redes pelas quais tem uma rota. Router-HQ conhecia as suas subredes diretamente conectadas mas não tinha rota para a rede 10.0.10.0 da filial, por isso descartou silenciosamente o pacote. Adicionar uma rota estática através do router da filial corrigiu o caminho."
+        },
+        "rm": {
+            "title": "Supporta na vesa Web-Server",
+            "story": "PC-Support sesa dals-tscharchas a pruvair d'avrir la pagina Web-Server, ma il navigatur restan blocca enfin che na sa pli.Helpdesk dumonda, pertgei che l'utensil da la bratscha na funcziuna betg.",
+            "objective": "Che in HTTP GET da PC-Support a Web-Server funcziuna.",
+            "hints": [
+                "La dumonda da PC-Support na seca maimaim dapli liunga da Router-HQ sin il viadi vers la reit da la bratscha.",
+                "Router-HQ ha in'entrada che seginuna co vegnir a la reit 10.0.10.0 nua che Web-Server is, uschia che tiri lur il packet enavant.",
+                "Ina Router-HQ, agiunta in viadi static per 10.0.10.0 / 255.255.255.0 via nächst hop 10.0.19.2 sin port 1."
+            ],
+            "explanation": "Ina routra po mo zuppuratg il traffic vis-à-vis las reits per quai ch'ella ha in viadi. Router-HQ's saveva mintgatga las subnauts connectadas directas ma na 'veva ina viadi pina la reit 10.0.10.0 da la bratscha, uschia che tiri'l packet in saischa. Agiunta ina viadi static via la routra da la bratscha ha rendrà'l viadi chaschun."
+        },
+        "ro": {
+            "title": "Suportul Nu Poate Accesa Web-Server",
+            "story": "PC-Support încearcă de dimineață să deschidă pagina Web-Server, dar browserul se blochează până cândrezultă. Helpdesk-ul întreabă de ce instrumentul de pe partea filialei nu se încarcă.",
+            "objective": "Să reușească un HTTP GET de la PC-Support la Web-Server.",
+            "hints": [
+                "Cererea de la PC-Support nu merge niciodată dincolo de Router-HQ pe drum către rețeaua filialei.",
+                "Router-HQ nu are o intrare care să-i spună cum să ajungă la rețeaua 10.0.10.0 unde se află Web-Server, deci renunță la pachet în loc să-l transmită.",
+                "Pe Router-HQ, adăugați o rută statică pentru 10.0.10.0 / 255.255.255.0 prin următorul hop 10.0.19.2 pe portul 1."
+            ],
+            "explanation": "Un router poate doar retransmite traficul către rețelele pentru care are o rută. Router-HQ cunoștea subrețelele direct conectate dar nu avea rută către rețeaua 10.0.10.0 a filialei, deci a abandona în tăcere pachetul. Adăugarea unei rute statice prin routerul filialei a remediat problema."
+        },
+        "si": {
+            "title": "PC-Support Web-Server ට ළඟා විය නොහැක",
+            "story": "PC-Support අද උදෑසනից Web-Server පිටුව විවෘත කිරීමට උත්සාහ කර ඇත, නමුත් ගවේෂකය එය අත්හැරෙන තුරු එක්කෝ අටවී ඉන්න ය. උපකාර මුලස්තරය ශාඛා-පැත්තේ මෙවලම ඒවා සඳහා පූරණය වන්නේ ඇයි යැයි ඇසිය ය.",
+            "objective": "PC-Support සිට Web-Server වෙත HTTP GET ක්‍රියාකාරිත්ව සාර්ථක කරන්න.",
+            "hints": [
+                "PC-Support සිට ඉල්ලීම කිසි විටෙකත් ශාඛා ජාලය වෙතට යන දිරාපත දී Router-HQ පසුවට නොයන්න.",
+                "Router-HQ සිට Web-Server ජීවතුන් 10.0.10.0 ජාලයට ළඟා ගමන් කරන ආකාරය පිළිබඳ ඇතුළත පදක්කම් නොමැත, එබැවින් එය පැකට්ටුව ඉදිරියට යැවීමට වෙනුවට බැහැර කරයි.",
+                "Router-HQ සිට, 10.0.10.0 / 255.255.255.0 සඳහා ස්ථිතික රවුටුවක් ඉදිරිපත් සිටින ඊළඟ හොප් 10.0.19.2, පෝට් 1 සඳහා එක් කරන්න."
+            ],
+            "explanation": "රවුටරයකට එයට රවුටුවක් ඇති ජාලයන්ට ගමනාගමනය ඉදිරියට දැමිය හැක්කේ පමණි. Router-HQ එහි සরාসරි සংযුක්ත සබනෙට් ගැන දැන සිටියත්, ශාඛාවේ 10.0.10.0 ජාලයට කිසිදු මාර්ගයක් නොවතින බැවින් එය නිශ්චුප්තව පැකට්ටුව බැහැර කළේ ය. ශාඛා රවුටරය හරහා ස්ථිතික රවුටුවක් එක් කිරීම මාර්ගය නිරතුරු කළේ ය."
+        },
+        "sk": {
+            "title": "PC-Support nemôže dosiahnuť Web-Server",
+            "story": "PC-Support sa od rána snaží otvoriť stránku Web-Server, ale prehliadač sa len zasekne, kým sa rezignuje. Helpdesk sa pýta, prečo sa im nástrojom na strane pobočky nenačítava.",
+            "objective": "Spravte, aby bol HTTP GET z PC-Support k Web-Server úspešný.",
+            "hints": [
+                "Požiadavka z PC-Support nikdy nevojde ďalej od Router-HQ na ceste do siete pobočky.",
+                "Router-HQ nemá záznam, ako dosiahnuť sieť 10.0.10.0, kde sa nachádza Web-Server, takže namiesto preposielania ho zahodí.",
+                "V Router-HQ pridajte statickú cestu pre 10.0.10.0 / 255.255.255.0 cez Ďalší skok 10.0.19.2 na port 1."
+            ],
+            "explanation": "Smerovač môže presmerovať prevádzku len smerom k sieťam, pre ktoré má definovanú cestu. Router-HQ poznal svojich priamo pripojených podsieť, ale nemal cestu do siete pobočky 10.0.10.0, preto ticho zahodil paket. Pridanie statickej cesty cez smerovač pobočky problém vyriešilo."
+        },
+        "sl": {
+            "title": "PC-Support ne more doseči Web-Server",
+            "story": "PC-Support je od jutra poskušal odpreti stran Web-Server, a brskalnik se le ustavi, dokler ne obupa. Pomoč za uporabnike se pyta, zakaj se jim orodje na strani veje ne naloži.",
+            "objective": "Naredi, da bo HTTP GET iz PC-Support na Web-Server uspešen.",
+            "hints": [
+                "Zahtevek iz PC-Support nikoli ne gre mimo Router-HQ na poti k omrežju veje.",
+                "Router-HQ nima vnosa, ki bi mu povedal, kako doseci omrežje 10.0.10.0, kjer živi Web-Server, zato paket zavrže namesto da ga prosledi.",
+                "Na Router-HQ dodaj usmerjevalno pot za 10.0.10.0 / 255.255.255.0 s Slednjim skokom 10.0.19.2 na vratih 1."
+            ],
+            "explanation": "Usmerjevalnik lahko posreduje promet samo k omrežjem, za katere ima definirano pot. Router-HQ je poznal svoje neposredno povezana podomrežja, vendar ni imel poti do omrežja 10.0.10.0 veje, zato je tiho zavrgel paket. Dodajanje usmerjevalne poti preko usmerjevalnika veje je problem rešilo."
+        },
+        "sq": {
+            "title": "PC-Support nuk mund të arrijë Web-Server",
+            "story": "PC-Support është përpjekur të hapë faqen e Web-Server që këtë mëngjes, por shfletuesi thjesht pezullohet derisa të dorëzohet. Shërbimi teknik pyet pse mjeti anësor nuk po ngarkohet për ta.",
+            "objective": "Bëj që HTTP GET nga PC-Support në Web-Server të ketë sukses.",
+            "hints": [
+                "Kërkesa nga PC-Support nuk kalon kurrë nëpër Router-HQ në rrugën drejt rrjetit të degës.",
+                "Router-HQ nuk ka asnjë zë që të dije se si të arrijë rrjetin 10.0.10.0 ku jeton Web-Server, kështu që e hedh paketën në vend ta dërgoje më përpara.",
+                "Në Router-HQ, shto një rrugë statike për 10.0.10.0 / 255.255.255.0 përmes Hapi tjetër 10.0.19.2 në portin 1."
+            ],
+            "explanation": "Një ruter mund të dërgojë trafikun vetëm drejt rrjeteve për të cilat ka një rrugë. Router-HQ dinte për nënrrjetet e tij drejtpërdrejt të lidhura, por nuk kishte rrugë për rrjetin e degës 10.0.10.0, kështu që hedhë në heshtje paketën. Shtimi i një rruge statike përmes ruterit të degës e rregulloi rrugën."
+        },
+        "sr": {
+            "title": "PC-Support не може дoseći Web-Server",
+            "story": "PC-Support је од јутроса покушавао да отвори Web-Server страницу, али претраживач само висе док се не предаје. Техничка подршка пита зашто јој алат на страни филијале није учитан.",
+            "objective": "Направи да је HTTP GET од PC-Support до Web-Server успешан.",
+            "hints": [
+                "Захтев из PC-Support никада не пролази даље од Router-HQ на путу ка мрежи филијале.",
+                "Router-HQ нема уноса који би му казао како да достигне мрежу 10.0.10.0 где живи Web-Server, па пакет избацује уместо да га прослеђује.",
+                "На Router-HQ, додај статичку руту за 10.0.10.0 / 255.255.255.0 преко Следећег скока 10.0.19.2 на броју порта 1."
+            ],
+            "explanation": "Рутер може само да прослеђује саобраћај ка мрежама за које има руту. Router-HQ је знао за своје директно повезане подмреже, али nije имао руту до филијалне мреже 10.0.10.0, па је тихо бацио пакет. Додавање статичке руте преко филијалног рутера је решило проблем."
+        },
+        "sv": {
+            "title": "Supporten kan inte nå Web-Server",
+            "story": "PC-Support har försökt öppna Web-Server-sidan sedan denna morgon, men webbläsaren hänger sig bara tills den ger upp. Helpdesken undrar varför grensidan inte laddar för dem.",
+            "objective": "Få en HTTP GET från PC-Support till Web-Server att lyckas.",
+            "hints": [
+                "Förfrågan från PC-Support kommer aldrig förbi Router-HQ på vägen mot grenens nätverk.",
+                "Router-HQ har ingen post som säger hur det ska nå 10.0.10.0-nätverket där Web-Server är beläget, så det släpper paketet istället för att vidarebefordra det.",
+                "Lägg till en statisk rutt för 10.0.10.0 / 255.255.255.0 på Router-HQ via nästa hopp 10.0.19.2 på portnummer 1."
+            ],
+            "explanation": "En router kan bara vidarebefordra trafik mot nätverk som den har en rutt för. Router-HQ kände till sina direkt anslutna undernät men hade ingen rutt till grenens 10.0.10.0-nätverk, så det tappade paketet tyst. Genom att lägga till en statisk rutt via grenrouter löste problemet."
+        },
+        "sw": {
+            "title": "Msaada Haiwezi Kufikia Web-Server",
+            "story": "PC-Support imejaribu kufungua ukurasa wa Web-Server tangu asubuhi, lakini kivinjari kinabaki kunyamaza mpaka kinakubali kufa. Sehemu ya huduma inauliza kwa nini chombo cha tawi haichamjami kwao.",
+            "objective": "Fanya HTTP GET kutoka kwa PC-Support hadi Web-Server kuwa na mafanikio.",
+            "hints": [
+                "Ombi kutoka kwa PC-Support halijapita Router-HQ katika njia yake kuelekea mtandao wa tawi.",
+                "Router-HQ haina ingizo inayosema jinsi ya kufikia mtandao 10.0.10.0 ambapo Web-Server iko, kwa hivyo inaangusha pakiti badala ya kuikamatia.",
+                "Juu ya Router-HQ, ongeza njia tuli kwa 10.0.10.0 / 255.255.255.0 kupitia hop inayofuata 10.0.19.2 kwenye nambari ya port 1."
+            ],
+            "explanation": "Ruta inaweza tu kukamatia trafiki kuelekea mtandao ambayo ina njia. Router-HQ ilijua kuhusu subnet zake iliyounganishwa moja kwa moja lakini haikuwa na njia kuelekea mtandao wa tawi 10.0.10.0, kwa hivyo iliangusha pakiti kimya. Kuongeza njia tuli kupitia Router ya tawi kulifanya njia kuwa sahihi."
+        },
+        "ta": {
+            "title": "சப்போர்ட் Web-Server ஐ அடைய முடியவில்லை",
+            "story": "PC-Support இந்த காலை முதல் Web-Server பக்கத்தைத் திறக்க முயற்சி செய்து வருகிறது, ஆனால் உலாவி மிக சிறிய கால அளவு தொங்கும் மற்றும் கொடுக்கிறது. ஹெல்படெஸ்க் கிளையின் கருவி அவர்களுக்கு ஏன் ஏற்றப்படவில்லை என்று கேட்கிறது.",
+            "objective": "PC-Support இல் இருந்து Web-Server க்கு HTTP GET வெற்றிபெற வைக்கவும்.",
+            "hints": [
+                "PC-Support இல் இருந்த கோரிக்கை கிளை நெட்வொர்க்கை நோக்கி Router-HQ ஐ கடந்து போகவில்லை.",
+                "Router-HQ க்கு Web-Server உள்ளிருக்கும் 10.0.10.0 நெட்வொர்க்கை அடையும் வழிமுறை தெரியாது, எனவே அது பாக்கெட்டை முன்னோக்கி அனுப்பாமல் கைவிடுகிறது.",
+                "Router-HQ இல், 10.0.10.0 / 255.255.255.0 க்கு அடுத்த ஹாப் 10.0.19.2 மூலம் போர்ட் 1 இல் நிலையான ரூட் சேர்க்கவும்."
+            ],
+            "explanation": "ரூட்டர் தனக்கு ரூட் உள்ள நெட்வொர்க்குகளுக்கு மட்டுமே ट্रैஃப்ஃபிக்கைக் கைவிடும். Router-HQ நேரடியாக இணைக்கப்பட்ட சப்நெட்களைப் பற்றி அறிந்திருந்தது ஆனால் கிளையின் 10.0.10.0 நெட்வொர்க்குக்கான ரூட் இல்லாமல் பாக்கெட்டை அமைதியாக கைவிட்டுவிட்டது. கிளை Router மூலம் ஒரு நிலையான ரூட் சேர்ப்பது பாதை சரிசெய்தது."
+        },
+        "te": {
+            "title": "సపోర్ట్ Web-Server కు చేరుకోలేకపోయింది",
+            "story": "PC-Support ఈ ఉదయం నుండి Web-Server పేజీని తెరవటానికి ప్రయత్నిస్తున్నది, కానీ బ్రౌజర్ కేవలం మరుగుమరుగుగా ఉంటుంది మరియు ఆపివేస్తుంది. సహాయ డెస్క్ శాఖ-సైట్ సాధనం ఎందుకు వారికి లోడ్ కాకుండా ఉందో అడుగుతోంది.",
+            "objective": "PC-Support నుండి Web-Server కు HTTP GET విజయవంతం చేయండి.",
+            "hints": [
+                "PC-Support నుండి అభ్యర్థన Router-HQ ను దాటకుండా శాఖ నెట్‌వర్క్ వైపు ఎటువంటి విధంగానూ వెళ్లదు.",
+                "Router-HQ కు Web-Server ఉన్న 10.0.10.0 నెట్‌వర్క్ కు చేరుకోవడానికి ఎలా చెప్పే ఎంట్రీ లేదు, కాబట్టి అది ప్యాకెట్‌ను ఫార్‌వార్డ్ చేయకుండా విసర్జిస్తుంది.",
+                "Router-HQ పై, 10.0.10.0 / 255.255.255.0 కు నెక్స్ట్ హాప్ 10.0.19.2 ద్వారా పోర్ట్ 1 పై స్టాటిక్ రూట్ జోడించండి."
+            ],
+            "explanation": "రూటర్ తనకు రూట్ ఉన్న నెట్‌వర్క్‌ల వైపు ట్రాఫిక్‌ను మాత్రమే ఫార్‌వార్డ్ చేయగలదు. Router-HQ దాని నేరుగా కనెక్ట్‌ చేయబడిన సబ్‌నెట్‌ల గురించి తెలిసి ఉంది కానీ శాఖ యొక్క 10.0.10.0 నెట్‌వర్క్‌కు ఎటువంటి రూట్ లేదు, కాబట్టి ఇది నిశ్శబ్దంగా ప్యాకెట్‌ను విసర్జిస్తుంది. శాఖ Router ద్వారా స్టాటిక్ రూట్ జోడించడం మార్గాన్ని సరిచేసింది."
+        },
+        "uk": {
+            "title": "Служба підтримки не може досягти Web-Server",
+            "story": "PC-Support намагається відкрити сторінку Web-Server з ранку, але браузер просто зависає, поки не здасться. Служба підтримки запитує, чому інструмент філії не завантажується для них.",
+            "objective": "Зробіть HTTP GET від PC-Support до Web-Server успішним.",
+            "hints": [
+                "Запит від PC-Support ніколи не проходить Router-HQ на шляху до мережі філії.",
+                "Router-HQ не має запису, що вказує, як досягти мережу 10.0.10.0, де знаходиться Web-Server, тому він відкидає пакет замість того, щоб його перенаправляти.",
+                "На Router-HQ додайте статичний маршрут для 10.0.10.0 / 255.255.255.0 через наступний перехід 10.0.19.2 на номер порту 1."
+            ],
+            "explanation": "Маршрутизатор може пересилати трафік лише на мережі, для яких у нього є маршрут. Router-HQ знав про його прямо підключені підмережі, але не мав маршруту до мережи філії 10.0.10.0, тому мовчазно відкидав пакет. Додавання статичного маршруту через маршрутизатор філії виправило шлях."
+        },
+        "zu": {
+            "title": "Uxhaso Alukwazi Ukufinyelela ku-Web-Server",
+            "story": "PC-Support izama kusukela ngolwesonto ukubuka ipheji ye-Web-Server, kodwa ibhrowser ihoxe kuphela kuze kube yilapho ikuhambele. I-helpdesk ibuza ukuthi iyiphi isizathu esithi ithuluzi lesayithi langaphandle libusy kwalaba.",
+            "objective": "Bakela i-HTTP GET evela ku-PC-Support ikufikele ku-Web-Server ibone impumelelo.",
+            "hints": [
+                "Isicelo esivela ku-PC-Support asidluli ku-Router-HQ endleleni yawo ekuya kunethiwekhi yesayithi langaphandle.",
+                "U-Router-HQ unaxi umkele olandisa ukufika kunethiwekhi ye-10.0.10.0 lapho kuhlala khona i-Web-Server, ngakho-ke uyabasulela ipakete esikhundleni sokuyithwala phambili.",
+                "Ku-Router-HQ, engeza imizila yesithathu ye-10.0.10.0 / 255.255.255.0 ngokusebenzisa i-next hop 10.0.19.2 ephothi 1."
+            ],
+            "explanation": "I-Router ingakwazi nje ukuthwala umluzo kukhona kuze kunethiwekhi enoumkele. U-Router-HQ wayazi ngesubnets exhumene ngqo naye kodwa wayenele umkele kunethiwekhi ye-10.0.10.0 yasayithi langaphandle, ngakho-ke yasulela ipakete nge-kuphela. Ukwengeza umkele wesikhwelethi ngokusebenzisa i-Router yasayithi langaphandle kusulele indlela."
+        },
+        "mn": {
+            "title": "PC-Support нь Web-Server уу яж хүрэх боломжгүй",
+            "story": "PC-Support маягт өнөөдрийн өглөөнөөс Web-Server хуудсыг нээхийг оролдсон боловч браузер хүлээх хүртэл зогсдог. Техникийн дэмжлэг баг салбарын хэрэгслийг юу үлдээж байгаа гэж асуугаа байна.",
+            "objective": "PC-Support-ээс Web-Server руу HTTP GET амжилтай явуулах.",
+            "hints": [
+                "PC-Support хэлэлцүүлгийг салбарын сүлжээ руу явуулахын зам дээр Router-HQ-г хэзээ ч явж байна.",
+                "Router-HQ нь Web-Server байрладаг 10.0.10.0 сүлжээтэй хэрхэн холбогдохыг хэлэх оруулга байхгүй байгаа тул пакетыг явуулахын оронд унтрахын чөлөө нь байна.",
+                "Router-HQ дээр 10.0.10.0 / 255.255.255.0 сүлжээний статик маршрут нэмэх салбарын маршрутчийн салбарын өмнөх 10.0.19.2 ба портын 1 дээр дамжуулаарай."
+            ],
+            "explanation": "Маршрутчийн сүлжээнүүдийн хувь маршрут байгаа л байдал л төмөр туулай. Router-HQ нь төлөвлөгөөт холбоотой сүлжээнүүдийн байгаа боловч салбарын 10.0.10.0 сүлжээтэй маршрут байхгүй байгаа тул пакетыг чимээгүйхэн унтрахын байна. Салбарын маршрутчийн дамжуулалтын статик маршрут нэмэхийн замаар замын сүргэу нь засагдалаа."
+        },
+        "mr": {
+            "title": "PC-Support Web-Server पर्यंत पोहोचू शकत नाही",
+            "story": "PC-Support आज सकाळपासून Web-Server पृष्ठ उघडण्याचा प्रयत्न करीत आहे, परंतु ब्राउজर प्रतीक्षा करीत राहते आणि शेवटी हार मान लेता. हेल्पडेस्क टीम विचारत आहे की शाखा-बाजूची Web-Server उपकरण त्यांच्यासाठी लोड होत नाही.",
+            "objective": "PC-Support वरून Web-Server पर्यंत HTTP GET यशस्वीरित्या पोहचवा.",
+            "hints": [
+                "PC-Support वरून मिळणारी विनंती शाखा नेटवर्कच्या दिशेने Router-HQ ला कधीच पार होत नाही.",
+                "Router-HQ कडे Web-Server ज्या 10.0.10.0 नेटवर्कमध्ये आहे तिला कसे पोहोचायचे हे सांगणारी नोंद नाही, म्हणून तो पॅकेट पुढे पाठवण्याऐवजी टाकून देतो.",
+                "Router-HQ वर, 10.0.10.0 / 255.255.255.0 साठी एक स्थिर राउट जोडा नेक्स्ट हॉप 10.0.19.2, पोर्ट 1 वर."
+            ],
+            "explanation": "Router केवळ त्याच्याकडे राउट असलेल्या नेटवर्क्सकडे ट्रॅफिक पुढे पाठवू शकतो. Router-HQ ला त्याच्या थेट जोडलेल्या सबनेट्स माहित होते पण शाखेच्या 10.0.10.0 नेटवर्कचा राउट नव्हता, म्हणून तो पॅकेट शांतपणे टाकून दिला. शाखा Router द्वारे स्थिर राउट जोडल्याने मार्ग निश्चित झाला."
+        },
+        "ms": {
+            "title": "PC-Support Tidak Dapat Menjangkau Web-Server",
+            "story": "PC-Support telah mencoba membuka halaman Web-Server sejak pagi ini, tetapi pelayar hanya menunggu hingga akhirnya menyerah. Tim helpdesk bertanya mengapa alat cabang-sisi Web-Server tidak memuat untuk mereka.",
+            "objective": "Berhasil mengirim HTTP GET dari PC-Support ke Web-Server.",
+            "hints": [
+                "Permintaan dari PC-Support tidak pernah melewati Router-HQ dalam perjalanannya menuju rangkaian cabang.",
+                "Router-HQ tidak memiliki entri yang memberi tahu cara menjangkau rangkaian 10.0.10.0 tempat Web-Server berada, jadi ia menjatuhkan paket alih-alih meneruskannya.",
+                "Di Router-HQ, tambahkan laluan statik untuk 10.0.10.0 / 255.255.255.0 melalui lompatan seterusnya 10.0.19.2 pada port 1."
+            ],
+            "explanation": "Router hanya dapat meneruskan lalu lintas ke arah jaringan yang memiliki rute. Router-HQ mengenal subnirnya yang terhubung langsung tetapi tidak memiliki rute ke jaringan 10.0.10.0 cabang, jadi ia diam-diam menjatuhkan paket. Menambahkan rute statik melalui router cabang memperbaiki jalur."
+        },
+        "pa": {
+            "title": "PC-Support Web-Server ਤੱਕ ਪਹੁੰਚ ਨਹੀਂ ਸਕਦਾ",
+            "story": "PC-Support ਅੱਜ ਸਵੇਰੇ ਤੋਂ Web-Server ਪੰਨਾ ਖੋਲ੍ਹਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਿਹਾ ਹੈ, ਪਰ ਬ੍ਰਾਊਜ਼ਰ ਉਡੀਕ ਕਰਦਾ ਹੈ ਜਦੋਂ ਤੱਕ ਹਾਰ ਨਹੀਂ ਮੰਨ ਲਵੇ। ਹੇਲਪਡੈਸਕ ਟੀਮ ਪੁੱਛ ਰਹੀ ਹੈ ਕਿ Web-Server ਉਪਕਰਣ ਸ਼ਾਖਾ ਦੇ ਪਾਸੇ ਤੋਂ ਉਹਨਾਂ ਲਈ ਕਿਉਂ ਲੋਡ ਨਹੀਂ ਹੋ ਰਿਹਾ।",
+            "objective": "PC-Support ਤੋਂ Web-Server ਤੱਕ HTTP GET ਸਫਲਤਾ ਨਾਲ ਭੇਜੋ।",
+            "hints": [
+                "PC-Support ਤੋਂ ਬੇਨਤੀ ਕਦੀ Router-HQ ਨੂੰ ਸ਼ਾਖਾ ਨੈੱਟਵਰਕ ਵੱਲ ਜਾਣ ਦੇ ਰਸਤੇ ਵਿੱਚ ਨਹੀਂ ਲੰਘਦੀ।",
+                "Router-HQ ਕੋਲ ਕੋਈ ਇੰਦਰਾਜ ਨਹੀਂ ਹੈ ਜੋ ਇਹ ਦੱਸਦਾ ਹੋਵੇ ਕਿ 10.0.10.0 ਨੈੱਟਵਰਕ ਤੱਕ ਕਿਵੇਂ ਪਹੁੰਚਣਾ ਹੈ ਜਿੱਥੇ Web-Server ਹੈ, ਇਸ ਲਈ ਇਹ ਪੈਕੇਟ ਨੂੰ ਅੱਗੇ ਭੇਜਣ ਦੀ ਬਜਾਇ ਛੱਡ ਦਿੰਦਾ ਹੈ।",
+                "Router-HQ ਉੱਤੇ, 10.0.10.0 / 255.255.255.0 ਲਈ ਇੱਕ ਸਥਿਰ ਮਾਰਗ ਸ਼ਾਮਲ ਕਰੋ ਨੈਕਸਟ ਹੌਪ 10.0.19.2, ਪੋਰਟ 1 ਉੱਤੇ।"
+            ],
+            "explanation": "Router ਸਿਰਫ ਉਹਨਾਂ ਨੈੱਟਵਰਕ ਵੱਲ ਟ੍ਰੈਫਿਕ ਭੇਜ ਸਕਦਾ ਹੈ ਜਿਨ੍ਹਾਂ ਲਈ ਉਸ ਕੋਲ ਮਾਰਗ ਹੈ। Router-HQ ਉਸ ਦੇ ਸਿੱਧੇ ਜੁੜੇ ਸਬਨੇਟਾਂ ਬਾਰੇ ਜਾਣਦਾ ਸੀ ਪਰ ਸ਼ਾਖਾ ਦੇ 10.0.10.0 ਨੈੱਟਵਰਕ ਲਈ ਕੋਈ ਮਾਰਗ ਨਹੀਂ ਸੀ, ਇਸ ਲਈ ਇਸ ਨੇ ਚੁੱਪ ਚਾਪ ਪੈਕੇਟ ਨੂੰ ਸੁੱਟ ਦਿੱਤਾ। ਸ਼ਾਖਾ ਦੇ Router ਦੁਆਰਾ ਸਥਿਰ ਮਾਰਗ ਸ਼ਾਮਲ ਕਰਨ ਨਾਲ ਮਾਰਗ ਠੀਕ ਹੋ ਗਿਆ।"
+        },
+        "ur": {
+            "title": "PC-Support Web-Server تک رسائی نہیں کر سکتا",
+            "story": "PC-Support آج صبح سے Web-Server صفحہ کھولنے کی کوشش کر رہا ہے، لیکن براؤزر صرف انتظار کرتا ہے جب تک کہ ہار نہ مان لے۔ ہیلپ ڈیسک ٹیم پوچھ رہی ہے کہ Web-Server ٹول شاخہ کی طرف سے ان کے لیے کیوں لوڈ نہیں ہو رہا۔",
+            "objective": "PC-Support سے Web-Server تک HTTP GET کامیابی سے بھیجیں۔",
+            "hints": [
+                "PC-Support سے درخواست شاخہ نیٹ ورک کی طرف Router-HQ کو کبھی بھی آگے نہیں جاتی۔",
+                "Router-HQ کے پاس کوئی اندراج نہیں ہے جو یہ بتائے کہ 10.0.10.0 نیٹ ورک تک کیسے پہنچایا جائے جہاں Web-Server ہے، تو یہ پیکٹ کو آگے بھیجنے کی بجائے ختم کر دیتا ہے۔",
+                "Router-HQ پر، 10.0.10.0 / 255.255.255.0 کے لیے ایک static route شامل کریں نیکسٹ ہاپ 10.0.19.2، پورٹ 1 پر۔"
+            ],
+            "explanation": "Router صرف ان نیٹ ورکس کی طرف ٹریفک بھیج سکتا ہے جن کے لیے اس کے پاس route ہے۔ Router-HQ کو اپنے براہ راست جڑے ہوئے subnets کا علم تھا لیکن شاخہ کے 10.0.10.0 نیٹ ورک تک کا کوئی route نہیں تھا، تو یہ خاموشی سے پیکٹ کو ختم کر دیا۔ شاخہ کے Router کے ذریعے static route شامل کرنے سے راستہ ٹھیک ہو گیا۔"
+        }
+    }
+}

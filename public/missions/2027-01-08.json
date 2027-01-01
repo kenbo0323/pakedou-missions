@@ -1,0 +1,1141 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-08",
+    "number": 110,
+    "difficulty": 4,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": true,
+    "requiresProDevices": false,
+    "archetype": "internet_edge",
+    "faultIds": [
+        "wrong_subnet"
+    ],
+    "concepts": [
+        "subnet"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Finance",
+                "x": 200.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.14.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.14.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-switch1": {
+                "id": "dev-switch1",
+                "type": "L2_SWITCH",
+                "name": "Switch-Office",
+                "x": 200.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-switch1-p0",
+                        "index": 0,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p1",
+                        "index": 1,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p2",
+                        "index": 2,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p3",
+                        "index": 3,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p4",
+                        "index": 4,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p5",
+                        "index": 5,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p6",
+                        "index": 6,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-switch1-p7",
+                        "index": 7,
+                        "deviceId": "dev-switch1",
+                        "macAddress": "02:00:00:00:02:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Edge",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.14.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:01",
+                        "ipAddress": "203.0.113.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:03:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-internet1": {
+                "id": "dev-internet1",
+                "type": "INTERNET",
+                "name": "docs.example.org",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-internet1-p0",
+                        "index": 0,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "203.0.114.10",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-internet1-p1",
+                        "index": 1,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-internet1-p2",
+                        "index": 2,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-internet1-p3",
+                        "index": 3,
+                        "deviceId": "dev-internet1",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": [],
+                    "domainName": "docs.example.org"
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-switch1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-switch1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-switch1-p1",
+                "targetPortId": "dev-router1-p0",
+                "sourceDeviceId": "dev-switch1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-router1-p1",
+                "targetPortId": "dev-internet1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-internet1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-internet1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-router1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device",
+            "add_link",
+            "remove_link"
+        ]
+    },
+    "par": {
+        "changes": 1
+    },
+    "text": {
+        "en": {
+            "title": "Docs Site Won't Load",
+            "story": "Finance staff report that PC-Finance cannot open the docs.example.org page this morning, even though the connection light on the desk keeps blinking normally.",
+            "objective": "Make an HTTP GET from PC-Finance to docs.example.org succeed.",
+            "hints": [
+                "Watch the request from PC-Finance reach Router-Edge and stall there — it never gets forwarded onward to docs.example.org.",
+                "Router-Edge has no routing entry that matches docs.example.org's address, because that host is actually configured with an address outside the 203.0.113.0/24 block it's supposed to sit in.",
+                "On docs.example.org, set port 0's address to 203.0.113.10 with mask 255.255.255.0 so it belongs to Router-Edge's subnet."
+            ],
+            "explanation": "A host must use an address that actually belongs to the subnet behind its router's interface. Here docs.example.org was misconfigured into a neighboring /24, so Router-Edge had no matching route and dropped every packet toward it, causing the handshake to time out."
+        },
+        "zh-CN": {
+            "title": "文档网站无法加载",
+            "story": "财务部员工报告说，今早 PC-Finance 无法打开 docs.example.org 页面，虽然办公桌上的连接指示灯一直正常闪烁。",
+            "objective": "让 PC-Finance 向 docs.example.org 发起的 HTTP GET 请求成功完成。",
+            "hints": [
+                "查看从 PC-Finance 发出的请求到达 Router-Edge 后停留在那里 — 它从未被转发到 docs.example.org。",
+                "Router-Edge 没有与 docs.example.org 的地址匹配的路由条目，因为该主机配置的地址实际上在 203.0.113.0/24 块之外。",
+                "在 docs.example.org 上，将端口 0 的地址设置为 203.0.113.10，掩码为 255.255.255.0，使其属于 Router-Edge 的子网。"
+            ],
+            "explanation": "主机必须使用实际属于其路由器接口后面子网的地址。这里 docs.example.org 误配置到了相邻的 /24 中，导致 Router-Edge 没有匹配的路由，丢弃了所有发往它的数据包，造成握手超时。"
+        },
+        "zh-TW": {
+            "title": "文件網站無法載入",
+            "story": "財務部員工報告說，今早 PC-Finance 無法打開 docs.example.org 頁面，雖然辦公桌上的連線指示燈一直正常閃爍。",
+            "objective": "讓 PC-Finance 對 docs.example.org 發起的 HTTP GET 要求成功完成。",
+            "hints": [
+                "查看從 PC-Finance 發出的要求到達 Router-Edge 後停滯在那裡 — 它從未被轉發到 docs.example.org。",
+                "Router-Edge 沒有與 docs.example.org 的位址相符的路由項目，因為該主機設定的位址實際上在 203.0.113.0/24 區塊之外。",
+                "在 docs.example.org 上，將連接埠 0 的位址設定為 203.0.113.10，遮罩為 255.255.255.0，使其屬於 Router-Edge 的子網。"
+            ],
+            "explanation": "主機必須使用實際屬於其路由器介面後面子網的位址。這裡 docs.example.org 誤設定到了相鄰的 /24 中，導致 Router-Edge 沒有相符的路由，丟棄了所有發往它的封包，造成交握逾時。"
+        },
+        "ko": {
+            "title": "문서 사이트를 로드할 수 없음",
+            "story": "재무팀 직원들이 오늘 아침 PC-Finance에서 docs.example.org 페이지를 열 수 없다고 보고했습니다. 책상 위의 연결 표시등은 정상적으로 깜빡이고 있습니다.",
+            "objective": "PC-Finance에서 docs.example.org로의 HTTP GET 요청을 성공적으로 완료합니다.",
+            "hints": [
+                "PC-Finance에서 보낸 요청이 Router-Edge에 도달한 후 거기서 정체됩니다. — 요청이 docs.example.org로 전달되지 않습니다.",
+                "Router-Edge에는 docs.example.org의 주소와 일치하는 라우팅 항목이 없습니다. 왜냐하면 그 호스트가 실제로 203.0.113.0/24 블록 밖의 주소로 설정되어 있기 때문입니다.",
+                "docs.example.org에서 포트 0의 주소를 203.0.113.10으로 설정하고 마스크를 255.255.255.0으로 지정하여 Router-Edge의 서브넷에 속하도록 합니다."
+            ],
+            "explanation": "호스트는 라우터 인터페이스 뒤의 서브넷에 실제로 속하는 주소를 사용해야 합니다. 여기서 docs.example.org는 인접한 /24로 잘못 설정되어 있어서 Router-Edge에 일치하는 경로가 없었고, 이로 인해 모든 패킷이 버려져서 핸드셰이크 시간 초과가 발생했습니다."
+        },
+        "es": {
+            "title": "No se carga el sitio de documentos",
+            "story": "El personal de finanzas reporta que PC-Finance no puede abrir la página docs.example.org esta mañana, aunque el luz de conexión en el escritorio sigue parpadeando normalmente.",
+            "objective": "Hacer que una solicitud HTTP GET desde PC-Finance a docs.example.org sea exitosa.",
+            "hints": [
+                "Observa cómo la solicitud desde PC-Finance llega a Router-Edge y se detiene allí — nunca se reenvía a docs.example.org.",
+                "Router-Edge no tiene una entrada de ruta que coincida con la dirección de docs.example.org, porque ese host está configurado con una dirección fuera del bloque 203.0.113.0/24 donde debe estar.",
+                "En docs.example.org, establece la dirección del puerto 0 a 203.0.113.10 con máscara 255.255.255.0 para que pertenezca a la subred de Router-Edge."
+            ],
+            "explanation": "Un host debe utilizar una dirección que realmente pertenezca a la subred detrás de la interfaz de su router. Aquí docs.example.org fue mal configurado en una /24 vecina, por lo que Router-Edge no tenía ruta coincidente y descartaba cada paquete hacia él, causando que el establecimiento de conexión agotara el tiempo."
+        },
+        "pt-BR": {
+            "title": "Site de Documentos Não Carrega",
+            "story": "A equipe de finanças relata que PC-Finance não consegue abrir a página docs.example.org esta manhã, apesar da luz de conexão na mesa continuar piscando normalmente.",
+            "objective": "Fazer com que uma solicitação HTTP GET de PC-Finance para docs.example.org seja bem-sucedida.",
+            "hints": [
+                "Observe a solicitação de PC-Finance chegar ao Router-Edge e travar lá — ela nunca é encaminhada para docs.example.org.",
+                "Router-Edge não tem uma entrada de roteamento que corresponda ao endereço de docs.example.org, porque esse host está configurado com um endereço fora do bloco 203.0.113.0/24 onde deveria estar.",
+                "Em docs.example.org, defina o endereço da porta 0 como 203.0.113.10 com máscara 255.255.255.0 para que pertença à sub-rede de Router-Edge."
+            ],
+            "explanation": "Um host deve usar um endereço que realmente pertença à sub-rede atrás da interface do seu router. Aqui docs.example.org foi mal configurado em uma /24 vizinha, então Router-Edge não tinha uma rota correspondente e descartava cada pacote para ele, causando o timeout do handshake."
+        },
+        "de": {
+            "title": "Docs-Website lädt nicht",
+            "story": "Finanzpersonal meldet, dass PC-Finance die Seite docs.example.org heute Morgen nicht öffnen kann, obwohl das Verbindungslicht am Schreibtisch normal blinkt.",
+            "objective": "Machen Sie einen HTTP GET von PC-Finance zu docs.example.org erfolgreich.",
+            "hints": [
+                "Beobachten Sie, wie die Anfrage von PC-Finance Router-Edge erreicht und dort stecken bleibt — sie wird nicht zu docs.example.org weitergeleitet.",
+                "Router-Edge hat keinen Routing-Eintrag, der docs.example.org's Adresse entspricht, da der Host tatsächlich mit einer Adresse außerhalb des Blocks 203.0.113.0/24 konfiguriert ist.",
+                "Setzen Sie auf docs.example.org die Adresse von Port 0 auf 203.0.113.10 mit Maske 255.255.255.0, damit es zum Subnetz von Router-Edge gehört."
+            ],
+            "explanation": "Ein Host muss eine Adresse verwenden, die tatsächlich zum Subnetz hinter der Schnittstelle seines Routers gehört. Hier wurde docs.example.org fälschlicherweise in ein benachbartes /24-Netz konfiguriert, daher hatte Router-Edge keine passende Route und verwarf jedes Paket zu ihm, was zum Timeout des Handshake führte."
+        },
+        "fr": {
+            "title": "Le site docs ne se charge pas",
+            "story": "Le personnel financier signale que PC-Finance ne peut pas ouvrir la page docs.example.org ce matin, bien que le voyant de connexion du bureau clignote normalement.",
+            "objective": "Faites réussir une requête HTTP GET de PC-Finance vers docs.example.org.",
+            "hints": [
+                "Observez la requête de PC-Finance atteindre Router-Edge et s'arrêter là — elle n'est jamais retransmise vers docs.example.org.",
+                "Router-Edge n'a pas d'entrée de routage correspondant à l'adresse de docs.example.org, car cet hôte est en fait configuré avec une adresse en dehors du bloc 203.0.113.0/24.",
+                "Sur docs.example.org, définissez l'adresse du port 0 à 203.0.113.10 avec le masque 255.255.255.0 pour qu'elle appartienne au sous-réseau de Router-Edge."
+            ],
+            "explanation": "Un hôte doit utiliser une adresse qui appartient réellement au sous-réseau derrière l'interface de son routeur. Ici, docs.example.org était mal configuré dans un /24 voisin, si bien que Router-Edge n'avait pas de route correspondante et a supprimé chaque paquet destiné à cet hôte, causant le délai d'attente de la liaison."
+        },
+        "hi": {
+            "title": "डॉक्स साइट लोड नहीं हो रहा है",
+            "story": "वित्त कर्मचारी रिपोर्ट करते हैं कि PC-Finance आज सुबह docs.example.org पेज नहीं खोल सकता, भले ही डेस्क पर कनेक्शन लाइट सामान्य रूप से झलक रही है।",
+            "objective": "PC-Finance से docs.example.org को HTTP GET सफल बनाएं।",
+            "hints": [
+                "देखें कि PC-Finance से अनुरोध Router-Edge तक पहुंचे और वहीं रुक जाए — यह docs.example.org को आगे भेजा नहीं जाता।",
+                "Router-Edge के पास docs.example.org के पते से मेल खाने वाली कोई रूटिंग प्रविष्टि नहीं है, क्योंकि वह होस्ट वास्तव में 203.0.113.0/24 ब्लॉक के बाहर एक पते के साथ कॉन्फ़िगर किया गया है।",
+                "docs.example.org पर, पोर्ट 0 का पता 203.0.113.10 सेट करें, मास्क 255.255.255.0 के साथ ताकि वह Router-Edge की सबनेट से संबंधित हो।"
+            ],
+            "explanation": "एक होस्ट को अपने राउटर के इंटरफेस के पीछे की सबनेट से संबंधित पता का उपयोग करना चाहिए। यहां docs.example.org को गलती से एक पड़ोसी /24 में कॉन्फ़िगर किया गया था, इसलिए Router-Edge के पास कोई मेल खाने वाला मार्ग नहीं था और इसकी ओर हर पैकेट को छोड़ दिया, जिससे हैंडशेक टाइमआउट हो गया।"
+        },
+        "id": {
+            "title": "Situs Docs Tidak Memuat",
+            "story": "Staff keuangan melaporkan bahwa PC-Finance tidak dapat membuka halaman docs.example.org pagi ini, meskipun lampu koneksi di meja terus berkedip normal.",
+            "objective": "Buat permintaan HTTP GET dari PC-Finance ke docs.example.org berhasil.",
+            "hints": [
+                "Amati permintaan dari PC-Finance mencapai Router-Edge dan terhenti di sana — tidak pernah diteruskan ke docs.example.org.",
+                "Router-Edge tidak memiliki entri rute yang cocok dengan alamat docs.example.org, karena host itu sebenarnya dikonfigurasi dengan alamat di luar blok 203.0.113.0/24.",
+                "Di docs.example.org, atur alamat port 0 ke 203.0.113.10 dengan mask 255.255.255.0 sehingga termasuk dalam subnet Router-Edge."
+            ],
+            "explanation": "Host harus menggunakan alamat yang benar-benar milik subnet di belakang antarmuka routernya. Di sini docs.example.org salah konfigurasi ke /24 tetangga, sehingga Router-Edge tidak memiliki rute yang cocok dan menghapus setiap paket menuju host itu, menyebabkan handshake timeout."
+        },
+        "ru": {
+            "title": "Сайт документов не загружается",
+            "story": "Сотрудники финансового отдела сообщают, что PC-Finance не может открыть страницу docs.example.org сегодня с утра, хотя индикатор соединения на столе мигает нормально.",
+            "objective": "Обеспечьте успешный HTTP GET запрос от PC-Finance к docs.example.org.",
+            "hints": [
+                "Посмотрите, как запрос от PC-Finance достигает Router-Edge и застревает там — дальше на docs.example.org не передается.",
+                "Router-Edge не имеет записи маршрутизации, соответствующей адресу docs.example.org, потому что этот хост на самом деле настроен с адресом вне блока 203.0.113.0/24.",
+                "На docs.example.org установите адрес порта 0 на 203.0.113.10 с маской 255.255.255.0, чтобы он принадлежал подсети Router-Edge."
+            ],
+            "explanation": "Хост должен использовать адрес, который действительно принадлежит подсети позади интерфейса его маршрутизатора. Здесь docs.example.org был неправильно настроен в соседний /24, поэтому Router-Edge не имел подходящего маршрута и отбрасывал каждый пакет к нему, вызывая тайм-аут при установлении соединения."
+        },
+        "it": {
+            "title": "Docs Site Non Si Carica",
+            "story": "Lo staff di Finance segnala che PC-Finance non riesce ad aprire la pagina docs.example.org stamattina, nonostante la spia di connessione sulla scrivania continui a lampeggiare normalmente.",
+            "objective": "Effettuare un HTTP GET da PC-Finance a docs.example.org con successo.",
+            "hints": [
+                "Osserva la richiesta da PC-Finance raggiungere Router-Edge e bloccarsi lì — non viene mai inoltrata verso docs.example.org.",
+                "Router-Edge non ha una voce nella Tabella di routing che corrisponda all'indirizzo di docs.example.org, perché questo host è effettivamente configurato con un indirizzo al di fuori del blocco 203.0.113.0/24 dove dovrebbe trovarsi.",
+                "Su docs.example.org, imposta il Numero porta 0 con indirizzo 203.0.113.10 e Maschera 255.255.255.0 in modo che appartenga alla subnet di Router-Edge."
+            ],
+            "explanation": "Un host deve utilizzare un indirizzo che appartenga effettivamente alla subnet dietro l'interfaccia del suo router. Qui docs.example.org era configurato erroneamente in una /24 adiacente, quindi Router-Edge non aveva alcuna route corrispondente e scartava ogni pacchetto verso di esso, causando il timeout del handshake."
+        },
+        "tr": {
+            "title": "Docs Sitesi Yüklemiyor",
+            "story": "Finance personeli, PC-Finance'in bu sabah docs.example.org sayfasını açamadığını, masadaki bağlantı ışığı normal olarak yanıp sönmeye devam etmesine rağmen bildirmektedir.",
+            "objective": "PC-Finance'ten docs.example.org'a başarılı bir HTTP GET gerçekleştirin.",
+            "hints": [
+                "PC-Finance'ten gelen isteğin Router-Edge'e ulaştığını ve orada durduğunu izleyin — asla docs.example.org'a iletilmez.",
+                "Router-Edge, docs.example.org'un adresine eşleşen Yönlendirme Tablosu girişine sahip değildir, çünkü bu host aslında içinde bulunması gereken 203.0.113.0/24 bloğunun dışında bir adresle yapılandırılmıştır.",
+                "docs.example.org üzerinde, port 0'ı Adres 203.0.113.10 ve Maske 255.255.255.0 olarak ayarlayarak Router-Edge'in Subneti'ne ait olmasını sağlayın."
+            ],
+            "explanation": "Bir host, roterinin arayüzünün arkasındaki subnete gerçekten ait olan bir adres kullanmalıdır. Burada docs.example.org yanlışlıkla bitişik bir /24'e yapılandırılmıştır, bu nedenle Router-Edge'in eşleşen bir rotası yoktur ve bunun için her paketi düşürür, el sıkışmanın zaman aşımına uğramasına neden olur."
+        },
+        "th": {
+            "title": "ไซต์ Docs ไม่โหลด",
+            "story": "พนักงาน Finance รายงานว่า PC-Finance ไม่สามารถเปิดหน้า docs.example.org ได้เช้านี้ แม้ว่าไฟสัญญาณการเชื่อมต่อบนโต๊ะยังคงกระพริบอย่างปกติ",
+            "objective": "สร้างคำขอ HTTP GET จาก PC-Finance ไปยัง docs.example.org ให้สำเร็จ",
+            "hints": [
+                "ดูคำขอจาก PC-Finance ถึง Router-Edge แล้ว หยุดนิ่งตรงนั้น — ไม่เคยถูกส่งต่อไปยัง docs.example.org",
+                "Router-Edge ไม่มีรายการใน ตารางเส้นทาง ที่ตรงกับที่อยู่ของ docs.example.org เพราะโฮสต์นี้ถูกกำหนดค่าด้วยที่อยู่นอกบล็อก 203.0.113.0/24 ที่ควรจะอยู่",
+                "บน docs.example.org ตั้งค่า หมายเลขพอร์ต 0 ให้มีที่อยู่ 203.0.113.10 และ มาสก์ 255.255.255.0 เพื่อให้เป็นส่วนหนึ่งของ Subnet ของ Router-Edge"
+            ],
+            "explanation": "โฮสต์ต้องใช้ที่อยู่ที่เป็นของ Subnet ด้านหลังอินเทอร์เฟซของ Router จริงๆ ที่นี่ docs.example.org ถูกกำหนดค่าผิดพลาดเป็น /24 ที่อยู่ข้างเคียง ดังนั้น Router-Edge จึงไม่มีเส้นทางที่ตรงกันและทิ้งแพ็กเก็ตทั้งหมดไปยังมันทำให้ Handshake หมดเวลา"
+        },
+        "vi": {
+            "title": "Trang Docs Không Tải",
+            "story": "Nhân viên Finance báo cáo rằng PC-Finance không thể mở trang docs.example.org sáng nay, mặc dù đèn kết nối trên bàn vẫn nhấp nháy bình thường.",
+            "objective": "Thực hiện HTTP GET từ PC-Finance đến docs.example.org thành công.",
+            "hints": [
+                "Xem yêu cầu từ PC-Finance đến Router-Edge rồi dừng lại ở đó — nó không bao giờ được chuyển tiếp đến docs.example.org.",
+                "Router-Edge không có mục nhập trong Bảng định tuyến khớp với địa chỉ của docs.example.org, vì máy chủ này thực sự được cấu hình bằng địa chỉ ngoài khối 203.0.113.0/24 mà nó phải ở trong đó.",
+                "Trên docs.example.org, đặt Số cổng 0 là địa chỉ 203.0.113.10 với Mặt nạ 255.255.255.0 để nó thuộc Mạng con của Router-Edge."
+            ],
+            "explanation": "Một máy chủ phải sử dụng địa chỉ thực sự thuộc Mạng con đằng sau giao diện của Bộ định tuyến của nó. Ở đây docs.example.org bị cấu hình sai vào /24 lân cận, vì vậy Router-Edge không có tuyến khớp và bỏ mọi gói đến nó, gây ra Handshake hết thời gian chờ."
+        },
+        "af": {
+            "title": "Docs-werf Laai Nie",
+            "story": "Finansiële personeel rapporteer dat PC-Finance vanmore nie die docs.example.org-bladsy kan oopmaak nie, alhoewel die verbindingslig op die lessenaar normaal aanbleef.",
+            "objective": "Maak 'n HTTP GET van PC-Finance na docs.example.org suksesvol.",
+            "hints": [
+                "Kyk hoe die versoek van PC-Finance Router-Edge bereik en daar vassteek — dit word nooit na docs.example.org uitgestuur nie.",
+                "Router-Edge het geen routing-inskrywing in die Roeteringstabel wat docs.example.org se adres pas nie, omdat die gasheer werklik met 'n adres buite die 203.0.113.0/24-blok wat dit behoort in te wees, gekonfigureer is.",
+                "Op docs.example.org stel Poortnommer 0 op as adres 203.0.113.10 met Masker 255.255.255.0 sodat dit tot Router-Edge se Subnet behoort."
+            ],
+            "explanation": "'n Gasheer moet 'n adres gebruik wat werklik tot die Subnet agter sy Router se koppelvlak behoort. Hier is docs.example.org verkeerd in 'n aangrensende /24 gekonfigureer, so Router-Edge het geen ooreenstemmende roete gehad nie en het elke pakket na dit laat val, wat veroorsaak het dat die handdruk tyduitval het."
+        },
+        "am": {
+            "title": "የDocs ድረ-ገጽ አይጫን",
+            "story": "የ Finance ሠራተኞች PC-Finance ዛሬ ቅ/ሰ docs.example.org ገጽን መክፈት አይችልም ሪፖርት አደረጉ፣ ምንም እንኳን በ ጠረጴዛው ላይ ያለው ግንኙነት ብርሃን ብዙውን ጊዜ በ ተለመደ ሁኔታ እንደሚብልብል።",
+            "objective": "PC-Finance ነገር ሆነ http GET ወደ docs.example.org ይሳካ።",
+            "hints": [
+                "ከ PC-Finance ያለው ጥያቄ Router-Edge ደርሞ እና በ ዚያ ላይ ይቆማል — ወደ docs.example.org ወደ ፊት አይላክም።",
+                "Router-Edge docs.example.org ቁጣ ሰዓታቸውን የሚያዛምድ የማዘዋወሪያ ግቤት የለውም፣ ምክንያቱም ያ ቅዳ ነገር ነጠላ በ 203.0.113.0/24 ብሎክ ውስጥ ያሉ አድራሻ ቅንቅቅ ነው።",
+                "በ docs.example.org፣ port 0 ን አድራሻ 203.0.113.10 ኢ ማስክ 255.255.255.0 ተወስን ጂ Router-Edge ንናሙናው ይታወቃሉ።"
+            ],
+            "explanation": "አንድ ቅዳ በ ደርሞ በ ስተ ፊት በ ትክክለኛው ንክሪ ውስጥ ያለው አድራሻ መጠቀም አለበት። ይህ docs.example.org ክ ክርክር ሴዓተ ሰብልን /24 ውስጥ ተጠማዋቸ፣ ስለዚህ Router-Edge ማዛወሪያ አካሉ እና ሁሉም ፓኬት ከሞተ።"
+        },
+        "ar": {
+            "title": "موقع الملفات لن يحمل",
+            "story": "أبلغ موظفو المالية أن PC-Finance لا يستطيع فتح صفحة docs.example.org هذا الصباح، حتى وإن كان مؤشر الاتصال على المكتب يومض بشكل طبيعي.",
+            "objective": "اجعل HTTP GET من PC-Finance إلى docs.example.org ناجح.",
+            "hints": [
+                "شاهد الطلب من PC-Finance يصل إلى Router-Edge ويتوقف هناك — لا يتم إعادة توجيهه أبدًا إلى docs.example.org.",
+                "Router-Edge لا يحتوي على إدخال التوجيه الذي يطابق عنوان docs.example.org، لأن هذا المضيف تم تكوينه بالفعل بعنوان خارج كتلة 203.0.113.0/24 التي يجب أن يكون فيها.",
+                "في docs.example.org، اضبط عنوان منفذ 0 إلى 203.0.113.10 مع قناع 255.255.255.0 بحيث ينتمي إلى شبكة Router-Edge."
+            ],
+            "explanation": "يجب أن يستخدم المضيف عنوانًا ينتمي بالفعل إلى الشبكة خلف واجهة جهاز التوجيه الخاص به. هنا تم تكوين docs.example.org بشكل خاطئ إلى /24 مجاور، لذا لم يكن لدى Router-Edge طريق مطابق وأفلت كل حزمة تجاهه، مما أدى إلى انتهاء المصافحة."
+        },
+        "az": {
+            "title": "Sənədlər Saytı Yüklənmədi",
+            "story": "Maliyyə işçiləri PC-Finance-nin bu səhəh docs.example.org səhifəsini aça bilmədiyini bildirib, hətta masadakı əlaqə işığı da müntəzəm şəkildə yanıp sönməyə davam etsə də.",
+            "objective": "PC-Finance-dən docs.example.org-a HTTP GET uğurla edin.",
+            "hints": [
+                "PC-Finance-dən olan istəyin Router-Edge-ə çatdığını və orada dayandığını izləyin — heç vaxt docs.example.org-a irəli göndərilmir.",
+                "Router-Edge docs.example.org ünvanı ilə uyğun gələn marşrutlaşdırma girişinə sahib deyil, çünki bu host həqiqətən 203.0.113.0/24 blokunun xaricinə yerləşdirilmiş ünvanla konfiqurasiya edilib.",
+                "docs.example.org üzərində port 0-ın ünvanını 203.0.113.10 maska 255.255.255.0 ilə təyin edərək Router-Edge subneti-nə aid olmasını təmin edin."
+            ],
+            "explanation": "Host öz routerinin interfeysi arxasındakı subneti-nə aid olan ünvanı istifadə etməlidir. Burada docs.example.org qonşu /24-ə səhv konfiqurasiya edilib, buna görə Router-Edge-də heç bir uyğun rout yoxdu və docs.example.org-a doğru hər paketi atdı, əlişməni zaman aşımına uğratdı."
+        },
+        "be": {
+            "title": "Сайт Docs не загружаецца",
+            "story": "Супрацоўнікі фінансавага аддзела паведамілі, што PC-Finance не можа адкрыць старонку docs.example.org сёння раніцай, хаця індыкатар злучэння на столе ўсё яшчэ моргае звычайна.",
+            "objective": "Зрабіць HTTP GET ад PC-Finance да docs.example.org паспяхово.",
+            "hints": [
+                "Назірайце, як запыт ад PC-Finance дойдзе да Router-Edge і спыніцца там — ён никогда не перадаецца далей да docs.example.org.",
+                "Router-Edge не має запісу табліцы маршрутызацыі, які адпавядае адрасу docs.example.org, таму што гэты хост на самай справе сканфігураваны з адрасам вонкі блока 203.0.113.0/24, у якім ён павінен быць.",
+                "На docs.example.org ўстаўце адрас порта 0 на 203.0.113.10 з маскай 255.255.255.0, каб ён адносіўся да подсеткі Router-Edge."
+            ],
+            "explanation": "Хост павінен выкарыстоўваць адрас, які сапраўды адносіцца да подсеткі за інтэрфейсам сваго маршрутызатара. Тут docs.example.org быў непаправільна сканфігураваны ў суседнюю /24, таму Router-Edge не мел адпаведнага маршруту і адкідаў кожны пакет да нього, што прывяло да тайм-ауту рукапожатня."
+        },
+        "bg": {
+            "title": "Сайтът с документи не се зарежда",
+            "story": "Персоналът на финансите съобщи, че PC-Finance не може да отвори страницата docs.example.org тази сутрин, въпреки че индикаторът за връзка на бюрото продължава да светва нормално.",
+            "objective": "Направете HTTP GET от PC-Finance до docs.example.org успешно.",
+            "hints": [
+                "Наблюдавайте заявката от PC-Finance да достигне Router-Edge и да спре там — никога не се препраща нататък към docs.example.org.",
+                "Router-Edge няма запис на маршрутизацията, който съответства на адреса на docs.example.org, защото този хост всъщност е конфигуриран с адрес извън блока 203.0.113.0/24, в който трябва да се намира.",
+                "На docs.example.org задайте адреса на порт 0 на 203.0.113.10 с маска 255.255.255.0, така че той да принадлежи към подмрежата на Router-Edge."
+            ],
+            "explanation": "Хост трябва да използва адрес, който наистина принадлежи към подмрежата зад интерфейса на своя маршрутизатор. Тук docs.example.org беше неправилно конфигуриран в съседната /24, така че Router-Edge нямаше съответния маршрут и отхвърля всеки пакет към него, което причини времето на рукуване да изтече."
+        },
+        "bn": {
+            "title": "ডকস সাইট লোড হবে না",
+            "story": "আর্থিক বিভাগের কর্মীরা জানান যে আজ সকালে PC-Finance, docs.example.org পৃষ্ঠা খুলতে পারছে না, যদিও ডেস্কের সংযোগ লাইটটি সাধারণভাবে ঝলমলা করছে।",
+            "objective": "PC-Finance থেকে docs.example.org-এ একটি HTTP GET সফল করুন।",
+            "hints": [
+                "PC-Finance থেকে আসা অনুরোধ Router-Edge-এ পৌঁছায় এবং সেখানে থেমে যায় — এটি কখনো docs.example.org-এর দিকে এগিয়ে পাঠানো হয় না।",
+                "Router-Edge-এর কোনো রাউটিং এন্ট্রি নেই যা docs.example.org-এর ঠিকানার সাথে মেলে, কারণ সেই হোস্ট আসলে 203.0.113.0/24 ব্লকের বাইরে একটি ঠিকানায় কনফিগার করা আছে।",
+                "docs.example.org-এ পোর্ট 0-এর ঠিকানা 203.0.113.10 মাস্ক 255.255.255.0 দিয়ে সেট করুন যাতে এটি Router-Edge-এর সাবনেটের অন্তর্গত হয়।"
+            ],
+            "explanation": "একটি হোস্ট এমন একটি ঠিকানা ব্যবহার করতে হবে যা প্রকৃতপক্ষে তার রাউটারের ইন্টারফেসের পিছনে থাকা সাবনেটের অন্তর্গত। এখানে docs.example.org ভুলভাবে একটি প্রতিবেশী /24-এ কনফিগার করা হয়েছিল, তাই Router-Edge-এর কোনো মেলানো রুট ছিল না এবং এটি এর দিকে প্রতিটি প্যাকেট ফেলে দিয়েছিল, যার ফলে হ্যান্ডশেক টাইম আউট হয়েছে।"
+        },
+        "ca": {
+            "title": "El lloc Docs no es carrega",
+            "story": "El personal de finances informa que PC-Finance no pot obrir la pàgina docs.example.org aquest matí, tot i que la llum de connexió de l'escriptori continua parpellant normalment.",
+            "objective": "Feu que una sol·licitud HTTP GET de PC-Finance a docs.example.org tingui èxit.",
+            "hints": [
+                "Veure la sol·licitud de PC-Finance arribar a Router-Edge i quedar-se atrapada allà — mai no es reenviaonward cap a docs.example.org.",
+                "Router-Edge no té cap entrada d'encaminament que coincideixi amb l'adreça de docs.example.org, perquè aquest host està configurat amb una adreça fora del bloc 203.0.113.0/24 on hauria de situar-se.",
+                "A docs.example.org, establiu l'adreça del port 0 a 203.0.113.10 amb màscara 255.255.255.0 perquè pertanyi a la xarxa de Router-Edge."
+            ],
+            "explanation": "Un host ha d'utilitzar una adreça que realment pertanyi a la subxarxa darrere de la interfície del seu router. Aquí docs.example.org va ser mal configurada en un /24 veí, de manera que Router-Edge no tenia cap ruta coincident i va deixar caure tots els paquets cap a ella, causant que l'handshake expire."
+        },
+        "cs": {
+            "title": "Web Docs se nenačte",
+            "story": "Personál finančního oddělení hlásí, že PC-Finance nemůže dnes ráno otevřít stránku docs.example.org, přestože kontrolka připojení na stole normálně bliká.",
+            "objective": "Zajistěte, aby byl HTTP GET z PC-Finance na docs.example.org úspěšný.",
+            "hints": [
+                "Podívejte se, jak žádost z PC-Finance dosáhne Router-Edge a tam se zastaví — nikdy se nepošle dál na docs.example.org.",
+                "Router-Edge nemá žádný záznam ve směrovací tabulce, který by odpovídal adrese docs.example.org, protože host je ve skutečnosti nakonfigurován s adresou mimo blok 203.0.113.0/24, kam by měl patřit.",
+                "Na docs.example.org nastavte adresu portu 0 na 203.0.113.10 s maskou 255.255.255.0, aby patřila do podsítě Router-Edge."
+            ],
+            "explanation": "Host musí používat adresu, která skutečně patří do podsítě za rozhraním jeho routeru. Zde byl docs.example.org chybně nakonfigurován do sousedního /24, takže Router-Edge neměl žádnou shodnou trasu a vyřadil každý paket směřující k němu, čímž vypršel časový limit handshake."
+        },
+        "da": {
+            "title": "Docs-websted indlæses ikke",
+            "story": "Økonomipersonalet rapporterer, at PC-Finance ikke kan åbne docs.example.org-siden i morges, selv om forbindelsesindikatoren på bordet blinker normalt.",
+            "objective": "Få en HTTP GET fra PC-Finance til docs.example.org til at lykkes.",
+            "hints": [
+                "Se anmodningen fra PC-Finance nå Router-Edge og stagnere der — den bliver aldrig videresendt til docs.example.org.",
+                "Router-Edge har ingen routingpost, der matcher docs.example.orgs adresse, fordi denne vært faktisk er konfigureret med en adresse uden for det 203.0.113.0/24-blok, den skulle være i.",
+                "På docs.example.org skal du indstille port 0s adresse til 203.0.113.10 med maske 255.255.255.0, så den hører til Router-Edges netværk."
+            ],
+            "explanation": "En vært skal bruge en adresse, der faktisk hører til det undernet bag dens routers grænseflade. Her blev docs.example.org forkert konfigureret til et naboblok på /24, så Router-Edge havde ingen matchende rute og droppede hver pakke mod den, hvilket får handshakeforsøget til at timeout."
+        },
+        "el": {
+            "title": "Το Docs Site δεν φορτώνει",
+            "story": "Το προσωπικό των χρηματοοικονομικών αναφέρει ότι το PC-Finance δεν μπορεί να ανοίξει τη σελίδα docs.example.org αυτό το πρωί, παρόλο που το φως σύνδεσης στο γραφείο συνεχίζει να αναβοσβήνει κανονικά.",
+            "objective": "Κάντε επιτυχή μια HTTP GET από το PC-Finance στο docs.example.org.",
+            "hints": [
+                "Παρατηρήστε το αίτημα από το PC-Finance να φτάσει στο Router-Edge και να σταματήσει εκεί — δεν προωθείται ποτέ πυω σχετικά με το docs.example.org.",
+                "Το Router-Edge δεν έχει καμία καταχώρηση δρομολόγησης που να ταιριάζει με τη διεύθυνση του docs.example.org, επειδή ο κhost είναι πραγματικά διαμορφωμένος με διεύθυνση εκτός του μπλοκ 203.0.113.0/24 όπου θα έπρεπε να βρίσκεται.",
+                "Στο docs.example.org, ορίστε τη διεύθυνση της θύρας 0 σε 203.0.113.10 με μάσκα 255.255.255.0 ώστε να ανήκει στο δίκτυο του Router-Edge."
+            ],
+            "explanation": "Ένας κhost πρέπει να χρησιμοποιεί μια διεύθυνση που ανήκει πραγματικά στο υποδίκτυο πίσω από τη διεπαφή του δρομολογητή του. Εδώ το docs.example.org ήταν λανθασμένα διαμορφωμένο σε γειτονικό /24, οπότε το Router-Edge δεν είχε καμία αντιστοιχη διαδρομή και απέرριψε κάθε πακέτο προς αυτό, προκαλώντας το χρονικό όριο του χειραψίας να εκπνεύσει."
+        },
+        "et": {
+            "title": "Docs-leht ei avane",
+            "story": "Finantsosakonnas teatavad, et PC-Finance ei saa täna hommikul docs.example.org lehte avada, kuigi laua peal olevate ühenduse indikaatori tuli vilgub normaalselt.",
+            "objective": "Tehke HTTP GET päring arvutist PC-Finance saitide docs.example.org juurde edukalt.",
+            "hints": [
+                "Jälgige, kuidas päring arvutilt PC-Finance jõuab Router-Edge'i juurde ja seisab sealal — seda edasi docs.example.org'i suunas ei saadeta.",
+                "Router-Edge'il ei ole marsruutimistabelis kirjet, mis vastaks docs.example.org aadrессile, kuna see host on tegelikult seadistatud aadressiga väljaspool 203.0.113.0/24 plokki, kuhu ta kuulub.",
+                "Seadke docs.example.org'il pordi 0 aadressiks 203.0.113.10 maskiga 255.255.255.0, et see kuuluks Router-Edge'i alamvõrku."
+            ],
+            "explanation": "Host peab kasutama aadressi, mis tegelikult kuulub selle ruuteri liidese taha jäävale alamvõrgule. Siin oli docs.example.org valesti seadistatud naabrusesse /24-ks, nii et Router-Edge'il ei olnud sobivat marsruuti ja see kaotas kõik paketid, mis sellele suunatud olid, mis põhjustas käepigistuse ülemineku."
+        },
+        "eu": {
+            "title": "Docs gune ez da kargatzen",
+            "story": "Finantzaren enpleguak adierazten dute PC-Finance gaur goizean docs.example.org orria ezin dela ireki, nahiz eta mahaian dagoen konexio-argiaren tindarra normalean distiratzen duten.",
+            "objective": "Egin HTTP GET PC-Finance-tik docs.example.org-ra arrakastaz.",
+            "hints": [
+                "Ikusi nola eskaera PC-Finance-tik Router-Edge-ra iristen den eta hementxe geldiesten den — ez da aurrerantz docs.example.org-ra bidalitzen.",
+                "Router-Edge-k ez du docs.example.org-ren helbidea bat datorren bideratze-taulan sarrera, astalari hori 203.0.113.0/24 blokean kanpoko helbidean konfiguratua dagoelako.",
+                "docs.example.org-n, ataka 0-ren helbidea 203.0.113.10 gisa jarri, maskara 255.255.255.0-rekin, Router-Edge-ren sarearen partaidea dela."
+            ],
+            "explanation": "Ostalari batek bere ruteraren interfazearen atzean dagoen sareari legez datorkeen helbidea erabili behar du. Hemen docs.example.org-a albokoa /24-tan okerki konfiguratu zen, beraz Router-Edge-k ez zuen bat datorren ruta eta harrapa zuen paketea osoa berari bidali zena, eskutik-eskunak denboran gabe gelditu zenean."
+        },
+        "fa": {
+            "title": "سایت Docs بار نمی‌شود",
+            "story": "کارکنان بخش مالی گزارش می‌دهند که PC-Finance امروز صبح نمی‌تواند صفحه docs.example.org را باز کند، اگرچه نور نشانگر اتصال روی میز به طور نرمال چشمک می‌زند.",
+            "objective": "درخواست HTTP GET از PC-Finance به docs.example.org را با موفقیت انجام دهید.",
+            "hints": [
+                "ببینید چگونه درخواست از PC-Finance به Router-Edge می‌رسد و در آنجا متوقف می‌شود — هرگز به سمت docs.example.org ارسال نمی‌شود.",
+                "Router-Edge هیچ ورودی جدول مسیریابی ندارد که با آدرس docs.example.org مطابقت داشته باشد، زیرا این میزبان در واقع با آدرسی خارج از بلوک 203.0.113.0/24 پیکربندی شده است.",
+                "در docs.example.org، آدرس پورت 0 را به 203.0.113.10 با ماسک 255.255.255.0 تنظیم کنید تا به زیرشبکه Router-Edge تعلق داشته باشد."
+            ],
+            "explanation": "یک میزبان باید از آدرسی استفاده کند که واقعاً به زیرشبکه پشت رابط روتر تعلق دارد. در اینجا docs.example.org به اشتباه در یک /24 مجاور پیکربندی شده بود، بنابراین Router-Edge هیچ مسیر منطبقی نداشت و هر بسته‌ای را برای آن ریخت، که باعث انقضای دست‌دهی شد."
+        },
+        "fi": {
+            "title": "Docs-sivu ei lataa",
+            "story": "Rahoitushenkilökunnan mukaan PC-Finance ei voi avata docs.example.org-sivua tänä aamuna, vaikka työpöydällä olevan yhteysmerkkivalon vilkku näyttää normaalilta.",
+            "objective": "Tee HTTP GET -pyyntö PC-Finance-koneesta docs.example.org-palvelimelle onnistuneesti.",
+            "hints": [
+                "Katso kuinka pyyntö PC-Finance-koneesta saapuu Router-Edge-reititimeen ja pysähtyy siihen — sitä ei lähetetä eteenpäin docs.example.org-palvelimelle.",
+                "Router-Edge-reititimellä ei ole reititystaulun merkintää, joka vastaisi docs.example.org-palvelimen osoitetta, koska kyseinen isäntä on määritetty osoitteella, joka on 203.0.113.0/24-lohkon ulkopuolella.",
+                "Aseta docs.example.org-palvelimella portti 0 osoitteeksi 203.0.113.10 maskilla 255.255.255.0, jotta se kuuluu Router-Edge-reitittimen aliverkkoon."
+            ],
+            "explanation": "Isäntäkoneen on käytettävä osoitetta, joka todella kuuluu sen reitittimen liitännän takana olevaan aliverkkoon. Tässä tapauksessa docs.example.org oli virheellisesti määritetty naapuriverkoksi /24, joten Router-Edge-reititimellä ei ollut vastaavaa reittiä ja se pudotti kaikki sille suunnatut paketit, mikä aiheutti kättelyajan ylityksen."
+        },
+        "fil": {
+            "title": "Hindi natutukoy ang Docs Site",
+            "story": "Ang team sa Finance ay nag-ulat na ang PC-Finance ay hindi makakapag-open ng docs.example.org page ngayong umaga, kahit ang connection light sa desk ay kumikikinang normal.",
+            "objective": "Gawing matagumpay ang HTTP GET mula sa PC-Finance papunta sa docs.example.org.",
+            "hints": [
+                "Panoorin kung paano ang request mula sa PC-Finance ay umabot sa Router-Edge at tumitigil doon — hindi ito ine-forward papunta sa docs.example.org.",
+                "Ang Router-Edge ay walang routing entry na tumutugma sa address ng docs.example.org, dahil ang host na ito ay talagang naka-configure sa address na nasa labas ng 203.0.113.0/24 block kung saan dapat ito naroroon.",
+                "Sa docs.example.org, itakda ang address ng port 0 sa 203.0.113.10 na may mask na 255.255.255.0 upang ito ay maging bahagi ng Router-Edge's subnet."
+            ],
+            "explanation": "Ang isang host ay dapat gumamit ng address na tunay na nabibilang sa subnet sa likod ng interface ng router nito. Dito ang docs.example.org ay maling na-configure sa isang kalapit na /24, kaya ang Router-Edge ay walang match na rute at pinagkataon ang bawat packet na naglalayong marating ito, na nagsama ng handshake timeout."
+        },
+        "gl": {
+            "title": "A web de Docs non carga",
+            "story": "O persoal de Finanzas informa que PC-Finance non pode abrir a páxina docs.example.org esta mañá, aínda que o luz de conexión da mesa segue parpadeando normalmente.",
+            "objective": "Facer que unha solicitude HTTP GET desde PC-Finance a docs.example.org teña éxito.",
+            "hints": [
+                "Observa cómo a solicitude desde PC-Finance chega a Router-Edge e se detén alí — nunca se reencamina cara a docs.example.org.",
+                "Router-Edge non ten ningunha entrada de enrutamento que coincida coa dirección de docs.example.org, porque ese equipo está realmente configurado cunha dirección fóra do bloque 203.0.113.0/24 onde debería estar.",
+                "En docs.example.org, establece a dirección do porto 0 a 203.0.113.10 coa máscara 255.255.255.0 para que pertenza á subred de Router-Edge."
+            ],
+            "explanation": "Un equipo debe usar unha dirección que realmente pertenza á subred detrás da interface do seu router. Aquí docs.example.org foi mal configurado nunha /24 veciña, polo que Router-Edge non tiña ningunha ruta coincidente e descartou cada paquete cara a ela, causando que o paro de negociación agotara o tempo de espera."
+        },
+        "gu": {
+            "title": "ડોક્સ સાઇટ લોડ થતી નથી",
+            "story": "ફાયનાન્સ સ્ટાફે જાણ કરી છે કે PC-Finance આજ સવારે docs.example.org પેજ ખોલી શકતું નથી, જો કે ડેસ્ક પર કનેક્શન લાઇટ સામાન્ય રીતે ઝબકતી રહે છે.",
+            "objective": "PC-Finance થી docs.example.org સુધી HTTP GET સફળ કરો.",
+            "hints": [
+                "PC-Finance થી Router-Edge સુધી વિનંતી પહોંચતી તે જુઓ અને ત્યાં અટકી જાય છે — તે docs.example.org સુધી ક્યારેય આગળ નથી ભેજવાય.",
+                "Router-Edge પાસે કોઈ રાઉટિંગ એન્ટ્રી નથી જે docs.example.org ના સરનામાને મેળ ખાય, કારણ કે તે હોસ્ટ ખરેખર 203.0.113.0/24 બ્લોક બહારના સરનામા સાથે કૉન્ફિગ્યુર છે.",
+                "docs.example.org પર, પોર્ટ 0 ને સરનામો 203.0.113.10 અને માસ્ક 255.255.255.0 સાથે સેટ કરો જેથી તે Router-Edge ના સબનેટ સાથે જોડાય."
+            ],
+            "explanation": "હોસ્ટ એવો સરનામો વાપરવો જોઈએ જે તેના રાઉટરના ઇન્ટરફેસની પાછળ આવેલ સબનેટમાં ખરેખર હોય. અહીં docs.example.org એક પાડોશી /24 માં ખોટો રીતે કૉન્ફિગ્યુર છે, તેથી Router-Edge પાસે કોઈ મેળ ખાતો રુટ નથી હતો અને તેણે તેના દિશામાં હર એક પેકેટ છોડી દીધો હતો, જેના કારણે હ્যાન્ડશેક સમય સમાપ્ત થયો હતો."
+        },
+        "he": {
+            "title": "אתר Docs לא נטען",
+            "story": "צוות הכספים דיווח כי PC-Finance לא יכול לפתוח את עמוד docs.example.org הבוקר, אף שהנורה לחיבור על השולחן ממשיכה להבהוב בצורה רגילה.",
+            "objective": "הצלח בהצגת HTTP GET מ-PC-Finance אל docs.example.org.",
+            "hints": [
+                "שימו לב כיצד הבקשה מ-PC-Finance מגיעה ל-Router-Edge ונעצרת שם — היא לעולם לא מועברת הלאה ל-docs.example.org.",
+                "ל-Router-Edge אין רשומת ניתוב שתואמת את כתובת docs.example.org, כי בעצם המארח הוגדר בכתובת מחוץ לבלוק 203.0.113.0/24 שהוא אמור להיות בו.",
+                "ב-docs.example.org, הגדר את כתובת יציאה 0 ל-203.0.113.10 עם מסכה 255.255.255.0 כדי שהיא תשייך לסבנט של Router-Edge."
+            ],
+            "explanation": "מארח חייב להשתמש בכתובת השייכת למעשה לתת-הרשת שמאחורי ממשק המנתב שלו. כאן docs.example.org הוגדר בטעות לתת-רשת /24 סמוכה, ולכן ל-Router-Edge לא הייתה רשומת ניתוב תואמת והוא השליך כל חבילה לעברו, מה שגרם לכד היד להתאים להתגברות הזמן."
+        },
+        "hr": {
+            "title": "Web mjesto Docs se ne učitava",
+            "story": "Financijski tim izvještava da PC-Finance ne može otvoriti stranicu docs.example.org ovoga jutra, iako je svetlo za povezivanje na stolici normalno treptalo.",
+            "objective": "Uspješno obaviti HTTP GET zahtjev od PC-Finance do docs.example.org.",
+            "hints": [
+                "Primijetite kako zahtjev od PC-Finance dolazi do Router-Edge i zaustavlja se tamo — nikada se ne prosleđuje dalje prema docs.example.org.",
+                "Router-Edge nema stavke u tablici usmjeravanja koja odgovara adresi docs.example.org, jer je ta računala zapravo konfigurirana s adresom izvan bloka 203.0.113.0/24 gdje bi trebala biti.",
+                "Na docs.example.org postavite adresu porta 0 na 203.0.113.10 s maskom 255.255.255.0 kako bi pripadala podmreži Router-Edge."
+            ],
+            "explanation": "Računalo mora koristiti adresu koja stvarno pripada podmreži iza sučelja svoga usmjeravača. Ovdje je docs.example.org bio pogrešno konfiguriran u susjednoj /24, pa Router-Edge nije imao odgovarajuću rutu i odbacio je svaki paket prema njoj, što je dovelo do isteka vremena tijekom uspostavljanja veze."
+        },
+        "hu": {
+            "title": "A Docs webhely nem töltődik be",
+            "story": "A pénzügyi csapat jelenti, hogy a PC-Finance ma reggel nem tudja megnyitni a docs.example.org oldalt, holott az asztal kapcsolódási lámpája normálisan villog.",
+            "objective": "Sikeres HTTP GET kérést küldeni a PC-Finance-ből a docs.example.org-ra.",
+            "hints": [
+                "Figyeld meg, ahogy a PC-Finance-ből érkező kérés eléri a Router-Edge-et és ott megáll — sosem továbbítódik a docs.example.org felé.",
+                "A Router-Edge nem rendelkezik olyan útválasztási bejegyzéssel, amely megfelel a docs.example.org címének, mert a gép valójában a 203.0.113.0/24 blokkon kívül van beállítva.",
+                "A docs.example.org-on állítsd a 0-s port címét 203.0.113.10-re a 255.255.255.0 maszkkal, hogy a Router-Edge alhálózatához tartozzon."
+            ],
+            "explanation": "A gépnek olyan címet kell használnia, amely valóban a routere felülete mögötti alhálózathoz tartozik. Itt a docs.example.org rosszul lett beállítva egy szomszédos /24-ben, így a Router-Edge nem volt érvényes útválasztási bejegyzéssel, és minden csomagot eldobott felé, ami a kézfogás időtúllépéséhez vezetett."
+        },
+        "hy": {
+            "title": "Docs Կայքը Չի Բացվում",
+            "story": "Ֆինանսական անձնակազմը հաղորդում է, որ PC-Finance-ը չի կարող բացել docs.example.org էջը այս առավոտ, թեև գրասենյակի սեղանի վրա միացման լույսը նորմալ կերպով բլինկ է անում։",
+            "objective": "PC-Finance-ից docs.example.org-ին HTTP GET հարցում պետք է հաջողել։",
+            "hints": [
+                "Դիտեք, թե ինչպես PC-Finance-ից ստացված հարցումը հասնում է Router-Edge-ին և այնտեղ հանգում — այն երբեք չի փոխանցվում դեպի docs.example.org:",
+                "Router-Edge-ն չունի երթուղավորման ներդրում, որը համապատասխանում է docs.example.org-ի հասցեին, քանի որ այդ հոսթը իրականում կարգավորված է 203.0.113.0/24 բլոկից դուրս հասցեով:",
+                "docs.example.org-ում, 0 պորտի հասցեն սահմանեք 203.0.113.10 դիմակով 255.255.255.0, որպեսզի այն պատկանի Router-Edge-ի ենթացանցին:"
+            ],
+            "explanation": "Հոսթը պետք է օգտագործի այն հասցե, որը իրականում պատկանում է իր ռուտերի ինտերֆեյսի հետևում գտնվող ենթացանցին։ Այստեղ docs.example.org-ը վատ կարգավորվել էր հարևան /24-ի մեջ, այնպես որ Router-Edge-ն չուներ համապատասխան մար ուտ և կտրել է դեպի այն ամեն փաթեթ, ինչը հանգեցրեց հանդիպման ժամանակի սպառմանը:"
+        },
+        "is": {
+            "title": "Docs Síða Hlaðist Ekki",
+            "story": "Starfsmenn fjármáladeildar tilkynna að PC-Finance geti ekki opnað docs.example.org síðuna í morgun, þó að tengingaljósið á skrifstofuborðinu gangi stöðugt og vilji.",
+            "objective": "HTTP GET beiðni frá PC-Finance til docs.example.org verður að virka.",
+            "hints": [
+                "Fylgstu með beiðninni frá PC-Finance komast til Router-Edge og stoppa þar — hún er aldrei send áfram til docs.example.org:",
+                "Router-Edge er með enga beinitatölu sem passar við heimilisfang docs.example.org, þar sem sá hýsill er í raun stilltur á heimilisfang utan 203.0.113.0/24 blokkarinnar þar sem hann á að sitja.",
+                "Á docs.example.org skaltu stilla heimilisfang tengja 0 í 203.0.113.10 með masku 255.255.255.0 svo að það tilheyri Netinu á bak við Router-Edge:"
+            ],
+            "explanation": "Hýsill verður að nota heimilisfang sem tilheyrir raunverulega netunum á bak við rofasambandi hnetu síns. Hér var docs.example.org rangt stilltur inn í nærliggjandi /24, þannig að Router-Edge hafði ekkert samsvörun beina og fleypti hverjum pakka til þess, sem olli endalokasamninginum að stoppa."
+        },
+        "kk": {
+            "title": "Docs Сайты Ачылмайды",
+            "story": "Қаржы бөлімінің қызметтеріболсе ілінді, бұл таңертең PC-Finance docs.example.org беттесін ата алмайтындығын хабарлайды, дүрс өстінің шамы әдеттегідей жыпылықтап тұрады.",
+            "objective": "PC-Finance ішінен docs.example.org-ға HTTP GET сұранысы сәтті болуы керек.",
+            "hints": [
+                "PC-Finance ішінен шыққан сұранысты Router-Edge-ке жетіп, сонда сақталып қалғанын байқаңыз — ол ешқашан docs.example.org-ға жіберілмейді.",
+                "Router-Edge docs.example.org мекенжайына сәйкес келетін маршруттау жүргілігіне ие емес, себебі бұл хост іс жүзінде 203.0.113.0/24 блогының сыртындағы мекенжаймен конфигурацияланған.",
+                "docs.example.org ішінде 0 портының мекенжайын 203.0.113.10 мекенжайына маска 255.255.255.0 арқылы орнатыңыз, осылай ол Router-Edge ішектелген желіге қарасты болады:"
+            ],
+            "explanation": "Хост өзінің маршрутизаторының интерфейсінің артында орналасқан ішектелген желіге құйылған мекенжайды пайдалану керек. Мұнда docs.example.org қалдай-қалдай іргелес /24-ке конфигурацияланған болатын, сондықтан Router-Edge сәйкес маршрутқа ие болмаған және оған бағытталған әрбір пакетті сыйлақтамайтын, бұл сұрасудың уақыты бітулегеніне әкелген."
+        },
+        "km": {
+            "title": "គេហទំព័រឯកសារ មិនផ្ទុក",
+            "story": "បុគ្គលិកនៃផ្នែកហិរញ្ញវត្ថុ រាយការណ៍ថា PC-Finance មិនអាចបើក ទំព័រ docs.example.org នៅថ្ងៃពុធម្សិលមិញបានទេ ទោះបីជាពន្លឺតភ្ជាប់នៅលើតុការងារ ដងដែងបង្វិលឡើងវិញតាមធម្មតាក៏ដោយ។",
+            "objective": "ការស្នើសុំ HTTP GET ពី PC-Finance ដល់ docs.example.org ត្រូវតែបង្ហាញលទ្ធផល។",
+            "hints": [
+                "មើលការស្នើសុំពី PC-Finance ដែលឈានដល់ Router-Edge ហើយឈប់នៅទីនោះ — វាមិនដែលត្រូវបានលើកទឹកកូងទៅ docs.example.org ទេ:",
+                "Router-Edge មិនមាន ការចូលក្នុង តារាងនាំផ្លូវ ដែលត្រូវគ្នាទៅនឹងលិបងាននៃ docs.example.org ទេ ព្រោះម៉ាស៊ីនម៉ាទ្រីសនេះបង្កើតដោយប្រើលិបងាននៅខាងក្រៅប្លុក 203.0.113.0/24 ដែលវាគួរតែស្ថិតនៅ។",
+                "នៅលើ docs.example.org សូមកំណត់លិបងាននៃច្រក 0 ទៅ 203.0.113.10 ដោយប្រើ ការកំណត់ច្រក 255.255.255.0 ដែលវាស្ថិតក្នុង បណ្ដាញ នៃ Router-Edge:"
+            ],
+            "explanation": "ម៉ាស៊ីនម៉ាទ្រីសត្រូវតែប្រើលិបងាននៃលិបងាននៃលិបងាននឺងដែលស្ថិតក្នុង បណ្ដាញ នៅក្នុង ចលនាក្រោយនៃលិបងាន Router ដែលវាក្នុង។ នៅទីនេះ docs.example.org ត្រូវបានកំណត់ដាក់ខុសលក្ខណ៍ក្នុង /24 ដែលមានលក្ខណៈប្រឡាក់ប្រឡាក់ ដូច្នេះ Router-Edge មិនមាន ការចូលក្នុង តារាងនាំផ្លូវ ដែលស្របគ្នាទេ ហើយបានលុបក្ដាលកកនម្យាយនីមួយៗទៅវា ដែលបង្កើតបង្ហាញលើការលើកលែងពេលវេលានៃការស្នើសុំ។"
+        },
+        "kn": {
+            "title": "ಡಾಕ್ಸ್ ಸೈಟ್ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ",
+            "story": "ಇಂದು ಬೆಳಿಗ್ಗೆ PC-Finance ಡಾಕ್ಸ್ ಪೃಷ್ಠ docs.example.org ಅನ್ನು ತೆರೆಯಲು ಸಾಧ್ಯವಾಗುತ್ತಿಲ್ಲ ಎಂದು ಹಣಕಾಸು ಸಿಬ್ಬಂದಿ ವರದಿ ಮಾಡಿದ್ದಾರೆ. ಮೇಜಿನ ಮೇಲಿನ ಸಂಪರ್ಕ ದೀಪವು ಸಾಮಾನ್ಯವಾಗಿ ಮಿನುಗುತ್ತಿರುವುದನ್ನು ಹೊರತುಪಡಿಸಿ.",
+            "objective": "PC-Finance ನಿಂದ docs.example.org ಗೆ HTTP GET ಯನ್ನು ಯಶಸ್ವಿ ಮಾಡಿ.",
+            "hints": [
+                "PC-Finance ನಿಂದ ಬರುವ ವಿನಂತಿ Router-Edge ತನ್ನನ್ನು ತಲುಪುವುದನ್ನು ನೋಡಿ ಮತ್ತು ಅಲ್ಲಿ ನಿಂತುಕೊಳ್ಳುತ್ತದೆ — ಅದನ್ನು docs.example.org ಗೆ ಮುಂದಕ್ಕೆ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.",
+                "Router-Edge ಕ್ಕೆ docs.example.org ನ ವಿಳಾಸ ಹೊಂದಾಣಿಕೆಯಾಗುವ ರೂಟಿಂಗ್ ಟೇಬಲ್ ಪ್ರವೇಶ ನಾಪತ್ತೆಯಾಗಿದೆ, ಏಕೆಂದರೆ ಆ ಹೋಸ್ಟ್ ವಾಸ್ತವವಾಗಿ 203.0.113.0/24 ಬ್ಲಾಕ್ ಹೊರಗಿನ ವಿಳಾಸದೊಂದಿಗೆ ಸಂರೂಪಿತವಾಗಿದೆ.",
+                "docs.example.org ನಲ್ಲಿ, ಪೋರ್ಟ್ ಸಂಖ್ಯೆ 0 ನ ವಿಳಾಸವನ್ನು 203.0.113.10 ಕ್ಕೆ ಮಾಸ್ಕ್ 255.255.255.0 ನೊಂದಿಗೆ ಹೊಂದಿಸಿ ಇದರಿಂದ ಅದು Router-Edge ನ ಉಪನೆಟ್ ಅನ್ನು ಸೇರಿಕೊಳ್ಳುತ್ತದೆ."
+            ],
+            "explanation": "ಒಂದು ಹೋಸ್ಟ್ ಅದರ Router ಇಂಟರ್ಫೇಸ್ನ ಹಿಂದಿನ ಉಪನೆಟ್‌ಗೆ ಸಾಕಾಂಚೇ ಬರುವ ವಿಳಾಸವನ್ನು ಬಳಸಬೇಕು. ಇಲ್ಲಿ docs.example.org ಪಕ್ಕದ /24 ಕ್ಕೆ ತಪ್ಪಾಗಿ ಸಂರೂಪಿತವಾಗಿದ್ದುದರಿಂದ, Router-Edge ಕ್ಕೆ ಹೊಂದಾಣಿಕೆ ಮಾರ್ಗವಿಲ್ಲ ಮತ್ತು ಅದರತಿ ಪ್ರತಿಯೊಂದು ಪ್ಯಾಕೆಟ್ ಅನ್ನು ಬಿಸಾಡಿದೆ, ಇದು ಹ್ಯಾಂಡ್‌ಶೇಕ್ ಅನ್ನು ಸಮಯ ಮೀರಿ ಮಾಡಿದೆ."
+        },
+        "ky": {
+            "title": "Docs сайты жүктөлбөйт",
+            "story": "Каржы бөлүмүнүн кызматкерлери PC-Finance стол үстүндөгү туташтыруу чырагы нормалдуу жана жип түшүнүп тургандыгынан карабастан, бүгүн таңкы docs.example.org беттесин ача албаганын билдирген.",
+            "objective": "PC-Finance жагынан docs.example.org га HTTP GET кошконун ийгиликтүү кыл.",
+            "hints": [
+                "PC-Finance жагынан чыккан сурамнаманы Router-Edge де туруп калгандын көр — бул docs.example.org га ылдыйлай жөнөтүлбөйт.",
+                "Router-Edge де docs.example.org адресине дал келген маршруттоо жазуусу жок, анткени бул хост чындыгында 203.0.113.0/24 блокунан сыртына салынган адресте конфигурацияланган.",
+                "docs.example.org де, 0 портунун адресин 203.0.113.10 го Маска 255.255.255.0 менен коруп, ал Router-Edge нын жүргүнчүсүнө кирсин деп жөндөп."
+            ],
+            "explanation": "Хост сыналган маршруттоо таблицасын өзүнүн Router интерфейсинин артында чыныгы жүргүнчүсүнө дал келген адрес менен пайдалануусу керек. Бул жерде docs.example.org жанаша /24 га туура эмес конфигурациялангандыктан, Router-Edge де дал келген маршруту жок жана анын максатына ар бир пакетин таштап салды, бул чогуу чакташты убакыттан чыгып кетти."
+        },
+        "lo": {
+            "title": "ທີ່ຊເວັບສະຖານ Docs ບໍ່ສາມາດໂຫລດໄດ້",
+            "story": "ພະນັກງານ Finance ລາຍງານວ່າ PC-Finance ບໍ່ສາມາດເປີດໜ້າ docs.example.org ໃນຕອນເຊົ້າວັນນີ້ໄດ້, ເຖິງວ່າໝາກໄຟຕໍ່ໍ້ສາຍສະໝໍ່າສະໝັດຈະຖືກມອກບໍ່ໍ້.",
+            "objective": "ເຮັດໃຫ້ HTTP GET ຈາກ PC-Finance ກັບ docs.example.org ສຳເລັດ.",
+            "hints": [
+                "ເບິ່ງຄໍາຮ້ອງຂໍຈາກ PC-Finance ຮອດ Router-Edge ແລະຈຸກໃຈຢູ່ບໍ່ — ມັນບໍ່ຖືກສົ່ງຕໍ່ໃຫ້ docs.example.org.",
+                "Router-Edge ບໍ່ມີຕາຕະລາງເສັ້ນທາງທີ່ກົງກັບທີ່ຢູ່ຂອງ docs.example.org, ເນື່ອງຈາກວ່າໂຮສດັ່ງກ່າວໄດ້ຖືກຕັ້ງຄ່າດ້ວຍທີ່ຢູ່ທີ່ຢູ່ນອກຖັນ 203.0.113.0/24.",
+                "ໃນ docs.example.org, ຕັ້ງຄ່າທີ່ຢູ່ຂອງ ໝາຍເລກພອດ 0 ເປັນ 203.0.113.10 ທີ່ມີມາສ໌ 255.255.255.0 ເພື່ອໃຫ້ມັນຕໍ່ໃຈກັບ ເຄືອຂ່າຍຂອງ Router-Edge."
+            ],
+            "explanation": "ໂຮສຕ໋ອຍາດໃຊ້ທີ່ຢູ່ທີ່ຕົວຈິງແລ້ວເປັນສະມາຊິກຂອງຕໍ່ໃຈຢູ່ຫລັງຈາກ Router ສາຍສະໝໍ່າສະໝັດຂອງມັນ. ບ່ອນນີ້ docs.example.org ຖືກຕັ້ງຄ່າຜິດຕໍ່ໃຈຂ້າງຽບ /24, ດັ່ງນັ້ນ Router-Edge ບໍ່ມີເສັ້ນທາງທີ່ກົງກັບ ແລະລາງປະລາປາກໍ່ກາບໄປຫາມັນ, ເຮັດໃຫ້ຮຽບຕໍ່ໃຈ ທີ່ຢູ່ທີ່ຕົວຈິງແລ້ວ ທີ່ຕົວຈິງແລ້ວໂຫລດຊໍ້າກັບ."
+        },
+        "lt": {
+            "title": "Docs svetainė neįkelia",
+            "story": "Finansų skyrius pranešė, kad šiąnakt PC-Finance negali atidaryti docs.example.org puslapio, nors darbalaukio ryšio šviesa blyks normaliai.",
+            "objective": "Padaryk, kad HTTP GET iš PC-Finance į docs.example.org būtų sėkmingas.",
+            "hints": [
+                "Stebėk, kaip prašymas iš PC-Finance pasiekia Router-Edge ir ten sustoja — jis niekada nepersiųlimas į docs.example.org.",
+                "Router-Edge neturi maršrutų lentelės įrašo, kuris atitiktų docs.example.org adresą, nes tas serveris iš tikrųjų yra sukonfigūruotas adresu, kuris yra už 203.0.113.0/24 bloko ribų.",
+                "docs.example.org sistemoje nustatyk prievado 0 adresą į 203.0.113.10 su kaukę 255.255.255.0, kad jis priklausytų Router-Edge poligonui."
+            ],
+            "explanation": "Serveris turi naudoti adresą, kuris iš tikrųjų priklauso poligonui už savo Router sąsajos. Čia docs.example.org buvo neteisingai sukonfigūruota į šalia esančią /24, todėl Router-Edge neturėjo atitinkamo maršruto ir numetė kiekvieną paketą jam skirtą, todėl ryšio užmegzdinimas baigėsi laiko baigtu."
+        },
+        "lv": {
+            "title": "Docs vietne neizvēršas",
+            "story": "Finanšu darbinieki ziņo, ka PC-Finance šorīt nespēj atvērt docs.example.org lapu, lai arī galda savienojuma gaisma normalādi mirgo.",
+            "objective": "Padarīt, lai HTTP GET no PC-Finance uz docs.example.org būtu sekmīgs.",
+            "hints": [
+                "Vēro, kā pieprasījums no PC-Finance sasniedz Router-Edge un tur apstājas — tas nekad netiek nosūtīts tālāk uz docs.example.org.",
+                "Router-Edge nav maršrutēšanas tabulas ieraksta, kas atbilstu docs.example.org adresei, jo tas resursdators faktiski ir konfigurēts ar adresi, kas atrodas ārpus 203.0.113.0/24 bloka.",
+                "docs.example.org , iestatīt porta numura 0 adresi uz 203.0.113.10 ar masku 255.255.255.0, lai tas piederētu Router-Edge apakštīklam."
+            ],
+            "explanation": "Resursdatoram jāizmanto adrese, kas patiešām pieder apakštīklam aiz tā Router saskarnes. Šeit docs.example.org bija nepareizi konfigurēts blakus esošajā /24, tāpēc Router-Edge nebija atbilstoša maršruta un noraidīja katru paciņu uz to, izraisot savienojuma noregulēšanu."
+        },
+        "mk": {
+            "title": "Docs веб-место не ќе се вчитува",
+            "story": "Персоналот за финансии пријавува дека PC-Finance не може да го отвори docs.example.org страната оваа утро, иако светилката на врската на работната маса продолжува да светкав нормално.",
+            "objective": "Направи HTTP GET од PC-Finance до docs.example.org да успеше.",
+            "hints": [
+                "Следи како барањето од PC-Finance достига Router-Edge и застанува тука — никогаш не се пренесува понатаму до docs.example.org.",
+                "Router-Edge нема рутирачка ставка што одговара на адресата на docs.example.org, затоа што оној хост е всушност конфигуриран со адреса надвор од блокот 203.0.113.0/24 каде би требало да биде.",
+                "На docs.example.org, постави на портот 0 адреса 203.0.113.10 со маска 255.255.255.0 за да припаѓа на подмрежата на Router-Edge."
+            ],
+            "explanation": "Хостот мора да користи адреса која навистина припаѓа на подмрежата позади интерфејсот на неговиот Router. Овде docs.example.org беше погрешно конфигуриран во соседната /24, така што Router-Edge немаше совпадувачка рута и отфрли секој пакет кон него, што предизвика исклучување на врската."
+        },
+        "ml": {
+            "title": "ഡോക്‌സ് സൈറ്റ് ലോഡ് ചെയ്യില്ല",
+            "story": "PC-Finance-ന് ഈ പ്രഭാതത്തിൽ docs.example.org പേജ് തുറക്കാൻ കഴിയാത്തതായി Finance സ്റ്റാഫ് റിപ്പോർട്ട് ചെയ്യുന്നു, പക്ഷേ ഡെസ്കിലെ കണക്ഷൻ ലൈറ്റ് സാധാരണമായി ചിന്തിക്കുന്നത് തുടരുന്നു.",
+            "objective": "PC-Finance-ൽ നിന്നും docs.example.org-ലേക്കും HTTP GET വിജയിക്കാൻ ഫലം നൽകുക.",
+            "hints": [
+                "PC-Finance-ൽ നിന്നുള്ള അഭ്യർത്ഥന Router-Edge-ലെത്തി നിർത്തി ഇരിക്കുന്നത് കാണുക — അത് docs.example.org-ലേക്കുള്ള കൂടുതൽ പ്രവർത്തനത്തിന് കൈമാറ്റം ചെയ്യപ്പെടുന്നില്ല.",
+                "Router-Edge-ന് docs.example.org-ന്റെ വിലാസവുമായി പൊരുത്തപ്പെടുന്ന റൂട്ടിംഗ് എൻട്രി ഇല്ല, കാരണം ആ ഹോസ്റ്റ് 203.0.113.0/24 ബ്ലോക്കിന് പുറത്തുള്ള വിലാസം കോൺഫിഗർ ചെയ്‌തിരിക്കുന്നു.",
+                "docs.example.org-ൽ, പോർട്ട് 0-നെ 203.0.113.10 വിലാസം കോൺഫിഗർ ചെയ്യുക മാസ്ക് 255.255.255.0 ഉപയോഗിച്ച് അത് Router-Edge-ന്റെ നെറ്റ്‌വർക്കിന് ബന്ധപ്പെടുത്താൻ."
+            ],
+            "explanation": "ഒരു ഹോസ്റ്റ് അതിന്റെ Router-ന്റെ ഇന്ററফേസിന് പിന്നിലെ നെറ്റ്‌വർക്കിൽ പെടുന്ന വിലാസം ഉപയോഗിക്കണം. ഇവിടെ docs.example.org അയൽ /24-ൽ തെറ്റായി കോൺഫിഗർ ചെയ്യപ്പെട്ടതിനാൽ, Router-Edge-ന് പൊരുത്തപ്പെടുന്ന റൂട്ട് ഇല്ലായിരുന്നു എന്നതിനാൽ അതിലേക്കുള്ള എല്ലാ പാക്കറ്റും പതിച്ച്, കണക്ഷൻ സമയം അവസാനിപ്പിച്ചു."
+        },
+        "mn": {
+            "title": "Docs Сайт ачагдахгүй байна",
+            "story": "Санхүү албаны ажилтнууд PC-Finance сайтаас docs.example.org хуудсыг энэ өглөө нээж чадаагүйг мэдээлэхэд, гэхдээ ширээний холболтын гэрэл хэвийн байдлаар аталж байна.",
+            "objective": "PC-Finance-ээс docs.example.org хүрэх HTTP GET амжилттай болгох.",
+            "hints": [
+                "PC-Finance-ээс ирж буй хүсэлт Router-Edge дээр дуусч байгааг ажигла — энэ нь docs.example.org руу дараа нь илгээгдээгүй байна.",
+                "Router-Edge-д docs.example.org-ын хаягтай тохирох чиглүүлэлтийн бичлэг байхгүй, учир нь тэр хост нь 203.0.113.0/24 блокийн гадна байршуулсан хаяг дээр сохиулагдсан байна.",
+                "docs.example.org дээр портын 0-д 203.0.113.10 хаягыг маск 255.255.255.0 дээр тохируулж Router-Edge-ийн дэд сүлжээнд харьяаллаа."
+            ],
+            "explanation": "Хост нь түүний Router-ийн интерфейсийн ард байгаа дэд сүлжээнд харьяалагдах хаягыг ашиглах ёстой. Энд docs.example.org хөршүүлсэн /24-т буруу тохируулагдсан тул Router-Edge-д тохирох маршрут байхгүй байсан тул түүнд ирж буй бүх пакет унавссан бөгөөд холболтын хугацаа дуусчээ."
+        },
+        "mr": {
+            "title": "Docs साइट लोड होणार नाही",
+            "story": "Finance स्टाफने अहवाल दिला की PC-Finance आज सकाळी docs.example.org पृष्ठ उघडू शकत नाही, जरी डेस्कवरील कनेक्शन लाइट सामान्यपणे ब्लिंक करत आहे.",
+            "objective": "PC-Finance पासून docs.example.org पर्यंत HTTP GET यशस्वी करा.",
+            "hints": [
+                "PC-Finance पासून येणारी विनंती Router-Edge वर पोहोचते आणि तिथे थांबते — ती कधीही docs.example.org पर्यंत पुढे पाठवली जात नाही.",
+                "Router-Edge कडे docs.example.org च्या पत्त्याशी जुळणारी रूटिंग एंट्री नाही, कारण ती होस्ट वास्तविक 203.0.113.0/24 ब्लॉकच्या बाहेर असलेल्या पत्त्याने कॉन्फिगर केली गेली आहे.",
+                "docs.example.org वर, पोर्ट 0 वर पत्ता 203.0.113.10 सेट करा मास्क 255.255.255.0 सह जेणेकरून ते Router-Edge च्या सबनेटचे हिस्सा असेल."
+            ],
+            "explanation": "होस्टला त्याच्या Router च्या इंटरफेसच्या मागे असलेल्या सबनेटचे वास्तविक पत्ता वापरणे आवश्यक आहे. येथे docs.example.org शेजारच्या /24 मध्ये गलत कॉन्फिगर केले गेले, म्हणून Router-Edge कडे कोणतीही जुळणारी मार्ग नव्हती आणि त्याच्या दिशेने प्रत्येक पॅकेट टाकून दिली गई, ज्यामुळे हँडशेक टाइमआउट झाली."
+        },
+        "ms": {
+            "title": "Tapak Docs Tidak Akan Dimuatkan",
+            "story": "Kakitangan Kewangan melaporkan bahawa PC-Finance tidak dapat membuka halaman docs.example.org pagi ini, walaupun lampu sambungan di meja terus berkelip dengan normal.",
+            "objective": "Buat HTTP GET daripada PC-Finance ke docs.example.org berjaya.",
+            "hints": [
+                "Tonton permintaan daripada PC-Finance sampai ke Router-Edge dan terhenti di sana — ia tidak pernah dimajukan ke docs.example.org.",
+                "Router-Edge tidak mempunyai entri penghalaan yang sepadan dengan alamat docs.example.org, kerana hos tersebut sebenarnya dikonfigurasi dengan alamat di luar blok 203.0.113.0/24 yang sepatutnya.",
+                "Pada docs.example.org, tetapkan alamat port 0 ke 203.0.113.10 dengan topeng 255.255.255.0 supaya ia termasuk dalam subrangkaian Router-Edge."
+            ],
+            "explanation": "Hos mesti menggunakan alamat yang benar-benar tergolong dalam subrangkaian di belakang antara muka Router. Di sini docs.example.org telah dikonfigurasi dengan salah ke tetangga /24, jadi Router-Edge tidak mempunyai laluan yang sepadan dan membuang setiap paket ke arahnya, menyebabkan jabat tangan tamat masa."
+        },
+        "my": {
+            "title": "ឯកសារ គេហទំព័រ មិន​ផ្ទុក",
+            "story": "ឯកសារ គេហទំព័រ មិន​ផ្ទុក គឺ​បង្កើត​ដោយ​ក្រុម​ការិយ ហិរញ្ញវត្ថុ ដែល​ចង្អុល​បង្ហាញ​ថា PC-Finance មិន​អាច​បើក​ទំព័រ docs.example.org ក្នុង​ព្រឹក​នេះ​បាន​ទេ ទោះ​បី​ជា​ពន្លឺ​ភ្ជាប់​ប្រព័ន្ធ​នៅ​ម៉ាស៊ីនតុ​ត្រូវ​ប្រញ័ច​យោល​ដោយ​ធម្មតា​ក៏ដោយ",
+            "objective": "ធានា HTTP GET ពី PC-Finance ទៅ docs.example.org ដំណើរ​ការ​ដោយ​សម្រេច។",
+            "hints": [
+                "មើល​ការស្នើ​ពី PC-Finance ឈានដល់ Router-Edge ហើយ​ឈប់​នៅទីនោះ — វា​មិន​ដែល​ត្រូវ​ផ្ញើ​ទៅ docs.example.org",
+                "Router-Edge គ្មាន​ធាតុ​경로ដែល​ផ្គូផ្គង​អាសយដ្ឋាន docs.example.org ទេ ពីព្រោះ​ម៉ាស៊ីនម្ចាស់ប្រាក់ដែល​មាន​អាសយដ្ឋាន​នៅ​ក្រៅ​ប្លុក 203.0.113.0/24 ដែល​វា​គឺ​មាន​ទីតាំង​នៅ​ក្នុង",
+                "នៅលើ docs.example.org សូម​កំណត់​អាសយដ្ឋាន​ port 0 ទៅ 203.0.113.10 ដែលមាន mask 255.255.255.0 ដូច្នេះ​វា​ស្ថិត​នៅ​ក្នុង subnet របស់ Router-Edge"
+            ],
+            "explanation": "ម៉ាស៊ីនម្ចាស់ប្រាក់ត្រូវ​ប្រើ​អាសយដ្ឋាន​ដែល​ពិតប្រាកដ​ថា​ស្ថិត​នៅ​ក្នុង subnet នៅ​ក្រោយ interface របស់ router របស់វា។ នៅទីនេះ docs.example.org ត្រូវ​បាន​កំណត់​ដោយ​មិន​ត្រឹម​ត្រូវ​ទៅ neighboring /24 ដូច្នេះ Router-Edge មិន​មាន​ route ដែល​ផ្គូផ្គង​ទេ ហើយ​បាន​ដម្លាក់​ packet សម្រាប់​វា​ដែល​បង្កើត​ឱ្យ​ការ​ចាប់ដៃ​មាន​រយៈពេល​អស់"
+        },
+        "ne": {
+            "title": "डकुमेन्ट साइट लोड हुन सक्दैन",
+            "story": "वित्तीय कर्मचारीहरूले रिपोर्ट गरेका छन् कि PC-Finance आज बिहान docs.example.org पृष्ठ खोल्न सक्दैन, यद्यपि डेस्कमा कनेक्शन बत्ती सामान्य रूपमा ब्लिङ्क गरिरहेको छ।",
+            "objective": "PC-Finance बाट docs.example.org को लागि HTTP GET सफल गराउनुहोस्।",
+            "hints": [
+                "PC-Finance बाट अनुरोध Router-Edge मा पुग्न हेर्नुहोस् र त्यहाँ रोकिन्छ — यो कहिले पनि docs.example.org मा अगाडि पठाइने छैन।",
+                "Router-Edge सँग docs.example.org को पते फिट गर्ने कुनै राउटिङ तालिका प्रविष्टि छैन, किनकि त्यो होस्ट वास्तवमा 203.0.113.0/24 ब्लकको बाहिरको पते सहित कन्फिगर गरिएको छ जसमा यो बस्नु पर्छ।",
+                "docs.example.org मा, port 0 को पते 203.0.113.10 मा मास्क 255.255.255.0 सहित सेट गर्नुहोस् ताकि यो Router-Edge को सबनेट मा रहोस्।"
+            ],
+            "explanation": "होस्टले एक पते प्रयोग गर्नुपर्छ जो वास्तवमा यसको राउटरको इन्टरफेसको पछाडि रहेको सबनेटमा सम्बन्धित छ। यहाँ docs.example.org को गलत कन्फिगरेसन गाउँ /24 मा गरिएको थियो, त्यसैले Router-Edge सँग कुनै फिट हुने राउट छैन र यसको लागि प्रत्येक प्याकेट फेलिदिएको छ, जसले ह्यान्डशेक समय समाप्त हुन कारण दिएको छ।"
+        },
+        "nl": {
+            "title": "Docs-site wordt niet geladen",
+            "story": "Personeelsleden van Financiën melden dat PC-Finance vandaag ochtend de pagina docs.example.org niet kan openen, hoewel het verbindingslampje op het bureau normaal blijft knipperen.",
+            "objective": "Zorg dat een HTTP GET van PC-Finance naar docs.example.org slaagt.",
+            "hints": [
+                "Bekijk hoe het verzoek van PC-Finance Router-Edge bereikt en daar vastloopt — het wordt nooit doorgestuurd naar docs.example.org.",
+                "Router-Edge heeft geen routeringstabelvermelding die overeenkomt met het adres van docs.example.org, omdat die host feitelijk is geconfigureerd met een adres buiten het 203.0.113.0/24-blok waar het in hoort.",
+                "Stel op docs.example.org het adres van poort 0 in op 203.0.113.10 met masker 255.255.255.0 zodat het tot het subnet van Router-Edge behoort."
+            ],
+            "explanation": "Een host moet een adres gebruiken dat werkelijk tot het subnet achter de interface van zijn router behoort. Hier was docs.example.org per ongeluk in een naburig /24-blok geconfigureerd, dus Router-Edge had geen overeenkomstige route en heeft elk pakket naar toe weggegooid, waardoor de handshake een time-out kreeg."
+        },
+        "no": {
+            "title": "Docs-nettsted lastes ikke",
+            "story": "Finansialpersonell rapporterer at PC-Finance ikke kan åpne docs.example.org-siden i morges, selv om tilkoblingslyset på skrivebordet blinker normalt.",
+            "objective": "Få en HTTP GET fra PC-Finance til docs.example.org til å lykkes.",
+            "hints": [
+                "Se hvordan forespørselen fra PC-Finance når Router-Edge og stopper der — den sendes aldri videre til docs.example.org.",
+                "Router-Edge har ingen rutingtabelloppføring som samsvarer med adressen til docs.example.org, fordi verten faktisk er konfigurert med en adresse utenfor 203.0.113.0/24-blokken den skal være i.",
+                "Sett adressen til port 0 på docs.example.org til 203.0.113.10 med maske 255.255.255.0 slik at den tilhører Router-Edges subnett."
+            ],
+            "explanation": "En vert må bruke en adresse som faktisk tilhører subnettet bak ruteingressens grensesnitt. Her var docs.example.org feilkonfigurert til en nærliggende /24, så Router-Edge hadde ingen samsvarende rute og droppet hver pakke mot den, noe som forårsaket at håndtrykket løp ut."
+        },
+        "or": {
+            "title": "ଡକୁମେଣ୍ଟ ସାଇଟ୍ ଲୋଡ ହୁଏ ନାହିଁ",
+            "story": "ଆର୍ଥିକ କର୍ମଚାରୀମାନେ ରିପୋର୍ଟ କରିଛନ୍ତି ଯେ PC-Finance ଆଜ ସକାଳରେ docs.example.org ପୃଷ୍ଠଟି ଖୋଲିପାରିବ ନାହିଁ, ଯଦିଓ ଡେସ୍କରେ ଥିବା ସଂଯୋଗ ଆଲୋ ସାଧାରଣ ଭାବେ ଝଲକୁ ଉଠୁଛି।",
+            "objective": "PC-Finance ରୁ docs.example.org ମୋ HTTP GET ସଫଳ କରନ୍ତୁ।",
+            "hints": [
+                "PC-Finance ରୁ ଅନୁରୋଧ Router-Edge ରେ ପହଞ୍ଚୁ ଏବଂ ସେଠାରେ ଅଟୁକ ଦେଖନ୍ତୁ — ଏହା କଦାପି docs.example.org ମୋ ଅଗ୍ରସଂକ୍ରାନ୍ତ ଦିଆ ଯାଇନି।",
+                "Router-Edge ରେ docs.example.org ର ଠିକଣାଟି ମେଳ ଖାଉଥିବା କୌଣସି ରାଉଟିଂ ଟେବୁଲ ନିବେଶ ନାହିଁ, କାରଣ ସେହି ହୋସ୍ଟ ବାସ୍ତବରେ 203.0.113.0/24 ବ୍ଲକ ବାହାରେ ଏକ ଠିକଣା ସହିତ ନିର୍ମିତ ଯେଖାନେ ଏହା ରହିବା ଉଚିତ।",
+                "docs.example.org ରେ, port 0 ର ଠିକଣାକୁ ମାସ୍କ 255.255.255.0 ସହିତ 203.0.113.10 ରେ ସେଟ୍ କରନ୍ତୁ ଯାହା ଏହା Router-Edge ର ସବନେଟ୍ ରେ ରହେ।"
+            ],
+            "explanation": "ଏକ ହୋସ୍ଟ ଏକ ଠିକଣା ବ୍ୟବହାର କରିବା ଆବଶ୍ୟକ ଯାହା ବାସ୍ତବରେ ଏହାର ରାଉଟରର ଇଣ୍ଟରଫେସ ମୋ ପଛନେ ଥିବା ସବନେଟ୍ ରେ ଅଂଶୀଦାର। ଏଠାରେ docs.example.org ଏକ ପାଖାପାଖି /24 ରେ ଗଳାପୋଷ ନିର୍ମିତ ଥିଲା, ତେଣୁ Router-Edge ର କୌଣସି ମେଳ ଖାଉଥିବା ରୁଟ୍ ନଥିଲା ଏବଂ ଏହା ଆଡେ ପ୍ରତିଟି ପ୍ୟାକେଟ୍ ଛାଡି ଦେଇଥିଲା, ଯାହା ହ୍যାଣ୍ଡଶେକକୁ ସମୟ ସଲିଲିଥିଲା।"
+        },
+        "pa": {
+            "title": "ਡੋਕ ਸਾਈਟ ਲੋਡ ਨਹੀਂ ਹੋਗੀ",
+            "story": "ਫਾਈਨੰਸ ਸਟਾਫ ਨੂੰ ਰਿਪੋਰਟ ਹੈ ਕਿ PC-Finance ਅੱਜ ਸਵੇਰੇ docs.example.org ਪੰਨਾ ਖੋਲ ਨਹੀਂ ਸਕ ਸਕਦਾ, ਭਾਵੇਂ ਡੇਸਕ 'ਤੇ ਕਨੈਕਸ਼ਨ ਲਾਈਟ ਆਮ ਤਰ੍ਹਾਂ ਝਲਮਲਾ ਰਹੀ ਹੈ।",
+            "objective": "PC-Finance ਤੋਂ docs.example.org ਤੱਕ HTTP GET ਸਫਲ ਕਰੋ।",
+            "hints": [
+                "ਦੇਖੋ ਕਿ PC-Finance ਤੋਂ ਬੇਨਤੀ Router-Edge ਤੱਕ ਪਹੁੰਚਦੀ ਹੈ ਅਤੇ ਉੱਥੇ ਠੀਕ ਹੋ ਜਾਂਦੀ ਹੈ — ਇਹ docs.example.org ਨੂੰ ਅੱਗੇ ਭੇਜੀ ਨਹੀਂ ਜਾਂਦੀ।",
+                "Router-Edge ਕੋਲ ਕੋਈ ਰੂਟਿੰਗ ਐਂਟਰੀ ਨਹੀਂ ਹੈ ਜੋ docs.example.org ਦੇ ਐਡਰੈਸ ਨਾਲ ਮੇਲ ਖਾਵੇ, ਕਿਉਂਕਿ ਉਹ ਹੋਸਟ ਅਸਲ ਵਿੱਚ 203.0.113.0/24 ਬਲਾਕ ਦੇ ਬਾਹਰ ਐਡਰੈਸ ਨਾਲ ਸੰਰਚਿਤ ਹੈ।",
+                "docs.example.org ਉੱਤੇ, ਪੋਰਟ 0 ਦੇ ਐਡਰੈਸ ਨੂੰ 203.0.113.10 ਮਾਸਕ 255.255.255.0 ਨਾਲ ਸੈਟ ਕਰੋ ਤਾਂ ਜੋ ਇਹ Router-Edge ਦੀ ਸਬਨੈੱਟ ਵਿੱਚ ਆਵੇ।"
+            ],
+            "explanation": "ਇੱਕ ਹੋਸਟ ਇੱਕ ਐਡਰੈਸ ਵਰਤਣਾ ਚਾਹੀਦਾ ਹੈ ਜੋ ਅਸਲ ਵਿੱਚ ਅਸ਼ੋਕ ਰਾਉਟਰ ਇੰਟਰਫੇਸ ਦੇ ਪਿੱਛੇ ਸਬਨੈੱਟ ਨਾਲ ਸੰਬੰਧਿਤ ਹੋ। ਇਥੇ docs.example.org ਗਲਤ ਤਰਾਂ ਅਗਲੇ /24 ਵਿੱਚ ਸੰਰਚਿਤ ਸੀ, ਇਸ ਲਈ Router-Edge ਕੋਲ ਕੋਈ ਮੇਲ ਖਾਣ ਵਾਲਾ ਰੂਟ ਨਹੀਂ ਸੀ ਅਤੇ ਇਸ ਵੱਲ ਹਰ ਪੈਕੇਟ ਨੂੰ ਸੁੱਟ ਦਿੱਤਾ, ਜਿਸ ਨਾਲ ਹ্যান্ডਸ਼ੇਕ ਟਾਈਮ ਆਊਟ ਹੋ ਗਿਆ।"
+        },
+        "pl": {
+            "title": "Strona Docs się nie ładuje",
+            "story": "Pracownicy finansów zgłaszają, że PC-Finance nie otwiera strony docs.example.org dzisiaj rano, mimo że lampka połączenia na biurku blinks normalnie.",
+            "objective": "Doprowadź HTTP GET z PC-Finance do docs.example.org do powodzenia.",
+            "hints": [
+                "Obserwuj żądanie z PC-Finance dociera do Router-Edge i tam staje — nigdy nie zostaje przekazane dalej do docs.example.org.",
+                "Router-Edge nie ma wpisu routingu pasującego do adresu docs.example.org, ponieważ host ten jest faktycznie skonfigurowany z adresem spoza bloku 203.0.113.0/24, w którym powinien się znajdować.",
+                "Na docs.example.org ustaw adres portu 0 na 203.0.113.10 z maską 255.255.255.0, aby należał do podsieci Router-Edge."
+            ],
+            "explanation": "Host musi używać adresu, który faktycznie należy do podsieci za interfejsem routera. Tutaj docs.example.org był błędnie skonfigurowany w sąsiednim /24, dlatego Router-Edge nie miał pasującej trasy i porzucał każdy pakiet do niego, powodując timeout uścisku dłoni."
+        },
+        "pt-PT": {
+            "title": "Site de Docs não carrega",
+            "story": "A equipa de Finanças relata que PC-Finance não consegue abrir a página docs.example.org esta manhã, apesar da luz de conexão na secretária piscar normalmente.",
+            "objective": "Fazer um HTTP GET de PC-Finance para docs.example.org com sucesso.",
+            "hints": [
+                "Veja o pedido do PC-Finance chegar ao Router-Edge e parar ali — nunca é encaminhado para docs.example.org.",
+                "O Router-Edge não tem nenhuma entrada de encaminhamento que corresponda ao endereço de docs.example.org, porque esse anfitrião está configurado com um endereço fora do bloco 203.0.113.0/24 onde deveria estar.",
+                "No docs.example.org, defina o endereço da porta 0 como 203.0.113.10 com máscara 255.255.255.0 para que pertença à sub-rede do Router-Edge."
+            ],
+            "explanation": "Um anfitrião deve usar um endereço que realmente pertença à sub-rede atrás da interface do seu Router. Aqui docs.example.org foi configurado incorretamente numa /24 vizinha, portanto o Router-Edge não tinha nenhuma rota correspondente e descartou todos os pacotes para ele, causando um timeout da negociação."
+        },
+        "rm": {
+            "title": "Docs-Website na funcziuna",
+            "story": "Collaboraders da la finanzza rapporteschan che PC-Finance na po avrir la pagina docs.example.org oz matg, malgrà che la lampada da connex al bivaun tremola normalmain.",
+            "objective": "Facha ina HTTP GET da PC-Finance a docs.example.org reussir.",
+            "hints": [
+                "Observa che la dumanda da PC-Finance arriva a Router-Edge e s'arrestescha là — ella na vegn mai tramessa avant a docs.example.org.",
+                "Router-Edge n'ha nagin entschatta da routing che's correspundescha cun l'adressa da docs.example.org, perquai che tquel host es confegurà cun ina adressa ord dal blat 203.0.113.0/24 nua che el duess stanza.",
+                "Sin docs.example.org, configura l'adressa dal port 0 sin 203.0.113.10 cun mascra 255.255.255.0 cun che ella apartegna al subnet da Router-Edge."
+            ],
+            "explanation": "Ina host sto utilizzar ina adressa che apartegna propi al subnet datera da l'interfacha dal sia Router. Qua es docs.example.org sbagliadi configurà en ina /24 vischina, perquai che Router-Edge n'ha nagin percurs che's correspundescha e derita tuts ils packets a dir, lura che la negoziziun tuts aut."
+        },
+        "ro": {
+            "title": "Site-ul Docs nu se încarcă",
+            "story": "Personalul Finanțelor raportează că PC-Finance nu poate deschide pagina docs.example.org în această dimineață, chiar dacă luminita de conexiune de pe birou pâlpâie în mod normal.",
+            "objective": "Faceți un HTTP GET de la PC-Finance la docs.example.org reușit.",
+            "hints": [
+                "Observați cum cererea de la PC-Finance ajunge la Router-Edge și se oprește acolo — nu este niciodată retransmisă către docs.example.org.",
+                "Router-Edge nu are nicio intrare de rutare care să corespundă cu adresa docs.example.org, deoarece gazdă aceasta este configurată cu o adresă în afara blocului 203.0.113.0/24 unde ar trebui să se afle.",
+                "Pe docs.example.org, setați adresa portului 0 la 203.0.113.10 cu mască 255.255.255.0, astfel încât să aparțină sub-rețelei Router-Edge."
+            ],
+            "explanation": "O gazdă trebuie să utilizeze o adresă care să aparțină de fapt sub-rețelei din spatele interfeței routerului. Aici docs.example.org a fost configurat incorect în /24 vecin, deci Router-Edge nu avea nicio rută corespunzătoare și a aruncat fiecare pachet către el, ceea ce a causit timeout-ul negocierii."
+        },
+        "si": {
+            "title": "Docs වෙබ් අඩවිය පූරණය නොවේ",
+            "story": "මෙම උදෑසරේ PC-Finance විසින් docs.example.org පිටුව විවෘත කළ නොහැක බව මූල්‍ය කාර්මිකයින් වාර්තා කර ඇත, නමුත් ඩෙස්ක් ላෙ සම්බන්ධතා ආලෝකය සාමාන්‍යයෙන් ඉසිලිකරමින් පවතී.",
+            "objective": "PC-Finance වලින් docs.example.org වෙත HTTP GET සාර්థක කරන්න.",
+            "hints": [
+                "PC-Finance වලින් ඉල්ලීම Router-Edge ට ළඟා වී එහි නතර වන්න බලන්න — එය docs.example.org වෙත ඉදිරියට යවනු ලැබුවේ නැත.",
+                "Router-Edge හි docs.example.org ගේ ලිපිනස と ගැලපෙන රවුටින් ප්‍රවේශ නොවේ, එය සිට 203.0.113.0/24 ගොඩනැගිල්ල තුළ සිටිය යුතු ලිපිනසකින් පිටත වින්‍යාස කර ඇති බැවිනි.",
+                "docs.example.org තුළ, පෝට් 0 ගේ ලිපිනස 203.0.113.10 කට සකසන්න, මාස්ක් 255.255.255.0 සহිතව එය Router-Edge ගේ සබ්නෙට්ටට අයිති වේ."
+            ],
+            "explanation": "ධාරකයෙක් එහි දర් සබ්නෙට්ටට අයිති ලිපිනසක් භාවිත කළ යුතුය. මෙහි docs.example.org අසම්මතව පිටුවෙන /24 වලට වින්‍යාස කර ඇති බැවින් Router-Edge හි ගැලපෙන මාර්ගයක් නොවේ, එබැවින් එය එක එක පඩුවම එය දෙසට බාධා කර, අත්‍යවසාන කල පිටසින් ඉතිරි කර ඇත."
+        },
+        "sk": {
+            "title": "Web Docs sa nenačíta",
+            "story": "Finančný personál hlási, že PC-Finance nemôže dnes ráno otvoriť stránku docs.example.org, aj keď je kontrolka pripojenia na stôl normálne bliká.",
+            "objective": "Urobiť HTTP GET z PC-Finance na docs.example.org úspešný.",
+            "hints": [
+                "Sledujte, ako sa požiadavka z PC-Finance dostane na Router-Edge a tam sa zastaví — nikdy sa neprepošle ďalej na docs.example.org.",
+                "Router-Edge nemá položku Smerovacia tabuľka, ktorá by zodpovedala adrese docs.example.org, pretože tento hostiteľ je nakonfigurovaný s adresou mimo bloku 203.0.113.0/24, kde by mal byť.",
+                "Na docs.example.org nastavte adresu Portu 0 na 203.0.113.10 s Maskou 255.255.255.0, aby patrila do podsietě Router-Edge."
+            ],
+            "explanation": "Hostiteľ musí používať adresu, ktorá skutočne patrí do podsietě za rozhraniem svojho smerovača. Tu bol docs.example.org chybne nakonfigurovaný do susedného /24, takže Router-Edge nemal žiadnu zodpovedajúcu cestu a vyradil každý paket smerovaný k nemu, čo spôsobilo vypršanie časového limitu handshake."
+        },
+        "sl": {
+            "title": "Docs spletno mesto se ne naloži",
+            "story": "Finančni delavci poročajo, da PC-Finance letos zjutraj ne more odpreti strani docs.example.org, čeprav se luč povezave na mizi normalno utriplje.",
+            "objective": "Naredite HTTP GET z PC-Finance na docs.example.org uspešen.",
+            "hints": [
+                "Opazujte, kako se zahtevek iz PC-Finance dostavi na Router-Edge in se tam ustavi — nikoli se ne prosledi naprej na docs.example.org.",
+                "Router-Edge nima Usmerjevalne tabele, ki bi ustrezala naslovu docs.example.org, ker je ta gostitelj dejansko nastavljen z naslovom izven bloka 203.0.113.0/24, v katerega bi moral spada.",
+                "Na docs.example.org nastavite naslov Vrati 0 na 203.0.113.10 z Masko 255.255.255.0, da sodi v podomrežje Router-Edge."
+            ],
+            "explanation": "Gostitelj mora uporabljati naslov, ki res sodi v podomrežje za vmesnikom svojega usmerjevalnika. Tu je bil docs.example.org napačno konfiguriran v sosednji /24, zato Router-Edge ni imel ustrezne poti in je vsak paket vrgel proč, kar je povzročilo časovno prekoračitev rokovanja."
+        },
+        "sq": {
+            "title": "Siti Docs nuk ngarkohet",
+            "story": "Personi i financës raporton se PC-Finance nuk mund të hape faqen docs.example.org këtë mëngjes, edhe pse drita e lidhjes në tavolë valos normalisht.",
+            "objective": "Bëj një HTTP GET nga PC-Finance në docs.example.org të ketë sukses.",
+            "hints": [
+                "Shiko se si kërkesa nga PC-Finance arrin në Router-Edge dhe ndalon atje — asnjëherë nuk përpiqet të dërgohet para në docs.example.org.",
+                "Router-Edge nuk ka një hyrje Tabela e rrugëzimit që përputhet me adresën e docs.example.org, sepse ky host është konfiguruar me një adresë jashtë bllokut 203.0.113.0/24 ku duhet të qëndrojë.",
+                "Në docs.example.org, vendos adresën e portit 0 në 203.0.113.10 me Maskë 255.255.255.0 në mënyrë që të përkasin në nënrrjetin e Router-Edge."
+            ],
+            "explanation": "Një host duhet të përdorë një adresë që vërtet i përket nënrrjetit pas ndërfaqes të routerit të tij. Këtu docs.example.org ishte gabim konfiguruar në një /24 fqinjë, kështu që Router-Edge nuk kishte një rrugë përputhëse dhe bllokoi çdo paketë drejt tij, duke shkaktuar përplasje të kalojë kohën."
+        },
+        "sr": {
+            "title": "Docs сајт се не учитава",
+            "story": "Финансијски особље извештава да PC-Finance не може отворити страну docs.example.org овог јутра, иако светло за повезивање на столу нормално тrepti.",
+            "objective": "Направити HTTP GET са PC-Finance на docs.example.org успешан.",
+            "hints": [
+                "Гледајте захтев од PC-Finance стигне на Router-Edge и ту се заустави — никада се не проследи даље на docs.example.org.",
+                "Router-Edge нема уноса Табела рутирања која одговара адреси docs.example.org, јер је тај хост заправо конфигуриран са адресом изван блока 203.0.113.0/24 где би требало бити.",
+                "На docs.example.org, поставите адресу Подешавања портова 0 на 203.0.113.10 са Маском 255.255.255.0 како би припадала подмрежи Router-Edge."
+            ],
+            "explanation": "Хост мора користити адресу која заиста припада подмрежи иза интерфејса његовог рутера. Овде је docs.example.org пречо конфигуриран у суседни /24, тако да Router-Edge није имао одговарајућу руту и бросио је сваки пакет према њему, узрокујући да рукование истекло."
+        },
+        "sv": {
+            "title": "Docs-webbplats läses inte in",
+            "story": "Finanspersonalen rapporterar att PC-Finance inte kan öppna sidan docs.example.org i morse, trots att anslutningsindikatorn på skrivbordet blinkar normalt.",
+            "objective": "Få ett HTTP GET från PC-Finance till docs.example.org att fungera.",
+            "hints": [
+                "Observera att förfrågan från PC-Finance når Router-Edge och stoppas där — den vidarebefordras aldrig till docs.example.org.",
+                "Router-Edge har ingen routingpost som matchar docs.example.orgs adress, eftersom denna värd faktiskt är konfigurerad med en adress utanför 203.0.113.0/24-blocket där den ska sitta.",
+                "På docs.example.org ställer du in portnummer 0:s adress till 203.0.113.10 med mask 255.255.255.0 så att den tillhör Router-Edge-undernätet."
+            ],
+            "explanation": "En värd måste använda en adress som faktiskt tillhör undernätet bakom routerns gränssnitt. Här var docs.example.org felkonfigurerad till ett närliggande /24, så Router-Edge hade ingen matchande route och släppte varje paket mot den, vilket orsakade att handskakningen gjorde timeout."
+        },
+        "sw": {
+            "title": "Tovuti ya Docs Haifiki",
+            "story": "Wafanyakazi wa fedha wanaripoti kwamba PC-Finance haiwezi kufungua ukurasa docs.example.org asubuhi hii, hata ingawa taa ya unganisho kwenye meza inaendelea kubipbip kwa kawaida.",
+            "objective": "Fanya HTTP GET kutoka PC-Finance kwenda docs.example.org ifanikiwe.",
+            "hints": [
+                "Angalia ombi kutoka PC-Finance kufikie Router-Edge na kusimama hapo — haijawahi kuonekana kuendelezwa kwenda docs.example.org.",
+                "Router-Edge haina ingizo la uelekezaji linalolingana na anwani ya docs.example.org, kwa sababu hafaa hii kwa kweli imeunganishwa na anwani nje ya kizuizi 203.0.113.0/24 ambapo inapaswa kuwa.",
+                "Kwenye docs.example.org, weka anwani ya nambari ya port 0 kuwa 203.0.113.10 na mipango 255.255.255.0 ili iwe ni sehemu ya mtandao wa Router-Edge."
+            ],
+            "explanation": "Hafaa lazima itumie anwani inayokweli ni sehemu ya mtandao nyuma ya kiolesura cha uelekezaji. Hapa docs.example.org ilisanidiwa vibaya katika /24 iliyo karibu, kwa hivyo Router-Edge haikuwa na njia inayolingana na kuacha kila pakiti inakokuelekea, na kusababisha handshake kujibu kwa kushindwa."
+        },
+        "ta": {
+            "title": "Docs தளம் ஏற்றப்படவில்லை",
+            "story": "நிதி ஊழியர்கள் PC-Finance கள செய்ய முடியவில்லை docs.example.org பக்கத்தை இன்று காலையில் திறக்க முடியவில்லை என தெரிவிக்கிறார்கள், இருப்பினும் மேஜையில் உள்ள இணைப்பு விளக்கு இயல்பாக ஒளிர்ந்து கொண்டிருக்கிறது.",
+            "objective": "PC-Finance இலிருந்து docs.example.org க்கு HTTP GET வெற்றிபெற செய்க.",
+            "hints": [
+                "PC-Finance இலிருந்து வரும் கோரிக்கை Router-Edge ஐ அடையும் பல்லவரையில் நிறுத்தப்படுவதை கவனிக்கவும் — இது docs.example.org க்கு முன்னோக்கி அனுப்பப்படவே இல்லை.",
+                "Router-Edge க்கு docs.example.org இன் முகவரியை பொருத்தும் ரூட்டிங் குறிப்பு இல்லை, ஏனெனில் இந்த ஹோஸ்ட் 203.0.113.0/24 தொகுதிக்கு வெளியே உள்ள முகவரியுடன் உண்மையில் கட்டமைக்கப்பட்டுள்ளது.",
+                "docs.example.org இல், போர்ட் 0 இன் முகவரியை 203.0.113.10 ஆக மாஸ்க் 255.255.255.0 உடன் அமைக்கவும், இது Router-Edge இன் சப்நெட்டுக்கு சொந்தமாக இருக்கும்."
+            ],
+            "explanation": "ஒரு ஹோஸ்ட் அதன் ரூட்டரின் இடைமுகத்தின் பின்னால் உள்ள சப்நெட்டுக்கு உண்மையில் சொந்தமான முகவரியைப் பயன்படுத்த வேண்டும். இங்கே docs.example.org அருகிலுள்ள /24 ஆக தவறாக கட்டமைக்கப்பட்டதால், Router-Edge க்கு பொருத்தமான வழிதிட்டம் இல்லை மற்றும் அதற்கான ஒவ்வொரு பாக்கெட்டையும் கைவிட்டு, கைகோராடை தயாரிக்க வெற்றியாய் முடிவடைந்தது."
+        },
+        "te": {
+            "title": "Docs సైట్ లోడ్ కాలేదు",
+            "story": "ఆర్థిక సిబ్బంది PC-Finance ఈ ఉదయం docs.example.org పేజీని తెరవలేకపోయారని నివేదిస్తారు, డెస్క్‌పై ఉన్న కనెక్షన్ లైట్ సాధారణంగా మీరుస్ తుంది.",
+            "objective": "PC-Finance నుండి docs.example.org కు HTTP GET విజయవంతం చేయండి.",
+            "hints": [
+                "PC-Finance నుండి అభ్యర్థన Router-Edge కు చేరుకోవడం మరియు అక్కడ ఆగిపోవడం చూడండి — ఇది docs.example.org కు ముందుకు పంపబడలేదు.",
+                "Router-Edge కు docs.example.org యొక్క చిరునామాకు సరిపోయే రూటింగ్ ఎంట్రీ లేనందున, ఈ హోస్ట్ 203.0.113.0/24 బ్లాక్ కు వెలుపల చిరునామాతో నిర్ధారించబడింది.",
+                "docs.example.org పై, పోర్ట్ నంబర్ 0 యొక్క చిరునామాను 203.0.113.10 కు మాస్క్ 255.255.255.0 తో సెట్ చేయండి, తద్వారా ఇది Router-Edge సబ్‌నెట్‌కు చెందినది."
+            ],
+            "explanation": "ఒక హోస్ట్ తన రూటర్ ఇంటర్‌ఫేస్ వెనుకనున్న సబ్‌నెట్‌కు నిజంగా చెందిన చిరునామాను ఉపయోగించాలి. ఇక్కడ docs.example.org సమీప /24 కు తప్పుగా కట్టబడింది, కాబట్టి Router-Edge కు సరిపోయే మార్గం లేదు మరియు దానికి వెళ్లే ప్రతి ప్యాకెట్‌ను పడేసింది, ఇది హ్యాండ్‌షేక్ టైమ్‌అవుట్‌కు కారణమైంది."
+        },
+        "uk": {
+            "title": "Сайт Docs не завантажується",
+            "story": "Персонал фінансового відділу повідомляє, що PC-Finance не може відкрити сторінку docs.example.org цього ранку, хоча індикатор з'єднання на столі продовжує нормально блимати.",
+            "objective": "Забезпечте успішне HTTP GET від PC-Finance до docs.example.org.",
+            "hints": [
+                "Спостеріжте, як запит від PC-Finance досягає Router-Edge і застряває там — він ніколи не передається далі до docs.example.org.",
+                "Router-Edge не має запису в таблиці маршрутизації, який би відповідав адресі docs.example.org, оскільки цей хост насправді налаштований з адресою поза блоком 203.0.113.0/24, де він має бути.",
+                "На docs.example.org встановіть адресу порту 0 на 203.0.113.10 з маскою 255.255.255.0, щоб вона належала до підмережі Router-Edge."
+            ],
+            "explanation": "Хост повинен використовувати адресу, яка справді належить до підмережі за інтерфейсом його маршрутизатора. Тут docs.example.org неправильно налаштований до сусідньої /24, тому Router-Edge не мав відповідного маршруту та скидав кожен пакет, спрямований до нього, що призвело до тайм-ауту квитування з'єднання."
+        },
+        "ur": {
+            "title": "ڈاکس سائٹ لوڈ نہیں ہو رہی",
+            "story": "فنانس کا عملہ رپورٹ کرتا ہے کہ PC-Finance اس صبح docs.example.org کا صفحہ کھول نہیں سکتا، حالانکہ ڈیسک پر کنکشن کی روشنی عام طور پر جھلملا رہی ہے۔",
+            "objective": "PC-Finance سے docs.example.org کی طرف HTTP GET درخواست کامیاب بنائیں۔",
+            "hints": [
+                "دیکھیں کہ PC-Finance سے درخواست Router-Edge تک پہنچتی ہے اور وہیں رک جاتی ہے — یہ docs.example.org کو آگے نہیں بھیجی جاتی۔",
+                "Router-Edge کے پاس کوئی روٹنگ ٹیبل اندراج نہیں ہے جو docs.example.org کے پتے سے ملے، کیونکہ یہ ہوسٹ دراصل 203.0.113.0/24 بلاک سے باہر کے پتے کے ساتھ ترتیب دیا گیا ہے۔",
+                "docs.example.org پر، پورٹ 0 کے پتے کو 203.0.113.10 پر ماسک 255.255.255.0 کے ساتھ سیٹ کریں تاکہ یہ Router-Edge کے سب نیٹ سے تعلق رکھے۔"
+            ],
+            "explanation": "ایک ہوسٹ کو ایسا پتہ استعمال کرنا چاہیے جو اپنے روٹر کے انٹرفیس کے پیچھے سب نیٹ سے واقعی تعلق رکھتا ہو۔ یہاں docs.example.org کو غلط طریقے سے ایک پڑوسی /24 میں ترتیب دیا گیا تھا، اس لیے Router-Edge کے پاس کوئی ملتا ہوا راستہ نہیں تھا اور اس نے اس کی طرف ہر پیکٹ کو گرا دیا، جس سے ہینڈ شیک ختم ہو گیا۔"
+        },
+        "zu": {
+            "title": "Isayiti Sedocs Ayilodi",
+            "story": "Abasebenzi befinansi abakha izimpilo ezithi PC-Finance ayikwazi ukuvula ikhasi le-docs.example.org ngolwandle lwasa, nakuba ukukhanya kosixwayelo empheteni kuhlulela kancane.",
+            "objective": "Yenza umsebenzi we-HTTP GET ovela ku-PC-Finance ukuya ku-docs.example.org ukuze uphumele.",
+            "hints": [
+                "Bheka isicelo evela ku-PC-Finance ukufinyelela ku-Router-Edge futhi imise khona — ayikasedulelwa ku-docs.example.org.",
+                "I-Router-Edge ayinayo i-entr izemizila eham-hamana nekheli le-docs.example.org, ngoba i-host iconfigwe nge-akheli ekusukela ngaphandle kwe-203.0.113.0/24 block lapho ibekela khona.",
+                "Ku-docs.example.org, setha i-address yephothi 0 ibe yi-203.0.113.10 ne-mask 255.255.255.0 ukuze ibe yinethiwekhi ye-Router-Edge."
+            ],
+            "explanation": "I-host kufanele isebenzise i-akheli ekuqobo kuyo enethiwekhi kangemuva kwe-interface yerouter yayo. Lapha u-docs.example.org ubukhanganiswe nge-akheli ekunze kune-/24, ngakho i-Router-Edge ayinayo i-route eham-hamana futhi yathela zonke amapakete kuyo, okubangele ukuba i-handshake ifike ekugcineni esikhashini."
+        },
+        "ja": {
+            "title": "ドキュメントサイトが表示されない",
+            "story": "今朝、経理担当者から PC-Finance で docs.example.org のページが開けないと報告がありました。デスク上の接続ランプは普段どおり点滅しているにもかかわらずです。",
+            "objective": "PC-Finance から docs.example.org への HTTP GET を成功させてください。",
+            "hints": [
+                "PC-Finance からのリクエストが Router-Edge に届いたところで止まってしまい、docs.example.org へはその先に転送されない様子を確認してください。",
+                "Router-Edge には docs.example.org のアドレス宛てに一致するルーティングエントリがありません。これは、本来 203.0.113.0/24 のブロックに属するはずのそのホストが、実際にはそこから外れたアドレスで設定されているためです。",
+                "docs.example.org 上で、ポート0のアドレスを 203.0.113.10、マスクを 255.255.255.0 に設定し、Router-Edge のサブネットに属するようにしてください。"
+            ],
+            "explanation": "ホストは、自身のルーターのインターフェースの先にあるサブネットに実際に属するアドレスを使う必要があります。今回 docs.example.org は隣接する別の /24 に誤って設定されていたため、Router-Edge には一致するルートがなく、そこへ向かうパケットはすべて破棄され、ハンドシェイクがタイムアウトしていました。"
+        },
+        "ka": {
+            "title": "დოკუმენტაციის საიტი არ იტვირთება",
+            "story": "Finance-ის ხელმძღვანელობა აცხადებს, რომ PC-Finance-ს ვერ შეუძლია დღეს დილით გახსნას გვერდი docs.example.org, მიუხედავად იმისა, რომ მაგიდაზე გაერთიანების შუქი ჩვეულებრივად ციმციმებს.",
+            "objective": "HTTP GET მოთხოვნა PC-Finance-ից docs.example.org-ზე უნდა მიმართოს წარმატებით.",
+            "hints": [
+                "დაადევნეთ მოთხოვნა PC-Finance-დან Router-Edge-მდე და დაინიშნეთ სადაც იგი იქ აჩერდება — ის კი არ გადაეწოდება უფრო წინ docs.example.org-მდე.",
+                "Router-Edge-ს არ აქვს მარშრუტიზაციის ჩანაწერი, რომელიც დაემთხვა docs.example.org-ის მისამართს, რადგან ეს ჰოსტი სინამდვილეში კონფიგურირებულია მისამართით, რომელიც 203.0.113.0/24 ბლოკის გარეთ მდებარეობს.",
+                "პორტის ნომერი 0 დაყენებული გაქვს docs.example.org-ზე: მისამართი 203.0.113.10, ნიღაბი 255.255.255.0, რათა ის Router-Edge-ის სამზე კუთვნილი იყოს."
+            ],
+            "explanation": "ჰოსტი უნდა იყენებდეს მისამართს, რომელიც მართლაც მისი მარშრუტერის ინტერფეისის უკან მდებარე საბაქოსკენ მიეკუთვნება. აქ docs.example.org არასწორად კონფიგურირებული იყო მეზობელი /24-ში, ამიტომ Router-Edge-ს არ ჰქონდა დამთხვევი მარშრუტი და ყოველი პაკეტი მის კუთვნილებაში ჩამოსცა, რამაც ხელშეკრულების დრო გამოწვევა გამოიწვია."
+        }
+    }
+}
