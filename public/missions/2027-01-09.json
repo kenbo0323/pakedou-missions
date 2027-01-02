@@ -1,0 +1,1317 @@
+{
+    "schemaVersion": 1,
+    "id": "2027-01-09",
+    "number": 111,
+    "difficulty": 5,
+    "track": "basic",
+    "origin": "official",
+    "author": "Fuji Bit",
+    "realisticMode": false,
+    "requiresProDevices": true,
+    "archetype": "vlan_floor",
+    "faultIds": [
+        "cable_unplugged",
+        "vlan_mismatch"
+    ],
+    "concepts": [
+        "physical-link",
+        "vlan"
+    ],
+    "topology": {
+        "devices": {
+            "dev-client1": {
+                "id": "dev-client1",
+                "type": "CLIENT",
+                "name": "PC-Sales",
+                "x": 80.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client1-p0",
+                        "index": 0,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:00",
+                        "ipAddress": "10.0.9.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p1",
+                        "index": 1,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p2",
+                        "index": 2,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client1-p3",
+                        "index": 3,
+                        "deviceId": "dev-client1",
+                        "macAddress": "02:00:00:00:01:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.9.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client2": {
+                "id": "dev-client2",
+                "type": "CLIENT",
+                "name": "PC-Reception",
+                "x": 320.0,
+                "y": 120.0,
+                "ports": [
+                    {
+                        "id": "dev-client2-p0",
+                        "index": 0,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:00",
+                        "ipAddress": "10.0.9.12",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p1",
+                        "index": 1,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p2",
+                        "index": 2,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client2-p3",
+                        "index": 3,
+                        "deviceId": "dev-client2",
+                        "macAddress": "02:00:00:00:02:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.9.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client3": {
+                "id": "dev-client3",
+                "type": "CLIENT",
+                "name": "PC-Admin",
+                "x": 80.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-client3-p0",
+                        "index": 0,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:00",
+                        "ipAddress": "10.0.27.11",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p1",
+                        "index": 1,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p2",
+                        "index": 2,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client3-p3",
+                        "index": 3,
+                        "deviceId": "dev-client3",
+                        "macAddress": "02:00:00:00:03:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.27.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-client4": {
+                "id": "dev-client4",
+                "type": "CLIENT",
+                "name": "PC-Support",
+                "x": 320.0,
+                "y": 360.0,
+                "ports": [
+                    {
+                        "id": "dev-client4-p0",
+                        "index": 0,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:00",
+                        "ipAddress": "10.0.27.12",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p1",
+                        "index": 1,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p2",
+                        "index": 2,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-client4-p3",
+                        "index": 3,
+                        "deviceId": "dev-client4",
+                        "macAddress": "02:00:00:00:04:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.27.254",
+                    "dnsRecords": []
+                }
+            },
+            "dev-vlan1": {
+                "id": "dev-vlan1",
+                "type": "VLAN_SWITCH",
+                "name": "Switch-Access",
+                "x": 200.0,
+                "y": 600.0,
+                "ports": [
+                    {
+                        "id": "dev-vlan1-p0",
+                        "index": 0,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:00",
+                        "connectedLinkId": "link-1",
+                        "vlanId": 30
+                    },
+                    {
+                        "id": "dev-vlan1-p1",
+                        "index": 1,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:01",
+                        "connectedLinkId": "link-2",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p2",
+                        "index": 2,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:02",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p3",
+                        "index": 3,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:03",
+                        "connectedLinkId": "link-3",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p4",
+                        "index": 4,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:04",
+                        "connectedLinkId": "link-4",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p5",
+                        "index": 5,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:05",
+                        "connectedLinkId": "link-6",
+                        "vlanId": 20
+                    },
+                    {
+                        "id": "dev-vlan1-p6",
+                        "index": 6,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:06",
+                        "vlanId": 10
+                    },
+                    {
+                        "id": "dev-vlan1-p7",
+                        "index": 7,
+                        "deviceId": "dev-vlan1",
+                        "macAddress": "02:00:00:00:05:07",
+                        "vlanId": 20
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-router1": {
+                "id": "dev-router1",
+                "type": "ROUTER",
+                "name": "Router-Edge",
+                "x": 200.0,
+                "y": 840.0,
+                "ports": [
+                    {
+                        "id": "dev-router1-p0",
+                        "index": 0,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:00",
+                        "ipAddress": "10.0.9.254",
+                        "subnetMask": "255.255.255.0",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p1",
+                        "index": 1,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:01",
+                        "ipAddress": "10.0.27.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-6",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p2",
+                        "index": 2,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:02",
+                        "ipAddress": "10.0.3.254",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-7",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p3",
+                        "index": 3,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:03",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p4",
+                        "index": 4,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:04",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p5",
+                        "index": 5,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:05",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p6",
+                        "index": 6,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:06",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-router1-p7",
+                        "index": 7,
+                        "deviceId": "dev-router1",
+                        "macAddress": "02:00:00:00:06:07",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "dnsRecords": []
+                }
+            },
+            "dev-server1": {
+                "id": "dev-server1",
+                "type": "SERVER",
+                "name": "Intranet-01",
+                "x": 200.0,
+                "y": 1080.0,
+                "ports": [
+                    {
+                        "id": "dev-server1-p0",
+                        "index": 0,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:00",
+                        "ipAddress": "10.0.3.1",
+                        "subnetMask": "255.255.255.0",
+                        "connectedLinkId": "link-7",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p1",
+                        "index": 1,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:01",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p2",
+                        "index": 2,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:02",
+                        "vlanId": 0
+                    },
+                    {
+                        "id": "dev-server1-p3",
+                        "index": 3,
+                        "deviceId": "dev-server1",
+                        "macAddress": "02:00:00:00:07:03",
+                        "vlanId": 0
+                    }
+                ],
+                "config": {
+                    "routingTable": [],
+                    "aclRules": [],
+                    "lbAlgorithm": "ROUND_ROBIN",
+                    "natRules": [],
+                    "defaultGateway": "10.0.3.254",
+                    "dnsRecords": []
+                }
+            }
+        },
+        "links": {
+            "link-1": {
+                "id": "link-1",
+                "sourcePortId": "dev-client1-p0",
+                "targetPortId": "dev-vlan1-p0",
+                "sourceDeviceId": "dev-client1",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-2": {
+                "id": "link-2",
+                "sourcePortId": "dev-client2-p0",
+                "targetPortId": "dev-vlan1-p1",
+                "sourceDeviceId": "dev-client2",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-3": {
+                "id": "link-3",
+                "sourcePortId": "dev-client3-p0",
+                "targetPortId": "dev-vlan1-p3",
+                "sourceDeviceId": "dev-client3",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-4": {
+                "id": "link-4",
+                "sourcePortId": "dev-client4-p0",
+                "targetPortId": "dev-vlan1-p4",
+                "sourceDeviceId": "dev-client4",
+                "targetDeviceId": "dev-vlan1",
+                "latencyMs": 500
+            },
+            "link-6": {
+                "id": "link-6",
+                "sourcePortId": "dev-vlan1-p5",
+                "targetPortId": "dev-router1-p1",
+                "sourceDeviceId": "dev-vlan1",
+                "targetDeviceId": "dev-router1",
+                "latencyMs": 500
+            },
+            "link-7": {
+                "id": "link-7",
+                "sourcePortId": "dev-router1-p2",
+                "targetPortId": "dev-server1-p0",
+                "sourceDeviceId": "dev-router1",
+                "targetDeviceId": "dev-server1",
+                "latencyMs": 500
+            }
+        }
+    },
+    "checks": [
+        {
+            "id": "c1",
+            "kind": "send",
+            "sourceDeviceId": "dev-client1",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "http",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        },
+        {
+            "id": "c2",
+            "kind": "send",
+            "sourceDeviceId": "dev-client3",
+            "targetDeviceId": "dev-server1",
+            "payload": {
+                "type": "icmp",
+                "method": "GET",
+                "path": "/",
+                "body": ""
+            },
+            "expect": "success"
+        }
+    ],
+    "rules": {
+        "lockedDeviceIds": [
+            "dev-server1",
+            "dev-router1"
+        ],
+        "forbid": [
+            "add_device",
+            "remove_device"
+        ]
+    },
+    "par": {
+        "changes": 2
+    },
+    "text": {
+        "en": {
+            "title": "Sales Team Cut Off From Intranet",
+            "story": "PC-Sales reports it cannot open the intranet site hosted on Intranet-01. PC-Admin in another office confirms it still reaches Intranet-01 fine, so staff suspect the problem is only on the Sales side.",
+            "objective": "Restore an HTTP GET from PC-Sales to Intranet-01.",
+            "hints": [
+                "The request from PC-Sales never gets past Switch-Access, and nothing coming out of Switch-Access reaches Router-Edge either.",
+                "PC-Sales's switch port is assigned to VLAN 30 instead of the VLAN used by its subnet, and separately the cable between Switch-Access and Router-Edge is unplugged.",
+                "Plug in a cable between Switch-Access and Router-Edge, and set Switch-Access port 0 to VLAN 10."
+            ],
+            "explanation": "A device only reaches others if every link along the way is physically connected and every switch port belongs to the VLAN matching its subnet. Here a missing cable broke the switch-router link, and PC-Sales's port was placed in the wrong VLAN, isolating it from any forwarding path."
+        },
+        "ja": {
+            "title": "営業チームがイントラネットから切断",
+            "story": "PC-SalesがIntranet-01でホストされているイントラネットサイトを開けないと報告しています。別拠点のPC-AdminはIntranet-01に問題なく到達できることを確認済みのため、スタッフは営業側だけの問題だと考えています。",
+            "objective": "PC-SalesからIntranet-01へのHTTP GETを復旧させます。",
+            "hints": [
+                "PC-Salesからのリクエストは Switch-Access を越えられず、Switch-Access から出ていく通信も Router-Edge に届いていません。",
+                "PC-Sales のスイッチポートが、そのサブネットで使われているVLANではなくVLAN 30に割り当てられており、さらに Switch-Access と Router-Edge の間のケーブルが抜けています。",
+                "Switch-Access と Router-Edge の間にケーブルを接続し、Switch-Access のポート0をVLAN 10に設定してください。"
+            ],
+            "explanation": "あるデバイスが他のデバイスに到達できるのは、経路上のすべてのリンクが物理的に接続されており、かつすべてのスイッチポートがそのサブネットに対応するVLANに属している場合だけです。今回はケーブルの欠落によりスイッチとルーター間のリンクが途切れ、さらにPC-Salesのポートが誤ったVLANに設定されていたため、転送経路から孤立していました。"
+        },
+        "zh-CN": {
+            "title": "销售团队无法访问内网",
+            "story": "PC-Sales 报告无法打开托管在 Intranet-01 上的内网站点。另一个办公室的 PC-Admin 确认仍可正常访问 Intranet-01，因此员工怀疑问题仅出现在销售部这一侧。",
+            "objective": "恢复从 PC-Sales 到 Intranet-01 的 HTTP GET 请求。",
+            "hints": [
+                "来自 PC-Sales 的请求从未通过 Switch-Access，从 Switch-Access 发出的任何流量也无法到达 Router-Edge。",
+                "PC-Sales 的交换机端口被分配到 VLAN 30，而不是其子网使用的 VLAN，同时 Switch-Access 和 Router-Edge 之间的连接线已拔出。",
+                "插入 Switch-Access 和 Router-Edge 之间的连接线，并将 Switch-Access 端口 0 设置为 VLAN 10。"
+            ],
+            "explanation": "设备只有在沿途每条链路都物理连接且每个交换机端口都属于与其子网匹配的 VLAN 时，才能与其他设备通信。这里是缺少的连接线切断了交换机到路由器的链路，而 PC-Sales 的端口被放在了错误的 VLAN 中，使其隔离于任何转发路径之外。"
+        },
+        "zh-TW": {
+            "title": "銷售團隊無法存取內網",
+            "story": "PC-Sales 報告無法開啟託管在 Intranet-01 上的內網網站。另一個辦公室的 PC-Admin 確認仍可正常存取 Intranet-01，因此員工懷疑問題僅出現在銷售部這一側。",
+            "objective": "還原從 PC-Sales 到 Intranet-01 的 HTTP GET 請求。",
+            "hints": [
+                "來自 PC-Sales 的請求從未通過 Switch-Access，從 Switch-Access 發出的任何流量也無法到達 Router-Edge。",
+                "PC-Sales 的交換機連接埠被分配到 VLAN 30，而不是其子網使用的 VLAN，同時 Switch-Access 和 Router-Edge 之間的連接線已拔出。",
+                "插入 Switch-Access 和 Router-Edge 之間的連接線，並將 Switch-Access 連接埠 0 設定為 VLAN 10。"
+            ],
+            "explanation": "設備只有在沿途每條連結都物理連接且每個交換機連接埠都屬於與其子網相符的 VLAN 時，才能與其他設備通訊。這裡是缺少的連接線切斷了交換機到路由器的連結，而 PC-Sales 的連接埠被放在了錯誤的 VLAN 中，使其隔離於任何轉發路徑之外。"
+        },
+        "ko": {
+            "title": "영업팀이 내부망에 접속할 수 없음",
+            "story": "PC-Sales에서 Intranet-01에 호스팅된 내부망 사이트에 접속할 수 없다고 보고했습니다. 다른 사무실의 PC-Admin은 여전히 Intranet-01에 정상적으로 접속할 수 있어서 직원들은 문제가 영업팀 쪽에만 있다고 의심하고 있습니다.",
+            "objective": "PC-Sales에서 Intranet-01로의 HTTP GET 요청을 복구합니다.",
+            "hints": [
+                "PC-Sales의 요청이 Switch-Access를 통과하지 못했고, Switch-Access에서 나오는 어떤 트래픽도 Router-Edge에 도달하지 못했습니다.",
+                "PC-Sales의 스위치 포트가 해당 서브넷에서 사용하는 VLAN이 아닌 VLAN 30에 할당되어 있으며, Switch-Access와 Router-Edge 사이의 케이블이 분리되어 있습니다.",
+                "Switch-Access와 Router-Edge 사이의 케이블을 연결하고 Switch-Access의 포트 0을 VLAN 10으로 설정합니다."
+            ],
+            "explanation": "장치가 다른 장치에 도달하려면 경로의 모든 링크가 물리적으로 연결되어 있어야 하고 모든 스위치 포트가 서브넷과 일치하는 VLAN에 속해야 합니다. 여기서는 누락된 케이블이 스위치-라우터 링크를 끊었고, PC-Sales의 포트가 잘못된 VLAN에 배치되어 어떤 포워딩 경로에도 고립되었습니다."
+        },
+        "es": {
+            "title": "Equipo de ventas desconectado de la intranet",
+            "story": "PC-Sales informa que no puede abrir el sitio de intranet alojado en Intranet-01. PC-Admin en otra oficina confirma que aún llega a Intranet-01 sin problemas, por lo que el personal sospecha que el problema solo afecta al lado de Ventas.",
+            "objective": "Restaurar una solicitud HTTP GET de PC-Sales a Intranet-01.",
+            "hints": [
+                "La solicitud de PC-Sales nunca pasa por Switch-Access, y ningún tráfico que sale de Switch-Access llega a Router-Edge.",
+                "El puerto del switch de PC-Sales está asignado a VLAN 30 en lugar de la VLAN usada por su subred, y además el cable entre Switch-Access y Router-Edge está desconectado.",
+                "Conecta un cable entre Switch-Access y Router-Edge, y establece el puerto 0 de Switch-Access en VLAN 10."
+            ],
+            "explanation": "Un dispositivo solo alcanza a otros si cada enlace en el camino está físicamente conectado y cada puerto del switch pertenece a la VLAN que coincide con su subred. Aquí un cable faltante interrumpió el enlace entre switch y router, y el puerto de PC-Sales fue colocado en la VLAN incorrecta, aislándolo de cualquier ruta de reenvío."
+        },
+        "pt-BR": {
+            "title": "Equipe de vendas desconectada da intranet",
+            "story": "PC-Sales relata que não consegue abrir o site de intranet hospedado em Intranet-01. PC-Admin em outro escritório confirma que ainda consegue alcançar Intranet-01 sem problemas, então a equipe suspeita que o problema está apenas no lado de Vendas.",
+            "objective": "Restaurar uma solicitação HTTP GET de PC-Sales para Intranet-01.",
+            "hints": [
+                "A solicitação de PC-Sales nunca passa por Switch-Access, e nenhum tráfego saindo de Switch-Access chega a Router-Edge.",
+                "A porta do switch de PC-Sales está atribuída à VLAN 30 em vez da VLAN usada pela sua subrede, e além disso o cabo entre Switch-Access e Router-Edge está desconectado.",
+                "Conecte um cabo entre Switch-Access e Router-Edge, e defina a porta 0 do Switch-Access para VLAN 10."
+            ],
+            "explanation": "Um dispositivo apenas alcança outros se cada link ao longo do caminho estiver fisicamente conectado e cada porta do switch pertencer à VLAN correspondente à sua subrede. Aqui um cabo faltante interrompeu o link switch-router, e a porta de PC-Sales foi colocada na VLAN errada, isolando-a de qualquer caminho de encaminhamento."
+        },
+        "de": {
+            "title": "Sales-Team vom Intranet abgeschnitten",
+            "story": "PC-Sales berichtet, dass es die auf Intranet-01 gehostete Intranet-Website nicht öffnen kann. PC-Admin im anderen Büro bestätigt, dass es Intranet-01 noch immer erreicht, daher vermuten die Mitarbeiter, dass das Problem nur auf der Sales-Seite liegt.",
+            "objective": "Stelle einen HTTP GET von PC-Sales zu Intranet-01 wieder her.",
+            "hints": [
+                "Die Anfrage von PC-Sales kommt nie über Switch-Access hinaus, und nichts, das aus Switch-Access kommt, erreicht auch Router-Edge.",
+                "Der Switch-Port von PC-Sales ist VLAN 30 zugewiesen statt dem VLAN des eigenen Subnetzes, und zusätzlich ist das Kabel zwischen Switch-Access und Router-Edge nicht angesteckt.",
+                "Stecke ein Kabel zwischen Switch-Access und Router-Edge an, und setze den Port 0 von Switch-Access auf VLAN 10."
+            ],
+            "explanation": "Ein Gerät erreicht andere nur, wenn jede Verbindung auf dem Weg physisch angeschlossen ist und jeder Switch-Port zum VLAN des eigenen Subnetzes gehört. Hier brach ein fehlendes Kabel die Switch-Router-Verbindung, und der Port von PC-Sales war im falschen VLAN platziert, isolierend von jedem Forwarding-Pfad."
+        },
+        "fr": {
+            "title": "Équipe de vente coupée du réseau intranet",
+            "story": "PC-Sales signale qu'il ne peut pas accéder au site intranet hébergé sur Intranet-01. PC-Admin dans un autre bureau confirme qu'il atteint toujours Intranet-01 sans problème. Le personnel soupçonne que le problème ne concerne que le côté Sales.",
+            "objective": "Rétablissez une requête HTTP GET de PC-Sales vers Intranet-01.",
+            "hints": [
+                "La requête de PC-Sales n'arrive jamais au-delà de Switch-Access, et rien ne sort de Switch-Access pour atteindre Router-Edge.",
+                "Le port du Switch de PC-Sales est assigné au VLAN 30 au lieu du VLAN utilisé par son sous-réseau, et en plus le câble entre Switch-Access et Router-Edge n'est pas branché.",
+                "Branchez un câble entre Switch-Access et Router-Edge, et configurez le port 0 de Switch-Access sur VLAN 10."
+            ],
+            "explanation": "Un appareil ne peut en atteindre d'autres que si chaque lien sur le trajet est physiquement connecté et chaque port du Switch appartient au VLAN correspondant au sous-réseau. Ici, un câble manquant a rompu la liaison Switch-Router, et le port de PC-Sales était placé dans le mauvais VLAN, l'isolant de tout chemin de transfert."
+        },
+        "hi": {
+            "title": "सेल्स टीम इंट्रानेट से कट ऑफ",
+            "story": "PC-Sales की रिपोर्ट है कि वह Intranet-01 पर होस्ट की गई इंट्रानेट साइट नहीं खोल सकता। PC-Admin दूसरे ऑफिस में पुष्टि करता है कि वह Intranet-01 तक अभी भी ठीक से पहुँचता है, इसलिए स्टाफ को संदेह है कि समस्या केवल Sales की ओर है।",
+            "objective": "PC-Sales से Intranet-01 तक एक HTTP GET को पुनः स्थापित करें।",
+            "hints": [
+                "PC-Sales का अनुरोध कभी Switch-Access से आगे नहीं जाता, और Switch-Access से कुछ भी Router-Edge तक नहीं पहुँचता।",
+                "PC-Sales की स्विच पोर्ट अपने सबनेट द्वारा उपयोग की गई VLAN के बजाय VLAN 30 को असाइन की गई है, और अलग से Switch-Access और Router-Edge के बीच केबल अनप्लग्ड है।",
+                "Switch-Access और Router-Edge के बीच एक केबल प्लग करें, और Switch-Access पोर्ट 0 को VLAN 10 पर सेट करें।"
+            ],
+            "explanation": "एक डिवाइस केवल अन्य लोगों तक पहुँचता है यदि रास्ते के साथ हर लिंक भौतिक रूप से जुड़ा हुआ है और हर स्विच पोर्ट अपने सबनेट से मेल खाने वाले VLAN से जुड़ा है। यहाँ एक लापता केबल ने स्विच-राउटर लिंक को तोड़ा, और PC-Sales की पोर्ट गलत VLAN में रखी गई थी, जो किसी भी फॉरवर्डिंग पथ से अलग थी।"
+        },
+        "id": {
+            "title": "Tim Penjualan Terputus dari Intranet",
+            "story": "PC-Sales melaporkan bahwa itu tidak dapat membuka situs intranet yang dihosting di Intranet-01. PC-Admin di kantor lain mengonfirmasi bahwa itu masih mencapai Intranet-01 dengan baik, jadi staf mencurigai masalah hanya pada sisi Sales.",
+            "objective": "Pulihkan HTTP GET dari PC-Sales ke Intranet-01.",
+            "hints": [
+                "Permintaan dari PC-Sales tidak pernah melewati Switch-Access, dan tidak ada yang keluar dari Switch-Access yang mencapai Router-Edge.",
+                "Port Switch PC-Sales ditugaskan ke VLAN 30 bukan VLAN yang digunakan oleh subnet-nya, dan terpisah kabel antara Switch-Access dan Router-Edge tidak terpasang.",
+                "Pasang kabel antara Switch-Access dan Router-Edge, dan atur port 0 Switch-Access ke VLAN 10."
+            ],
+            "explanation": "Perangkat hanya menjangkau yang lain jika setiap tautan di sepanjang jalan terhubung secara fisik dan setiap port Switch milik VLAN yang cocok dengan subnet-nya. Di sini kabel yang hilang memutus tautan Switch-Router, dan port PC-Sales ditempatkan di VLAN yang salah, mengisolasinya dari jalur penerusan apa pun."
+        },
+        "ru": {
+            "title": "Команда продаж отключена от интрасети",
+            "story": "PC-Sales сообщает, что не может открыть сайт интрасети, размещённый на Intranet-01. PC-Admin из другого офиса подтверждает, что всё ещё достигает Intranet-01 без проблем, поэтому сотрудники подозревают, что проблема только на стороне Sales.",
+            "objective": "Восстановите HTTP GET от PC-Sales к Intranet-01.",
+            "hints": [
+                "Запрос от PC-Sales никогда не проходит Switch-Access, и ничто, выходящее из Switch-Access, не достигает Router-Edge.",
+                "Порт Switch с PC-Sales назначен VLAN 30 вместо VLAN, используемой её подсетью, и кроме того кабель между Switch-Access и Router-Edge не подключен.",
+                "Подключите кабель между Switch-Access и Router-Edge и установите порт 0 коммутатора Switch-Access на VLAN 10."
+            ],
+            "explanation": "Устройство достигает других только если каждая ссылка по пути физически подключена и каждый порт коммутатора принадлежит VLAN, соответствующей его подсети. Здесь отсутствующий кабель разорвал связь коммутатор-маршрутизатор, и порт PC-Sales был помещен в неправильный VLAN, изолируя его от любого пути пересылки."
+        },
+        "it": {
+            "title": "Sales Team Isolato Dalla Intranet",
+            "story": "PC-Sales segnala che non riesce ad aprire il sito intranet ospitato su Intranet-01. PC-Admin in un altro ufficio conferma che raggiunge ancora Intranet-01 senza problemi, quindi il personale sospetta che il problema sia solo dal lato Sales.",
+            "objective": "Ripristinare una richiesta HTTP GET da PC-Sales a Intranet-01.",
+            "hints": [
+                "La richiesta da PC-Sales non va mai oltre Switch-Access, e nulla che esce da Switch-Access raggiunge nemmeno Router-Edge.",
+                "La porta switch di PC-Sales è assegnata a VLAN 30 invece della VLAN usata dalla sua subnet, e separatamente il cavo tra Switch-Access e Router-Edge è scollegato.",
+                "Collega un cavo tra Switch-Access e Router-Edge, e impostare Switch-Access porta 0 su VLAN 10."
+            ],
+            "explanation": "Un dispositivo raggiunge gli altri solo se ogni collegamento lungo il percorso è fisicamente connesso e ogni porta switch appartiene alla VLAN corrispondente alla sua subnet. Qui un cavo mancante ha interrotto il collegamento switch-router, e la porta di PC-Sales è stata posizionata nella VLAN sbagliata, isolandola da qualsiasi percorso di inoltro."
+        },
+        "tr": {
+            "title": "Satış Ekibi İntraneetten Kesintiye Uğradı",
+            "story": "PC-Sales, Intranet-01'de barındırılan intranet sitesini açamadığını bildiriyor. Başka bir ofiste bulunan PC-Admin bunun hâlâ Intranet-01'e erişebildiğini doğruluyor; bu nedenle personel sorunun yalnızca Satış tarafında olduğundan şüpheleniyorlar.",
+            "objective": "PC-Sales'ten Intranet-01'e HTTP GET isteğini geri yükleyin.",
+            "hints": [
+                "PC-Sales'teki istek hiçbir zaman Switch-Access'i geçmez ve Switch-Access'ten çıkan hiçbir şey Router-Edge'e de ulaşmaz.",
+                "PC-Sales'in switch portu, kendi subnet'i tarafından kullanılan VLAN yerine VLAN 30'a atanmıştır; ayrıca Switch-Access ile Router-Edge arasındaki kablo fişten çıkarılmıştır.",
+                "Switch-Access ile Router-Edge arasına bir kablo takın ve Switch-Access Port Ayarları port 0'ı VLAN 10'a ayarlayın."
+            ],
+            "explanation": "Bir cihaz, yol boyunca her bağlantı fiziksel olarak bağlıysa ve her switch portu alt ağı ile eşleşen VLAN'a aitse diğerlerine ulaşır. Burada eksik bir kablo switch-router bağlantısını kırmış ve PC-Sales'in portu yanlış VLAN'a yerleştirilmiş olup, herhangi bir iletme yolundan izole etmiştir."
+        },
+        "th": {
+            "title": "ทีม Sales ถูกตัดการเชื่อมต่อจาก Intranet",
+            "story": "PC-Sales รายงานว่าไม่สามารถเปิดเว็บไซต์ intranet ที่โฮสต์อยู่บน Intranet-01 ได้ PC-Admin ในสำนักงานอื่นยืนยันว่ายังสามารถเข้าถึง Intranet-01 ได้ดี ดังนั้นพนักงานจึงสงสัยว่าปัญหาอยู่ที่ฝั่ง Sales เท่านั้น",
+            "objective": "กู้คืนการร้องขอ HTTP GET จาก PC-Sales ไปยัง Intranet-01",
+            "hints": [
+                "คำขอจาก PC-Sales ไม่มีวันผ่าน Switch-Access และไม่มีสิ่งใดที่ออกมาจาก Switch-Access ถึง Router-Edge",
+                "พอร์ต switch ของ PC-Sales ถูกกำหนดให้เป็น VLAN 30 แทนที่จะเป็น VLAN ที่ใช้โดยเครือข่ายย่อยของมัน และสายเคเบิลระหว่าง Switch-Access และ Router-Edge ถูกถอดออก",
+                "เสียบสายเคเบิลระหว่าง Switch-Access และ Router-Edge และตั้งค่า Switch-Access พอร์ต 0 เป็น VLAN 10"
+            ],
+            "explanation": "อุปกรณ์สามารถเข้าถึงอุปกรณ์อื่น ๆ ได้ก็ต่อเมื่อทุกลิงก์ตามเส้นทางเชื่อมต่ออย่างเป็นรูปธรรม และพอร์ต switch ทุกพอร์ตอยู่ใน VLAN ที่ตรงกับเครือข่ายย่อยของมัน ที่นี่สายเคเบิลที่ขาดหายไปทำให้การเชื่อมต่อ switch-router ขาด และพอร์ตของ PC-Sales ถูกวางไว้ใน VLAN ที่ผิด ซึ่งจะแยกมันออกจากเส้นทางการส่งต่อใด ๆ"
+        },
+        "vi": {
+            "title": "Đội ngũ Bán hàng Bị Cắt đứt Khỏi Intranet",
+            "story": "PC-Sales báo cáo rằng nó không thể mở trang web intranet được lưu trữ trên Intranet-01. PC-Admin ở một văn phòng khác xác nhận rằng nó vẫn tiếp cận Intranet-01 tốt, vì vậy nhân viên nghi ngờ vấn đề chỉ ở phía Bán hàng.",
+            "objective": "Khôi phục yêu cầu HTTP GET từ PC-Sales đến Intranet-01.",
+            "hints": [
+                "Yêu cầu từ PC-Sales không bao giờ vượt qua Switch-Access, và không có gì phát ra từ Switch-Access đạt tới Router-Edge.",
+                "Cổng switch của PC-Sales được gán cho VLAN 30 thay vì VLAN được sử dụng bởi mạng con của nó, và riêng biệt cáp giữa Switch-Access và Router-Edge đã bị ngắt.",
+                "Cắm cáp giữa Switch-Access và Router-Edge, và đặt Switch-Access cổng 0 thành VLAN 10."
+            ],
+            "explanation": "Một thiết bị chỉ tiếp cận được những thiết bị khác nếu mọi liên kết dọc theo đường đi được kết nối vật lý và mọi cổng switch thuộc VLAN phù hợp với mạng con của nó. Ở đây, một cáp bị mất đã làm gãy liên kết switch-router, và cổng của PC-Sales được đặt vào VLAN sai, cách ly nó khỏi mọi đường dẫn chuyển tiếp."
+        },
+        "af": {
+            "title": "Verkoopspan Afgesny van Intranet",
+            "story": "PC-Sales meld dat dit nie die intranetwerf op Intranet-01 kan oopmaak nie. PC-Admin in 'n ander kantoor bevestig dat dit steeds Intranet-01 goed bereik, dus vermoed personeel dat die probleem net aan die Verkoop-kant is.",
+            "objective": "Herstel 'n HTTP GET van PC-Sales na Intranet-01.",
+            "hints": [
+                "Die versoek van PC-Sales raak nooit verby Switch-Access nie, en niks wat uit Switch-Access kom bereik Router-Edge ook nie.",
+                "PC-Sales se skakelaar-poort word aan VLAN 30 toegewys in plaas van die VLAN wat deur sy subnet gebruik word, en afsonderlik is die kabel tussen Switch-Access en Router-Edge ontkoppel.",
+                "Steek 'n kabel tussen Switch-Access en Router-Edge in, en stel Switch-Access poort 0 in op VLAN 10."
+            ],
+            "explanation": "'n Toestel bereik ander toestelle net as elke skakel langs die pad fisies verbind is en elke skakelaarvoor tot die VLAN pas wat by sy subnet pas. Hier het 'n ontbrekende kabel die skakelaarvoor-routerverbinding verbreek, en PC-Sales se poort is in die verkeerde VLAN geplaas, wat dit van enige deurstuurpad afgesluit het."
+        },
+        "am": {
+            "title": "የሽያጭ ቡድን ከኢንትራኔት ተቋረጠ",
+            "story": "PC-Sales ኢንትራኔቲክ ሳይት ከ Intranet-01 ላይ መክፈት አይችልም ብሎ ይዘግባል። በሌላ ቢሮ ውስጥ ያለው PC-Admin ሚናሽ Intranet-01 ላይ ደህና ትደርሳለች ከሆነ፣ ይህ ችግር በሽያጭ ጎኖ ላይ ብቻ ነው ያለው ብለው ይጠረጠሩ።",
+            "objective": "ከ PC-Sales ወደ Intranet-01 HTTP GET ወደነበረበት መመለስ።",
+            "hints": [
+                "ከ PC-Sales ሪኩየስት Switch-Access አላለፈም፣ እና ከ Switch-Access ወጪ ምንም Router-Edge ላይ አይደርስም።",
+                "የ PC-Sales ስዊች ፖርት ከሱ ሱብኔት ጥቅም ላይ በሚዋለው VLAN ይልቅ VLAN 30 ይመደባል፣ እና ከ Switch-Access እና Router-Edge መካከል ያለው ገመድ አልተገናኘም።",
+                "ገመድ በ Switch-Access እና Router-Edge መካከል ያገናኙ፣ እና Switch-Access ፖርት 0 ወደ VLAN 10 ያስተካክሉ።"
+            ],
+            "explanation": "መሳሪያ ሌሎች መደረሳቸው የሚከሰተው ሁሉም ቅጣት በአካል ተገናኝተው ያለ ከሆነ እና እያንዳንዱ ስዊች ፖርት በሱ ሱብኔት ጋር ሚዛን VLAN ባለበት ነው። እዚህ ጠፋ ያለ ገመድ ስዊች-ራውተር ትስስልን ሰበረ፣ እና የ PC-Sales ፖርት በተሳሳተ VLAN ውስጥ ተቀምጧል፣ ይህም ከማንኛውም ከስተት ትደርሳለች ወደ ተለየ ቀረበ።"
+        },
+        "ar": {
+            "title": "فريق المبيعات منقطع عن الإنترانت",
+            "story": "يُبلّغ PC-Sales أنه لا يستطيع فتح موقع الإنترانت المستضاف على Intranet-01. يؤكد PC-Admin من مكتب آخر أنه لا يزال يصل إلى Intranet-01 بدون مشاكل، لذا يشك الموظفون أن المشكلة موجودة فقط على جانب المبيعات.",
+            "objective": "استعادة طلب HTTP GET من PC-Sales إلى Intranet-01.",
+            "hints": [
+                "الطلب من PC-Sales لا يتجاوز أبداً Switch-Access، ولا يصل شيء خارج Switch-Access إلى Router-Edge.",
+                "منفذ Switch الخاص بـ PC-Sales مخصص للـ VLAN 30 بدلاً من الـ VLAN المستخدم من قبل شبكتها الفرعية، وبشكل منفصل الكبل بين Switch-Access و Router-Edge غير موصول.",
+                "وصّل الكبل بين Switch-Access و Router-Edge، وعيّن منفذ Switch-Access 0 إلى VLAN 10."
+            ],
+            "explanation": "لا يمكن لأي جهاز الوصول إلى الآخرين إلا إذا كان كل ارتباط في الطريق متصلاً فعلياً وكل منفذ Switch ينتمي إلى الـ VLAN المطابق لشبكته الفرعية. هنا كبل مفقود قطع ارتباط Switch-Router، وتم وضع منفذ PC-Sales في الـ VLAN الخاطئ، مما عزله عن أي مسار توصيل."
+        },
+        "az": {
+            "title": "Satış Komandası Şirkət Şəbəkəsindən Kəsidi",
+            "story": "PC-Sales Intranet-01 məkanında yerləşən intranet saytını aça bilmədiyini bildirir. Başqa bir ofisdəki PC-Admin bunun kimi Intranet-01 ə qaydasında çata bildiyini təsdiq edir, buna görə də işçilər problemin yalnız Satış tərəfində olduğunu güman edirlər.",
+            "objective": "PC-Sales-dən Intranet-01-ə HTTP GET sorğusunu bərpa edin.",
+            "hints": [
+                "PC-Sales-dən olan sorğu heç vaxt Switch-Access-i keçmir, və Switch-Access-dən çıxan heç bir şey Router-Edge ə çatmır.",
+                "PC-Sales-ın Switch portu onun şəbəkə maskaçtərəfindən istifadə olunan VLAN əvəzinə VLAN 30 ə təyin edilmiş, və ayrıca Switch-Access ilə Router-Edge arasındakı kabel əlaqə kəsilmişdir.",
+                "Switch-Access ilə Router-Edge arasında kabel bağlayın və Switch-Access port 0 ı VLAN 10 a quraşdırın."
+            ],
+            "explanation": "Cihaz yalnız yol boyunca hər bir keçid fiziki olaraq bağlı olduqda və hər Switch port subnetinə uyğun olan VLAN a aid olduqda digərlərinə çata bilər. Burada kayıp kabel Switch-Router keçidini kəsdi və PC-Sales portu səhv VLAN a yerləşdirildi, onu istənilən ötürmə yolundan ayırdı."
+        },
+        "be": {
+            "title": "Каманда продажаў адрыве ад крупнакамьеснай мэрэжы",
+            "story": "PC-Sales паведамляе, што не можа адкрыць сайт інтранета, размешчаны на Intranet-01. PC-Admin з другога офіса пацвярджае, што ён усё яшчэ добра дасягае Intranet-01, таму персанал падазраває, што праблема толькі на баку Sales.",
+            "objective": "Васьцавіць HTTP GET запыт ад PC-Sales да Intranet-01.",
+            "hints": [
+                "Запыт ад PC-Sales никады не праходзіць праз Switch-Access, і ніішто, што выходзіць з Switch-Access, не адносіцца да Router-Edge.",
+                "Порт Switch ад PC-Sales назначана VLAN 30 замест VLAN, выкарыстоўваемай яго подсеткай, і асобна кабель мужду Switch-Access і Router-Edge адключаны.",
+                "Падключыце кабель мужду Switch-Access і Router-Edge, і установіце порт 0 Switch-Access на VLAN 10."
+            ],
+            "explanation": "Прыбор достасе іншыя толькі калі кожны канал па пути фізічна падключаны і кожны порт Switch належыць да VLAN адпаведнай яго падсеткі. Тут адсутны кабель разбіў канал Switch-Router, а порт PC-Sales быў размешчаны ў непаўтаваным VLAN, ізаліруючы яго ад любога маршруту перадачы."
+        },
+        "bg": {
+            "title": "Отдел продажби прекъснат от интранета",
+            "story": "PC-Sales докладва, че не може да отвори сайта на интранета, хостван на Intranet-01. PC-Admin от друг офис потвърждава, че все още достига Intranet-01 без проблем, така че персоналът подозира, че проблемът е само на страната на продажбите.",
+            "objective": "Възстановяване на HTTP GET заявка от PC-Sales до Intranet-01.",
+            "hints": [
+                "Заявката от PC-Sales никога не преминава през Switch-Access и нищо, изходящо от Switch-Access, не достига Router-Edge.",
+                "Портът на Switch на PC-Sales е присвоен на VLAN 30 вместо VLAN, използвана от неговата подмрежа, и отделно кабелът между Switch-Access и Router-Edge е отключен.",
+                "Свържете кабел между Switch-Access и Router-Edge и зададете порт 0 на Switch-Access на VLAN 10."
+            ],
+            "explanation": "Устройство само достига други, ако всяка връзка в пътя е физически свързана и всеки порт на Switch принадлежи на VLAN, съответстващ на неговата подмрежа. Тук липсващ кабел прекъсна връзката Switch-Router, а портът на PC-Sales беше поставен в неправилния VLAN, изолирайки го от всеки маршрут на пренасяне."
+        },
+        "bn": {
+            "title": "সেলস টিম ইন্ট্রানেট থেকে বিচ্ছিন্ন",
+            "story": "PC-Sales জানায় যে এটি Intranet-01-এ হোস্ট করা ইন্ট্রানেট সাইট খুলতে পারছে না। অন্য অফিসে PC-Admin নিশ্চিত করে যে এটি এখনও Intranet-01-এ ভালো পৌঁছায়, তাই কর্মীরা সন্দেহ করে সমস্যা শুধুমাত্র সেলস দিকে আছে।",
+            "objective": "PC-Sales থেকে Intranet-01-এ একটি HTTP GET পুনরুদ্ধার করুন।",
+            "hints": [
+                "PC-Sales থেকে অনুরোধ কখনও Switch-Access অতিক্রম করে না, এবং Switch-Access থেকে বেরিয়ে আসা কিছুই Router-Edge এ পৌঁছায় না।",
+                "PC-Sales-এর সুইচ পোর্ট তার সাবনেট দ্বারা ব্যবহৃত VLAN এর পরিবর্তে VLAN 30-এ নির্ধারিত, এবং আলাদাভাবে Switch-Access এবং Router-Edge এর মধ্যে কেবল আনপ্লাগ করা আছে।",
+                "Switch-Access এবং Router-Edge এর মধ্যে একটি কেবল প্লাগ করুন, এবং Switch-Access পোর্ট 0 কে VLAN 10-এ সেট করুন।"
+            ],
+            "explanation": "একটি ডিভাইস অন্যদের কাছে পৌঁছায় যদি পথের প্রতিটি লিঙ্ক শারীরিকভাবে সংযুক্ত থাকে এবং প্রতিটি সুইচ পোর্ট তার সাবনেটের সাথে মিলে এমন VLAN-এর অন্তর্গত হয়। এখানে একটি হারানো কেবল সুইচ-রাউটার লিঙ্ক ভেঙে দিয়েছে, এবং PC-Sales-এর পোর্ট ভুল VLAN-এ রাখা হয়েছে, এটিকে যেকোনো ফরওয়ার্ডিং পথ থেকে বিচ্ছিন্ন করেছে।"
+        },
+        "ca": {
+            "title": "L'equip de vendes desconnectat de la intranet",
+            "story": "PC-Sales reporta que no pot obrir el lloc d'intranet allotjat a Intranet-01. PC-Admin en una altra oficina confirma que encara arriba bé a Intranet-01, per la qual cosa el personal sospita que el problema només és al costat de vendes.",
+            "objective": "Restaura una sol·licitud HTTP GET de PC-Sales a Intranet-01.",
+            "hints": [
+                "La sol·licitud de PC-Sales mai no passa de Switch-Access, i res que surt de Switch-Access no arriba a Router-Edge.",
+                "El port de commutador de PC-Sales està assignat a VLAN 30 en lloc de la VLAN utilitzada per la seva subxarxa, i per separat el cable entre Switch-Access i Router-Edge està desconnectat.",
+                "Connecta un cable entre Switch-Access i Router-Edge, i estableix el port 0 de Switch-Access a VLAN 10."
+            ],
+            "explanation": "Un dispositiu només arriba a altres si cada enllaç al llarg del camí està físicament connectat i cada port del commutador pertany a la VLAN que coincideix amb la seva subxarxa. Aquí, un cable que manca va trencar l'enllaç commutador-encaminador, i el port de PC-Sales va ser col·locat a la VLAN incorrecta, aïllant-lo de qualsevol ruta de reenviament."
+        },
+        "cs": {
+            "title": "Prodejní tým odpojený od intranetu",
+            "story": "PC-Sales hlásí, že nemůže otevřít intranetový web hostovaný na Intranet-01. PC-Admin z jiné kanceláře potvrzuje, že stále dosahuje Intranet-01 bez problémů, takže personál podezírá, že problém je pouze na straně prodeje.",
+            "objective": "Obnovte HTTP GET požadavek z PC-Sales do Intranet-01.",
+            "hints": [
+                "Požadavek z PC-Sales nikdy neprojde Switch-Access a nic vycházející ze Switch-Access nedosáhne Router-Edge.",
+                "Port Switch-Access pro PC-Sales je přiřazen k VLAN 30 místo VLAN používané její podsítí, a odděleně je kabel mezi Switch-Access a Router-Edge odpojen.",
+                "Připojte kabel mezi Switch-Access a Router-Edge a nastavte port 0 Switch-Access na VLAN 10."
+            ],
+            "explanation": "Zařízení dosáhne ostatních pouze tehdy, když je každé spojení na cestě fyzicky připojeno a každý port Switch-Access patří do VLAN odpovídající jeho podsíti. Zde chybějící kabel přerušil spojení Switch-Router a port PC-Sales byl umístěn do nesprávné VLAN, což ho izoluje od jakékoli cesty přeposílání."
+        },
+        "da": {
+            "title": "Salgsteam afskåret fra intranet",
+            "story": "PC-Sales rapporterer, at det ikke kan åbne intranetstedet, der er hostet på Intranet-01. PC-Admin på et andet kontor bekræfter, at det stadig når Intranet-01 fint, så personalet mistænker, at problemet kun er på salgsiden.",
+            "objective": "Gendan en HTTP GET fra PC-Sales til Intranet-01.",
+            "hints": [
+                "Anmodningen fra PC-Sales kommer aldrig forbi Switch-Access, og intet, der kommer ud af Switch-Access, når Router-Edge.",
+                "PC-Sales switchport er tildelt VLAN 30 i stedet for den VLAN, der bruges af dets subnet, og separat er kablet mellem Switch-Access og Router-Edge ikke tilsluttet.",
+                "Tilslut et kabel mellem Switch-Access og Router-Edge, og indstil Switch-Access port 0 til VLAN 10."
+            ],
+            "explanation": "En enhed når andre kun, hvis hvert link på vejen er fysisk forbundet, og hver switchport tilhører den VLAN, der matcher dets subnet. Her afbrød et manglende kabel switch-router-forbindelsen, og PC-Sales port blev placeret i den forkerte VLAN, hvilket isolerer den fra enhver forwardingssti."
+        },
+        "el": {
+            "title": "Η ομάδα πωλήσεων αποσυνδεδεμένη από το intranet",
+            "story": "Το PC-Sales αναφέρει ότι δεν μπορεί να ανοίξει τη σελίδα intranet που φιλοξενείται στο Intranet-01. Το PC-Admin σε ένα άλλο γραφείο επιβεβαιώνει ότι εξακολουθεί να φτάνει καλά στο Intranet-01, οπότε το προσωπικό υποψιάζεται ότι το πρόβλημα είναι μόνο στην πλευρά των πωλήσεων.",
+            "objective": "Επαναφέρετε ένα HTTP GET από PC-Sales σε Intranet-01.",
+            "hints": [
+                "Το αίτημα από PC-Sales δεν περνάει ποτέ από Switch-Access, και τίποτα που βγαίνει από Switch-Access δεν φτάνει στο Router-Edge.",
+                "Η θύρα Switch-Access του PC-Sales έχει εκχωρηθεί στο VLAN 30 αντί του VLAN που χρησιμοποιείται από το subnet του, και χωριστά το καλώδιο μεταξύ Switch-Access και Router-Edge είναι αποσυνδεδεμένο.",
+                "Συνδέστε ένα καλώδιο μεταξύ Switch-Access και Router-Edge, και ορίστε τη θύρα 0 του Switch-Access στο VLAN 10."
+            ],
+            "explanation": "Μια συσκευή φτάνει σε άλλες μόνο εάν κάθε σύνδεσμος κατά μήκος του μονοπατιού είναι φυσικά συνδεδεμένος και κάθε θύρα Switch ανήκει στο VLAN που ταιριάζει με το subnet του. Εδώ, ένα χαμένο καλώδιο έσπασε τη σύνδεση switch-router και η θύρα του PC-Sales τοποθετήθηκε στο λάθος VLAN, απομονώνοντάς την από οποιαδήποτε διαδρομή προώθησης."
+        },
+        "et": {
+            "title": "Müügimeeskond ei pääse intranetti",
+            "story": "PC-Sales teatab, et ei saa avada intraneti saiti, mis asub Intranet-01 serveris. PC-Admin teises kontoris kinnitab, et jõuab Intranet-01-ni hästi, seega kahtlustavad töötajad, et probleem on ainult müügimeeskonna pool.",
+            "objective": "Taastage HTTP GET ühendus PC-Sales'ist Intranet-01-sse.",
+            "hints": [
+                "PC-Sales'i päring ei jõua kaugemale kui Switch-Access, ja ka Switch-Access'ist väljuv midagi ei jõua Router-Edge'ini.",
+                "PC-Sales'i lülitava pordi VLAN on määratud väärtusele 30 asemel alamvõrgu VLAN-iga ja eraldi on kaabel Switch-Access'i ja Router-Edge'i vahel välja tõmmatud.",
+                "Ühendage kaabel Switch-Access'i ja Router-Edge'i vahele ning määrake Switch-Access pordi 0 VLAN-iks 10."
+            ],
+            "explanation": "Seade jõuab teisteni ainult siis, kui iga ühendus on füüsiliselt ühendatud ja iga lülitava pordi VLAN vastab tema alamvõrgule. Siin katkestas puutuv kaabel lülitaja-marsruuteri ühenduse ja PC-Sales'i port pandi valesse VLAN-i, mis isoleeris selle igasugusest edastamisteest."
+        },
+        "fa": {
+            "title": "تیم فروش از اینترانت قطع شده‌اند",
+            "story": "PC-Sales گزارش می‌دهد که نمی‌تواند سایت اینترانت میزبانی‌شده در Intranet-01 را باز کند. PC-Admin در دفتر دیگری تأیید می‌کند که هنوز به Intranet-01 خوب دسترسی دارد، بنابراین کارمندان گمان می‌زنند مشکل تنها در سمت فروش است.",
+            "objective": "بازیابی HTTP GET از PC-Sales به Intranet-01.",
+            "hints": [
+                "درخواست از PC-Sales هرگز فراتر از Switch-Access نمی‌رود و هیچ چیزی که از Switch-Access خارج می‌شود به Router-Edge نمی‌رسد.",
+                "پورت سوئیچ PC-Sales به VLAN 30 جای VLAN شبکه خود تخصیص یافته، و جداگانه کابل بین Switch-Access و Router-Edge بیرون کشیده شده است.",
+                "کابلی بین Switch-Access و Router-Edge وصل کنید و پورت 0 Switch-Access را به VLAN 10 تنظیم کنید."
+            ],
+            "explanation": "یک دستگاه تنها به دیگری دسترسی دارد اگر هر پیوند در مسیر فیزیکی متصل باشد و هر پورت سوئیچ به VLAN شبکه خود متناسب باشد. در اینجا یک کابل گمشده پیوند سوئیچ-روتر را شکست، و پورت PC-Sales در VLAN اشتباه قرار گرفت و آن را از هر مسیر انتقالی جدا کرد."
+        },
+        "fil": {
+            "title": "Ang Sales Team ay Pumuputol mula sa Intranet",
+            "story": "PC-Sales ay nag-ulat na hindi nito mabuksan ang intranet site na naka-host sa Intranet-01. Ang PC-Admin sa ibang opisina ay nagpapatunay na ito ay umabot pa rin sa Intranet-01 nang maayos, kaya ang mga empleyado ay nagsususpetsa na ang problema ay lamang sa Sales side.",
+            "objective": "Ibalik ang HTTP GET mula sa PC-Sales patungo sa Intranet-01.",
+            "hints": [
+                "Ang kahilingan mula sa PC-Sales ay hindi kailanman lumalampas sa Switch-Access, at walang lumalabas mula sa Switch-Access na umaabot sa Router-Edge.",
+                "Ang port ng PC-Sales ay itinalag sa VLAN 30 sa halip na ang VLAN na ginagamit ng subnet nito, at hiwalay ang cable sa pagitan ng Switch-Access at Router-Edge ay walang koneksyon.",
+                "Ikonekta ang cable sa pagitan ng Switch-Access at Router-Edge, at itakda ang Switch-Access port 0 sa VLAN 10."
+            ],
+            "explanation": "Ang isang device ay umabot lamang sa iba kung bawat link sa landas ay pisikal na konektado at bawat switch port ay kabilang sa VLAN na tumutugma sa subnet nito. Dito ang isang nawawalang cable ay sirang ang switch-router link, at ang port ng PC-Sales ay inilagay sa maling VLAN, na nagsisihay nito mula sa anumang forwarding path."
+        },
+        "gl": {
+            "title": "O Equipo de Vendas Cortado da Intranet",
+            "story": "PC-Sales informa que non pode abrir o sitio de intranet aloxado en Intranet-01. PC-Admin noutro despacho confirma que aínda chega ben a Intranet-01, así que o persoal sospita que o problema é só no lado de Vendas.",
+            "objective": "Restaurar un HTTP GET desde PC-Sales a Intranet-01.",
+            "hints": [
+                "A solicitude desde PC-Sales nunca pasa por Switch-Access, e nada que saia de Switch-Access chega a Router-Edge tampouco.",
+                "O porto do switch de PC-Sales está asignado a VLAN 30 en lugar da VLAN usada pola súa subrede, e por outra banda o cable entre Switch-Access e Router-Edge está desconectado.",
+                "Enchufar un cable entre Switch-Access e Router-Edge, e establecer o porto 0 de Switch-Access a VLAN 10."
+            ],
+            "explanation": "Un dispositivo só chega a outros se cada ligazón do camiño está fisicamente conectada e cada porto do switch pertence á VLAN que corresponde a súa subrede. Aquí un cable que falta rompeu a ligazón switch-router, e o porto de PC-Sales foi colocado nunha VLAN incorrecta, illándoo de calquera camiño de reenvío."
+        },
+        "gu": {
+            "title": "સેલ્સ ટીમ ઇન્ટ્રાનેટથી કાપવામાં આવી",
+            "story": "PC-Sales અહેવાલ આપે છે કે તે Intranet-01 પર હોસ્ટ કરેલી ઇન્ટ્રાનેટ સાઇટ ખોલી શકતું નથી. PC-Admin બીજી ઓફિસમાં પુષ્ટિ કરે છે કે તે હજુ પણ Intranet-01 સુધી સારી રીતે પહોંચે છે, તેથી કર્મચારીઓ શંકા કરે છે કે સમસ્યા ફક્ત વેચાણ બાજુ પર છે.",
+            "objective": "PC-Sales થી Intranet-01 સુધી HTTP GET પુનઃસ્થાપિત કરો.",
+            "hints": [
+                "PC-Sales થી વિનંતી Switch-Access ને કાબુમાં આવતી નથી, અને Switch-Access માંથી બહાર આવતું કંઈ પણ Router-Edge સુધી પહોંચતું નથી.",
+                "PC-Sales ની સ્વિચ પોર્ટ તેના સબનેટ દ્વારા ઉપયોગમાં આવતા VLAN ને બદલે VLAN 30 ને સોંપવામાં આવી છે, અને અલગ રીતે Switch-Access અને Router-Edge વચ્ચેનો કેબલ અનપ્લગ છે.",
+                "Switch-Access અને Router-Edge વચ્ચે કેબલ પ્લગ ઇન કરો, અને Switch-Access પોર્ટ 0 ને VLAN 10 પર સેટ કરો."
+            ],
+            "explanation": "એક ડિવાઇસ અન્ય તરફ આવે છે જો પાથ સાથેની દરેક લિંક શારીરિક રીતે જોડાયેલ હોય અને દરેક સ્વિચ પોર્ટ તેના સબનેટ સાથે મેળ ખાતા VLAN ને છે. અહીં એક ખોવાયેલો કેબલ સ્વિચ-રાઉટર લિંક તોડી નાખ્યો, અને PC-Sales ની પોર્ટ ખોટા VLAN માં મૂકવામાં આવી, તેને કોઈપણ ફોરવર્ડિંગ પાથ થી અલગ કર્યા."
+        },
+        "he": {
+            "title": "צוות המכירות מנותק מהאינטראנט",
+            "story": "PC-Sales מדווח כי אינו יכול לפתוח את אתר האינטראנט המתוקם בשרת Intranet-01. PC-Admin במשרד אחר מאשר שהוא עדיין מגיע ל-Intranet-01 בסדר, לכן הצוות חושד שהבעיה היא רק בצד המכירות.",
+            "objective": "שחזר בקשת HTTP GET מ-PC-Sales ל-Intranet-01.",
+            "hints": [
+                "הבקשה מ-PC-Sales אף פעם לא עוברת ל-Switch-Access, וגם שום דבר שיוצא מ-Switch-Access אינו מגיע ל-Router-Edge.",
+                "יציאת ה-switch של PC-Sales הוקצתה ל-VLAN 30 במקום ל-VLAN המשמש את הרשת התת-שלה, ובנוסף כבל בין Switch-Access ל-Router-Edge אינו מחובר.",
+                "חבר כבל בין Switch-Access ל-Router-Edge, והגדר את יציאה 0 של Switch-Access ל-VLAN 10."
+            ],
+            "explanation": "התקן מגיע לאחרים רק אם כל קישור בנתיב מחובר פיזיקלית וכל יציאת switch שייכת ל-VLAN התואם את הרשת התת-שלה. כאן כבל חסר שבר את הקישור בין switch לנתב, ויציאת PC-Sales הונחה ב-VLAN שגוי, מה שבידדה אותה מכל נתיב העברה."
+        },
+        "hr": {
+            "title": "Prodajni Tim Odrezan Od Intraneta",
+            "story": "PC-Sales javi da ne može otvoriti intranetnu stranicu smještenu na Intranet-01. PC-Admin u drugoj kancelariji potvrdi da i dalje uspješno dostiže Intranet-01, pa osoba sumnja da je problem samo na Prodajnoj strani.",
+            "objective": "Obnovite HTTP GET zahtjev od PC-Sales prema Intranet-01.",
+            "hints": [
+                "Zahtjev od PC-Sales nikad ne prođe kroz Switch-Access, i ništa što izlazi iz Switch-Access nikad ne dosegne Router-Edge.",
+                "Priključak svitcha PC-Sales dodijeljen je VLAN-u 30 umjesto VLAN-a korištenog za njegovu podmrežu, a osim toga kabel između Switch-Access i Router-Edge je iskopčan.",
+                "Priključite kabel između Switch-Access i Router-Edge, te postavite priključak 0 Switch-Access na VLAN 10."
+            ],
+            "explanation": "Uređaj dosegne druge samo ako je svaki dio duž putanje fizički spojen i ako svaki priključak sviča pripada VLAN-u koji odgovara njegovoj podmreži. Ovdje je nedostajući kabel prekinuo vezu između sviča i rutera, a priključak PC-Sales postavljen je u pogrešan VLAN, što ga je izoliralo od bilo kojeg puta prosljeđivanja."
+        },
+        "hu": {
+            "title": "Az Értékesítési Csapat Levágva Az Intranettől",
+            "story": "A PC-Sales azt jelenti, hogy nem tudja megnyitni az Intranet-01-en futó intranethely-et. PC-Admin egy másik irodából megerősíti, hogy még mindig jól eléri az Intranet-01-et, így a munkatársak gyanítják, hogy a probléma csak az Értékesítési oldalon van.",
+            "objective": "Állítsa vissza a HTTP GET kérést a PC-Sales-ből az Intranet-01-be.",
+            "hints": [
+                "A PC-Sales-ből érkező kérés soha nem megy a Switch-Access-en, és a Switch-Access-ből érkező semmi nem érkezik meg a Router-Edge-hez.",
+                "A PC-Sales switch portja a VLAN 30-ra van hozzárendelve az alhálózata által használt VLAN helyett, és ráadásul a Switch-Access és a Router-Edge közötti kábel le van húzva.",
+                "Dugja be a kábelt a Switch-Access és a Router-Edge között, és állítsa a Switch-Access port 0 értékét VLAN 10-re."
+            ],
+            "explanation": "Egy eszköz csak akkor éri el a többieket, ha az útvonal minden láncszemje fizikailag csatlakoztatva van, és minden switch port az alhálózatának megfelelő VLAN-hoz tartozik. Itt a hiányzó kábel megtörte a switch-router kapcsolatot, és a PC-Sales portja rossz VLAN-ba került, ezzel bármilyen továbbítási útvonalról izolálva."
+        },
+        "hy": {
+            "title": "Վաճառքի թիմը անջատված է ներքին ցանցից",
+            "story": "PC-Sales հաղորդում է, որ չի կարող բացել ներքին կայքը, որը հյուսվածն է Intranet-01-ի վրա: PC-Admin մեկ այլ գրասենյակից հաստատում է, որ դա մեծ հաջողությամբ հասնում է Intranet-01-ի, ուստի անձնակազմը հ疑္ք, որ խնդիրը կա միայն Վաճառքի կողմում:",
+            "objective": "Վերականգնել HTTP GET요청ը PC-Sales-ից Intranet-01-ից:",
+            "hints": [
+                "PC-Sales-ից ստացված հարցումը երբեք չի անցնում Switch-Access-ի միջով, և Switch-Access-ից ցատկել ոչինչ չի հասնում Router-Edge-ին:",
+                "PC-Sales-ի անջատիչ պորտը հատկացված է VLAN 30-ին` ոչ թե նրա ենթացանցով հատկացված VLAN-ին, և առանձին Switch-Access-ի և Router-Edge-ի միջև մալուխը անջատված է:",
+                "Միացրեք մալուխ Switch-Access-ի և Router-Edge-ի միջև, և սահմանեք Switch-Access port 0-ին VLAN 10:"
+            ],
+            "explanation": "Устройство հասնում է շարակցել այլ սարքերի հետ, եթե յուրաքանչյուր հղում ֆիզիկական կերպով միացված է և յուրաքանչյուր անջատիչ պորտ պատկանում է VLAN-ին, որը համապատասխանում է նրա ենթացանցին: Այստեղ կորած մալուխը խախտել է անջատիչ-երթուղիչ հղումը, և PC-Sales-ի պորտը տեղակայվել է սխալ VLAN-ի մեջ, մեկուսացնելով այն ցանկացած հաղորդման ճանապարհից:"
+        },
+        "is": {
+            "title": "Söluflokkur slitinn af Intranet",
+            "story": "PC-Sales tilkynnir að hann geti ekki opnað intranet-vefsíðuna sem er haldin á Intranet-01. PC-Admin á öðru skrifstofu staðfestir að hann nái samt til Intranet-01 án vandamála, svo starfsfólk grunar að vandamálið sé aðeins á söluhliðinni.",
+            "objective": "Endurheimta HTTP GET úr PC-Sales til Intranet-01.",
+            "hints": [
+                "Beiðnin frá PC-Sales kemst aldrei framhjá Switch-Access, og ekkert sem kemur út úr Switch-Access nær til Router-Edge.",
+                "Tengill PC-Sales á Switch-Access er falinn í VLAN 30 í stað VLAN-s sem notuð er af undirneti hans, og að auki er kaplar milli Switch-Access og Router-Edge ekki tengdur.",
+                "Tengdu kabal milli Switch-Access og Router-Edge, og stilltu Switch-Access port 0 á VLAN 10."
+            ],
+            "explanation": "Tæki nær til annarra tækja aðeins ef hver tengill meðfram leiðinni er eðlilega tengdur og hver tengill á rofi tilheyrir VLAN-i sem passar við undirneti hans. Hér blikti glatað kabal bandið tengingu milli rofa og leið-sendara, og tenging PC-Sales var sett í ranga VLAN, sem einangraði hana frá hverri framsendingarleið."
+        },
+        "ka": {
+            "title": "გაყიდვების გუნდი დარჩა ინტრანეტიდან გამოყვანილი",
+            "story": "PC-Sales აცხადებს, რომ ვერ ახსენს ინტრანეტის საიტს, რომელიც მოთავსებულია Intranet-01-ზე. PC-Admin სხვა ოფისიდან დასტურდება, რომ კვლავ წვდება Intranet-01-ზე კარგად, ამიტომ კადრი სჯერთ, რომ პრობლემა მხოლოდ გაყიდვების მხარეს არის.",
+            "objective": "აღადგინეთ HTTP GET PC-Sales-დან Intranet-01-მდე.",
+            "hints": [
+                "PC-Sales-დან მომდინარე მოთხოვნა არასდროს გადის Switch-Access-ზე, და Switch-Access-ის გამოსახლებული არაფერი ვერ ეწვევა Router-Edge-ს.",
+                "PC-Sales-ის გადამრთველი პორტი დაკავშირებულია VLAN 30-თან ის VLAN-ის ნაცვლად, რომელსაც იყენებს მისი ქველი, და ცალკე კაბელი Switch-Access-სა და Router-Edge-ს შორის გამოკვეთილია.",
+                "შეაერთეთ კაბელი Switch-Access-სა და Router-Edge-ს შორის, და დააყენეთ Switch-Access port 0 VLAN 10-ზე."
+            ],
+            "explanation": "მოწყობილობა მიაღწევს სხვებს მხოლოდ იმ შემთხვევაში, თუ გზის გასწვრივ თითოეული კავშირი ფიზიკურად დაკავშირებულია და გადამრთველის თითოეული პორტი ის VLAN-ით სარგებლობს, რომელიც ემთხვევა მის სამცეზე. აქ დაკარგული კაბელი დაარღვია გადამრთველი-მარშრუტიზატორის კავშირი, და PC-Sales-ის პორტი დაკავშირებული იყო არასწორ VLAN-თან, რამაც გამოაცალკა იგი ნებისმიერი გადაცემის გზიდან."
+        },
+        "kk": {
+            "title": "Сатыс тобы Intranet-тен ажырады",
+            "story": "PC-Sales Intranet-01-де орналасқан интрасайтты ашу мүмкін емес деп хабарлайды. PC-Admin басқа офистен Intranet-01-ге әлі де жақсы қол жетеді екенін растайды, сондықтан ынамдау мәселе тек Сатыс жағында деп ойлайды.",
+            "objective": "PC-Sales-тан Intranet-01-ге дейін HTTP GET қалпына келтіріңіз.",
+            "hints": [
+                "PC-Sales-тан келген сұрау ешқашан Switch-Access-тан өтпейді және Switch-Access-тан шығатын ештеме Router-Edge-ке жетпейді.",
+                "PC-Sales-тің ауыстырғыш порты оның ішінші желіге арналған VLAN орнына VLAN 30-ға орнатылған және бөлек Switch-Access пен Router-Edge арасындағы кабель ажырымалған.",
+                "Switch-Access пен Router-Edge арасына кабель қосыңыз және Switch-Access port 0 параметрін VLAN 10-ға орнатыңыз."
+            ],
+            "explanation": "Құрылғы тек қана барлық сілтемелер физикалық түрде қосылған және ауыстырғыш портының әрқайсысы оның ішінші желіге сәйкес келетін VLAN-ге қараса басқалармен қосыла алады. Мұнда жоғалған кабель ауыстырғыш-маршрут арасындағы сілтемені үзді және PC-Sales портының қате VLAN-ге орнатылуы оны ешқандай ешкімге жібереу жолынан алшақ тастады."
+        },
+        "km": {
+            "title": "ក្រុមលក់ដាច់ពីលិខិតបណ្ដាលខាងក្នុង",
+            "story": "PC-Sales រាយការណ៍ថាវាមិនអាចបើកគេហទំព័រលិខិតបណ្ដាលដែលផ្ទុកលើ Intranet-01 បានទេ។ PC-Admin នៅក្នុងការិយាល័យផ្សេងទៀត បញ្ជាក់ថាវាយังដល់ Intranet-01 បានល្អ ដូច្នេះបុគ្គលិកមានការសង្ស័យថាបញ្ហាគឺមានតែផ្នែកលក់ប៉ុណ្ណោះ។",
+            "objective": "ស្ដារលក់ HTTP GET ពី PC-Sales ដល់ Intranet-01។",
+            "hints": [
+                "ការស្នើសុំពី PC-Sales មិនដែលឆ្លងកាត់ Switch-Access ហើយ គ្មានអ្វីដែលចេញពី Switch-Access ដែលឈានដល់ Router-Edge។",
+                "ច្រក Switch-Access របស់ PC-Sales ត្រូវបានកំណត់ទៅ VLAN 30 ជំនួសឱ្យ VLAN ដែលប្រើប្រាស់ដោយ subnet របស់វា ហើយដាច់ដោយឡែក ខ្សែ រវាង Switch-Access និង Router-Edge មិនមាននោះទេ។",
+                "តភ្ជាប់ខ្សែរវាង Switch-Access និង Router-Edge ហើយកំណត់ Switch-Access port 0 ទៅ VLAN 10។"
+            ],
+            "explanation": "ឧបករណ៍អាចឈានដល់ម៉ាស៊ីនផ្សេងទៀត ប្រសិនបើលិង្ខ័រនីមួយៗលើផ្លូវត្រូវបានភ្ជាប់ដោយរូបវន្ត ហើយច្រក switch នីមួយៗជាកម្មសិទ្ធិរបស់ VLAN ដែលត្រូវនឹង subnet របស់វា។ នៅទីនេះ ខ្សែបាត់បង់បានផ្ដាច់ការតភ្ជាប់រវាង switch និង router ហើយច្រក PC-Sales បានដាក់ក្នុង VLAN ខុស ដែលបានក្នុងលក្ខណ៍ឯកោ វាពីផ្លូវរីករាលដាលណាមួយ។"
+        },
+        "kn": {
+            "title": "ಇನ್‌ಟ್ರಾನೆಟ್‌ನಿಂದ ಮಾರಾಟ ತಂಡ ಕಟ್ ಆಫ್",
+            "story": "PC-Sales ಸೂಚಿಸಿದೆ ಇದು Intranet-01 ನಲ್ಲಿ ಹೋಸ್ಟ್ ಮಾಡಲಾದ ಇನ್‌ಟ್ರಾನೆಟ್ ಸೈಟ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಇತರ ಸ್ಥಳದಲ್ಲಿ PC-Admin ಇದು ಸ್ವತಃ Intranet-01 ಕ್ಕೆ ಸಾಕುಷ್ಟವಾಗಿ ತಲುಪುತ್ತಿರುವುದನ್ನು ದೃಢೀಕರಣ ಮಾಡಿದೆ, ಹೀಗೆ ಸಿಬ್ಬಂದಿ ಸಮಸ್ಯೆ ಕೇವಲ ಮಾರಾಟ ಪಕ್ಷದಲ್ಲಿ ಇದೆ ಎಂದು ಅನುಮಾನಿಸುತ್ತಾರೆ.",
+            "objective": "PC-Sales ನಿಂದ Intranet-01 ಕ್ಕೆ HTTP GET ಮರುಸ್ಥಾಪಿಸಿ.",
+            "hints": [
+                "PC-Sales ನಿಂದ ವಿನಂತಿ ಎಂದಿಗೂ Switch-Access ಕ್ಕೆ ಹೋಗುವುದಿಲ್ಲ, ಮತ್ತು Switch-Access ನಿಂದ ಹೊರಬರುವ ಏನೂ Router-Edge ಕ್ಕೆ ತಲುಪುವುದಿಲ್ಲ.",
+                "PC-Sales ನ ಸ್ವಿಚ್ ಪೋರ್ಟ್ ಅದರ ಸಬ್‌ನೆಟ್ ಬಳಸುವ VLAN ಬದಲಿಗೆ VLAN 30 ಗೆ ನಿಯೋಜಿತವಾಗಿದೆ, ಮತ್ತು ಪ್ರತ್ಯೇಕವಾಗಿ Switch-Access ಮತ್ತು Router-Edge ನಡುವಿನ ಕೇಬಲ್ ಅನ್‌ಪ್ಲಗ್ ಮಾಡಲಾಗಿದೆ.",
+                "Switch-Access ಮತ್ತು Router-Edge ನಡುವೆ ಕೇಬಲ್ ಪ್ಲಗ್ ಇನ್ ಮಾಡಿ, ಮತ್ತು Switch-Access ಪೋರ್ಟ್ 0 ಅನ್ನು VLAN 10 ಗೆ ಸೆಟ್ ಮಾಡಿ."
+            ],
+            "explanation": "ಒಂದು ಸಾಧನ ಪ್ರತಿಯೊಂದು ಲಿಂಕ್ ಭೌತಿಕವಾಗಿ ಸಂಪರ್ಕಿತವಾಗಿದ್ದರೆ ಮತ್ತು ಪ್ರತಿಯೊಂದು ಸ್ವಿಚ್ ಪೋರ್ಟ್ ಅದರ ಸಬ್‌ನೆಟ್ ಹೊಂದಿಕೆಯ VLAN ಗೆ ಸೇರಿದ್ದರೆ ಇತರರನ್ನು ತಲುಪುತ್ತದೆ. ಇಲ್ಲಿ ಕಾಣೆಯಾದ ಕೇಬಲ್ ಸ್ವಿಚ್-ರೂಟರ್ ಲಿಂಕ್ ಅನ್ನು ವಿರಾಮ ಮಾಡಿದೆ, ಮತ್ತು PC-Sales ನ ಪೋರ್ಟ್ ತಪ್ಪು VLAN ಗೆ ಇರಿಸಲಾಗಿದೆ, ಇದು ಅದನ್ನು ಯಾವುದೇ ಫಾರ್ವರ್ಡಿಂಗ್ ಮಾರ್ಗದಿಂದ ಪ್ರತ್ಯೇಕ ಮಾಡುತ್ತದೆ."
+        },
+        "ky": {
+            "title": "Сатуу Тобу Интранеттен Аларуу",
+            "story": "PC-Sales Intranet-01 серверинде хост болгон интранет сайтын ача албаганын билдирди. Башка бюронун PC-Admin бирок Intranet-01 га жакшылап жетүүнүн жүргүнүн ырасын айтты, ошончо эле персонал проблема салгуу тарабында гана деп ойлошот.",
+            "objective": "PC-Sales ден Intranet-01 га HTTP GET кабылдаңыз.",
+            "hints": [
+                "PC-Sales дан сурамдысы эч качан Switch-Access тан өтүп ketpedt, жана Switch-Access дан чыккан эч нерсе Router-Edge га жетпейт.",
+                "PC-Sales сахы портусу өзүнүн сабнеттери жүргөнүү VLAN орнуна VLAN 30 га дайындалган, жана өзүнчө Switch-Access менен Router-Edge нын ортосундагы кабель өзүлүп турат.",
+                "Switch-Access менен Router-Edge нын ортосуна кабель өзүлөп коюңуз, жана Switch-Access портосу 0 ду VLAN 10 га коюңуз."
+            ],
+            "explanation": "Сахы жол үстүндөгү ар бир байланыш физикалык туташтырылган болсо жана ар бир свич портосу өз сабнетине дал келген VLAN га таандык болсо, сахы башкалар менен байланышат. Бул жерде жок болгон кабель свич-чокулоо байланышын үзүп, жана PC-Sales портосу туура эмес VLAN га коюлду, аны каалаган жөндөө жолунан изолятор кыла버ди."
+        },
+        "lo": {
+            "title": "ທີມຂາຍ ຕັດອອກຈາກ Intranet",
+            "story": "PC-Sales ລາຍງານວ່າບໍ່ສາມາດເປີດໄຊທ໌ intranet ທີ່ຕັ້ງຢູ່ Intranet-01. PC-Admin ໃນຫ້ອງການອື່ນໄດ້ຢືນຢັນວ່າມັນສາມາດເຂົ້າໄປ Intranet-01 ໄດ້ດີ, ສະນັ້ນເຈົ້າໜ້າທີ່ສົງໄສວ່າບັນຫາຢູ່ຝ່າຍຂາຍເທົ່ານັ້ນ.",
+            "objective": "ຟື້ນຟູ HTTP GET ຈາກ PC-Sales ໄປ Intranet-01.",
+            "hints": [
+                "ຄຳຮ້ອງຂໍຈາກ PC-Sales ບໍ່ຜ່ານ Switch-Access, ແລະບໍ່ມີຢ່າງໃດທີ່ອອກຈາກ Switch-Access ເຖິງ Router-Edge.",
+                "ພອດ switch ຂອງ PC-Sales ຖືກກຳນົດໄປ VLAN 30 ແທນທີ່ຈະເປັນ VLAN ທີ່ໃຊ້ໂດຍ subnet ຂອງມັນ, ແລະແຍກຕ່າງຫາກສາຍケーブລ ລະຫວ່າງ Switch-Access ກັບ Router-Edge ຖືກຕົກແບບອອກ.",
+                "ສຽບສາຍກາບລລະຫວ່າງ Switch-Access ກັບ Router-Edge, ແລະກຳນົດ Switch-Access ພອດ 0 ເປັນ VLAN 10."
+            ],
+            "explanation": "ອຸປະກອນສາມາດເຖິງອື່ນໄດ້ຖ້າລິ້ງທີ່ອຍູ່ໃນເສັ້ນທາງແຕ່ລະແຫ່ງເຊື່ອມຕໍ່ທາງກາຍະພາບ ແລະພອດ switch ແຕ່ລະແຫ່ງເປັນຂອງ VLAN ທີ່ກົງກັບ subnet ຂອງມັນ. ທີ່ນີ້ສາຍກະບວນທີ່ຫາຍໄປໄດ້ຂາດ switch-router ລິ້ງ, ແລະ ພອດ ຂອງ PC-Sales ຖືກວາງໄວ້ ໃນ VLAN ທີ່ບໍ່ຖືກຕ້ອງ, ທີ່ແຍກມັນອອກຈາກເສັ້ນທາງຟໍເວັດໃດໆ."
+        },
+        "lt": {
+            "title": "Pardavimo Komanda Atkirsta Nuo Intraneto",
+            "story": "PC-Sales praneša, kad negali atidaryti intranetinės svetainės, esančios Intranet-01. PC-Admin iš kitos biuro šakos patvirtina, kad gali gerai pasiekti Intranet-01, todėl darbuotojai įtaria, kad problema yra tik pardavimo pusėje.",
+            "objective": "Atkurti HTTP GET iš PC-Sales į Intranet-01.",
+            "hints": [
+                "Prašymas iš PC-Sales niekada neperžengia Switch-Access, ir niekas, išeinantis iš Switch-Access, nepasiekia Router-Edge.",
+                "PC-Sales jungties prievadas paskirtas VLAN 30 vietoj VLAN, kurią naudoja jo potinklis, ir atskirai kabelis tarp Switch-Access ir Router-Edge yra atjungtas.",
+                "Prijunkite kabelį tarp Switch-Access ir Router-Edge, ir nustatykite Switch-Access prievadą 0 į VLAN 10."
+            ],
+            "explanation": "Įrenginys gali pasiekti kitus, jei kiekvienas ryšys tiesiogiai prijungtas ir kiekvienas jungties prievadas priklauso VLAN, atitinkančiai jo potinklį. Čia trūkstamas kabelis nutraukė jungčio ir maršrutizatoriaus ryšį, o PC-Sales prievadas buvo išdėstytas netinkamoje VLAN, izoliuodamas jį nuo bet kurio perdavimo kelio."
+        },
+        "lv": {
+            "title": "Pārdošanas Komanda Atslēgta No Intranet",
+            "story": "PC-Sales ziņo, ka nevar atvērt intranetā esošo vietni Intranet-01. PC-Admin citā birojā apstiprina, ka joprojām var labi sasniegt Intranet-01, tāpēc darbinieki aizdomājas, ka problēma ir tikai pārdošanas pusē.",
+            "objective": "Atjaunot HTTP GET no PC-Sales uz Intranet-01.",
+            "hints": [
+                "Pieprasījums no PC-Sales nekad nepārsniedz Switch-Access, un nekas no Switch-Access nenokļūst Router-Edge.",
+                "PC-Sales slēdža ports ir piešķirts VLAN 30 vietā VLAN, ko izmanto tā apakštīkls, un atsevišķi kabelis starp Switch-Access un Router-Edge ir atvienots.",
+                "Pievienojiet kabeli starp Switch-Access un Router-Edge, un iestatiet Switch-Access portu 0 uz VLAN 10."
+            ],
+            "explanation": "Ierīce var sasniegt citas, ja katrais savienojums gar ceļu ir fiziski pievienots un katrs slēdža ports pieder VLAN, kas atbilst tā apakštīklam. Šeit trūkstošais kabelis pārtrauca slēdža-maršrutētāja saiti, un PC-Sales ports tika novietots nepareizā VLAN, isolējot to no jebkura pārsūtīšanas ceļa."
+        },
+        "mk": {
+            "title": "Продажни тим одсечен од Intranet",
+            "story": "PC-Sales пријавува дека не може да го отвори интранет веб-сајтот што е хостиран на Intranet-01. PC-Admin од друго канцеларско место потврдува дека сè уште добро го достига Intranet-01, така што персоналот сомнева дека проблемот е само на страната на Sales.",
+            "objective": "Обновите HTTP GET од PC-Sales до Intranet-01.",
+            "hints": [
+                "Барањето од PC-Sales никогаш не минува покрај Switch-Access, и ниту ништо што излегува од Switch-Access стигнува до Router-Edge.",
+                "Портот на Switch-Access на PC-Sales е доделен на VLAN 30 наместо на VLAN што го користи неговата подмрежа, и посебно кабелот помеѓу Switch-Access и Router-Edge е исклучен.",
+                "Приклучете кабел помеѓу Switch-Access и Router-Edge, и поставете Switch-Access порт 0 на VLAN 10."
+            ],
+            "explanation": "Уредот само го достига другиот ако секоја врска долж патеката е физички поврзана и секој порт на switch припаѓа на VLAN што одговара на неговата подмрежа. Овде недостасува кабел што ја прекина врската switch-router, и портот на PC-Sales беше поставен во погрешниот VLAN, изолирајќи го од која било предавачка патека."
+        },
+        "ml": {
+            "title": "വിൽപ്പന ടീം Intranet-ൽ നിന്ന് വിച്ഛേദിതം",
+            "story": "PC-Sales റിപോർട്ട് ചെയ്യുന്നത് Intranet-01-ൽ ഹോസ്റ്റ് ചെയ്ത ഇന്ട്രാനെറ്റ് സൈറ്റ് തുറക്കാൻ കഴിയാത്തതാണ്. മറ്റൊരു ഓഫീസിലെ PC-Admin Intranet-01 എ ഇപ്പോഴും നന്നായി എത്തുന്നതായി സ്ഥിരീകരിക്കുന്നു, അതിനാൽ സ്റ്റാഫ് പ്രശ്നം വിൽപ്പന പക്ഷത്ത് മാത്രമാണെന്ന് സംശയിക്കുന്നു.",
+            "objective": "PC-Sales മുതൽ Intranet-01 വരെ HTTP GET പുനഃസ്ഥാപിക്കുക.",
+            "hints": [
+                "PC-Sales からの要求は Switch-Access を超えることはなく、Switch-Access からの送信物も Router-Edge には到達しません。",
+                "PC-Sales ന്റെ സ്വിച്ച് പോർട്ട് അതിന്റെ സബ്‌നെറ്റ് ഉപയോഗിക്കുന്ന VLAN-ന് പകരം VLAN 30-ലേക്ക് നിയോഗിക്കപ്പെട്ടിരിക്കുന്നു, കൂടാതെ Switch-Access ഉം Router-Edge ഉം തമ്മിലുള്ള കേബിൾ വിച്ഛേദിതമാണ്.",
+                "Switch-Access നും Router-Edge നും ഇടയിൽ ഒരു കേബിൾ പ്ലഗ് ഇൻ ചെയ്യുക, കൂടാതെ Switch-Access പോർട്ട് 0 നെ VLAN 10 ലേക്ക് സജ്ജമാക്കുക."
+            ],
+            "explanation": "ഒരു ഉപകരണം മാത്രം മറ്റുള്ളവരെ എത്തിക്കുന്നത് പാതയിലുള്ള ഓരോ ലിങ്കും ശാരീരികമായി ബന്ധിപ്പിക്കപ്പെട്ടിരിക്കുന്നുവെങ്കിലും ഓരോ സ്വിച്ച് പോർട്ടും അതിന്റെ സബ്‌നെറ്റുമായി പൊരുത്തപ്പെടുന്ന VLAN-ന് ഉൾപ്പെടുന്നുണ്ട്. ഇവിടെ കാണാതായ കേബിൾ സ്വിച്ച്-റൂട്ടർ ലിങ്ക് തകർത്തു, കൂടാതെ PC-Sales ന്റെ പോർട്ട് തെറ്റായ VLAN-ലേക്ക് സ്ഥാപിച്ചു, അതിനെ ഏതെങ്കിലും ഫോർവാർഡിംഗ് പാതയിൽ നിന്ന് ഒറ്റപ്പെടുത്തി."
+        },
+        "mn": {
+            "title": "Борлуулалтын баг Intranet-аас салагдав",
+            "story": "PC-Sales Intranet-01 дээр байрлуулсан интранет сайтыг нээх боломжгүй гэж мэдээлэв. Өөр оффист байгаа PC-Admin нь Intranet-01 хэрэгтэй холбогдож байгаа гэдгийг баталж байгаа тул ажилтнууд асуудал зөвхөн Борлуулалт-ын талд байна гэж сэжиглэж байна.",
+            "objective": "PC-Sales аас Intranet-01 хүртэл HTTP GET-г сэргээнэ үү.",
+            "hints": [
+                "PC-Sales-ээс ирсэн хүсэлт Switch-Access-ийг хэзээ ч давахгүй, мөн Switch-Access-ээс гарах юм ч Router-Edge-д хүрэхгүй.",
+                "PC-Sales-ийн сүлжээний портын VLAN-ын оронд VLAN 30-д хуваарилагдаж байгаа ба Switch-Access ба Router-Edge хоорондын кабель салгагдсан байна.",
+                "Switch-Access ба Router-Edge хооронд кабель залгаж, Switch-Access портын 0-г VLAN 10-т тохируулна уу."
+            ],
+            "explanation": "Төхөөрөмж нь замын дагуух бүх холбоос физикээр холбогдсон ба сүлжээ солигч бүхий порт нь түүний сүлжээтэй тохирох VLAN-д байвал л бусдыг хүрч чаддаг. Энд дутагдалтай кабель сүлжээ солигч-чиглүүлэгчийн холбоосыг эвдсэн ба PC-Sales-ийн порт буруу VLAN-д байрлуулагдаж, түүнийг ямар ч дамжуулах замаас ганцаарчилав."
+        },
+        "mr": {
+            "title": "विक्रय संघ Intranet पासून तुटला",
+            "story": "PC-Sales अहवाल देते की Intranet-01 वर होस्ट केलेली इंट्रानेट साइट उघडू शकत नाही. दुसर्या कार्यालयातील PC-Admin याची पुष्टी करते की तो अजूनही Intranet-01 पर्यंत चांगले पोहोचतो, म्हणून कर्मचारी संशय करतात की समस्या केवळ विक्रय बाजूला आहे.",
+            "objective": "PC-Sales पासून Intranet-01 पर्यंत HTTP GET पुनःस्थापित करा.",
+            "hints": [
+                "PC-Sales पासूनचे विनंती Switch-Access ओलांडली नाही, आणि Switch-Access पासून काहीही Router-Edge पर्यंत पोहोचत नाही.",
+                "PC-Sales चा स्विच पोर्ट त्याच्या सबनेटद्वारे वापरल्या जाणार्‍या VLAN ऐवजी VLAN 30 ला नियुक्त केला आहे, आणि वेगळ्या Switch-Access आणि Router-Edge मधील केबल अनप्लग केली आहे.",
+                "Switch-Access आणि Router-Edge मध्ये केबल प्लग इन करा, आणि Switch-Access पोर्ट 0 ला VLAN 10 वर सेट करा."
+            ],
+            "explanation": "डिव्हाइस मार्गातील प्रत्येक लिंक भौतिकदृष्ट्या जोडलेली असेल आणि प्रत्येक स्विच पोर्ट त्याच्या सबनेटशी जुळणार्‍या VLAN ला असेल तरच इतरांपर्यंत पोहोचतो. येथे हरवलेल्या केबलने स्विच-राउटर लिंक तोडला, आणि PC-Sales चा पोर्ट चुकीच्या VLAN मध्ये ठेवला गेला, त्याला कोणत्याही फॉरवर्डिंग मार्गापासून वेगळे केले."
+        },
+        "ms": {
+            "title": "Pasukan Jualan Terputus Dari Intranet",
+            "story": "PC-Sales melaporkan tidak dapat membuka laman intranet yang dihost di Intranet-01. PC-Admin di pejabat lain mengesahkan ia masih dapat menjangkau Intranet-01 dengan baik, jadi kakitangan mengesyaki masalahnya hanya pada pihak Jualan.",
+            "objective": "Pulihkan HTTP GET dari PC-Sales ke Intranet-01.",
+            "hints": [
+                "Permintaan dari PC-Sales tidak pernah melampaui Switch-Access, dan tidak ada yang keluar dari Switch-Access yang mencapai Router-Edge.",
+                "Port suis PC-Sales ditetapkan ke VLAN 30 bukannya VLAN yang digunakan oleh subnnya, dan kabel antara Switch-Access dan Router-Edge dicabut.",
+                "Pasang kabel antara Switch-Access dan Router-Edge, dan tetapkan port Switch-Access 0 ke VLAN 10."
+            ],
+            "explanation": "Perangkat hanya menjangkau yang lain jika setiap pautan di jalan terhubung secara fizikal dan setiap port suis termasuk dalam VLAN yang sepadan dengan subnnya. Di sini kabel yang hilang memutuskan pautan suis-penghalau, dan port PC-Sales ditempatkan dalam VLAN yang salah, mengasingkannya daripada sebarang laluan pemajuan."
+        },
+        "ne": {
+            "title": "Sales टीम इन्ट्रानेट बाट काटिएको छ",
+            "story": "PC-Sales ले Intranet-01 मा होस्ट गरिएको इन्ट्रानेट साइट खोल्न सक्दैन भनी रिपोर्ट गरेको छ। अर्को कार्यालयमा रहेको PC-Admin ले अझै पनि Intranet-01 सम्म राम्ररी पहुँच गर्न सक्छ भनी पुष्टि गर्दछ, त्यसैले कर्मचारी मान्छन् कि समस्या केवल Sales पक्षमा छ।",
+            "objective": "PC-Sales बाट Intranet-01 को लागि HTTP GET पुनः स्थापन गर्नुहोस्।",
+            "hints": [
+                "PC-Sales को अनुरोध Switch-Access लाई कहिल्यै पार गर्दैन, र Switch-Access बाट निस्कने कुनै पनि कुरा Router-Edge सम्म पहुँच गर्दैन।",
+                "PC-Sales को स्विच पोर्ट यसको सबनेट द्वारा प्रयोग गरिएको VLAN को सट्टामा VLAN 30 मा नियुक्त छ, र अलग गरी Switch-Access र Router-Edge को बीच केबल अनप्लग गरिएको छ।",
+                "Switch-Access र Router-Edge को बीच केबल प्लग गर्नुहोस्, र Switch-Access पोर्ट 0 लाई VLAN 10 मा सेट गर्नुहोस्।"
+            ],
+            "explanation": "डिभाइस अरूलाई पहुँच गरेमा हरेक लिङ्क बाटको मार्ग भौतिकरूपमा जोडिएको छ र हरेक स्विच पोर्ट यसको सबनेट सँग मेल खाने VLAN मा छ। यहाँ हराएको केबलले स्विच-राउटर लिङ्क भाँचेको छ, र PC-Sales को पोर्ट गलत VLAN मा राखिएको छ, यसलाई कुनै पनि फोरवार्डिङ पाथबाट अलग गरेको छ।"
+        },
+        "nl": {
+            "title": "Verkoopteam verbroken van intranet",
+            "story": "PC-Sales meldt dat het de intranetsite op Intranet-01 niet kan openen. PC-Admin in een ander kantoor bevestigt dat het Intranet-01 prima bereikt, dus medewerkers vermoeden dat het probleem alleen aan de kant van Verkoop ligt.",
+            "objective": "Een HTTP GET van PC-Sales naar Intranet-01 herstellen.",
+            "hints": [
+                "Het verzoek van PC-Sales komt nooit voorbij Switch-Access, en niets dat uit Switch-Access komt bereikt Router-Edge.",
+                "De switchpoort van PC-Sales is ingesteld op VLAN 30 in plaats van de VLAN die door het subnet wordt gebruikt, en apart is de kabel tussen Switch-Access en Router-Edge losgekoppeld.",
+                "Sluit een kabel aan tussen Switch-Access en Router-Edge, en stel Switch-Access poort 0 in op VLAN 10."
+            ],
+            "explanation": "Een apparaat bereikt anderen alleen als elke verbinding langs de weg fysiek is verbonden en elke switchpoort in de VLAN staat die overeenkomt met het subnet. Hier brak een ontbrekende kabel de switch-routerverbinding, en de poort van PC-Sales werd in de verkeerde VLAN geplaatst, waardoor het werd geïsoleerd van enig forwardingpad."
+        },
+        "no": {
+            "title": "Salgsteam avskåret fra intranet",
+            "story": "PC-Sales rapporterer at det ikke kan åpne intranettstedet som er vert på Intranet-01. PC-Admin på et annet kontor bekrefter at det fortsatt når Intranet-01 fint, så ansatte mistenker at problemet bare er på Sales-siden.",
+            "objective": "Gjenopprett en HTTP GET fra PC-Sales til Intranet-01.",
+            "hints": [
+                "Forespørselen fra PC-Sales kommer aldri forbi Switch-Access, og ingenting som kommer ut av Switch-Access når Router-Edge.",
+                "PC-Sales sin switch-port er tildelt VLAN 30 i stedet for VLAN som brukes av dets subnett, og separat er kabelen mellom Switch-Access og Router-Edge frakoblet.",
+                "Plugg inn en kabel mellom Switch-Access og Router-Edge, og sett Switch-Access port 0 til VLAN 10."
+            ],
+            "explanation": "En enhet når andre bare hvis hver kobling langs veien er fysisk tilkoblet og hver switch-port tilhører VLAN som samsvarer med dets subnett. Her brøt en manglende kabel switch-router-lenken, og PC-Sales port ble plassert i feil VLAN, noe som isolerte den fra enhver viderekobling."
+        },
+        "or": {
+            "title": "ବିକ୍ରୟ ଦଳ ଇନ୍ଟ୍ରାନେଟ ରୁ ବିଚ୍ଛିନ୍ନ",
+            "story": "PC-Sales ରିପୋର୍ଟ କରେ ଯେ ଏହା Intranet-01 ରେ ହୋଷ୍ଟ ହୋଇଥିବା ଇନ୍ଟ୍ରାନେଟ ସାଇଟ ଖୋଲିପାରେ ନାହିଁ। ଅନ୍ୟ ଏକ ଅଫିସରେ ଥିବା PC-Admin ନିଶ୍ଚିତ କରେ ଯେ ଏହା ଏବେ ମଧ୍ୟ Intranet-01 ଏ ଭାଲୋ ଭାବରେ ପହଂଚେ, ତେଣୁ କର୍ମଚାରୀମାନେ ସନ୍ଦେହ କରନ୍ତି ଯେ ସମସ୍ୟା କେବଳ ବିକ୍ରୟ ପାର୍ଶ୍ୱରେ ଅଛି।",
+            "objective": "PC-Sales ରୁ Intranet-01 କୁ HTTP GET ପୁନରୁଦ୍ଧାର କରନ୍ତୁ।",
+            "hints": [
+                "PC-Sales ଠାରୁ ଆବେଦନ Switch-Access ଅତିକ୍ରମ କରେ ନାହିଁ, ଏବଂ Switch-Access ରୁ ବାହାରୁଥିବା କିଛିଦି Router-Edge ରେ ପହଂଚେ ନାହିଁ।",
+                "PC-Sales ର ସୁଇଚ ପୋର୍ଟ ଏହାର ସବନେଟ ଦ୍ୱାରା ବ୍ୟବହୃତ VLAN ର ପରିବର୍ତ୍ତେ VLAN 30 ଏ ନିଯୁକ୍ତ, ଏବଂ ଅଲଗା ଭାବେ Switch-Access ଏବଂ Router-Edge ମଧ୍ୟରେ କେବଲ ଅସଂଯୁକ୍ତ।",
+                "Switch-Access ଏବଂ Router-Edge ମଧ୍ୟରେ ଏକ କେବଲ ସଂଯୋଗ କରନ୍ତୁ, ଏବଂ Switch-Access ପୋର୍ଟ 0 କୁ VLAN 10 ଏ ସେଟ କରନ୍ତୁ।"
+            ],
+            "explanation": "ଏକ ଡିଭାଇସ ଅନ୍ୟମାନଙ୍କୁ ପୌଁଛାଯାଏ ଯଦି ରାସ୍ତା ଧରି ପ୍ରତ୍ୟେକ ଲିଙ୍କ ଭୌତିକଭାବେ ସଂଯୁକ୍ତ ଏବଂ ପ୍ରତ୍ୟେକ ସୁଇଚ ପୋର୍ଟ ଏହାର ସବନେଟ ସହ ମେଲୁଥିବା VLAN ରେ ଅଧିକାର କରେ। ଏଠାରେ ଏକ ହଜିଥିବା କେବଲ ସୁଇଚ-ରାଉଟର ଲିଙ୍କ ଭାଙ୍ଗିଦେଲା, ଏବଂ PC-Sales ର ପୋର୍ଟ ଗୁଳାତ VLAN ରେ ରଖାଯାଇଥିଲା, ଏହାକୁ ଯେକୌଣସି ଫରୱାର୍ଡିଙ୍ଗ ପାଥ ରୁ ଅଲଗା କରିଦେଲା।"
+        },
+        "pa": {
+            "title": "ਸੇਲਸ ਟੀਮ ਇਨਟ੍ਰਾਨੈੱਟ ਤੋਂ ਕੱਟੀ ਗਈ",
+            "story": "PC-Sales ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ ਕਿ ਇਹ Intranet-01 ਉੱਤੇ ਹੋਸਟ ਕੀਤੀ ਇਨਟ੍ਰਾਨੈੱਟ ਸਾਈਟ ਨੂੰ ਖੋਲ ਨਹੀਂ ਸਕਦਾ। ਇੱਕ ਹੋਰ ਦਫਤਰ ਵਿਚ PC-Admin ਪੁਸ਼ਟੀ ਕਰਦਾ ਹੈ ਕਿ ਇਹ ਅਜੇ ਵੀ Intranet-01 ਤਕ ਠੀਕ ਹੈ, ਇਸਲਈ ਸਟਾਫ ਨੂੰ ਸ਼ੱਕ ਹੈ ਕਿ ਸਮੱਸਿਆ ਸਿਰਫ਼ ਸੇਲਸ ਪਾਸੇ ਹੈ।",
+            "objective": "PC-Sales ਤੋਂ Intranet-01 ਤਕ HTTP GET ਮੁੜ ਸਥਾਪਿਤ ਕਰੋ।",
+            "hints": [
+                "PC-Sales ਤੋਂ ਬੇਨਤੀ ਕਦੀ Switch-Access ਤੋਂ ਅੱਗੇ ਨਹੀਂ ਜਾਂਦੀ, ਅਤੇ Switch-Access ਤੋਂ ਕੁਝ ਵੀ ਬਾਹਰ ਆ ਕੇ Router-Edge ਤਕ ਨਹੀਂ ਪਹੁੰਚਦਾ।",
+                "PC-Sales ਦਾ ਸਵਿਚ ਪੋਰਟ VLAN 30 ਨੂੰ ਨਿਯੁਕਤ ਹੈ ਬਜਾਏ ਇਸ VLAN ਦੇ ਜੋ ਇਸ ਦੇ ਸਬਨੈਟ ਦੁਆਰਾ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਵੱਖਰੇ ਤੌਰ ਤੇ Switch-Access ਅਤੇ Router-Edge ਦੇ ਵਿਚਕਾਰ ਕੇਬਲ ਅਲੱਗ ਹੈ।",
+                "Switch-Access ਅਤੇ Router-Edge ਦੇ ਵਿਚਕਾਰ ਇੱਕ ਕੇਬਲ ਲਗਾਓ, ਅਤੇ Switch-Access ਪੋਰਟ 0 ਨੂੰ VLAN 10 ਤੇ ਸੈਟ ਕਰੋ।"
+            ],
+            "explanation": "ਇੱਕ ਡਿਵਾਈਸ ਦੂਸਰਿਆਂ ਤਕ ਸਿਰਫ਼ ਦੁਆਰਾ ਪਹੁੰਚਦਾ ਹੈ ਜੇਕਰ ਰਸਤੇ ਦੀ ਹਰੇਕ ਲਿੰਕ ਭੌਤਿਕ ਤੌਰ ਤੇ ਜੁੜੀ ਹੋਈ ਹੈ ਅਤੇ ਹਰ ਸਵਿਚ ਪੋਰਟ ਅਸ ਦੇ ਸਬਨੈਟ ਨਾਲ ਮੇਲ ਖਾਂਦੇ VLAN ਨੂੰ ਸੰਬੰਧਿਤ ਹੈ। ਇੱਥੇ ਇੱਕ ਲਾਪਤਾ ਕੇਬਲ ਨੇ ਸਵਿਚ-ਰਾਉਟਰ ਲਿੰਕ ਨੂੰ ਤੋੜਿਆ, ਅਤੇ PC-Sales ਦਾ ਪੋਰਟ ਗਲਤ VLAN ਵਿਚ ਰੱਖਿਆ ਗਿਆ, ਇਸ ਨੂੰ ਕਿਸੇ ਵੀ ਫਾਰਵਰਡਿੰਗ ਪਾਥ ਤੋਂ ਅਲੱਗ ਕਰਦਿਆਂ।"
+        },
+        "pl": {
+            "title": "Zespół sprzedaży odcięty od Intranet",
+            "story": "PC-Sales zgłasza, że nie może otworzyć witryny intranetowej hostowanej na Intranet-01. PC-Admin w innym biurze potwierdza, że nadal może dotrzeć do Intranet-01 bez problemów, więc pracownicy podejrzewają, że problem dotyczy tylko strony Sales.",
+            "objective": "Przywróć HTTP GET z PC-Sales do Intranet-01.",
+            "hints": [
+                "Żądanie z PC-Sales nigdy nie przechodzi dalej niż Switch-Access i nic wychodzące ze Switch-Access nie dotarło do Router-Edge.",
+                "Port przełącznika PC-Sales przypisano do VLAN 30 zamiast VLAN używanego przez jego podsieć, a oddzielnie kabel między Switch-Access i Router-Edge jest odłączony.",
+                "Podłącz kabel między Switch-Access i Router-Edge, a następnie ustaw port 0 Switch-Access na VLAN 10."
+            ],
+            "explanation": "Urządzenie dociera do innych tylko wtedy, gdy każdy link na trasie jest fizycznie połączony, a każdy port przełącznika należy do VLAN odpowiadającego jego podsieci. Tutaj brakujący kabel przerwał łącze przełącznik-router, a port PC-Sales umieszczono w niewłaściwym VLAN, odcinając go od każdej ścieżki przekazywania."
+        },
+        "pt-PT": {
+            "title": "Equipa de Vendas Desconectada da Intranet",
+            "story": "PC-Sales reporta que não consegue abrir o site intranet alojado em Intranet-01. PC-Admin noutro escritório confirma que consegue continuar a alcançar Intranet-01 sem problemas, portanto a equipa suspeita que o problema se encontra apenas do lado de Vendas.",
+            "objective": "Restaurar um HTTP GET de PC-Sales para Intranet-01.",
+            "hints": [
+                "O pedido de PC-Sales nunca vai além de Switch-Access, e nada que saia de Switch-Access chega a Router-Edge.",
+                "A porta de comutador de PC-Sales está atribuída a VLAN 30 em vez de VLAN utilizada pela sua sub-rede, e separadamente o cabo entre Switch-Access e Router-Edge está desconectado.",
+                "Conecte um cabo entre Switch-Access e Router-Edge, e defina a porta 0 de Switch-Access para VLAN 10."
+            ],
+            "explanation": "Um dispositivo só alcança outros se cada ligação do percurso estiver fisicamente ligada e cada porta de comutador pertencer à VLAN que corresponde à sua sub-rede. Aqui um cabo em falta danificou a ligação comutador-router, e a porta de PC-Sales foi colocada na VLAN errada, isolando-a de qualquer caminho de encaminhamento."
+        },
+        "rm": {
+            "title": "Squadra da vendita taglia da Intranet",
+            "story": "PC-Sales rapporta che na po avert la pagina intranet alugada sin Intranet-01. PC-Admin ad in oter burô confirma che i po anc avert Intranet-01 senza problems, per quai il persunal suspecta che il problem è be da la vart da Sales.",
+            "objective": "Restaurar ina dumanda HTTP GET da PC-Sales a Intranet-01.",
+            "hints": [
+                "La dumanda da PC-Sales n'arriva mai pli lunsch da Switch-Access, e nesa cosa che sart da Switch-Access nu arriva a Router-Edge.",
+                "La port da sviir da PC-Sales è assignada a VLAN 30 empè da la VLAN duvra da sia subnet, e separadamain il cabel da Switch-Access a Router-Edge è deconnectà.",
+                "Connecta ina cabel da Switch-Access a Router-Edge, e definischa la port 0 da Switch-Access a VLAN 10."
+            ],
+            "explanation": "Ina apparat po arrivair ad autras be sche tut ils links da la via sajan physicalamain connectads e mintga port da sviir appartegna a la VLAN che currisponda sia subnet. Sche ina cabel mancanta ha ruptà la connexiun switch-router, e la port da PC-Sales è vegnida messa en ina VLAN fala, isolond la da mintga via da forwarding."
+        },
+        "ro": {
+            "title": "Echipa de vânzări deconectată de Intranet",
+            "story": "PC-Sales raportează că nu poate deschide site-ul intranet găzduit pe Intranet-01. PC-Admin dintr-un alt birou confirmă că încă mai poate ajunge la Intranet-01 fără probleme, deci personalul suspectează că problema este doar de partea Vânzărilor.",
+            "objective": "Restaurează un HTTP GET de la PC-Sales la Intranet-01.",
+            "hints": [
+                "Cererea de la PC-Sales nu trece niciodată pe dincolo de Switch-Access, și nimic care iese din Switch-Access nu ajunge la Router-Edge.",
+                "Portul de comutator PC-Sales este atribuit VLAN 30 în loc de VLAN folosit de subneța sa, și separat cablul dintre Switch-Access și Router-Edge este deconectat.",
+                "Conectează un cablu între Switch-Access și Router-Edge, și setează portul 0 Switch-Access la VLAN 10."
+            ],
+            "explanation": "Un dispozitiv ajunge la altele doar dacă fiecare legătură din cale este conectată fizic și fiecare port de comutator aparține VLAN care corespunde subnetei sale. Aici un cablu lipsă a rupt legătura switch-router, iar portul PC-Sales a fost plasat în VLAN greșit, izolând-o de orice cale de forwarding."
+        },
+        "sk": {
+            "title": "Tím predaja odpojený od intrasiete",
+            "story": "PC-Sales hlási, že nemôže otvoriť intranetovú lokalitu hostovanú na Intranet-01. PC-Admin v ďalšej kancelárii potvrdzuje, že stále dosahuje Intranet-01 bez problémov, takže pracovníci podozrievajú, že problém postihuje len stranu Sales.",
+            "objective": "Obnoviť HTTP GET z PC-Sales do Intranet-01.",
+            "hints": [
+                "Požiadavka z PC-Sales nikdy neprejde cez Switch-Access a nič vychádzajúce z Switch-Access nedosiahne Router-Edge.",
+                "Port Switch-Access na PC-Sales je priradený k VLAN 30 namiesto siete používanej jeho podsieťou, a oddelene je kábel medzi Switch-Access a Router-Edge odpojený.",
+                "Pripojte kábel medzi Switch-Access a Router-Edge a nastavte port 0 Switch-Access na VLAN 10."
+            ],
+            "explanation": "Zariadenie dosahuje iných iba vtedy, ak je každá jednotlivá spojnica fyzicky pripojená a každý port prepínača patrí k VLAN zodpovedajúcej jeho podsieťu. Tu chýbajúci kábel prerušil spojenie prepínač-smerovač a port PC-Sales bol umiestnený v nesprávnej VLAN, čo ho izolovalo od akejkoľvek trasy presmerovávajúcej dáta."
+        },
+        "sl": {
+            "title": "Prodajni tim odklopljen od intranetnega omrežja",
+            "story": "PC-Sales poroča, da ne more odpreti intranetnega spletnega mesta, ki je gostovano na Intranet-01. PC-Admin v drugi pisarni potrdi, da vseeno dosega Intranet-01 brez težav, zato osebje sumni, da je težava samo na strani prodaje.",
+            "objective": "Obnovite HTTP GET zahtevo od PC-Sales do Intranet-01.",
+            "hints": [
+                "Zahteva z PC-Sales se nikoli ne prebije skozi Switch-Access, in nič, kar izhaja iz Switch-Access, ne dosega Router-Edge.",
+                "Vrata Switch-Access na PC-Sales so dodeljena VLAN 30 namesto VLAN-a, ki ga uporablja njegova podsieť, in kabel med Switch-Access in Router-Edge je odklopljen.",
+                "Priključite kabel med Switch-Access in Router-Edge ter postavite vrata 0 Switch-Access na VLAN 10."
+            ],
+            "explanation": "Naprava dosega druge samo, če je vsaka povezava fizično priključena in vsaka vrata stikala pripadajo VLAN-u, ki ustreza njegovi podsigurnosti. Tu je manjkajoči kabel prekinil povezavo med stikalom in usmerjevalnikom, in vrata PC-Sales so bila postavljena v napačni VLAN, kar ga je izoliralo od katerekoli poti za posredovanje."
+        },
+        "sq": {
+            "title": "Ekipi i shitjeve përjashtuar nga intraneti",
+            "story": "PC-Sales raporton se nuk mund të hap faqen e intranjetit të hostuar në Intranet-01. PC-Admin në një zyrë tjetër konfirmon se akoma arrin Intranet-01 mirë, kështu që personelit u duket se problemi është vetëm në anën e shitjeve.",
+            "objective": "Riktheni HTTP GET-in nga PC-Sales në Intranet-01.",
+            "hints": [
+                "Kërkesa nga PC-Sales nuk del kurrë nëpër Switch-Access, dhe asgjë që vjen nga Switch-Access nuk arrin Router-Edge.",
+                "Porta e Switch-Access në PC-Sales është caktuar në VLAN 30 në vend të VLAN-it të përdorur nga nënrrjeti i tij, dhe veç kësaj kablli midis Switch-Access dhe Router-Edge është i shkëputur.",
+                "Lidhni kablin midis Switch-Access dhe Router-Edge, dhe vendosni portën 0 të Switch-Access në VLAN 10."
+            ],
+            "explanation": "Një pajisje arrin të tjerat vetëm nëse çdo lidhje përgjatë rrugës është fizikisht e lidhur dhe çdo port i ndërprerësit përket VLAN-it që përputhet me nënrrjetin e tij. Këtu një kabll i humbur theu lidhjen midis ndërprerësit dhe rrugëzuesit, dhe porta e PC-Sales u vendos në VLAN e gabuar, duke e izoluar atë nga çdo rrugë përpunimi."
+        },
+        "sr": {
+            "title": "Продајни тим одсечен од интранета",
+            "story": "PC-Sales пријављује да не може отворити интранетни веб сајт хостован на Intranet-01. PC-Admin у другој канцеларији потврђује да и даље достиже Intranet-01 без проблема, тако да особље сумња да је проблем само на страни продаје.",
+            "objective": "Обновите HTTP GET захтев од PC-Sales до Intranet-01.",
+            "hints": [
+                "Захтев од PC-Sales никада не пролази кроз Switch-Access, и ничега што излази из Switch-Access не достиже Router-Edge.",
+                "Порт Switch-Access на PC-Sales је додељен VLAN-у 30 уместо VLAN-а који користи његова подмрежа, и одвојено је кабл између Switch-Access и Router-Edge искључен.",
+                "Повежите кабл између Switch-Access и Router-Edge, и поставите порт 0 Switch-Access на VLAN 10."
+            ],
+            "explanation": "Уређај достиже друге само ако је свака веза физички повезана и свачиј порт прекидача припада VLAN-у који одговара његовој подмрежи. Овде је недостајући кабл прекинуо везу између прекидача и рутера, а порт PC-Sales је постављен у погрешан VLAN, изолујући га од било које просenne пути."
+        },
+        "sv": {
+            "title": "Försäljningsteamet kopplat från intranätet",
+            "story": "PC-Sales rapporterar att det inte kan öppna intranetplatsen som är värdad på Intranet-01. PC-Admin på ett annat kontor bekräftar att det fortfarande når Intranet-01 utan problem, så personalen misstänker att problemet bara finns på försäljningssidan.",
+            "objective": "Återställ en HTTP GET från PC-Sales till Intranet-01.",
+            "hints": [
+                "Begäran från PC-Sales kommer aldrig förbi Switch-Access, och ingenting som går ut från Switch-Access når Router-Edge.",
+                "PC-Sales switch-port är tilldelad VLAN 30 istället för VLAN som används av dess subnät, och separat är kabeln mellan Switch-Access och Router-Edge inte ansluten.",
+                "Anslut en kabel mellan Switch-Access och Router-Edge, och sätt Switch-Access port 0 till VLAN 10."
+            ],
+            "explanation": "En enhet når andra enheter endast om varje länk längs vägen är fysiskt ansluten och varje switch-port tillhör det VLAN som motsvarar sitt subnät. Här bröt en saknad kabel switch-router-länken, och PC-Sales port placerades i fel VLAN, vilket isolerade den från någon vidarebefordringssökväg."
+        },
+        "sw": {
+            "title": "Timu ya Mauzo Imekatizwa na Intranet",
+            "story": "PC-Sales inabadilisha kwamba haiwezi kufungua tovuti ya intranet iliyokamatia kwenye Intranet-01. PC-Admin katika ofisi nyingine inathibitisha kuwa bado inapatikana Intranet-01 vizuri, kwa hivyo wafanyakazi wanashukia kuwa tatizo ni tu upande wa Sales.",
+            "objective": "Rejesha HTTP GET kutoka PC-Sales hadi Intranet-01.",
+            "hints": [
+                "Ombi kutoka PC-Sales kamwe halipiti Switch-Access, na hakitu kinachotoka Switch-Access kinakamatia Router-Edge.",
+                "Mlango wa Switch wa PC-Sales umepewa VLAN 30 badala ya VLAN inayotumiwa na subneti yake, na kando kabeli kati ya Switch-Access na Router-Edge haijaunganishwa.",
+                "Unganisha kabeli kati ya Switch-Access na Router-Edge, na weka mlango 0 wa Switch-Access kwenye VLAN 10."
+            ],
+            "explanation": "Kifaa kinaweza kukamatia zingine ikiwa kila kiungo pamoja na njia ni kilichounganishwa kimwili na kila mlango wa Switch ni wa VLAN inayolingana na subneti yake. Hapa kabeli iliyokosekana ilikamatia kiungo cha switch-Router, na mlango wa PC-Sales ulilazwa katika VLAN isiyofaa, na kuitenga kutoka kwa njia yoyote ya kuweza kukamatia."
+        },
+        "uk": {
+            "title": "Группа продаж відключена від інтранету",
+            "story": "PC-Sales повідомляє, що не може відкрити сайт інтранету, розміщений на Intranet-01. PC-Admin в іншому офісі підтверджує, що все ще добре досягає Intranet-01, тому персонал підозрює, що проблема існує лише на стороні продажів.",
+            "objective": "Відновіть HTTP GET від PC-Sales до Intranet-01.",
+            "hints": [
+                "Запит від PC-Sales ніколи не проходить через Switch-Access, і ніщо, що виходить зі Switch-Access, не досягає Router-Edge.",
+                "Порт комутатора PC-Sales призначено VLAN 30 замість VLAN, використовуваної його підмережею, і окремо кабель між Switch-Access та Router-Edge відключений.",
+                "Підключіть кабель між Switch-Access та Router-Edge та встановіть порт 0 Switch-Access на VLAN 10."
+            ],
+            "explanation": "Пристрій досягає інших, тільки якщо кожне з'єднання вздовж шляху фізично підключено та кожний порт комутатора належить VLAN, який відповідає його підмережі. Тут відсутній кабель розірвав зв'язок комутатор-маршрутизатор, а порт PC-Sales був помістений в неправильний VLAN, ізолюючи його від будь-якого шляху передачі."
+        },
+        "ur": {
+            "title": "سیلز ٹیم انٹرانیٹ سے کٹ گیا",
+            "story": "PC-Sales رپورٹ کرتا ہے کہ وہ Intranet-01 پر موجود انٹرانیٹ سائٹ کو کھول نہیں سکتا۔ دوسری آفس میں PC-Admin نے تصدیق کی ہے کہ وہ ابھی بھی Intranet-01 تک بہتری سے پہنچ سکتا ہے، اس لیے سٹاف کو شک ہے کہ مسئلہ صرف سیلز کی طرف سے ہے۔",
+            "objective": "PC-Sales سے Intranet-01 تک HTTP GET کو بحال کریں۔",
+            "hints": [
+                "PC-Sales سے درخواست Switch-Access کے آگے نہیں جاتی، اور Switch-Access سے نکلنے والی کوئی چیز Router-Edge تک نہیں پہنچتی۔",
+                "PC-Sales کی سوئچ پورٹ اپنی سب نیٹ کے ذریعے استعمال کے VLAN کی بجائے VLAN 30 میں منسلک ہے، اور الگ سے Switch-Access اور Router-Edge کے درمیان کیبل منسلک نہیں ہے۔",
+                "Switch-Access اور Router-Edge کے درمیان کیبل لگائیں، اور Switch-Access پورٹ 0 کو VLAN 10 میں سیٹ کریں۔"
+            ],
+            "explanation": "ایک ڈیوائس دوسروں تک صرف تب پہنچتا ہے جب راستے کے ہر ربط فزیکلی جڑا ہو اور ہر سوئچ پورٹ اپنی سب نیٹ سے میل کھاتے VLAN میں ہو۔ یہاں ایک گمشدہ کیبل نے سوئچ-راؤٹر کی ربط کو توڑ دیا ہے، اور PC-Sales کی پورٹ غلط VLAN میں رکھی گئی ہے، جو اسے کسی بھی فارورڈنگ راستے سے الگ کر دیتی ہے۔"
+        },
+        "zu": {
+            "title": "Ithimu Le-Sales Likhauke Ekusuka Ku-Intranet",
+            "story": "PC-Sales ibika ukuthi ayikwazi ukuvula isayithi se-Intranet eluluzelwe nge-Intranet-01. PC-Admin kwelinye iofsisi iyakuqinisekisa ukuthi isathathe ukunqoba kuze kube Intranet-01, ngakho abasebenzi babhekana nokuthi inkinga ivela kuphela ohlangothini lwe-Sales.",
+            "objective": "Buyisela iHTTP GET evela ku-PC-Sales iye ku-Intranet-01.",
+            "hints": [
+                "Isicelo evela ku-PC-Sales asizange sidlule ku-Switch-Access, futhi akukho okuvela ku-Switch-Access okufinyelela ku-Router-Edge.",
+                "Iphothi le-Switch ye-PC-Sales ingabhalwe ku-VLAN 30 esikhundleni se-VLAN esiyuselwa i-subnet yalo, futhi ngokwehlukile insimbi phakathi kwe-Switch-Access kanye ne-Router-Edge ayisixhumanisanga.",
+                "Xhumanisa insimbi phakathi kwe-Switch-Access kanye ne-Router-Edge, futhi setha i-Switch-Access port 0 ku-VLAN 10."
+            ],
+            "explanation": "Idivayisi ifinyelela kwezinye uma ngalinye isixhumanisi emkhweni siyaxhumana ikhemiko futhi yonke iphothi ye-Switch isembambeni le-VLAN ehambisana ne-subnet yalo. Lapha insimbi engekho eqhuma ukuxhumeka kwe-Switch-Router, futhi iphothi ye-PC-Sales yabelwe nge-VLAN engalungile, iyikhulumutha kunoma iyiphi indlela yokuhambisa."
+        },
+        "eu": {
+            "title": "Sales Taldea Intranetaren Saretatik Moztu",
+            "story": "PC-Sales intranet gailua ezin duela ireki jakinarazi dute, Intranet-01 zerbitzarian ostatatuta dagoena. PC-Admin beste bulego batean dago eta oraindik Intranet-01 ondo heltzen du, beraz, salmentako taldeak problemaren sorburua Sales aldean dagoela susmatzaera heldua da.",
+            "objective": "PC-Sales-etatik Intranet-01-erako HTTP GET itzultera makina bat egitea.",
+            "hints": [
+                "PC-Sales-eko eskaera ez da Switch-Access bidea gainditzen, eta Switch-Access-etik ateratzen denaren ezer ez da Router-Edge-ra heltzen.",
+                "PC-Sales-en Switch-Access ataka VLAN 30-ean agindua dago, eta haren sare-azpiko VLAN-en ordez Switch-Access eta Router-Edge-ren artean kablerik ez dago konektua.",
+                "Switch-Access eta Router-Edge-ren artean kable bat konektatu eta Switch-Access ataka 0 VLAN 10-ean ezarri."
+            ],
+            "explanation": "Gailu bat beste batzuekin heltzen da baldin eta bidean zehar esteka guztiak fisikoki konektatuta badaude eta Switch ataka guztiak bere sarera dagokion VLAN-an badaude. Hemen kablea falta Switch-Router lotura hausturik gelditu zen eta PC-Sales-en ataka VLAN okerran ezarria zeukaten, hori birbidekatzeko bidetatik isolatuz utzi zuen."
+        },
+        "fi": {
+            "title": "Myyntitiimi Eriytetty Intranetista",
+            "story": "PC-Sales ilmoittaa, että se ei voi avata intranet-sivua, joka sijaitsee palvelimella Intranet-01. PC-Admin toisessa toimistossa vahvistaa, että se voi silti tavoittaa Intranet-01 hyvin, joten henkilöstö epäilee ongelman olevan vain Sales-puolella.",
+            "objective": "Palauttaa HTTP GET -pyyntö PC-Sales-laitteilta Intranet-01-palvelimelle.",
+            "hints": [
+                "Pyyntö PC-Sales-laitteelta ei koskaan mene Switch-Access-laitteen yli, ja Switch-Access-laitteilta lähtenyt tieto ei saavuta Router-Edge-laitetta.",
+                "PC-Sales-laitteen Switch-Access-portti on määritetty VLAN 30:ään sen aliverkon käyttämän VLAN:n sijasta, ja kaikki kaikella Switch-Access ja Router-Edge välinen kaapeli on irrotettu.",
+                "Liitä kaapeli Switch-Access-laitteen ja Router-Edge-laitteen väliin, ja aseta Switch-Access-laitteen portti 0 VLAN 10:ksi."
+            ],
+            "explanation": "Laite tavoittaa muita laitteita vain, jos kaikki reitillä olevat yhteydet ovat fyysisesti kytketyt ja jokainen Switch-portti kuuluu sen aliverkkoon vastaavaan VLAN:iin. Tässä puuttuva kaapeli katkesi Switch-Router-yhteyden, ja PC-Sales-laitteen portti asetettiin väärään VLAN:iin, mikä eristää sen kaikista reitityspolusta."
+        },
+        "si": {
+            "title": "විකුණුම් කණ්ඩායම Intranet වලින් කපා ඇත",
+            "story": "PC-Sales Intranet-01 ප්‍රධාන දිනපතෙහි ඉතිරි ඇති intranet අඩවිය විවෘත කළ නොහැකි බව වාර්තා කරයි. තවත් කාර්යාලයේ PC-Admin දැනටමත් Intranet-01 ට හොඳින් ළඟා වන බව තහවුරු කරයි, එබැවින් කර්මාන්තශීලීහු පිටින් විකුණුම් පැත්තේ ගැටළුවක් ඇතැයි සැක කරයි।",
+            "objective": "PC-Sales වලින් Intranet-01 වෙත HTTP GET ප්‍රතිස්ථාපනය කරන්න.",
+            "hints": [
+                "PC-Sales වලින් ඉල්ලීම කිසිවිටෙක Switch-Access තුළින් ගමන් නොකරන අතර Switch-Access වලින් පිට වන කිසිවක් Router-Edge ට ළඟා නොවේ।",
+                "PC-Sales හි Switch-Access තොටුපෙළ VLAN 30 වෙත පැවරී ඇති අතර එහි ජාලයට ගැලපෙන VLAN වෙනුවට Switch-Access සහ Router-Edge අතර කේබලය ශුන්ය අවස්ථාවේ පිහිටයි।",
+                "Switch-Access සහ Router-Edge අතර කේබලය සම්බන්ධ කරන්න සහ Switch-Access තොටුපෙළ 0 ను VLAN 10 ට සකසන්න."
+            ],
+            "explanation": "පරිශ්‍රයක් අනෙකුත් අයට ළඟා වන්නේ මාර්ගය ඉතිරි සියලු සම්බන්ධතා ශාරීරිකව සংযුක්ත වී ඇති අතර සෑම සුිටුස් තොටුපෙළ ම එහි ජාලයට ගැලපෙන VLAN වලට අයත් වුවහොත් පමණි. මෙහි නොමැති කේබලය සුිටුස්-රවුටර් සම්බන්ධතා කඩ කළ අතර PC-Sales හි තොටුපෙළ වැරදි VLAN එකට තැබුවෙයි, එය ඉදිරිපත් කිරීමේ සිට හුදකාම කළේය।"
+        },
+        "ta": {
+            "title": "விற்பனை குழு Intranet இலிருந்து துண்டிக்கப்பட்டுள்ளது",
+            "story": "PC-Sales, Intranet-01 இல் தங்கியுள்ள intranet தளத்தை திறக்க முடியவில்லை என்று அறிக்கை செய்கிறது. மற்றொரு அலுவலகத்தில் உள்ள PC-Admin இன்னும் Intranet-01 ஐ நன்றாக அடைய முடிகிறது என்பதை உறுதிப்படுத்துகிறது, எனவே ஊழியர்கள் சிக்கல் விற்பனை பக்கத்தில் மட்டுமே உள்ளது என்று சந்தேகிக்கின்றனர்.",
+            "objective": "PC-Sales இலிருந்து Intranet-01 க்கு HTTP GET ஐ மீட்டெடுக்கவும்.",
+            "hints": [
+                "PC-Sales இலிருந்து கோரிக்கை Switch-Access ஐ கடந்து செல்லவில்லை, மேலும் Switch-Access வெளியே வரும் எதுவும் Router-Edge க்கு சென்றடையவில்லை.",
+                "PC-Sales இன் Switch-Access போர்ட் VLAN 30 க்கு நிয়োजிக்கப்பட்டுள்ளது, அதன் சபნெட் பயன்படுத்தும் VLAN க்கு பதிலாக, மேலும் Switch-Access மற்றும் Router-Edge இடையே கேபிள் அவிழ்க்கப்பட்டுள்ளது.",
+                "Switch-Access மற்றும் Router-Edge இடையே கேபிளைப் பிளக்கவும், Switch-Access போர்ட் 0 ஐ VLAN 10 ஆக அமைக்கவும்."
+            ],
+            "explanation": "ஒரு சாதனம் மற்றவர்களை அடைகிறது, இதற்கு ஆனடையாக பாதையில் உள்ள ஒவ்வொரு இணைப்பும் உடல்ரீதியாக இணைக்கப்பட்டிருந்தாலும், ஒவ்வொரு சுவிச் போர்ட்டும் அதன் சபனெட்டுக்கு பொருந்தும் VLAN க்கு சொந்தமாக இருக்கும் போது. இங்கு காணாமல் போன கேபிள் சுவிச்-ரவுட்டர் இணைப்பை உடைத்தது, மற்றும் PC-Sales இன் போர்ட் தவறான VLAN க்கு வைக்கப்பட்டது, இது அதை முன்னோக்கி பாதையிலிருந்து தனிமைப்படுத்தியது."
+        },
+        "te": {
+            "title": "సేల్‌లు టీమ్ ఇంట్రానెట్ నుండి కట్ ఆఫ్",
+            "story": "PC-Sales ఇంట్రానెట్ సైట్‌ను (Intranet-01 లో హోస్ట్ చేయబడింది) తెరవలేని వేదన సమర్థించింది. మరొక కార్యాలయంలో PC-Admin దీనిని నిర్ధారించింది Intranet-01కు చేరుకోవడం సరిగా ఉంది, కనుక సిబ్బంది సమస్య సేల్‌లు వైపు మాత్రమే ఉందని అనుమానిస్తున్నారు.",
+            "objective": "PC-Sales నుండి Intranet-01కు HTTP GET పునరుద్ధరించండి.",
+            "hints": [
+                "PC-Sales నుండి రిక్వెస్ట్ Switch-Access గుండా ఎన్నడూ సాగదు, మరియు Switch-Access నుండి బయటకు రావడం Router-Edge కూడా చేరదు.",
+                "PC-Sales యొక్క switch పోర్ట్ దాని సబ్‌నెట్ ఉపయోగించిన VLANకు బదులుగా VLAN 30కు కేటాయించబడింది, మరియు Switch-Access మరియు Router-Edge మధ్య కేబుల్ అన్‌ప్లగ్ చేయబడింది.",
+                "Switch-Access మరియు Router-Edge మధ్య కేబుల్‌ను ప్లగ్ ఇన్ చేయండి, మరియు Switch-Access పోర్ట్ 0 ను VLAN 10కు సెట్ చేయండి."
+            ],
+            "explanation": "ఒక పరికరం మరుభాగాలకు చేరుకుంటుంది ఉంటే ప్రతి లింక్ ఫిజికల్‌గా కనెక్ట్ చేయబడుతుంది మరియు ప్రతి switch పోర్ట్ దాని సబ్‌నెట్‌కు సరిపోలే VLANకు చెందుతుంది. ఇక్కడ లేని కేబుల్ switch-router లింక్‌ను విచ్ఛిన్నం చేసింది, మరియు PC-Sales పోర్ట్ తప్పు VLANలో ఉంచబడింది, దీనిని ఏదైనా ఫార్వార్డింగ్ పాత్ నుండి వేరుచేస్తుంది."
+        }
+    }
+}
